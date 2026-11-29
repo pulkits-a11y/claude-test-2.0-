@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Palantir reel, revision 4: the motion system rebuilt after the user's notes (reference: Video-24290.mp4),
-then revised after the first critic round (Outfit for titles, NVIDIA-style wall desktops, ID card, one caption line).
+"""Palantir reel, revision 3: rebuilt motion system after the user's notes (reference: Video-24290.mp4).
 
 Run:  python3 build_reel.py      (rebuilds Palantir-Reel.tsrct from scratch; this file is the source of truth)
 
@@ -18,15 +17,14 @@ Camera: every shot sits on a 3D camera rig (focus point, zoom, roll, X/Y tilt) t
 shot's first frame, plus seeded handheld shake (2-7 px, 0.07-0.25 deg). The whole picture steps at 20 fps
 (Posterize Time), like the reference (every third frame repeats).
 AVOID: linear moves, opacity fade-ins on type, uniform slow pushes, bounce/overshoot/elastic, cross-dissolves,
-rising/stacking word animations, Inter (titles and labels use Outfit; heavy type Archivo Black / Anton).
+rising/stacking word animations, Inter.
 """
 import json, math, os, random, subprocess
 from PIL import ImageFont
 
 ROOT = '/home/user/claude-test-2.0-/palantir-reel/Palantir-Reel-Build'
 T = '/root/.local/share/Tesseract/bin/tsrct'
-DEBUG_COVERAGE = os.environ.get('DEBUG_COVERAGE') == '1'   # magenta background, no finish: exposes any uncovered edge
-PROJ = f'{ROOT}/Palantir-Reel.tsrct' if not DEBUG_COVERAGE else '/tmp/claude-0/-home-user-claude-test-2-0-/a3ac5fc5-1c4d-5c1c-9efa-35e66899473b/scratchpad/coverage-debug.tsrct'
+PROJ = f'{ROOT}/Palantir-Reel.tsrct'
 WORK = f'{ROOT}/.tesseract-work'
 SRC = f'{ROOT}/source'
 FPS = 30
@@ -63,9 +61,8 @@ if os.path.exists(PROJ):
 run(['project', 'create', '--project', PROJ, '--width', str(W), '--height', str(H)])
 
 FONT_FILES = {'Anton': 'Anton-Regular.ttf', 'ArchivoBlack': 'ArchivoBlack-Regular.ttf',
-              'OutfitLight': 'Outfit-Light.ttf', 'Outfit': 'Outfit-Regular.ttf', 'OutfitSemi': 'Outfit-SemiBold.ttf',
-              'OutfitXB': 'Outfit-ExtraBold.ttf', 'Mono': 'JetBrainsMono-Regular.ttf', 'MonoBold': 'JetBrainsMono-Bold.ttf',
-              'MonoXB': 'JetBrainsMono-ExtraBold.ttf', 'SpaceMono': 'SpaceMono-Regular.ttf'}
+              'ArchivoLight': 'Archivo-Light.ttf', 'Archivo': 'Archivo-Regular.ttf', 'ArchivoSemi': 'Archivo-SemiBold.ttf',
+              'Mono': 'JetBrainsMono-Regular.ttf', 'MonoBold': 'JetBrainsMono-Bold.ttf', 'SpaceMono': 'SpaceMono-Regular.ttf'}
 FONT = {}
 for k, f in FONT_FILES.items():
     r = run(['project', 'import-font', '--project', PROJ, '--file', f'{SRC}/fonts/{f}'])
@@ -395,21 +392,8 @@ def vox(n, preset):
                            "sourceLayerId": MAP_LAYER[0].id}]}))
 
 
-def fx_red(n, strong=False):
-    """Reference red type: inner bevel, a hard dark-red extrusion shadow, a soft drop shadow and a red glow.
-    strong=True (for type over a busy plate): a heavier black shadow and a wider, brighter glow."""
-    if strong:
-        POSTFX.append(lambda: (
-            effect(n.id, {"type": "bevelEmboss", "enabled": True, "style": "innerBevel", "technique": "smooth", "depth": 1.0,
-                          "direction": "up", "size": 5, "soften": 2, "angle": 115, "altitude": 38,
-                          "highlightColor": [1.0, 0.78, 0.78, 0.6], "shadowColor": [0.28, 0.0, 0.03, 0.7]}),
-            effect(n.id, {"type": "dropShadow", "blendMode": "normal", "blurRadius": 0, "color": [0.30, 0.0, 0.03, 1.0],
-                          "enabled": True, "offset": [0, 7], "spreadRadius": 0}),
-            effect(n.id, {"type": "dropShadow", "blendMode": "normal", "blurRadius": 10, "color": [0, 0, 0, 0.95],
-                          "enabled": True, "offset": [0, 10], "spreadRadius": 6}),
-            effect(n.id, {"type": "outerGlow", "blendMode": "screen", "color": [1.0, 0.14, 0.16, 0.8],
-                          "enabled": True, "range": 60, "size": 34, "spread": 0})))
-        return
+def fx_red(n):
+    """Reference red type: inner bevel, a hard dark-red extrusion shadow, a soft drop shadow and a red glow."""
     POSTFX.append(lambda: (
         effect(n.id, {"type": "bevelEmboss", "enabled": True, "style": "innerBevel", "technique": "smooth", "depth": 1.0,
                       "direction": "up", "size": 5, "soften": 2, "angle": 115, "altitude": 38,
@@ -425,12 +409,6 @@ def fx_red(n, strong=False):
 def fx_shadow(n, blur=14, alpha=0.6, dy=4):
     POSTFX.append(lambda: effect(n.id, {"type": "dropShadow", "blendMode": "normal", "blurRadius": blur,
                                         "color": [0, 0, 0, alpha], "enabled": True, "offset": [0, dy], "spreadRadius": 0}))
-
-
-def fx_edge(n, size=4, alpha=0.9):
-    """Tight dark edge (a spread shadow) so white type stays readable over white picture."""
-    POSTFX.append(lambda: effect(n.id, {"type": "dropShadow", "blendMode": "normal", "blurRadius": 3, "color": [0, 0, 0, alpha],
-                                        "enabled": True, "offset": [0, 0], "spreadRadius": size}))
 
 
 def fx_glow(n, color, size=8, alpha=0.6):
@@ -453,15 +431,15 @@ def pop(n, frames=4, s0=112):
     prop_js(n.id, 'scaleY', body)
 
 
-def ride(g, f_from, kind, off):
-    """Screen-fixed type that travels with its shot's transition (same curve, timing and distance as the picture)."""
+def ride(g, f_from, kind):
+    """Screen-fixed type that travels with its shot's transition (same curve and timing as the picture)."""
     rel = (f_from - g.start) / FPS
     if kind == 'pushup_out':
-        prop_js(g.id, 'positionY', f"return -{off:.0f}*rp({rel:.4f},{rel + 8 / FPS:.4f},'WHIP');")
+        prop_js(g.id, 'positionY', f"return -1920*rp({rel:.4f},{rel + 8 / FPS:.4f},'WHIP');")
         effect(g.id, {"type": "directionalBlur", "blurLength": 0, "direction": 0},
                       {"blurLength": f"return Math.min(120,60*vl({rel:.4f},{rel + 8 / FPS:.4f},'WHIP')/5);"})
     if kind == 'whip_in':
-        prop_js(g.id, 'positionX', f"return {off:.0f}*(1-rp({rel:.4f},{rel + 8 / FPS:.4f},'WHIP'));")
+        prop_js(g.id, 'positionX', f"return 1080*(1-rp({rel:.4f},{rel + 8 / FPS:.4f},'WHIP'));")
         effect(g.id, {"type": "directionalBlur", "blurLength": 0, "direction": 90},
                       {"blurLength": f"return Math.min(120,70*vl({rel:.4f},{rel + 8 / FPS:.4f},'WHIP')/5);"})
 
@@ -470,70 +448,69 @@ def ride(g, f_from, kind, off):
 # Camera keys: (absolute frame, focus x, focus y, zoom, roll deg, tiltX deg, tiltY deg, easing INTO this key).
 # Focus = the plate point held at frame centre. Keys before/after the shot keep it moving on its first/last frame.
 SHOTS = [
-    dict(k='S1a', a='a01', gs=0, ge=30, tin='hard', tout='zoom', shake=5, grade='cold',      # facade -> the warm window
-         cam=[(-10, 470, 1250, 1.24, -1.5, 5, -4, 'DRIFT'), (22, 520, 880, 1.32, 0.6, 2, -1, 'DRIFT'),
-              (40, 515, 865, 1.38, 0.9, 0, 0, 'DRIFT')]),
-    dict(k='S1b', a='a02', gs=30, ge=52, tin='zoomland', tout='hard', shake=4, grade='warm',  # window -> the person on the bed
-         cam=[(24, 760, 700, 1.26, 1.5, -6, 6, 'DRIFT'), (62, 590, 1010, 1.42, -1.0, 4, -3, 'DRIFT')]),
-    dict(k='S1c', a='page_b01', gs=52, ge=86, tin='punch', tout='hard', shake=2.5, page=True,  # whole page -> the headline
-         cam=[(50, 540, 930, 1.00, -0.6, 0, 0, 'DRIFT'), (74, 527, 850, 1.05, 0.2, 0, 0, 'DRIFT'),
-              (92, 527, 840, 1.06, 0.4, 0, 0, 'DRIFT')]),
-    dict(k='S1d', a='a03', gs=86, ge=150, tin='hard', tout='hard', shake=4, grade='cold', dim=0.30,  # cheek -> across the eye
-         cam=[(80, 700, 1290, 1.50, -1.5, 7, -5, 'DRIFT'), (156, 600, 975, 1.66, 1.5, -3, 4, 'DRIFT')]),
-    dict(k='S2a', a='a04', gs=150, ge=215, tin='hard', tout='whip', shake=4, grade='cold',    # body -> punch into the face
-         cam=[(150, 545, 1150, 1.14, -1.5, -5, 6, 'DRIFT'), (157, 535, 1115, 1.18, -1.2, -4, 5, 'DRIFT'),
-              (180, 480, 850, 1.42, 0.3, 2, -2, 'PUNCH'), (225, 465, 820, 1.50, 1.0, 4, -3, 'DRIFT')]),
-    dict(k='S2b', a='a05', gs=207, ge=243, tin='whip', tout='hard', shake=4, grade='cold', dim=0.12,  # snow at his feet -> his face
-         cam=[(200, 620, 1180, 1.26, 1.5, -6, -5, 'DRIFT'), (250, 480, 830, 1.42, -0.8, 3, 3, 'DRIFT')]),
-    dict(k='S2c', a='a06', gs=243, ge=295, tin='redflash', tout='curvedstay', shake=4, grade='cold',  # forest road -> the building
-         cam=[(240, 720, 1300, 1.26, -2.0, 7, -4, 'DRIFT'), (300, 600, 850, 1.45, 1.2, -2, 3, 'DRIFT')]),
-    dict(k='S3a', a='a08', gs=285, ge=317, tin='curved', tout='hard', shake=4, grade='cold',  # desk -> the TV
-         cam=[(285, 600, 990, 1.20, -1.2, 6, -5, 'DRIFT'), (325, 520, 735, 1.30, 0.6, -2, 2, 'DRIFT')]),
-    dict(k='S3b', a='a07', gs=317, ge=380, tin='hard', tout='pushup', shake=4, grade='cold', dim=0.10,  # down the aisle
-         cam=[(310, 470, 1400, 1.24, 2.0, 8, -5, 'DRIFT'), (385, 640, 860, 1.48, -1.5, -3, 3, 'DRIFT')]),
-    dict(k='S3c', a='a09', gs=372, ge=425, tin='pushup', tout='hard', shake=4, grade='warm', dim=0.08,  # across the form
-         cam=[(372, 420, 880, 1.26, -2.5, 7, -6, 'DRIFT'), (432, 610, 1150, 1.32, 1.0, -3, 3, 'DRIFT')]),
-    dict(k='S4a', a='a10', gs=425, ge=458, tin='hard', tout='hard', shake=3, grade='cold',    # lit doorway -> the car
-         cam=[(420, 330, 820, 1.36, 1.5, 6, 6, 'DRIFT'), (465, 700, 1060, 1.46, -1.5, -4, -3, 'DRIFT')]),
-    dict(k='S4b', a='a11', gs=458, ge=530, tin='hard', tout='hard', shake=3, grade='cold',    # hand -> the screen, nudges on the pins
-         nudges=[500, 504, 509, 515],
-         cam=[(450, 610, 1110, 1.16, -1.5, -6, 5, 'DRIFT'), (540, 500, 1000, 1.24, 1.0, 4, -3, 'DRIFT')]),
-    dict(k='S4c', a='a12', gs=530, ge=577, tin='hard', tout='hard', shake=3, grade='cold',    # door -> across the chairs to the clipboard
-         cam=[(525, 380, 900, 1.26, -2.0, 6, 6, 'DRIFT'), (585, 770, 1340, 1.40, 1.5, -4, -3, 'DRIFT')]),
-    dict(k='S5a', a='a13', gs=577, ge=627, tin='hard', tout='whip', shake=4, grade='cold',    # pan across the wall
-         cam=[(570, 420, 905, 1.38, -1.5, 5, 6, 'DRIFT'), (632, 660, 830, 1.48, 1.0, -3, -3, 'DRIFT')]),
-    dict(k='S5b', a='a15', gs=619, ge=639, tin='whip', tout='hard', shake=4, grade='cold',    # lit windows -> the ambulances
-         cam=[(612, 420, 760, 1.30, 1.5, -6, 4, 'DRIFT'), (645, 790, 1090, 1.42, -1.0, 4, -2, 'DRIFT')]),
-    dict(k='S5c', a='a14', gs=639, ge=664, tin='hard', tout='hard', shake=4, grade='cold',    # down the corridor
-         cam=[(635, 580, 1320, 1.26, 1.5, 7, -5, 'DRIFT'), (670, 880, 900, 1.50, -1.5, -3, 3, 'DRIFT')]),
-    dict(k='S6a', a='a16', gs=664, ge=703, tin='hard', tout='hard', shake=3, grade='neutral', # his hands -> his face
-         cam=[(660, 560, 1160, 1.26, -1.5, -6, -5, 'DRIFT'), (710, 430, 680, 1.38, 1.0, 3, 3, 'DRIFT')]),
-    dict(k='S6b', a='page_b11', gs=703, ge=737, tin='hard', tout='hard', shake=2.5, page=True,  # headline -> the quote
-         cam=[(700, 540, 860, 1.00, -0.5, 0, 0, 'DRIFT'), (740, 540, 910, 1.08, 0.4, 0, 0, 'DRIFT')]),
-    dict(k='S6c', a='a17', gs=737, ge=757, tin='hard', tout='hard', shake=3, grade='cold', dim=0.12,  # along the tracks to the target
-         cam=[(733, 735, 1350, 1.70, 2.0, 7, -5, 'DRIFT'), (762, 700, 1040, 1.80, -1.0, -3, 3, 'DRIFT')]),
-    dict(k='S6d', a='a18', gs=757, ge=784, tin='hard', tout='hard', shake=3, grade='cold',    # desk -> the laptop screen
-         cam=[(752, 640, 1210, 1.42, -1.2, 6, -5, 'DRIFT'), (790, 520, 960, 1.40, 1.0, -3, 3, 'DRIFT')]),
-    dict(k='S7a', a='a19', gs=784, ge=838, tin='redflash', tout='curvedstay', shake=4, grade='stone', lift=45,  # window -> the stone
-         cam=[(780, 560, 560, 1.26, -1.2, 6, 4, 'DRIFT'), (840, 590, 1030, 1.36, 1.2, -3, -3, 'DRIFT')]),
-    dict(k='S7b', a='a21', gs=828, ge=893, tin='curved', tout='hard', shake=4, grade='stone', lift=45,  # the hood -> the stone
-         cam=[(828, 600, 540, 1.26, 1.0, -6, 4, 'DRIFT'), (898, 640, 1000, 1.40, -1.0, 4, -3, 'DRIFT')]),
-    dict(k='S7c', a='a20', gs=893, ge=931, tin='hard', tout='pullback', shake=7, grade='stone', lift=45, dim=0.10,  # into the slit
-         cam=[(888, 560, 1160, 1.22, -1.5, 6, -6, 'DRIFT'), (923, 628, 840, 1.55, 1.2, -2, 2, 'DRIFT'),
-              (935, 628, 820, 1.60, 1.5, -2, 2, 'DRIFT')]),
-    dict(k='S8a', a='a23', gs=923, ge=967, tin='hard', tout='hard', shake=3, grade='cold', lift=45,  # the stone -> the windows
-         cam=[(923, 495, 905, 1.40, 0.0, 0, 0, 'DRIFT'), (931, 495, 900, 1.40, 0.2, 1, -1, 'DRIFT'),
-              (972, 640, 640, 1.58, 1.5, 6, -4, 'DRIFT')]),
+    dict(k='S1a', a='a01', gs=0, ge=30, tin='hard', tout='zoom', shake=5, grade='cold',
+         cam=[(-10, 545, 1010, 1.16, -1.2, 4, -3, 'DRIFT'), (22, 530, 850, 1.40, 0.6, 1, -1, 'DRIFT'),
+              (40, 527, 823, 1.48, 0.9, 0, 0, 'DRIFT')]),
+    dict(k='S1b', a='a02', gs=30, ge=52, tin='zoomland', tout='hard', shake=4, grade='warm',
+         cam=[(30, 590, 1000, 1.20, 1.0, -3, 2, 'DRIFT'), (62, 612, 950, 1.36, -0.8, 2, -1, 'DRIFT')]),
+    dict(k='S1c', a='page_b01', gs=52, ge=86, tin='punch', tout='hard', shake=2.5, page=True,
+         cam=[(52, 400, 845, 1.30, -0.3, 0, 0, 'DRIFT'), (58, 410, 845, 1.31, -0.25, 0, 0, 'DRIFT'),
+              (72, 760, 848, 1.34, 0.15, 0, 0, 'DRIFT'), (92, 560, 840, 1.12, 0.3, 0, 0, 'DRIFT')]),
+    dict(k='S1d', a='a03', gs=86, ge=150, tin='hard', tout='hard', shake=4, grade='cold', dim=0.30,
+         cam=[(80, 660, 1060, 1.12, -0.8, 3, 2, 'DRIFT'), (156, 640, 1000, 1.30, 0.7, -2, -2, 'DRIFT')]),
+    dict(k='S2a', a='a04', gs=150, ge=215, tin='hard', tout='whip', shake=4, grade='cold',
+         cam=[(150, 520, 1080, 1.10, -1.0, -3, 3, 'DRIFT'), (157, 515, 1062, 1.13, -0.8, -2, 2, 'DRIFT'),
+              (180, 478, 845, 1.42, 0.3, 1, -1, 'PUNCH'), (225, 470, 825, 1.50, 0.9, 2, -2, 'DRIFT')]),
+    dict(k='S2b', a='a05', gs=207, ge=243, tin='whip', tout='hard', shake=4, grade='cold', dim=0.12,
+         cam=[(200, 390, 840, 1.22, 1.2, -2, -4, 'DRIFT'), (250, 360, 760, 1.38, -0.6, 2, 1, 'DRIFT')]),
+    dict(k='S2c', a='a06', gs=243, ge=295, tin='redflash', tout='curvedstay', shake=4, grade='cold',
+         cam=[(240, 520, 920, 1.18, -1.2, 5, -2, 'DRIFT'), (300, 560, 840, 1.42, 1.0, 1, 2, 'DRIFT')]),
+    dict(k='S3a', a='a08', gs=285, ge=317, tin='curved', tout='hard', shake=4, grade='cold',
+         cam=[(285, 536, 790, 1.12, -0.6, 3, 0, 'DRIFT'), (325, 536, 745, 1.27, 0.5, -1, 0, 'DRIFT')]),
+    dict(k='S3b', a='a07', gs=317, ge=380, tin='hard', tout='pushup', shake=4, grade='cold', dim=0.10,
+         cam=[(310, 600, 1000, 1.14, 1.5, -4, 2, 'DRIFT'), (385, 625, 870, 1.46, -1.0, 2, -1, 'DRIFT')]),
+    dict(k='S3c', a='a09', gs=372, ge=425, tin='pushup', tout='hard', shake=4, grade='warm', dim=0.08,
+         cam=[(372, 520, 1110, 1.12, -2.0, 4, -3, 'DRIFT'), (432, 540, 1010, 1.30, 0.4, 0, 0, 'DRIFT')]),
+    dict(k='S4a', a='a10', gs=425, ge=458, tin='hard', tout='hard', shake=3, grade='cold',
+         cam=[(420, 540, 1010, 1.10, 1.0, 3, 3, 'DRIFT'), (465, 560, 920, 1.24, -1.0, -2, -2, 'DRIFT')]),
+    dict(k='S4b', a='a11', gs=458, ge=530, tin='hard', tout='hard', shake=3, grade='cold',
+         cam=[(450, 537, 1110, 1.08, -0.6, 2, -2, 'DRIFT'), (540, 537, 1050, 1.20, 0.6, -1, 1, 'DRIFT')]),
+    dict(k='S4c', a='a12', gs=530, ge=577, tin='hard', tout='hard', shake=3, grade='cold',
+         cam=[(525, 760, 1360, 1.12, 0.8, -3, -2, 'DRIFT'), (585, 800, 1430, 1.30, -0.8, 2, 2, 'DRIFT')]),
+    dict(k='S5a', a='a13', gs=577, ge=627, tin='hard', tout='whip', shake=4, grade='cold',
+         cam=[(570, 547, 820, 1.07, -0.6, 3, 0, 'DRIFT'), (632, 547, 770, 1.16, 0.5, -1, 0, 'DRIFT')]),
+    dict(k='S5b', a='a15', gs=619, ge=639, tin='whip', tout='hard', shake=4, grade='cold',
+         cam=[(612, 500, 1050, 1.10, 1.0, -2, 2, 'DRIFT'), (645, 486, 980, 1.24, -0.6, 1, -1, 'DRIFT')]),
+    dict(k='S5c', a='a14', gs=639, ge=664, tin='hard', tout='hard', shake=4, grade='cold',
+         cam=[(635, 760, 1000, 1.12, 1.0, -3, 2, 'DRIFT'), (670, 830, 930, 1.40, -1.0, 2, -1, 'DRIFT')]),
+    dict(k='S6a', a='a16', gs=664, ge=703, tin='hard', tout='hard', shake=3, grade='neutral',
+         cam=[(660, 460, 800, 1.10, -0.6, -2, -3, 'DRIFT'), (710, 445, 650, 1.28, 0.6, 1, 2, 'DRIFT')]),
+    dict(k='S6b', a='page_b11', gs=703, ge=737, tin='hard', tout='hard', shake=2.5, page=True,
+         cam=[(700, 540, 760, 1.08, -0.3, 0, 0, 'DRIFT'), (740, 540, 1240, 1.24, 0.3, 0, 0, 'DRIFT')]),
+    dict(k='S6c', a='a17', gs=737, ge=757, tin='hard', tout='hard', shake=3, grade='cold', dim=0.12,
+         cam=[(733, 540, 960, 1.10, 2.0, 3, 3, 'DRIFT'), (762, 520, 900, 1.28, -1.0, -2, -2, 'DRIFT')]),
+    dict(k='S6d', a='a18', gs=757, ge=784, tin='hard', tout='hard', shake=3, grade='cold',
+         cam=[(752, 535, 1060, 1.10, -0.6, 2, -2, 'DRIFT'), (790, 535, 990, 1.28, 0.6, -1, 1, 'DRIFT')]),
+    dict(k='S7a', a='a19', gs=784, ge=838, tin='redflash', tout='curvedstay', shake=4, grade='stone', lift=45,
+         cam=[(780, 518, 1080, 1.08, -1.0, 4, -3, 'DRIFT'), (840, 518, 985, 1.28, 1.0, 0, 0, 'DRIFT')]),
+    dict(k='S7b', a='a21', gs=828, ge=893, tin='curved', tout='hard', shake=4, grade='stone', lift=45,
+         cam=[(828, 540, 1060, 1.10, 0.8, -3, 2, 'DRIFT'), (898, 540, 980, 1.30, -0.8, 1, -1, 'DRIFT')]),
+    dict(k='S7c', a='a20', gs=893, ge=931, tin='hard', tout='pullback', shake=7, grade='stone', lift=45, dim=0.10,
+         cam=[(888, 620, 900, 1.15, -1.5, 3, -3, 'DRIFT'), (923, 628, 810, 1.55, 1.2, -2, 2, 'DRIFT'),
+              (935, 628, 800, 1.60, 1.5, -2, 2, 'DRIFT')]),
+    dict(k='S8a', a='a23', gs=923, ge=967, tin='hard', tout='hard', shake=3, grade='cold', lift=45,
+         cam=[(923, 537, 918, 1.06, 0.0, 0, 0, 'DRIFT'), (930, 537, 919, 1.07, 0.05, 0, 0, 'DRIFT'),
+              (972, 537, 930, 1.20, 0.8, -2, 2, 'DRIFT')]),
     dict(k='S8b', a='a22', gs=967, ge=997, tin='hard', tout='pushup', shake=2, grade=None, lift=0,
-         cam=[(962, 520, 1000, 1.12, -0.6, 3, -3, 'DRIFT'), (1002, 570, 900, 1.20, 0.6, -2, 2, 'DRIFT')]),
-    dict(k='S9a', a='a24', gs=989, ge=1022, tin='pushup', tout='hard', shake=4, grade='warm',  # lamp-lit desk -> the window
-         cam=[(989, 300, 1150, 1.26, 1.5, -6, 5, 'DRIFT'), (1028, 720, 720, 1.38, -1.0, 4, -3, 'DRIFT')]),
-    dict(k='S9b', a='a27', gs=1022, ge=1055, tin='hard', tout='hard', shake=4, grade='stone', lift=45,  # down to the stone
-         cam=[(1018, 760, 720, 1.30, -1.2, 6, 5, 'DRIFT'), (1060, 560, 1080, 1.45, 1.0, -3, -3, 'DRIFT')]),
-    dict(k='S9c', a='a25', gs=1055, ge=1086, tin='hard', tout='hard', shake=4, grade='warm',  # window -> the phone on the bed
-         cam=[(1050, 720, 720, 1.28, 1.2, 6, -4, 'DRIFT'), (1090, 520, 1260, 1.40, -1.0, -3, 3, 'DRIFT')]),
-    dict(k='S9d', a='a26', gs=1086, ge=1110, tin='hard', tout='hard', shake=3, grade='cold', dim=0.32, lift=60,  # pull up and out
-         cam=[(1086, 540, 1260, 1.42, 1.5, 7, -4, 'DRIFT'), (1112, 540, 900, 1.22, -0.5, -2, 2, 'DRIFT')]),
+         cam=[(962, 540, 960, 1.07, -0.2, 0, 0, 'DRIFT'), (1002, 545, 950, 1.11, 0.4, 0, 0, 'DRIFT')]),
+    dict(k='S9a', a='a24', gs=989, ge=1022, tin='pushup', tout='hard', shake=4, grade='warm',
+         cam=[(989, 600, 820, 1.12, 0.6, -2, 3, 'DRIFT'), (1028, 690, 660, 1.30, -0.6, 2, -1, 'DRIFT')]),
+    dict(k='S9b', a='a27', gs=1022, ge=1055, tin='hard', tout='hard', shake=4, grade='stone', lift=45,
+         cam=[(1018, 560, 1150, 1.10, -0.8, 3, 2, 'DRIFT'), (1060, 560, 1060, 1.34, 0.8, -1, -1, 'DRIFT')]),
+    dict(k='S9c', a='a25', gs=1055, ge=1086, tin='hard', tout='hard', shake=4, grade='warm',
+         cam=[(1050, 560, 1150, 1.10, -1.0, -2, 3, 'DRIFT'), (1090, 560, 1250, 1.28, 1.0, 2, -1, 'DRIFT')]),
+    dict(k='S9d', a='a26', gs=1086, ge=1110, tin='hard', tout='hard', shake=3, grade='cold', dim=0.32, lift=60,
+         cam=[(1086, 540, 1000, 1.36, 1.0, -3, -2, 'DRIFT'), (1112, 540, 960, 1.10, -0.5, 1, 1, 'DRIFT')]),
 ]
 SH = {s['k']: s for s in SHOTS}
 
@@ -549,110 +526,46 @@ def cam_state(s, fr):
     return keys[-1][1:7]
 
 
-DP = 1480.0      # Tesseract's perspective distance in the tilted layer's own pixels (measured with a marker plate)
-# The rig: the CAMERA group is 2D only (focus, zoom, roll, shake). The picture layer tilts itself (X then Y) about the
-# focus point, and the overlays sit in a TILT group with the same values. A tilted *group* is clipped to the screen
-# before it is tilted, which pulls its receding edges into the frame; a tilted *image layer* is not clipped.
-
-
-def cam_project(cs, px, py, ox=0.0, oy=0.0, droll=0.0):
-    """Screen position of plate point (px, py) under camera state cs = (fx, fy, zoom, roll, tiltX, tiltY)."""
-    fx, fy, z, roll, tx, ty = cs
-    x, y = px - fx, py - fy
-    a_, b_ = math.radians(tx), math.radians(ty)
-    y1, z1 = y * math.cos(a_), y * math.sin(a_)
-    x2, z2 = x * math.cos(b_) + z1 * math.sin(b_), -x * math.sin(b_) + z1 * math.cos(b_)
-    f = DP / (DP + z2)
-    x2, y1 = x2 * f * z, y1 * f * z
-    r = math.radians(roll + droll)
-    return CX + ox + x2 * math.cos(r) - y1 * math.sin(r), CY + oy + x2 * math.sin(r) + y1 * math.cos(r)
-
-
-def plate_extent(s, fr):
-    """Screen bounds (min x, max x, min y, max y) of the picture's projected quad at frame fr."""
-    if s.get('page'):
-        return 0, W, 0, H
-    cs = cam_state(s, fr)
-    q = [cam_project(cs, px, py) for px, py in ((0, 0), (W, 0), (W, H), (0, H))]
-    return min(p[0] for p in q), max(p[0] for p in q), min(p[1] for p in q), max(p[1] for p in q)
-
-
 def screen_to_plate(s, fr, sx_, sy_):
-    """Inverse of cam_project at frame fr (no shake): the plate point that lands on screen point (sx_, sy_)."""
-    cs = cam_state(s, fr)
-    fx, fy, z, rot = cs[:4]
+    fx, fy, z, rot = cam_state(s, fr)[:4]
     r = math.radians(-rot)
-    px = fx + ((sx_ - CX) * math.cos(r) - (sy_ - CY) * math.sin(r)) / z
-    py = fy + ((sx_ - CX) * math.sin(r) + (sy_ - CY) * math.cos(r)) / z
-    for _ in range(60):
-        qx, qy = cam_project(cs, px, py)
-        ex, ey = sx_ - qx, sy_ - qy
-        if abs(ex) + abs(ey) < 0.01:
-            break
-        px += (ex * math.cos(r) - ey * math.sin(r)) / z
-        py += (ex * math.sin(r) + ey * math.cos(r)) / z
-    return px, py
+    dx, dy = (sx_ - CX) / z, (sy_ - CY) / z
+    return fx + dx * math.cos(r) - dy * math.sin(r), fy + dx * math.sin(r) + dy * math.cos(r)
 
 
-def local_scale(s, fr, px, py):
-    """Screen pixels per plate pixel at a plate point (zoom times the local perspective factor)."""
-    cs = cam_state(s, fr)
-    a_, b_ = cam_project(cs, px, py), cam_project(cs, px + 10, py)
-    return math.hypot(b_[0] - a_[0], b_[1] - a_[1]) / 10
-
-
-def _inside(quad, p):
-    sgn = 0
-    for i in range(4):
-        (x0, y0), (x1, y1) = quad[i], quad[(i + 1) % 4]
-        c = (x1 - x0) * (p[1] - y0) - (y1 - y0) * (p[0] - x0)
-        if abs(c) < 1e-9:
-            continue
-        if sgn == 0:
-            sgn = 1 if c > 0 else -1
-        elif (c > 0) != (sgn > 0):
-            return False
-    return True
-
-
-def covered(s, fr, margin=4):
-    cs = cam_state(s, fr)
-    A_ = s.get('shake', 4)
-    frame = [(-margin, -margin), (W + margin, -margin), (W + margin, H + margin), (-margin, H + margin)]
-    for dr in (-A_ * 0.035, A_ * 0.035):
-        for ox, oy in ((-A_, -A_), (A_, -A_), (A_, A_), (-A_, A_)):
-            quad = [cam_project(cs, px, py, ox, oy, dr) for px, py in ((0, 0), (W, 0), (W, H), (0, H))]
-            if not all(_inside(quad, c) for c in frame):
-                return False
-    return True
+def need(z, rot, tilt):
+    r = math.radians(abs(rot))
+    m = 1.0 + 0.012 * tilt
+    return (540 * math.cos(r) + 960 * math.sin(r)) / z * m, (540 * math.sin(r) + 960 * math.cos(r)) / z * m
 
 
 def fix_coverage(s):
-    """Keep the plate covering the frame at every zoom, roll, tilt (with perspective) and shake: clamp each key's
-    focus point, then raise the zoom of the keys around any frame that would show an edge."""
+    """Keep the plate covering the frame: clamp each key's focus point, raise zoom where needed."""
     if s.get('page'):
         return
-    keys = s['cam']
-    for i, k in enumerate(keys):
-        fr, fx, fy, z, rot, tx, ty, ez = k
-        hx, hy = 540 / z * 1.04, 960 / z * 1.04
-        keys[i] = (fr, min(max(fx, hx), W - hx), min(max(fy, hy), H - hy), z, rot, tx, ty, ez)
-    for _round in range(200):
-        bad = None
-        for fr in range(s['gs'] - 2, s['ge'] + 3):
-            if not covered(s, fr):
-                bad = fr
-                break
-        if bad is None:
-            return
+    for _round in range(40):
+        bad = False
         keys = s['cam']
-        j = next((i for i in range(len(keys) - 1) if keys[i][0] <= bad < keys[i + 1][0]), None)
-        idx = [0] if bad < keys[0][0] else ([len(keys) - 1] if j is None else [j, j + 1])
-        for i in idx:
-            k = keys[i]
-            # zoom up a little and pull the focus a little toward the plate centre
-            nfx, nfy = k[1] + (CX - k[1]) * 0.04, k[2] + (CY - k[2]) * 0.04
-            keys[i] = (k[0], nfx, nfy, k[3] * 1.012, k[4], k[5], k[6], k[7])
+        for i, k in enumerate(keys):
+            fr, fx, fy, z, rot, tx, ty, ez = k
+            hx, hy = need(z, rot, max(abs(tx), abs(ty)))
+            if 2 * hx > W - 16 or 2 * hy > H - 16:
+                keys[i] = (fr, fx, fy, z * 1.02, rot, tx, ty, ez)
+                bad = True
+                continue
+            nfx = min(max(fx, hx + 8), W - hx - 8)
+            nfy = min(max(fy, hy + 8), H - hy - 8)
+            if (nfx, nfy) != (fx, fy):
+                keys[i] = (fr, nfx, nfy, z, rot, tx, ty, ez)
+        for fr in range(s['gs'] - 2, s['ge'] + 3):
+            fx, fy, z, rot, tx, ty = cam_state(s, fr)
+            hx, hy = need(z, rot, max(abs(tx), abs(ty)))
+            if fx - hx < 4 or fx + hx > W - 4 or fy - hy < 4 or fy + hy > H - 4:
+                s['cam'] = [(k[0], k[1], k[2], k[3] * 1.015, k[4], k[5], k[6], k[7]) for k in s['cam']]
+                bad = True
+                break
+        if not bad:
+            return
     raise SystemExit(f"coverage could not be fixed for {s['k']}")
 
 
@@ -710,15 +623,15 @@ SCREENFX = {k: [] for k in SH}     # screen-space layers inside the shot (above 
 PAGES = {}
 
 # ---- S1a: red type on the tower (tracked), words hard-cut on f0, f7, f9 with a 4-frame SETTLE pop
-RT = 52
+RT = 50
 rt_words = [("There's", 0), ("a", 7), ("company", 9)]
-x0 = 515 - tw('ArchivoBlack', RT, "There's a company") / 2
+x0 = 527 - tw('ArchivoBlack', RT, "There's a company") / 2
 rch = capH('ArchivoBlack', RT)
 for i, (wd, f0) in enumerate(rt_words):
     pre = " ".join(x for x, _ in rt_words[:i]) + (" " if i else "")
     left = x0 + tw('ArchivoBlack', RT, pre)
     wdw = tw('ArchivoBlack', RT, wd)
-    n = text(f"S1a red type '{wd}'", f0, 30, wd, 'ArchivoBlack', RT, left + wdw / 2, 740, RED, "left", (wdw / 2, -rch / 2))
+    n = text(f"S1a red type '{wd}'", f0, 30, wd, 'ArchivoBlack', RT, left + wdw / 2, 700, RED, "left", (wdw / 2, -rch / 2))
     fx_red(n)
     pop(n)
     vox(n, 'red')
@@ -730,102 +643,37 @@ POSTFX.append(lambda: keyframes(box.id, 'trimEnd', [(0, fval(0), LIN), (ms(46) -
 fx_glow(box, RED, 10, 0.7)
 TRACKED['S1b'].append(box)
 
-# ---- Page helper: one crop of a real screenshot, placed and scaled on the page (an image layer masked by a guide)
-def page_crop(asset, size, name, start, end, src, dst, sc):
-    sx0, sy0, sx1, sy1 = src
-    img = image(asset, name, start, end, tf=TF(dst[0] - sx0 * sc, dst[1] - sy0 * sc, s=sc * 100),
-                rect={"x": 0, "y": 0, "width": size[0], "height": size[1]}, fit="stretch")
-    guide = rect(f"{name} (crop guide)", start, end, dst[0], dst[1], (sx1 - sx0) * sc, (sy1 - sy0) * sc, [1, 1, 1, 1])
-    POSTFX.append(lambda: mask(img, guide))
-    return [img, guide]
+# ---- S1c: Bloomberg article (flat), yellow highlighter sweeping over "Knows Everything About You" f58-70
+B01R = {"x": 0, "y": 0, "width": 1897, "height": 892}
+AS = 1.25
+AX, AY = 68 - 591 * AS, 760 - 160 * AS
+art = image('b01', "S1c B01 article block (real screenshot)", 52, 86, tf=TF(AX, AY, s=AS * 100), rect=B01R, fit="stretch")
+art_crop = rect("S1c article crop (mask guide)", 52, 86, AX + 560 * AS, AY + 160 * AS, 840 * AS, 235 * AS, [1, 1, 1, 1])
+mast = image('b01', "S1c B01 masthead (real screenshot)", 52, 86, tf=TF(120 - 307, 520), rect=B01R, fit="stretch")
+mast_crop = rect("S1c masthead crop (mask guide)", 52, 86, -600, 520, 2400, 148, [1, 1, 1, 1])
+POSTFX.append(lambda: (mask(art, art_crop), mask(mast, mast_crop)))
+hx0, hx1 = AX + 752 * AS, AX + 1352 * AS
+hy0, hy1 = AY + 203 * AS, AY + 252 * AS
+hl = rect("S1c yellow highlighter", 58, 86, hx0, hy0, hx1 - hx0, hy1 - hy0, [1.0, 0.84, 0.08, 1], rnd=4)
+BLEND[hl.id] = 'multiply'
+POSTFX.append(lambda: prop_js(hl.id, 'scaleX', f"return 100*rp(0,{12 / FPS:.4f},'DRAW');"))
+PAGES['S1c'] = [hl, art_crop, art, mast_crop, mast,
+                rect("S1c page white", 52, 86, -1200, -1200, 3480, 4320, [0.985, 0.985, 0.98, 1])]
 
-
-def highlighter(name, start, end, x, y, w, h, f0, frames):
-    hl_ = rect(name, f0, end, x, y, w, h, [1.0, 0.84, 0.08, 1], rnd=4)
-    BLEND[hl_.id] = 'multiply'
-    POSTFX.append(lambda: prop_js(hl_.id, 'scaleX', f"return 100*rp(0,{frames / FPS:.4f},'DRAW');"))
-    return hl_
-
-
-# ---- S1c: the Bloomberg article (B01, the real screenshot) recomposed as a mobile page: masthead, "EXCLUSIVE", the
-# headline in three big lines, the dek and byline reflowed at their word gaps. The highlighter marks all five words,
-# line by line (f58-73), and the whole marked headline holds to the cut at f86.
-B01S = (1897, 892)
-pg = []
-pg += page_crop('b01', B01S, "S1c masthead bar (Bloomberg logo)", 52, 86, (238, 0, 1102, 100), (0, 250), 1.25)
-pg += page_crop('b01', B01S, "S1c section bar", 52, 86, (238, 100, 1102, 148), (0, 375), 1.25)
-pg += page_crop('b01', B01S, "S1c 'EXCLUSIVE'", 52, 86, (589, 174, 685, 192), (120, 466), 2.2)
-HS = 2.6
-HL = [((590, 205, 898, 252), "Palantir Knows"), ((906, 205, 1127, 252), "Everything"), ((1134, 205, 1347, 252), "About You")]
-for i, (src, words_) in enumerate(HL):
-    pg += page_crop('b01', B01S, f"S1c headline line {i + 1} '{words_}'", 52, 86, src, (120, 516 + i * 122), HS)
-DS = 1.9
-R1, R2 = (271, 294), (295, 318)
-DEK = [[((590, R1[0], 912, R1[1]), 0)], [((913, R1[0], 1248, R1[1]), 0)],
-       [((1248, R1[0], 1340, R1[1]), 0), ((588, R2[0], 828, R2[1]), 3)], [((829, R2[0], 1205, R2[1]), 0)]]
-for i, parts in enumerate(DEK):
-    x = 120
-    for j, (src, gap) in enumerate(parts):
-        x += gap
-        pg += page_crop('b01', B01S, f"S1c dek line {i + 1} part {j + 1}", 52, 86, src, (x, 900 + i * 46), DS)
-        x += (src[2] - src[0]) * DS
-for i, src in enumerate([(590, 337, 901, 361), (901, 337, 1093, 361)]):
-    pg += page_crop('b01', B01S, f"S1c byline line {i + 1}", 52, 86, src, (120, 1100 + i * 46), DS)
-hls = []
-for i, ((sx0, sy0, sx1, sy1), words_) in enumerate(HL):
-    f0, fr_ = [(58, 6), (64, 4), (68, 5)][i]
-    hls.append(highlighter(f"S1c yellow highlighter line {i + 1} '{words_}'", 52, 86, 112, 516 + i * 122 + 10,
-                           (sx1 - sx0) * HS + 16, 100, f0, fr_))
-PAGES['S1c'] = hls + pg + [rect("S1c page white", 52, 86, -1200, -1200, 3480, 4320, [0.985, 0.985, 0.98, 1])]
-
-# ---- S1d -> S2a: white silhouette flicker of Karp, cut from A04 itself (a luma key of his hair, face and hands, joined to
-# the traced outline of his dark jacket), placed exactly where he lands after the cut. The flicker uses the 20 fps
-# picture slots: before the cut at f144 (offset) and f149 (with a white flash); after it at f150, f153 and f157.
-BODY = [(180, 1920), (197, 1337), (226, 1166), (269, 1080), (326, 1009), (390, 973), (432, 936), (500, 918), (576, 909),
-        (611, 909), (711, 951), (783, 994), (840, 1023), (911, 1123), (954, 1223), (969, 1309), (954, 1366), (960, 1920)]
-HEAD_OUT = [(369, 909), (290, 823), (283, 723), (304, 651), (369, 609), (469, 594), (554, 616), (604, 680), (611, 766),
-            (590, 851), (576, 909), (470, 930)]
-HEAD = [(450 + (x - 450) * 0.86, 760 + (y - 760) * 0.86) for x, y in HEAD_OUT]
+# ---- S1d -> S2a: white silhouette flicker of Karp (traced from A04) before and after the cut
+KARP = [(180, 1920), (197, 1337), (226, 1166), (269, 1080), (326, 1009), (390, 973), (369, 909), (290, 823),
+        (283, 723), (304, 651), (369, 609), (469, 594), (554, 616), (604, 680), (611, 766), (590, 851), (576, 909),
+        (611, 909), (711, 951), (783, 994), (840, 1023), (911, 1123), (954, 1223), (969, 1309), (954, 1366),
+        (960, 1920)]
 s2a = SH['S2a']
-
-
-def shake_params(s):
-    rnd_ = random.Random(sum(ord(c) * 31 ** i for i, c in enumerate(s['k'])) % 100000)
-    fq = [[round(1.1 + rnd_.uniform(0, 0.4), 3), round(2.6 + rnd_.uniform(0, 0.8), 3), round(5.9 + rnd_.uniform(0, 1.2), 3)] for _ in range(3)]
-    ph = [[round(rnd_.uniform(0, 6.28), 2) for _ in range(3)] for _ in range(3)]
-    return fq, ph
-
-
-def sk_py(A_, f, h, t):
-    return A_ * (0.55 * math.sin(6.2832 * f[0] * t + h[0]) + 0.30 * math.sin(6.2832 * f[1] * t + h[1]) + 0.15 * math.sin(6.2832 * f[2] * t + h[2]))
-
-
-def silhouette(name, start, end, op, dx=0):
-    key_img = image('a04', f"{name}: key (A04 luma, used as the matte)", start, end)
-    white = rect(f"{name}: white through the key", start, end, 0, 0, W, H, [1, 1, 1, 1])
-    body = shape(f"{name}: jacket (traced outline)", start, end, smooth_path(BODY), fill=[1, 1, 1, 1])
-    POSTFX.append(lambda: (effect(key_img.id, {"type": "levels", "gamma": 1, "inputBlack": 34, "inputWhite": 46,
-                                                "outputBlack": 0, "outputWhite": 255}),
-                           track_matte(white, key_img)))
-    head = shape(f"{name}: head (solid, under the hair)", start, end, smooth_path(HEAD), fill=[1, 1, 1, 1])
-    return group(name, start, end, [white, key_img, head, body], TF(dx, 0, 0, 0, o=op))
-
-
-# before the cut: an exact copy of the S2a camera at f150 (focus, zoom, roll, tilt and the shake at that instant)
-fq2, ph2 = shake_params(s2a)
-A2 = s2a.get('shake', 4)
-f0x, f0y, z0, r0, tx0, ty0 = cam_state(s2a, 150)
-rep_tilt = group("Silhouette flicker before the cut (S2a tilt at f150, copied)", 144, 150,
-                 [silhouette("Silhouette flicker f144 (offset)", 144, 145.5, 100, dx=12),
-                  silhouette("Silhouette flicker f149", 148.5, 150, 100)], TF(f0x, f0y, f0x, f0y))
-rep_cam = group("Silhouette flicker before the cut (S2a camera at f150, copied)", 144, 150, [rep_tilt],
-                TF(CX + sk_py(A2, fq2[0], ph2[0], 0), CY + sk_py(A2, fq2[1], ph2[1], 0), f0x, f0y, s=z0 * 100,
-                   rot=r0 + sk_py(A2 * 0.035, fq2[2], ph2[2], 0)))
-POSTFX.append(lambda: (prop_js(rep_tilt.id, 'rotationX', f"return {tx0:.4f};"), prop_js(rep_tilt.id, 'rotationY', f"return {ty0:.4f};")))
-SCREENFX['S1d'] += [rep_cam, rect("Silhouette flash (white 35%) f149", 148.5, 150, 0, 0, W, H, [1, 1, 1, 0.35])]
-# after the cut: inside the S2a camera, so it sits on him
-TRACKED['S2a'] += [silhouette("Silhouette flicker f150 on Karp", 150, 151.5, 100),
-                   silhouette("Silhouette flicker f153 on Karp (offset)", 153, 154.5, 70, dx=9)]
+f0x, f0y, z0, r0 = cam_state(s2a, 150)[:4]
+for (a_, b_, op, dx) in [(141, 143, 70, 0), (145, 147, 90, 10), (148, 150, 100, 0)]:
+    SCREENFX['S1d'].append(shape(f"Silhouette flicker {a_}-{b_} (white)", a_, b_, smooth_path(KARP), fill=[1, 1, 1, 1],
+                                 tf=TF(CX + dx, CY, f0x, f0y, s=z0 * 100, o=op, rot=r0)))
+SCREENFX['S1d'].append(rect("Silhouette flash (white 35%)", 148, 150, 0, 0, W, H, [1, 1, 1, 0.35]))
+for (a_, b_, op, dx) in [(150, 152, 100, 0), (152, 154, 55, 0), (157, 160, 45, 8)]:
+    TRACKED['S2a'].append(shape(f"Silhouette flicker {a_}-{b_} on Karp (white)", a_, b_, smooth_path(KARP),
+                                fill=[1, 1, 1, 1], tf=TF(dx, 0, 0, 0, o=op)))
 
 # ---- S2a: brackets, connector, ID card and the red name (all tracked; the camera punches into the face)
 fx0_, fy0_, fx1_, fy1_, arm = 368, 694, 606, 982, 40
@@ -835,48 +683,68 @@ brk = shape("S2a red brackets", 166, 215, br_cmds, stroke=RED, sw=3, trim_end=0)
 POSTFX.append(lambda: keyframes(brk.id, 'trimEnd', [(0, fval(0), LIN), (ms(172) - ms(166), fval(100), kz('DRAW'))]))
 fx_glow(brk, RED, 9, 0.8)
 cz = cam_state(s2a, 196)[2]
-# Card after the reference: above-right of the face, 360 x 372 px on screen, B&W head-and-shoulders photo,
-# three 30 px mono rows, a red box behind "Company:" only. It pops from its bottom-left corner (SETTLE).
-cx_p, cy_p = screen_to_plate(s2a, 196, 730, 430)
-k_ = 1 / local_scale(s2a, 196, cx_p, cy_p)
-CW, CHh = 360 * k_, 372 * k_
+cx_p, cy_p = screen_to_plate(s2a, 196, 815, 430)
+k_ = 1 / cz
+CW, CHh = 350 * k_, 360 * k_
 cl_, ct_ = cx_p - CW / 2, cy_p - CHh / 2
 card_kids = []
-rows = [("Name: Alex Karp", 181), ("Company: Palantir", 186), ("Role: CEO", 191)]
-rs = 30 * k_
-row_b = [ct_ + 284 * k_, ct_ + 318 * k_, ct_ + 352 * k_]
+rows = [("Name:    Alex Karp", 181), ("Company: Palantir", 186), ("Role:    CEO", 191)]
+rs = 21 * k_
+row_y0 = ct_ + 252 * k_
 for i, (txt_, f0) in enumerate(rows):
-    n = text(f"ID card row '{txt_.split(':')[0]}'", f0, 215, txt_[0], 'Mono', rs, cl_ + 16 * k_, row_b[i], UI_WHITE, "left")
+    n = text(f"ID card row '{txt_.split(':')[0]}'", f0, 215, txt_[0], 'Mono', rs, cl_ + 16 * k_, row_y0 + i * 30 * k_, UI_WHITE, "left")
     type_on(n, txt_, f0, 3)
     vox(n, 'ui')
     card_kids.append(n)
-comp_w = tw('Mono', rs, "Company:")
-card_kids.append(rect("ID card red box behind 'Company:'", 189, 215, cl_ + 11 * k_, row_b[1] - 0.84 * rs, comp_w + 10 * k_, 1.14 * rs, RED))
-ph_x0, ph_y0, ph_w, ph_h = cl_ + 14 * k_, ct_ + 14 * k_, CW - 28 * k_, 228 * k_
+card_kids.append(rect("ID card red highlight 'Company'", 186, 215, cl_ + 10 * k_, row_y0 + 30 * k_ - rs * 0.86, CW - 20 * k_, rs * 1.24, RED))
+ph_x0, ph_y0, ph_w, ph_h = cl_ + 14 * k_, ct_ + 14 * k_, CW - 28 * k_, 200 * k_
 photo_frame = rect("ID card photo frame (white)", 174, 215, ph_x0 - 2 * k_, ph_y0 - 2 * k_, ph_w + 4 * k_, ph_h + 4 * k_,
                    [0, 0, 0, 0], stroke=[0.92, 0.92, 0.92, 1], sw=2 * k_)
-photo = image('a04', "ID card photo (B&W head and shoulders from A04)", 174, 215,
-              tf=TF(ph_x0 + ph_w / 2, ph_y0 + ph_h / 2, 488, 790, s=(ph_w / 560) * 100))
-# wipe from the right edge, clipped to the photo frame: the guide grows leftward from the frame's right edge
+photo = image('a04', "ID card photo (B&W crop of A04)", 174, 215, tf=TF(ph_x0 + ph_w / 2, ph_y0 + ph_h / 2, 445, 760, s=(ph_w / 330) * 100))
 photo_guide = rect("ID card photo wipe (mask guide)", 174, 215, ph_x0 + ph_w, ph_y0, ph_w, ph_h, [1, 1, 1, 1])
-photo_guide.spec["transform"]["anchorPoint"] = [ph_w, 0]
 POSTFX.append(lambda: (
     mask(photo, photo_guide),
-    prop_js(photo_guide.id, 'scaleX', f"return 100*rp(0,{8 / FPS:.4f},'SLIDE');"),
+    prop_js(photo_guide.id, 'anchorPointX', f"return {ph_w:.2f}*rp(0,{8 / FPS:.4f},'SLIDE');"),
     effect(photo.id, {"type": "hueSaturation", "hue": 0, "lightness": 0, "saturation": -100}),
     effect(photo.id, {"type": "levels", "gamma": 1.35, "inputBlack": 8, "inputWhite": 185, "outputBlack": 0, "outputWhite": 255})))
 card_kids += [photo_frame, photo_guide, photo]
 card_frame = shape("ID card red frame", 172, 215, rect_path(cl_, ct_, cl_ + CW, ct_ + CHh), stroke=RED, sw=2.5 * k_, trim_end=0)
-POSTFX.append(lambda: keyframes(card_frame.id, 'trimEnd', [(0, fval(0), LIN), (ms(178) - ms(172), fval(100), kz('DRAW'))]))
+POSTFX.append(lambda: keyframes(card_frame.id, 'trimEnd', [(0, fval(0), LIN), (ms(180) - ms(172), fval(100), kz('DRAW'))]))
 fx_glow(card_frame, RED, 10, 0.85)
 card_kids.append(card_frame)
-card_kids.append(rect("ID card panel", 172, 215, cl_, ct_, CW, CHh, [0.015, 0.015, 0.02, 0.86]))
-card = group("S2a ID card (tracked, pops from its corner)", 172, 215, card_kids, TF(cl_, ct_ + CHh, cl_, ct_ + CHh))
-pop(card, 5, 88)
-lin = shape("S2a red connector line", 170, 215, [M(fx1_, fy0_), L(cl_ + 200 * k_, ct_ + CHh)], stroke=RED, sw=2, trim_end=0)
-POSTFX.append(lambda: keyframes(lin.id, 'trimEnd', [(0, fval(0), LIN), (ms(176) - ms(170), fval(100), kz('DRAW'))]))
+card_kids.append(rect("ID card panel", 172, 215, cl_, ct_, CW, CHh, [0.015, 0.015, 0.02, 0.82]))
+card = group("S2a ID card (tracked)", 172, 215, card_kids)
+lin = shape("S2a red connector line", 170, 215, [M(fx1_, fy0_), L(cl_, ct_ + CHh)], stroke=RED, sw=2, trim_end=0)
+POSTFX.append(lambda: keyframes(lin.id, 'trimEnd', [(0, fval(0), LIN), (ms(177) - ms(170), fval(100), kz('DRAW'))]))
 fx_glow(lin, RED, 8, 0.8)
-TRACKED['S2a'] = TRACKED['S2a'] + [card, lin, brk]
+tick = shape("S2a red tick line", 172, 215, [M(fx1_, fy0_ + 60), L(fx1_ + 70, fy0_ + 60)], stroke=RED, sw=2, trim_end=0)
+POSTFX.append(lambda: keyframes(tick.id, 'trimEnd', [(0, fval(0), LIN), (ms(176) - ms(172), fval(100), kz('DRAW'))]))
+fx_glow(tick, RED, 8, 0.8)
+NS = 64
+nm_x0 = 470 - tw('ArchivoBlack', NS, "Alex Karp") / 2
+nch = capH('ArchivoBlack', NS)
+red_name = []
+for wd, f0, pre_ in [("Alex", 166, ""), ("Karp", 177, "Alex ")]:
+    left = nm_x0 + tw('ArchivoBlack', NS, pre_)
+    wdw = tw('ArchivoBlack', NS, wd)
+    n = text(f"S2a red name '{wd}'", f0, 215, wd, 'ArchivoBlack', NS, left + wdw / 2, 1050, RED, "left", (wdw / 2, -nch / 2))
+    fx_red(n)
+    pop(n)
+    vox(n, 'red')
+    red_name.append(n)
+TRACKED['S2a'] = TRACKED['S2a'] + red_name + [card, tick, lin, brk]
+
+# ---- S2c: floating label (tracked) "the CIA's" f246 / "venture" f266 "fund." f272
+for line_, y_ in [([("the CIA's", 246)], 985), ([("venture", 266), ("fund.", 272)], 1058)]:
+    lw = tw('Archivo', 62, " ".join(w for w, _ in line_))
+    xl = 540 - lw / 2
+    for i, (wd, f0) in enumerate(line_):
+        pre_ = " ".join(x for x, _ in line_[:i]) + (" " if i else "")
+        n = text(f"S2c label '{wd}'", f0, 295, wd, 'Archivo', 62, xl + tw('Archivo', 62, pre_), y_, WHITE, "left")
+        fx_shadow(n, 12, 0.7, 3)
+        vox(n, 'title')
+        TRACKED['S2c'].append(n)
+
 
 # ---- S3a: IRS analysis desktop on the wall TV (frontal; TV screen x108-964, y504-962)
 def tv_ui():
@@ -899,7 +767,7 @@ def tv_ui():
     lab = text("TV 'Analyzing tax returns...'", 291, e_, "Analyzing tax returns...", 'Mono', 16, RX + 20, RY + 310, UI_WHITE, "left")
     irs = text("TV 'IRS' wordmark", 289, e_, "IRS", 'ArchivoBlack', 118, RX + RW / 2, RY + 196, UI_WHITE, "center",
                (0, -capH('ArchivoBlack', 118) / 2))
-    irs_sub = text("TV 'INTERNAL REVENUE SERVICE'", 289, e_, "INTERNAL REVENUE SERVICE", 'OutfitSemi', 13, RX + RW / 2,
+    irs_sub = text("TV 'INTERNAL REVENUE SERVICE'", 289, e_, "INTERNAL REVENUE SERVICE", 'ArchivoSemi', 13, RX + RW / 2,
                    RY + 252, UI_GREY, "center", tracking=180)
     pop(irs, 4, 108)
     vox(irs, 'ui')
@@ -961,134 +829,77 @@ def glare(name, x, y, w, h, start, end):
                             "stops": [{"offset": 0, "color": [1, 1, 1, 0.15]}, {"offset": 1, "color": [1, 1, 1, 0]}]})
 
 
-# ---- S4b: phone UI (frontal; screen x342-731, y662-1472): the 404 Media article, then a dark-mode map app
-def pin_path(sz=1.0):
-    k = sz
-    return [M(0, 0), {"type": "cubicTo", "c1x": -4.0 * k, "c1y": -8.0 * k, "c2x": -13.0 * k, "c2y": -14.0 * k, "x": -13.0 * k, "y": -24.0 * k},
-            {"type": "cubicTo", "c1x": -13.0 * k, "c1y": -32.0 * k, "c2x": -7.0 * k, "c2y": -38.0 * k, "x": 0.0, "y": -38.0 * k},
-            {"type": "cubicTo", "c1x": 7.0 * k, "c1y": -38.0 * k, "c2x": 13.0 * k, "c2y": -32.0 * k, "x": 13.0 * k, "y": -24.0 * k},
-            {"type": "cubicTo", "c1x": 13.0 * k, "c1y": -14.0 * k, "c2x": 4.0 * k, "c2y": -8.0 * k, "x": 0.0, "y": 0.0}, CL()]
-
-
-PIN_RED = [0.93, 0.16, 0.20, 1.0]
-
-
+# ---- S4b: phone UI (frontal; screen x342-731, y662-1472): the 404 Media article, then the ELITE map app
 def phone_ui():
     X0, Y0, WW, HH = 342, 662, 389, 810
     s_, mid, e_ = 458, 491, 530
     kids = [glare("S4b phone glare 15%", X0, Y0, WW, HH, s_, e_)]
-    kids.append(text("Phone status time", s_, e_, "9:41", 'OutfitSemi', 15, X0 + 40, Y0 + 30, UI_WHITE, "left"))
+    kids.append(text("Phone status time", s_, e_, "9:41", 'ArchivoSemi', 15, X0 + 40, Y0 + 30, UI_WHITE, "left"))
     for i in range(4):
         kids.append(rect(f"Phone signal bar {i+1}", s_, e_, X0 + WW - 92 + i * 6, Y0 + 30 - 4 - i * 3, 4, 4 + i * 3, UI_WHITE))
     kids.append(rect("Phone battery", s_, e_, X0 + WW - 58, Y0 + 19, 28, 13, [0, 0, 0, 0], stroke=UI_WHITE, sw=1.5, rnd=3))
     kids.append(rect("Phone battery level", s_, e_, X0 + WW - 55, Y0 + 22, 19, 7, UI_WHITE, rnd=1))
     app = []
-    # results card: floats above the caption line, slides up on "deport," (f512)
-    cx0, cy0, cw, ch = X0 + 12, Y0 + 416, WW - 24, 196
-    ck = [text("Map app card title", mid + 21, e_, "4 locations in this area", 'OutfitSemi', 17, cx0 + 16, cy0 + 40, UI_WHITE, "left"),
-          text("Map app card subtitle", mid + 21, e_, "Updated 2 min ago", 'Outfit', 12, cx0 + 16, cy0 + 58, UI_GREY, "left")]
-    for i, (num, street, dist) in enumerate([("1482", "Maple Ave", "0.3 mi"), ("77", "W 8th St", "0.6 mi"), ("2310", "Grand Ave", "1.1 mi")]):
-        by = cy0 + 92 + i * 36
-        ck.append(shape(f"Map app card row {i+1} pin", mid + 21, e_, pin_path(0.42), fill=PIN_RED, tf=TF(cx0 + 24, by + 2)))
-        ck.append(rect(f"Map app card row {i+1} redaction", mid + 21, e_, cx0 + 40, by - 14, tw('Outfit', 15, num) + 6, 18, [0.0, 0.0, 0.0, 1]))
-        ck.append(text(f"Map app card row {i+1} address", mid + 21, e_, f"{num} {street}", 'Outfit', 15, cx0 + 43, by, [0.90, 0.90, 0.92, 1], "left"))
-        ck.append(text(f"Map app card row {i+1} distance", mid + 21, e_, dist, 'Outfit', 14, cx0 + cw - 16, by, UI_GREY, "right"))
-        if i < 2:
-            ck.append(rect(f"Map app card row {i+1} divider", mid + 21, e_, cx0 + 40, by + 12, cw - 56, 1, [0.22, 0.23, 0.25, 1]))
-    ck.append(rect("Map app card handle", mid + 21, e_, cx0 + cw / 2 - 20, cy0 + 8, 40, 4, [0.40, 0.42, 0.45, 1], rnd=2))
-    ck.append(rect("Map app card", mid + 21, e_, cx0, cy0, cw, ch, [0.095, 0.10, 0.115, 0.97], stroke=[0.20, 0.21, 0.23, 1], sw=1, rnd=18))
-    card_ = group("Map app results card (slides up)", mid + 21, e_, ck)
-    POSTFX.append(lambda: prop_js(card_.id, 'positionY', f"return 240*(1-rp(0,{8 / FPS:.4f},'SLIDE'));"))
-    app.append(card_)
-    # pins drop on the words ("people" f500, f504, "to" f509, "deport," f515), each with a red pulse
-    PINS = [(X0 + 96, Y0 + 276), (X0 + 272, Y0 + 300), (X0 + 178, Y0 + 366), (X0 + 322, Y0 + 400)]
-    for i, ((px_, py_), f0) in enumerate(zip(PINS, [500, 504, 509, 515])):
-        ring = shape(f"Map app pin {i+1} pulse", f0, e_, ellipse=([0, 0], [64, 64]), stroke=PIN_RED, sw=2.5, tf=TF(px_, py_))
+    sh_k = [text("ELITE sheet title", mid + 21, e_, "4 locations in this area", 'ArchivoSemi', 17, X0 + 24, Y0 + HH - 150, UI_WHITE, "left")]
+    for i in range(3):
+        yy = Y0 + HH - 118 + i * 34
+        sh_k.append(shape(f"ELITE sheet row {i+1} dot", mid + 21, e_, ellipse=([X0 + 32, yy], [12, 12]), fill=UI_WHITE))
+        sh_k.append(rect(f"ELITE sheet row {i+1} bar", mid + 21, e_, X0 + 48, yy - 6, 150 + 40 * (i % 2), 11, [0.32, 0.35, 0.38, 1], rnd=4))
+        sh_k.append(rect(f"ELITE sheet row {i+1} tag", mid + 21, e_, X0 + WW - 84, yy - 7, 56, 14, [0.22, 0.26, 0.30, 1], rnd=7))
+    sh_k.append(rect("ELITE sheet handle", mid + 21, e_, X0 + WW / 2 - 22, Y0 + HH - 176, 44, 5, [0.45, 0.47, 0.5, 1], rnd=3))
+    sh_k.append(rect("ELITE bottom sheet", mid + 21, e_, X0, Y0 + HH - 186, WW, 186, [0.07, 0.08, 0.09, 0.97], rnd=18))
+    sheet = group("ELITE bottom sheet (slides up)", mid + 21, e_, sh_k)
+    POSTFX.append(lambda: prop_js(sheet.id, 'positionY', f"return 200*(1-rp(0,{8 / FPS:.4f},'SLIDE'));"))
+    app.append(sheet)
+    DOTS = [(X0 + 120, Y0 + 300), (X0 + 250, Y0 + 400), (X0 + 95, Y0 + 520), (X0 + 290, Y0 + 585)]
+    for i, ((dx, dy), f0) in enumerate(zip(DOTS, [500, 503, 506, 509])):
+        ring = shape(f"ELITE pulse ring {i+1}", f0, e_, ellipse=([0, 0], [70, 70]), stroke=UI_WHITE, sw=2, tf=TF(dx, dy))
         POSTFX.append(lambda ring=ring: (
-            prop_js(ring.id, 'scaleX', "const p=(t%0.9)/0.9;return 25+125*E.SETTLE(p);"),
-            prop_js(ring.id, 'scaleY', "const p=(t%0.9)/0.9;return 25+125*E.SETTLE(p);"),
-            prop_js(ring.id, 'opacity', "const p=(t%0.9)/0.9;return 85*(1-E.SETTLE(p));")))
-        pin = group(f"Map app pin {i+1} (drops in)", f0, e_, [
-            shape(f"Map app pin {i+1} dot", f0, e_, ellipse=([0, -24], [9, 9]), fill=[1, 1, 1, 1]),
-            shape(f"Map app pin {i+1} body", f0, e_, pin_path(), fill=PIN_RED),
-            shape(f"Map app pin {i+1} shadow", f0, e_, ellipse=([0, 1], [16, 6]), fill=[0, 0, 0, 0.5])], TF(px_, py_))
-        POSTFX.append(lambda pin=pin, py_=py_: (
-            prop_js(pin.id, 'positionY', f"return {py_}-26*(1-rp(0,{5 / FPS:.4f},'SETTLE'));"),
-            prop_js(pin.id, 'scaleX', f"return 70+30*rp(0,{5 / FPS:.4f},'SETTLE');"),
-            prop_js(pin.id, 'scaleY', f"return 70+30*rp(0,{5 / FPS:.4f},'SETTLE');")))
-        app += [pin, ring]
-    scan = rect("Map app scan line", mid, mid + 15, X0, Y0 + 140, WW, 3, [0.75, 0.85, 1.0, 0.9])
-    POSTFX.append(lambda: prop_js(scan.id, 'positionY', f"return {Y0 + 140}+300*rp(0,{14 / FPS:.4f},'DRIFT');"))
+            prop_js(ring.id, 'scaleX', "const p=(t%0.9)/0.9;return 30+110*E.SETTLE(p);"),
+            prop_js(ring.id, 'scaleY', "const p=(t%0.9)/0.9;return 30+110*E.SETTLE(p);"),
+            prop_js(ring.id, 'opacity', "const p=(t%0.9)/0.9;return 90*(1-E.SETTLE(p));")))
+        dot = shape(f"ELITE dot {i+1}", f0, e_, ellipse=([0, 0], [20, 20]), fill=UI_WHITE, tf=TF(dx, dy))
+        pop(dot, 4, 220)
+        app += [dot, ring]
+    scan = rect("ELITE scan line", mid, mid + 15, X0, Y0 + 120, WW, 3, [0.75, 0.85, 1.0, 0.9])
+    POSTFX.append(lambda: prop_js(scan.id, 'positionY', f"return {Y0 + 120}+520*rp(0,{14 / FPS:.4f},'DRIFT');"))
     fx_glow(scan, [0.75, 0.85, 1.0, 1], 10, 0.6)
     app.append(scan)
-    # header
-    app.append(text("Map app search text", mid, e_, "Search neighborhood", 'Outfit', 14, X0 + 46, Y0 + 112, UI_GREY, "left"))
-    app.append(shape("Map app search icon", mid, e_, ellipse=([X0 + 30, Y0 + 107], [12, 12]), stroke=UI_GREY, sw=1.5))
-    app.append(rect("Map app search field", mid, e_, X0 + 16, Y0 + 90, WW - 32, 34, [0.12, 0.13, 0.15, 1], rnd=10))
-    app.append(text("Map app title", mid, e_, "Locations", 'OutfitSemi', 22, X0 + 20, Y0 + 72, UI_WHITE, "left"))
-    app.append(rect("Map app header", mid, e_, X0, Y0, WW, 136, [0.05, 0.06, 0.07, 0.96]))
-    # the map: rotated street grid with blocks, wider main roads, a park, a river, a highway and street labels
-    ang = math.radians(-14)
-    ca, sa = math.cos(ang), math.sin(ang)
+    app.append(text("ELITE search text", mid, e_, "Search neighborhood", 'Archivo', 14, X0 + 46, Y0 + 112, UI_GREY, "left"))
+    app.append(shape("ELITE search icon", mid, e_, ellipse=([X0 + 30, Y0 + 107], [12, 12]), stroke=UI_GREY, sw=1.5))
+    app.append(rect("ELITE search field", mid, e_, X0 + 16, Y0 + 90, WW - 32, 34, [0.12, 0.13, 0.15, 1], rnd=10))
+    app.append(text("ELITE app title", mid, e_, "ELITE", 'ArchivoSemi', 20, X0 + 20, Y0 + 72, UI_WHITE, "left", tracking=260))
+    app.append(rect("ELITE header", mid, e_, X0, Y0, WW, 136, [0.05, 0.06, 0.07, 0.96]))
+    rnd_ = random.Random(11)
+    a_ = math.radians(-14)
+    ca, sa = math.cos(a_), math.sin(a_)
     mx, my = X0 + WW / 2, Y0 + HH / 2
-    C = 54
-
-    def G(u, v):
-        return (mx + u * ca - v * sa, my + u * sa + v * ca)
-    blocks_a, blocks_b, parks, majors, labels = [], [], [], [], []
-    rnd_ = random.Random(21)
-    for i in range(-6, 6):
-        for j in range(-10, 10):
-            cxm, cym = G((i + 0.5) * C, (j + 0.5) * C)
-            if not (X0 - 50 < cxm < X0 + WW + 50 and Y0 + 100 < cym < Y0 + HH + 50):
-                continue
-            il = 7 if i % 4 == 0 else 2.5
-            ir = 7 if (i + 1) % 4 == 0 else 2.5
-            jt = 7 if j % 4 == 0 else 2.5
-            jb = 7 if (j + 1) % 4 == 0 else 2.5
-            quad_ = [G(i * C + il, j * C + jt), G((i + 1) * C - ir, j * C + jt), G((i + 1) * C - ir, (j + 1) * C - jb),
-                     G(i * C + il, (j + 1) * C - jb)]
-            if (i, j) in ((1, -6), (2, -6), (1, -5), (2, -5)):
-                parks += poly_path(quad_)
-            elif rnd_.random() < 0.5:
-                blocks_a += poly_path(quad_)
-            else:
-                blocks_b += poly_path(quad_)
-    for i in range(-8, 9):
-        if i % 4 == 0:
-            p0, p1 = G(i * C, -12 * C), G(i * C, 12 * C)
-            q0, q1 = G(-8 * C, i * C), G(8 * C, i * C)
-            majors += [M(*p0), L(*p1), M(*q0), L(*q1)]
-    river = shape("Map app river", mid, e_, [M(X0 - 30, Y0 + 228), {"type": "cubicTo", "c1x": X0 + 110.0, "c1y": Y0 + 168.0,
-                                                                     "c2x": X0 + 250.0, "c2y": Y0 + 262.0, "x": X0 + WW + 30.0, "y": Y0 + 196.0}],
-                  stroke=[0.07, 0.12, 0.19, 1], sw=30, cap="butt")
-    hwy = shape("Map app highway", mid, e_, [M(X0 - 30, Y0 + 560), {"type": "cubicTo", "c1x": X0 + 140.0, "c1y": Y0 + 500.0,
-                                                                    "c2x": X0 + 240.0, "c2y": Y0 + 380.0, "x": X0 + WW + 30.0, "y": Y0 + 330.0}],
-                stroke=[0.48, 0.38, 0.16, 1], sw=10, cap="butt")
-    for nm_, txt_, (u, v), col in [("Maple Ave", "MAPLE AVE", (0.5 * C, -2.45 * C), [0.62, 0.64, 0.68, 1]),
-                                   ("W 8th St", "W 8TH ST", (-2.6 * C, 0.55 * C), [0.62, 0.64, 0.68, 1]),
-                                   ("Grand Ave", "GRAND AVE", (2.3 * C, 4.0 * C), [0.62, 0.64, 0.68, 1]),
-                                   ("river", "Harlow River", (-1.6 * C, -5.55 * C), [0.38, 0.52, 0.72, 1]),
-                                   ("park", "Lincoln Park", (1.55 * C, -5.2 * C), [0.40, 0.62, 0.44, 1])]:
-        lx, ly = G(u, v)
-        lt = text(f"Map app label '{nm_}'", mid, e_, txt_, 'OutfitSemi', 11, lx, ly, col, "center", tracking=60)
-        lt.spec["transform"]["rotation"] = -14
-        labels.append(lt)
-    app += labels + [hwy,
-                     shape("Map app main roads", mid, e_, majors, stroke=[0.34, 0.35, 0.38, 1], sw=6, cap="butt"),
-                     river,
-                     shape("Map app park", mid, e_, parks, fill=[0.07, 0.15, 0.09, 1]),
-                     shape("Map app blocks (light)", mid, e_, blocks_a, fill=[0.125, 0.13, 0.14, 1]),
-                     shape("Map app blocks (dark)", mid, e_, blocks_b, fill=[0.105, 0.11, 0.12, 1]),
-                     rect("Map app streets (base)", mid, e_, X0, Y0, WW, HH, [0.20, 0.21, 0.23, 1])]
-    app_g = group("S4b phone: map app", mid, e_, app)
+    minor, major = [], []
+    for kk in range(-14, 15):
+        off = kk * 46
+        for (dx, dy) in [(ca, sa), (-sa, ca)]:
+            px, py = mx - dy * off, my + dx * off
+            (major if kk % 4 == 0 else minor).extend([M(px - dx * 700, py - dy * 700), L(px + dx * 700, py + dy * 700)])
+    blocks = []
+    for i in range(16):
+        bx, by = X0 + rnd_.uniform(0, WW), Y0 + rnd_.uniform(140, HH)
+        blocks.append(shape(f"ELITE map block {i+1}", mid, e_, poly_path([(bx, by), (bx + 34 * ca, by + 34 * sa),
+                                                                            (bx + 34 * ca - 34 * sa, by + 34 * sa + 34 * ca), (bx - 34 * sa, by + 34 * ca)]),
+                            fill=[0.11, 0.12, 0.135, 1]))
+    river = shape("ELITE map river", mid, e_, [M(X0 - 20, Y0 + 660), {"type": "cubicTo", "c1x": X0 + 120.0, "c1y": Y0 + 600.0,
+                                                                       "c2x": X0 + 240.0, "c2y": Y0 + 760.0, "x": X0 + WW + 20.0, "y": Y0 + 690.0}],
+                  stroke=[0.10, 0.15, 0.22, 1], sw=26, cap="butt")
+    app += [shape("ELITE map main streets", mid, e_, major, stroke=[0.40, 0.43, 0.47, 1], sw=5, cap="butt"),
+            shape("ELITE map streets", mid, e_, minor, stroke=[0.20, 0.22, 0.24, 1], sw=2, cap="butt"), river] + blocks
+    app.append(rect("ELITE map base", mid, e_, X0, Y0, WW, HH, [0.055, 0.06, 0.07, 1]))
+    app_g = group("S4b phone: ELITE map app", mid, e_, app)
     S_HEAD, S_SUM = (WW - 40) / 1580, (WW - 40) / 775
     b08r = {"x": 0, "y": 0, "width": 2540, "height": 700}
     head = image('b08', "B08 headline block", s_, mid, tf=TF(X0 + 20, Y0 + 150, s=S_HEAD * 100), rect=b08r, fit="stretch")
     summ = image('b08', "B08 summary paragraph", s_, mid, tf=TF(X0 + 20 - 1721 * S_SUM, Y0 + 300 - 286 * S_SUM, s=S_SUM * 100), rect=b08r, fit="stretch")
     sc = group("B08 page (scrolls)", s_, mid, [head, summ])
     POSTFX.append(lambda: prop_js(sc.id, 'positionY', f"return -140*rp(0.2,{(mid - s_) / FPS:.4f},'DRIFT');"))
-    url = text("Phone URL", s_, mid, "404media.co", 'Outfit', 15, X0 + WW / 2, Y0 + 84, UI_WHITE, "center")
+    url = text("Phone URL", s_, mid, "404media.co", 'Archivo', 15, X0 + WW / 2, Y0 + 84, UI_WHITE, "center")
     pagebar = rect("Phone URL bar", s_, mid, X0 + 16, Y0 + 62, WW - 32, 32, [0.14, 0.15, 0.17, 1], rnd=10)
     page_g = group("S4b phone: 404 Media article", s_, mid, [url, pagebar, sc, rect("Phone page bg", s_, mid, X0, Y0, WW, HH, [0.02, 0.02, 0.025, 1])])
     kids += [app_g, page_g]
@@ -1102,107 +913,123 @@ TRACKED['S4b'] += [phone_out, mt4]
 POSTFX.append(lambda: track_matte(phone_out, mt4))
 
 
-# ---- S5a: six different desktops on the wall, each in the style of the user's example image (green on near-black):
-# menu bar, a terminal printing a log, a window with a plain wordmark (no insignia) and a progress bar, and a dock.
-# Layout alternates (terminal left / right), and every screen has its own wordmark, log, task and progress.
-TERM_OK = [0.22, 0.72, 0.36, 1.0]
-TERM_WHITE = [0.80, 0.85, 0.82, 1.0]
-WALL = [
-    # (box x, y, w, h), wordmark, task label, progress end %, terminal on the right, wordmark frame, log lines (text, kind)
-    # (the wordmark window faces the middle of the wall on every screen)
-    ((316, 598, 464, 262), "U.S. ARMY", "Fusing sensor feeds...", 78, False, 578,
-     [("ops@army-node:~$ fuse --feeds all", 'p'), ("[+] radar ............... ok", 'o'), ("[+] drone video ......... ok", 'o'),
-      ("[+] signals ............. ok", 'o'), ("[+] ground units ........ run", 'o'), ("FEED    SOURCE    STATUS", 'w'),
-      ("4001    uav-07    live", 'w'), ("4002    sat-3     live", 'w'), ("ops@army-node:~$ track --live", 'p')]),
-    ((28, 619, 248, 147), "MAVEN", "Tagging objects...", 64, False, 581,
-     [("maven:~$ detect --stream uav-07", 'p'), ("[+] frames ........ 4,812", 'o'), ("[+] objects ........... 37", 'o'),
-      ("[+] vehicles .......... 12", 'o'), ("[+] tagged ............ 29", 'o'), ("maven:~$ export --layer map", 'p')]),
-    ((825, 622, 241, 145), "TITAN", "Uplinking...", 91, True, 583,
-     [("titan:~$ link --sat 3 --ground", 'p'), ("[+] downlink .......... ok", 'o'), ("[+] decode ............ ok", 'o'),
-      ("[+] geolocate ......... ok", 'o'), ("[+] relay to unit 4 ... run", 'o'), ("titan:~$ watch --area 09", 'p')]),
-    ((825, 807, 235, 144), "VANTAGE", "Merging records...", 47, True, 585,
-     [("vantage:~$ sync --units 1-40", 'p'), ("[+] personnel ......... ok", 'o'), ("[+] supply ............ ok", 'o'),
-      ("[+] readiness ......... run", 'o'), ("UNIT    READY", 'w'), ("1-12    91%", 'w'), ("vantage:~$ report --daily", 'p')]),
-    ((38, 806, 244, 145), "GOTHAM", "Linking entities...", 72, False, 580,
-     [("gotham:~$ graph --expand 2", 'p'), ("[+] entities ...... 1,204", 'o'), ("[+] links ......... 3,977", 'o'),
-      ("[+] watchlist hits ..... 6", 'o'), ("gotham:~$ open case 0417", 'p')]),
-    ((347, 897, 365, 113), "AIP", "Planning routes...", 38, True, 587,
-     [("aip:~$ plan --objective hold", 'p'), ("[+] options ........... 3", 'o'), ("[+] routes ............ 5", 'o'),
-      ("aip:~$ rank --by risk", 'p')]),
-]
-
-
-def desktop(idx, box, word, label, pct_to, flip, fw, lines, s_=577, e_=627):
-    x, y, w, h = box
-    u, v = w / 100, h / 100
-    nm = f"Wall {idx}"
-    yi = y + 2.2 * v                            # inset from the screen's top edge (the matte trims the outer pixels)
-    mb = max(8.0, 6.5 * v)                      # menu bar
-    dock_h = max(8.0, 8.0 * v)
-    top, bot = yi + mb + 3.5 * v, y + h - dock_h - 4.5 * v
-    tx, tww = (x + 41 * u, 56 * u) if flip else (x + 3 * u, 55 * u)     # terminal window
-    rx, rww = (x + 3 * u, 35 * u) if flip else (x + 61 * u, 36 * u)     # wordmark window
-    tb = max(6.0, 6.0 * v)                      # window title bar
-    ls = max(4.6, 3.2 * v)                      # terminal text size
-    kids = []
-    # dock
-    dw = 46 * u
-    dx0, dy0 = x + w / 2 - dw / 2, y + h - dock_h - 1.2 * v
-    nic = 11
-    isz = dock_h * 0.56
-    gap_ = (dw - 2 * 2 * u - nic * isz) / (nic - 1)
-    for i in range(nic):
-        col = GREEN if i == (idx * 3) % nic else [0.32, 0.35, 0.38, 1]
-        kids.append(rect(f"{nm} dock icon {i+1}", s_, e_, dx0 + 2 * u + i * (isz + gap_), dy0 + (dock_h - isz) / 2, isz, isz, col, rnd=isz * 0.25))
-    kids.append(rect(f"{nm} dock", s_, e_, dx0, dy0, dw, dock_h, [0.10, 0.11, 0.12, 0.92], rnd=dock_h * 0.3))
-    # wordmark window: plain wordmark, task label, progress bar and percent
-    wh = bot - top
-    ws = min(0.80 * rww / (tw('ArchivoBlack', 100, word) / 100), 0.24 * wh)
-    wm = text(f"{nm} wordmark '{word}'", fw, e_, word, 'ArchivoBlack', ws, rx + rww / 2, top + 0.47 * wh, UI_WHITE, "center",
-              (0, -capH('ArchivoBlack', ws) / 2))
-    pop(wm, 4, 108)
-    lab = text(f"{nm} task '{label}'", fw + 2, e_, label, 'Mono', ls * 1.05, rx + 3 * u, top + 0.73 * wh, UI_WHITE, "left")
-    pct_w = tw('Mono', ls * 1.05, "100%") + 2.5 * u
-    bx0, bw_ = rx + 3 * u, rww - 6 * u - pct_w
-    bh = max(2.5, 2.4 * v)
-    by0 = top + 0.80 * wh
-    f1 = fw + 3
-    fill = rect(f"{nm} progress fill", f1, e_, bx0, by0, bw_, bh, GREEN)
-    POSTFX.append(lambda fill=fill, f1=f1, pct_to=pct_to: prop_js(fill.id, 'scaleX', f"return {pct_to}*rp(0,{(e_ - f1) / FPS:.4f},'DRIFT');"))
-    pct = text(f"{nm} percent", f1, e_, "0%", 'Mono', ls * 1.05, rx + rww - 3 * u, by0 + bh, GREEN, "right")
-    st = {ms(fr) - ms(f1): f"{int(round(pct_to * EZ['DRIFT']((fr - f1) / (e_ - f1))))}%" for fr in range(f1, e_ + 1)}
-    POSTFX.append(lambda pct=pct, st=st: keyframes(pct.id, 'textContent', [(t0, sval(v_), HOLD) for t0, v_ in sorted(st.items())]))
-    kids += [pct, fill, rect(f"{nm} progress track", f1, e_, bx0, by0, bw_, bh, [0.10, 0.17, 0.12, 1]), lab, wm]
-    kids.append(rect(f"{nm} wordmark window", s_, e_, rx, top, rww, wh, [0.012, 0.022, 0.016, 0.97], stroke=GREEN, sw=max(1.0, 0.3 * u)))
-    # terminal: one line prints every 2 frames, then a blinking cursor
-    lh = ls * 1.5
-    fit = int((wh - tb - ls) / lh)
-    shown = lines[:fit]
-    for i, (ln, kind) in enumerate(shown):
-        col = GREEN if kind == 'p' else (TERM_OK if kind == 'o' else TERM_WHITE)
-        kids.append(text(f"{nm} terminal line {i+1}", s_ + 1 + 2 * i + idx % 2, e_, ln, 'Mono', ls, tx + 2.5 * u, top + tb + ls * 1.35 + i * lh, col, "left"))
-    last = shown[-1][0]
-    cy_ = top + tb + ls * 1.35 + (len(shown) - 1) * lh
-    cur = rect(f"{nm} cursor", s_ + 1 + 2 * len(shown) + idx % 2, e_, tx + 2.5 * u + tw('Mono', ls, last + " "), cy_ - ls * 0.8, ls * 0.55, ls * 0.95, GREEN)
-    POSTFX.append(lambda cur=cur: prop_js(cur.id, 'opacity', "return (Math.floor(t*4)%2==0)?100:0;"))
-    kids.append(cur)
-    for j, c in enumerate([[0.9, 0.3, 0.3, 1], [0.9, 0.75, 0.3, 1], [0.35, 0.8, 0.4, 1]]):
-        kids.append(rect(f"{nm} terminal button {j+1}", s_, e_, tx + 1.5 * u + j * tb * 0.75, top + tb * 0.28, tb * 0.45, tb * 0.45, c, rnd=tb * 0.25))
-    kids.append(rect(f"{nm} terminal title bar", s_, e_, tx, top, tww, tb, [0.08, 0.10, 0.09, 1]))
-    kids.append(rect(f"{nm} terminal window", s_, e_, tx, top, tww, wh, [0.008, 0.016, 0.012, 0.97], stroke=GREEN_DIM, sw=max(1.0, 0.3 * u)))
-    # menu bar
-    msz = max(4.4, mb * 0.52)
-    kids.append(text(f"{nm} menu", s_, e_, "Applications   Places   Terminal", 'Mono', msz, x + 2.5 * u, yi + mb * 0.72, UI_WHITE, "left"))
-    kids.append(text(f"{nm} clock", s_, e_, "Tue 22:17", 'Mono', msz, x + w - 2.5 * u, yi + mb * 0.72, UI_WHITE, "right"))
-    kids.append(rect(f"{nm} menu bar", s_, e_, x, y, w, yi - y + mb, [0.055, 0.065, 0.06, 1]))
-    kids.append(rect(f"{nm} desktop", s_, e_, x, y, w, h, [0.012, 0.018, 0.016, 1]))
-    g = group(f"Wall screen {idx}: {word} desktop", s_, e_, kids)
-    fx_glow(g, GREEN, 5, 0.22)
-    return g
-
-
+# ---- S5a: six unique screens on the wall (frontal; each drawn in its own box)
 def wall_ui():
-    return [desktop(i + 1, *cfg) for i, cfg in enumerate(WALL)]
+    e_ = 627
+    out = []
+    boxes = [(316, 598, 464, 262), (28, 619, 248, 147), (825, 622, 241, 145), (825, 807, 235, 144), (38, 806, 244, 145),
+             (347, 897, 365, 113)]
+
+    def frame_ui(name, x, y, w, h, f0, label):
+        return [text(f"{name} label", f0, e_, label, 'Mono', 9, x + 8, y + 13, CYAN, "left", tracking=120),
+                rect(f"{name} frame", f0, e_, x + 3, y + 3, w - 6, h - 6, [0, 0, 0, 0], stroke=CYAN_DIM, sw=1.2),
+                rect(f"{name} bg", f0, e_, x, y, w, h, [0.01, 0.04, 0.05, 1])]
+    # 1: targeting map, the reticle snaps between points (FOCUS)
+    x, y, w, h = boxes[0]
+    f0 = 577
+    pts = [(x + 120, y + 150), (x + 300, y + 95), (x + 240, y + 190), (x + 360, y + 160)]
+    ret = group("Wall 1 reticle", f0, e_, [
+        shape("Wall 1 reticle ring", f0, e_, ellipse=([0, 0], [46, 46]), stroke=CYAN, sw=1.6),
+        shape("Wall 1 reticle cross", f0, e_, [M(-34, 0), L(-12, 0), M(12, 0), L(34, 0), M(0, -34), L(0, -12), M(0, 12), L(0, 34)],
+              stroke=CYAN, sw=1.6)], TF(pts[0][0], pts[0][1]))
+    Tt = [0, 0.35, 0.75, 1.15, 1.6]
+    xs = [p[0] for p in pts] + [pts[0][0]]
+    ys = [p[1] for p in pts] + [pts[0][1]]
+    Kf = json.dumps(['FOCUS'] * 5)
+    POSTFX.append(lambda: (prop_js(ret.id, 'positionX', f"return seg({json.dumps(Tt)},{json.dumps(xs)},{Kf},t);"),
+                           prop_js(ret.id, 'positionY', f"return seg({json.dumps(Tt)},{json.dumps(ys)},{Kf},t);")))
+    coord = text("Wall 1 coordinates", f0, e_, "GRID 4C-17", 'Mono', 11, x + w - 10, y + h - 12, CYAN, "right")
+    steps = {0: "GRID 4C-17", ms(10): "GRID 4C-23", ms(22): "GRID 5D-02", ms(34): "GRID 5D-11", ms(46): "GRID 4C-17"}
+    POSTFX.append(lambda: keyframes(coord.id, 'textContent', [(t0, sval(v), HOLD) for t0, v in sorted(steps.items())]))
+    rnd_ = random.Random(5)
+    cont = []
+    for pk in range(3):
+        ccx, ccy = x + rnd_.uniform(70, w - 70), y + rnd_.uniform(55, h - 45)
+        ph = [rnd_.uniform(0, 6.28) for _ in range(2)]
+        for ring_i in range(4):
+            r0 = 18 + ring_i * 18
+            ptsc = []
+            for j in range(28):
+                a_ = 2 * math.pi * j / 28
+                rr = r0 * (1 + 0.2 * math.sin(2 * a_ + ph[0]) + 0.1 * math.sin(3 * a_ + ph[1]))
+                ptsc.append((ccx + rr * 1.4 * math.cos(a_), ccy + rr * math.sin(a_)))
+            cont += smooth_path(ptsc)
+    grid = []
+    for gx in range(int(x), int(x + w), 46):
+        grid += [M(gx, y), L(gx, y + h)]
+    for gy in range(int(y), int(y + h), 46):
+        grid += [M(x, gy), L(x + w, gy)]
+    k1 = [ret, coord, shape("Wall 1 contours", f0, e_, cont, stroke=[0.2, 0.6, 0.68, 0.55], sw=1.2),
+          shape("Wall 1 grid", f0, e_, grid, stroke=[0.08, 0.26, 0.3, 1], sw=1, cap="butt")]
+    out.append(group("Wall screen 1: targeting map", f0, e_, k1 + frame_ui("Wall 1", x, y, w, h, f0, "SECTOR 09 // TRACK")))
+    # 2: scrolling log
+    x, y, w, h = boxes[1]
+    f0 = 580
+    logl = ["> sync node 14 ........ ok", "> pull feed 07 ........ ok", "> match 3 records", "> geo-tag update",
+            "> link: 2 entities", "> sync node 15 ........ ok", "> pull feed 08 ........ ok", "> match 5 records",
+            "> route: SECTOR 09", "> flag: priority B", "> sync node 16 ........ ok", "> pull feed 09 ........ ok"]
+    lg = [text(f"Wall 2 log line {i+1}", f0, e_, ln, 'Mono', 10, x + 10, y + 34 + i * 14, CYAN if i % 4 else [0.6, 1, 1, 1], "left")
+          for i, ln in enumerate(logl)]
+    lgg = group("Wall 2 log (scrolls)", f0, e_, lg)
+    POSTFX.append(lambda: prop_js(lgg.id, 'positionY', "return -14*Math.floor(t*6);"))
+    clipg = rect("Wall 2 log clip (mask guide)", f0, e_, x + 4, y + 22, w - 8, h - 26, [1, 1, 1, 1])
+    POSTFX.append(lambda: mask(lgg, clipg))
+    out.append(group("Wall screen 2: log", f0, e_, [lgg, clipg] + frame_ui("Wall 2", x, y, w, h, f0, "FEED // LIVE")))
+    # 3: signal bars
+    x, y, w, h = boxes[2]
+    f0 = 582
+    bars = []
+    for i in range(14):
+        b = rect(f"Wall 3 bar {i+1}", f0, e_, x + 14 + i * 15, y + h - 16, 9, 90, CYAN)
+        b.spec["transform"]["anchorPoint"] = [0, 90]
+        ph = i * 0.9
+        POSTFX.append(lambda b=b, ph=ph: (
+            prop_js(b.id, 'scaleY', f"const s=Math.floor(t*10);return 15+85*Math.abs(Math.sin(s*0.7+{ph:.2f}))*(0.5+0.5*Math.abs(Math.sin(s*0.31+{ph * 0.5:.2f})));")))
+        bars.append(b)
+    out.append(group("Wall screen 3: signal", f0, e_, bars + frame_ui("Wall 3", x, y, w, h, f0, "SIGINT // BAND 4")))
+    # 4: radar sweep (constant-rate rotation, as a radar turns)
+    x, y, w, h = boxes[3]
+    f0 = 585
+    rcx, rcy, rr = x + w / 2, y + h / 2 + 6, 56
+    sweep = shape("Wall 4 radar sweep", f0, e_, [M(0, 0), L(rr, 0)], stroke=[0.6, 1, 1, 1], sw=2, tf=TF(rcx, rcy))
+    POSTFX.append(lambda: prop_js(sweep.id, 'rotation', "return (t*240)%360;"))
+    blips = []
+    for i, (bx, by, fb) in enumerate([(rcx + 30, rcy - 20, 590), (rcx - 22, rcy + 26, 600), (rcx + 8, rcy + 40, 611)]):
+        bl = shape(f"Wall 4 blip {i+1}", fb, e_, ellipse=([bx, by], [8, 8]), fill=[0.7, 1, 1, 1])
+        POSTFX.append(lambda bl=bl: prop_js(bl.id, 'opacity', "return 100*(1-0.7*rp(0,0.8,'SETTLE'));"))
+        blips.append(bl)
+    rings = [shape(f"Wall 4 ring {i+1}", f0, e_, ellipse=([rcx, rcy], [rr * 2 * q, rr * 2 * q]), stroke=CYAN_DIM, sw=1)
+             for i, q in enumerate([1, 0.66, 0.33])]
+    out.append(group("Wall screen 4: radar", f0, e_, [sweep] + blips + rings + frame_ui("Wall 4", x, y, w, h, f0, "RADAR // 360")))
+    # 5: tile grid with a jumping highlight
+    x, y, w, h = boxes[4]
+    f0 = 579
+    rnd2 = random.Random(9)
+    tiles = []
+    for i in range(12):
+        r_, c_ = divmod(i, 4)
+        g_ = rnd2.uniform(0.10, 0.30)
+        tiles.append(rect(f"Wall 5 tile {i+1}", f0, e_, x + 10 + c_ * 57, y + 26 + r_ * 38, 52, 34, [g_ * 0.8, g_, g_ * 1.05, 1]))
+    hlb = rect("Wall 5 highlight", f0, e_, x + 8, y + 24, 56, 38, [0, 0, 0, 0], stroke=CYAN, sw=2)
+    seq = [(0, 0), (2, 1), (1, 3), (2, 2), (0, 1), (1, 0)]
+    POSTFX.append(lambda: (prop_js(hlb.id, 'positionX', f"const S={json.dumps([c * 57 for r, c in seq])};return {x + 8}+S[Math.floor(t*4)%{len(seq)}];"),
+                           prop_js(hlb.id, 'positionY', f"const S={json.dumps([r * 38 for r, c in seq])};return {y + 24}+S[Math.floor(t*4)%{len(seq)}];")))
+    out.append(group("Wall screen 5: tiles", f0, e_, [hlb] + tiles + frame_ui("Wall 5", x, y, w, h, f0, "IMAGERY // 12")))
+    # 6: acquisition status
+    x, y, w, h = boxes[5]
+    f0 = 588
+    pf = rect("Wall 6 progress fill", f0, e_, x + 14, y + 66, w - 100, 10, CYAN)
+    POSTFX.append(lambda: prop_js(pf.id, 'scaleX', f"return 100*rp(0,{(e_ - f0) / FPS:.4f},'DRIFT');"))
+    pct = text("Wall 6 percent", f0, e_, "0%", 'Mono', 12, x + w - 14, y + 76, CYAN, "right")
+    st = {ms(fr) - ms(f0): f"{int(round(100 * EZ['DRIFT']((fr - f0) / (e_ - f0))))}%" for fr in range(f0, e_ + 1)}
+    POSTFX.append(lambda: keyframes(pct.id, 'textContent', [(t0, sval(v), HOLD) for t0, v in sorted(st.items())]))
+    out.append(group("Wall screen 6: acquisition", f0, e_,
+                     [pf, pct, rect("Wall 6 progress track", f0, e_, x + 14, y + 66, w - 100, 10, CYAN_DIM),
+                      text("Wall 6 title", f0, e_, "TARGET ACQUISITION", 'MonoBold', 15, x + 14, y + 46, [0.75, 1, 1, 1], "left", tracking=80)]
+                     + frame_ui("Wall 6", x, y, w, h, f0, "STATUS")))
+    for g in out:
+        fx_glow(g, CYAN, 6, 0.3)
+    return out
 
 
 s5a = SH['S5a']
@@ -1211,32 +1038,11 @@ walls = group("S5a wall screens (matted to the screen pixels)", 577, 627, wall_u
 TRACKED['S5a'] += [walls, mt5]
 POSTFX.append(lambda: track_matte(walls, mt5))
 
-# ---- S6b: the Reuters/Euronews page (B11, the real screenshot) recomposed: the headline in three lines, the photo of Karp,
-# then the article's first two lines with the quote marked by the highlighter as the voice says it (f710-724).
-B11S_ = (1796, 2044)
-rp_ = []
-RH = 0.9
-for i, (src, words_) in enumerate([((46, 128, 712, 230), "Ukraine is using"), ((722, 128, 1638, 230), "Palantir's software for"),
-                                   ((44, 232, 895, 334), "'targeting,' CEO says")]):
-    rp_ += page_crop('b11', B11S_, f"S6b headline line {i + 1} '{words_}'", 703, 737, src, (110, 250 + i * 95), RH)
-rp_ += page_crop('b11', B11S_, "S6b photo of Karp", 703, 737, (48, 504, 1748, 1460), (115, 575), 0.5)
-QS = 1.55
-rp_ += page_crop('b11', B11S_, "S6b quote line 1 (article text)", 703, 737, (1092, 1872, 1530, 1917), (110, 1075), QS)
-rp_ += page_crop('b11', B11S_, "S6b quote line 2 (article text)", 703, 737, (262, 1924, 594, 1969), (110, 1147), QS)
-q1 = highlighter("S6b highlighter on the quote, line 1", 703, 737, 104, 1075 + 6, (1530 - 1092) * QS + 12, 58, 710, 8)
-q2 = highlighter("S6b highlighter on the quote, line 2", 703, 737, 104, 1147 + 6, (594 - 262) * QS + 12, 58, 718, 6)
-PAGES['S6b'] = [q1, q2] + rp_ + [rect("S6b page white", 703, 737, -1200, -1200, 3480, 4320, [0.985, 0.985, 0.98, 1])]
-
-# ---- S6c: red targeting box on a trampled patch in the snow, drawn on "targeting" (f749-755), with inward ticks
-TX0, TY0, TX1, TY1 = 650, 975, 805, 1100
-tmx, tmy = (TX0 + TX1) / 2, (TY0 + TY1) / 2
-tbox = shape("S6c red targeting box", 749, 757, rect_path(TX0, TY0, TX1, TY1), stroke=RED, sw=3, dashes=[14, 8], trim_end=0)
-POSTFX.append(lambda: keyframes(tbox.id, 'trimEnd', [(0, fval(0), LIN), (ms(755) - ms(749), fval(100), kz('DRAW'))]))
-fx_glow(tbox, RED, 10, 0.75)
-ticks = shape("S6c targeting ticks", 752, 757, [M(tmx, TY0), L(tmx, TY0 + 18), M(tmx, TY1), L(tmx, TY1 - 18), M(TX0, tmy), L(TX0 + 18, tmy),
-                                                 M(TX1, tmy), L(TX1 - 18, tmy)], stroke=RED, sw=3, cap="butt")
-fx_glow(ticks, RED, 8, 0.7)
-TRACKED['S6c'] += [ticks, tbox]
+# ---- S6b: Reuters page (flat), camera travels from the headline down to Karp's quote
+B11S = 0.55
+PAGES['S6b'] = [image('b11', "S6b B11 Reuters page (real screenshot)", 703, 737, tf=TF(540 - 1796 * B11S / 2, 330, s=B11S * 100),
+                      rect={"x": 0, "y": 0, "width": 1796, "height": 2044}, fit="stretch"),
+                rect("S6b page white", 703, 737, -1200, -1200, 3480, 4320, [0.985, 0.985, 0.98, 1])]
 
 # ---- S6d: laptop screen plays B12 (Maven, 0:24.4-0:25.3), frontal, with glare
 vid = Node("createFxVideoLayer", "S6d B12 Maven interface", 757, 784,
@@ -1263,7 +1069,7 @@ POSTFX.append(lambda: (masks(halo, [(halo_guide, "add", True, 6), (pedestal_guid
 TYPE_BLOCKS = []
 
 
-def block_lines(prefix, lines, width, cy, fk, gap=0.14, end=None, red_words=(), cx=CX):
+def block_lines(prefix, lines, width, cy, fk, gap=0.14, end=None, red_words=()):
     """Justified block: every line set to the same width; each word hard-cuts in on its frame."""
     nodes = []
     sizes = [width / tw(fk, 100, " ".join(w for w, _ in ln)) * 100 for ln in lines]
@@ -1272,7 +1078,7 @@ def block_lines(prefix, lines, width, cy, fk, gap=0.14, end=None, red_words=(), 
     y = cy - total / 2
     for li, (ln, z) in enumerate(zip(lines, sizes)):
         y += caps[li] if li == 0 else caps[li] * (1 + gap)
-        x = cx - width / 2
+        x = CX - width / 2
         for wd, f0 in ln:
             n = text(f"{prefix} '{wd}'", f0, end, wd, fk, z, x, y, RED if wd in red_words else WHITE, "left")
             nodes.append((n, wd in red_words))
@@ -1282,9 +1088,7 @@ def block_lines(prefix, lines, width, cy, fk, gap=0.14, end=None, red_words=(), 
 
 s8b = SH['S8b']
 card_nodes = []
-c8x, c8y = screen_to_plate(s8b, 978, 506, 900)
-z8 = local_scale(s8b, 978, c8x, c8y)
-for n, _ in block_lines("S8b card", [[("THEY", 970)], [("CHOSE", 971), ("IT.", 979)]], 760 / z8, c8y, 'Anton', gap=0.10, end=997, cx=c8x):
+for n, _ in block_lines("S8b card", [[("THEY", 970)], [("CHOSE", 971), ("IT.", 979)]], 840, 900, 'Anton', gap=0.10, end=997):
     fx_shadow(n, 16, 0.6, 4)
     card_nodes.append(n)
 card8 = group("S8b card type (grunge)", 970, 997, card_nodes)
@@ -1298,12 +1102,7 @@ for s in SHOTS:
 
 def build_shot(s):
     gs, ge = s['gs'], s['ge']
-    cam_kids = []
-    s['tilt_node'] = None
-    if TRACKED[s['k']]:
-        tg = group(f"{s['k']} TILT (overlays share the picture's tilt)", gs, ge, list(TRACKED[s['k']]), TF(CX, CY, CX, CY))
-        cam_kids.append(tg)
-        s['tilt_node'] = tg
+    cam_kids = list(TRACKED[s['k']])
     if s.get('dim', 0) > 0:
         cam_kids.append(rect(f"{s['k']} dim", gs, ge, -200, -200, W + 400, H + 400, [0, 0, 0, s['dim']]))
     if s['k'] in PAGES:
@@ -1313,7 +1112,7 @@ def build_shot(s):
         plate = image(s['a'], f"{s['k']} {s['a'].upper()}", gs, ge)
         cam_kids.append(plate)
         s['plate'] = plate
-    cam = group(f"{s['k']} CAMERA (focus, zoom, roll, shake)", gs, ge, cam_kids, TF(CX, CY, CX, CY))
+    cam = group(f"{s['k']} CAMERA (3D drift, focus, shake)", gs, ge, cam_kids, TF(CX, CY, CX, CY))
     s['cam_node'] = cam
     kids = []
     if s['red']:
@@ -1335,10 +1134,6 @@ def build_shot(s):
                    tf=TF(CX, CY, s=600))
         s['circle_guide'] = cg
         kids.append(cg)
-    if s['tin'] in ('whip', 'pushup', 'curved') or s['tout'] in ('whip', 'pushup'):
-        fg = rect(f"{s['k']} frame (mask guide: the picture stops at its own frame edge)", gs, ge, 0, 0, W, H, [1, 1, 1, 1])
-        kids.append(fg)
-        POSTFX.append(lambda cam=cam, fg=fg: mask(cam, fg))
     kids.append(cam)
     g = group(f"{s['k']} SHOT {s['a'].upper()}", gs, ge, kids, TF(CX, CY, CX, CY))
     s['group'] = g
@@ -1352,38 +1147,23 @@ def camera_motion(s):
     Tk = [round((k[0] - gs) / FPS, 4) for k in keys]
     arr = lambda i: json.dumps([round(k[i], 3) for k in keys])
     head = f"const T={json.dumps(Tk)};const K={json.dumps([k[7] for k in keys])};"
+    rnd_ = random.Random(sum(ord(c) * 31 ** i for i, c in enumerate(s['k'])) % 100000)
     A_ = s.get('shake', 4)
-    fq, ph = shake_params(s)
+    fq = [[round(1.1 + rnd_.uniform(0, 0.4), 3), round(2.6 + rnd_.uniform(0, 0.8), 3), round(5.9 + rnd_.uniform(0, 1.2), 3)] for _ in range(3)]
+    ph = [[round(rnd_.uniform(0, 6.28), 2) for _ in range(3)] for _ in range(3)]
     prop_js(cam.id, 'anchorPointX', head + f"return seg(T,{arr(1)},K,t);")
     prop_js(cam.id, 'anchorPointY', head + f"return seg(T,{arr(2)},K,t);")
     zb = head + f"return 100*seg(T,{arr(3)},K,t);"
-    if s.get('nudges'):
-        # small zoom nudges on each pin drop: quick SETTLE in, DRIFT back out over 0.4 s
-        nb = "+".join(f"nb({(n_ - gs) / FPS:.4f})" for n_ in s['nudges'])
-        zb = head + ("const nb=(a)=>{const u=t-a;if(u<0||u>0.4)return 0;"
-                     "return u<0.0667?E.SETTLE(u/0.0667):1-E.DRIFT((u-0.0667)/0.3333);};"
-                     f"return 100*seg(T,{arr(3)},K,t)*(1+0.016*({nb}));")
     prop_js(cam.id, 'scaleX', zb)
     prop_js(cam.id, 'scaleY', zb)
     prop_js(cam.id, 'rotation', head + f"return seg(T,{arr(4)},K,t)+sk({A_ * 0.035:.3f},{json.dumps(fq[2])},{json.dumps(ph[2])});")
     if any(k[5] or k[6] for k in keys):
-        for node in (s.get('plate'), s.get('tilt_node')):
-            if node is None:
-                continue
-            for pt, i in (('anchorPointX', 1), ('positionX', 1), ('anchorPointY', 2), ('positionY', 2)):
-                prop_js(node.id, pt, head + f"return seg(T,{arr(i)},K,t);")
-            prop_js(node.id, 'rotationX', head + f"return seg(T,{arr(5)},K,t);")
-            prop_js(node.id, 'rotationY', head + f"return seg(T,{arr(6)},K,t);")
+        prop_js(cam.id, 'rotationX', head + f"return seg(T,{arr(5)},K,t);")
+        prop_js(cam.id, 'rotationY', head + f"return seg(T,{arr(6)},K,t);")
     prop_js(cam.id, 'positionX', f"return {CX}+sk({A_},{json.dumps(fq[0])},{json.dumps(ph[0])});")
     prop_js(cam.id, 'positionY', f"return {CY}+sk({A_},{json.dumps(fq[1])},{json.dumps(ph[1])});")
     if s.get('plate') is not None:
         grade_plate(s, s['plate'])
-
-
-def transition_offsets(s):
-    """Whips move one frame width, push-ups and push-downs one frame height (each shot is clipped to its own frame)."""
-    s['off_in'] = W if s['tin'] == 'whip' else (H if s['tin'] in ('pushup', 'curved') else None)
-    s['off_out'] = W if s['tout'] == 'whip' else (H if s['tout'] == 'pushup' else None)
 
 
 def transitions(s):
@@ -1403,21 +1183,21 @@ def transitions(s):
     if s['tout'] == 'pullback':
         sc.append(f"(1-0.60*rp({To:.4f},{To + 8 / FPS:.4f},'SETTLE'))")
     if s['tin'] == 'whip':
-        px.append(f"{s['off_in']:.0f}*(1-rp(0,0.2667,'WHIP'))")
-        rot.append("-4*Math.sin(3.1416*rp(0,0.2667,'WHIP'))")
+        px.append("1080*(1-rp(0,0.2667,'WHIP'))")
+        rot.append("4*(1-rp(0,0.2667,'WHIP'))")
         dblur.append("70*vl(0,0.2667,'WHIP')/5")
     if s['tout'] == 'whip':
-        px.append(f"-{s['off_out']:.0f}*rp({To:.4f},{To + 8 / FPS:.4f},'WHIP')")
-        rot.append(f"-4*Math.sin(3.1416*rp({To:.4f},{To + 8 / FPS:.4f},'WHIP'))")
+        px.append(f"-1080*rp({To:.4f},{To + 8 / FPS:.4f},'WHIP')")
+        rot.append(f"-4*rp({To:.4f},{To + 8 / FPS:.4f},'WHIP')")
         dblur.append(f"70*vl({To:.4f},{To + 8 / FPS:.4f},'WHIP')/5")
     if s['tin'] == 'pushup':
-        py.append(f"{s['off_in']:.0f}*(1-rp(0,0.2667,'WHIP'))")
+        py.append("1920*(1-rp(0,0.2667,'WHIP'))")
         dblur.append("60*vl(0,0.2667,'WHIP')/5")
     if s['tout'] == 'pushup':
-        py.append(f"-{s['off_out']:.0f}*rp({To:.4f},{To + 8 / FPS:.4f},'WHIP')")
+        py.append(f"-1920*rp({To:.4f},{To + 8 / FPS:.4f},'WHIP')")
         dblur.append(f"60*vl({To:.4f},{To + 8 / FPS:.4f},'WHIP')/5")
     if s['tin'] == 'curved':
-        py.append(f"-{s['off_in']:.0f}*(1-rp(0,0.3333,'WHIP'))")
+        py.append("-1920*(1-rp(0,0.3333,'WHIP'))")
         dblur.append("60*vl(0,0.3333,'WHIP')/5")
     if sc:
         b = head + "return 100*" + "*".join(sc) + ";"
@@ -1472,8 +1252,7 @@ TYPE_IMPACT, TYPE_RED, CAPS = [], [], []
 
 # Scene 1: "PALANTIR KNOWS / EVERYTHING / ABOUT YOU." hard cuts on the spoken words (f89, f101, f110, f128, f139)
 for n, isred in block_lines("S1d block", [[("PALANTIR", 89), ("KNOWS", 101)], [("EVERYTHING", 110)], [("ABOUT", 128), ("YOU.", 139)]],
-                            780, 570, 'ArchivoBlack', end=150, red_words=("YOU.",), cx=506):
-    fx_edge(n)
+                            860, 560, 'Anton', end=150, red_words=("YOU.",)):
     if isred:
         fx_red(n)
         TYPE_RED.append(n)
@@ -1481,9 +1260,9 @@ for n, isred in block_lines("S1d block", [[("PALANTIR", 89), ("KNOWS", 101)], [(
         fx_shadow(n, 22, 0.65, 6)
         TYPE_IMPACT.append(n)
 
-# Scene 9: "I'D TAKE / THE HINT." cut on by line: "I'D TAKE" on "I'd" (f1089), "THE HINT." on "the" (f1099)
-for n, isred in block_lines("S9d block", [[("I'D", 1089), ("TAKE", 1089)], [("THE", 1099), ("HINT.", 1099)]],
-                            780, 940, 'ArchivoBlack', end=1110, red_words=("HINT.",), cx=506):
+# Scene 9: "I'D TAKE / THE HINT." (f1089, f1093, f1099, f1103)
+for n, isred in block_lines("S9d block", [[("I'D", 1089), ("TAKE", 1093)], [("THE", 1099), ("HINT.", 1103)]],
+                            860, 940, 'Anton', end=1110, red_words=("HINT.",)):
     if isred:
         fx_red(n)
         TYPE_RED.append(n)
@@ -1491,76 +1270,55 @@ for n, isred in block_lines("S9d block", [[("I'D", 1089), ("TAKE", 1089)], [("TH
         fx_shadow(n, 22, 0.65, 6)
         TYPE_IMPACT.append(n)
 
-# Scene 3: "over" (f320) + "$130" on "hundred" (f328) + "MILLION" on "million" (f349), no partial figure; rides out with the push-up
-NUM = "$130 MILLION"
-nsz = 850 / tw('MonoXB', 100, NUM) * 100
-over_ = text("S3b 'over'", 320, 380, "over", 'MonoBold', 60, 506 - 425, 800, WHITE, "left")
+# Scene 3: "over" + "$130 MILLION" letter pop (hard cuts "$1" f328, "30" f341, M-I-L-L-I-O-N f349-361); rides out with the push-up
+over_ = text("S3b 'over'", 320, 380, "over", 'Archivo', 58, CX, 742, WHITE, "center")
 fx_shadow(over_, 14, 0.6, 3)
+NUM = "$130 MILLION"
+nsz = 880 / tw('Anton', 100, NUM) * 100
 num_nodes = []
-for a_, b_, f0 in [(0, 4, 328), (5, 12, 349)]:
+for a_, b_, f0 in [(0, 2, 328), (2, 4, 341), (5, 6, 349), (6, 7, 351), (7, 8, 353), (8, 9, 355), (9, 10, 357), (10, 11, 359), (11, 12, 361)]:
     pc = NUM[a_:b_]
-    n = text(f"S3b number '{pc}'", f0, 380, pc, 'MonoXB', nsz, 506 - 425 + tw('MonoXB', nsz, NUM[:a_]), 930, WHITE, "left")
-    fx_shadow(n, 22, 0.7, 6)
+    n = text(f"S3b number '{pc}'", f0, 380, pc, 'Anton', nsz, CX - 440 + tw('Anton', nsz, NUM[:a_]), 900, WHITE, "left")
+    fx_shadow(n, 22, 0.65, 6)
     num_nodes.append(n)
-g_num = group("S3b 'over $130 MILLION' (JetBrains Mono ExtraBold; rides out with the push-up)", 320, 380, [over_] + num_nodes)
+g_num = group("S3b 'over $130 MILLION' (rides out with the push-up)", 320, 380, [over_] + num_nodes)
 vox(g_num, 'impact')
-POSTFX.append(lambda: ride(g_num, 372, 'pushup_out', SH['S3b']['off_out']))
+POSTFX.append(lambda: ride(g_num, 372, 'pushup_out'))
 
 # Scene 2: two-tier title "one of its / first investors" (hard cuts f207, f209, f219), rides in with the whip
-TS, TB = 60, 130
-big_w = tw('OutfitXB', TB, "first investors")
-t_small = text("S2b title 'one of its'", 207, 243, "one of its", 'OutfitSemi', TS, 506 - big_w / 2, 410, WHITE, "left")
-t_first = text("S2b title 'first'", 209, 243, "first", 'OutfitXB', TB, 506 - big_w / 2, 548, WHITE, "left")
-t_inv = text("S2b title 'investors'", 219, 243, "investors", 'OutfitXB', TB, 506 - big_w / 2 + tw('OutfitXB', TB, "first "), 548,
-             WHITE, "left")
+t_small = text("S2b title 'one of its'", 207, 243, "one of its", 'Archivo', 52, CX, 392, WHITE, "center", tracking=-10)
+big_w = tw('ArchivoLight', 118, "first investors")
+t_first = text("S2b title 'first'", 209, 243, "first", 'ArchivoLight', 118, CX - big_w / 2, 520, WHITE, "left", tracking=-20)
+t_inv = text("S2b title 'investors'", 219, 243, "investors", 'ArchivoLight', 118, CX - big_w / 2 + tw('ArchivoLight', 118, "first "),
+             520, WHITE, "left", tracking=-20)
 for n in (t_small, t_first, t_inv):
-    fx_shadow(n, 18, 0.7, 4)
-g_title = group("S2b two-tier title (Outfit; rides in with the whip)", 207, 243, [t_small, t_first, t_inv])
-vox(g_title, 'impact')
+    fx_shadow(n, 14, 0.6, 3)
+g_title = group("S2b two-tier title (rides in with the whip)", 207, 243, [t_small, t_first, t_inv])
+vox(g_title, 'title')
+POSTFX.append(lambda: ride(g_title, 207, 'whip_in'))
 
-# Scene 2: "the CIA's / venture fund." heavy label over the dark forest, cut on word by word (f246, f266, f272)
-LB = 120
-lab_nodes = []
-for line_, y_ in [([("the CIA's", 246)], 1150), ([("venture", 266), ("fund.", 272)], 1288)]:
-    lw = tw('OutfitXB', LB, " ".join(w for w, _ in line_))
-    for i, (wd, f0) in enumerate(line_):
-        pre_ = " ".join(x for x, _ in line_[:i]) + (" " if i else "")
-        n = text(f"S2c label '{wd}'", f0, 285, wd, 'OutfitXB', LB, 506 - lw / 2 + tw('OutfitXB', LB, pre_), y_, WHITE, "left")
-        fx_shadow(n, 18, 0.8, 4)
-        lab_nodes.append(n)
-lpw, lph = 1000, 420
-lab_pad = rect("S2c soft dark pad under the label", 246, 285, 506 - lpw / 2, 1180 - lph / 2, lpw, lph, [0, 0, 0, 0],
-               fill_paint={"type": "gradient", "gradientType": "radial", "start": [lpw / 2, lph / 2], "end": [lpw / 2, 0],
-                           "stops": [{"offset": 0, "color": [0, 0, 0, 0.5]}, {"offset": 0.6, "color": [0, 0, 0, 0.3]},
-                                     {"offset": 1, "color": [0, 0, 0, 0]}]})
-g_label = group("S2c label 'the CIA's venture fund.' (Outfit ExtraBold)", 246, 285, lab_nodes + [lab_pad])
-vox(g_label, 'impact')
-POSTFX.append(lambda: ride(g_title, 207, 'whip_in', SH['S2b']['off_in']))
-
-# Scene 7: "spy on people." reference red type below the slit (f896, f904, f910), brighter red on a near-black soft band
+# Scene 7: "spy on people." reference red type below the slit (f896, f904, f910), on a soft dark pad
 SP = 104
-SP_RED = [1.0, 0.12, 0.15, 1.0]
 sp_words = [("spy", 896), ("on", 904), ("people.", 910)]
 sp_w = tw('ArchivoBlack', SP, "spy on people.")
 spc = capH('ArchivoBlack', SP)
 for i, (wd, f0) in enumerate(sp_words):
     pre_ = " ".join(x for x, _ in sp_words[:i]) + (" " if i else "")
-    left = 506 - sp_w / 2 + tw('ArchivoBlack', SP, pre_)
+    left = CX - sp_w / 2 + tw('ArchivoBlack', SP, pre_)
     wdw = tw('ArchivoBlack', SP, wd)
-    n = text(f"S7c red '{wd}'", f0, 923, wd, 'ArchivoBlack', SP, left + wdw / 2, 1420, SP_RED, "left", (wdw / 2, -spc / 2))
-    fx_red(n, strong=True)
+    n = text(f"S7c red '{wd}'", f0, 923, wd, 'ArchivoBlack', SP, left + wdw / 2, 1420, RED, "left", (wdw / 2, -spc / 2))
+    fx_red(n)
     pop(n)
     TYPE_RED.append(n)
-band_h = spc + 300
-band_top = 1426 - band_h / 2          # the text's cap-centre sits at y 1420 (its anchor)
-pad = rect("S7c near-black soft band under the red line", 896, 923, -60, band_top, W + 120, band_h, [0, 0, 0, 0],
-           fill_paint={"type": "gradient", "gradientType": "linear", "start": [(W + 120) / 2, 0], "end": [(W + 120) / 2, band_h],
-                       "stops": [{"offset": 0, "color": [0, 0, 0, 0]}, {"offset": 0.28, "color": [0, 0, 0, 0.86]},
-                                 {"offset": 0.72, "color": [0, 0, 0, 0.86]}, {"offset": 1, "color": [0, 0, 0, 0]}]})
+pad_w, pad_h = sp_w + 320, spc + 300
+pad = rect("S7c soft dark pad under the red line", 896, 923, CX - pad_w / 2, 1420 - spc / 2 - pad_h / 2, pad_w, pad_h, [0, 0, 0, 0],
+           fill_paint={"type": "gradient", "gradientType": "radial", "start": [pad_w / 2, pad_h / 2], "end": [pad_w / 2, 0],
+                       "stops": [{"offset": 0, "color": [0, 0, 0, 0.82]}, {"offset": 0.55, "color": [0, 0, 0, 0.6]},
+                                 {"offset": 1, "color": [0, 0, 0, 0]}]})
 
 # ---------------------------------------------------------------- captions (Space Mono on the dark box)
 SPECIAL = {('L01', "There's"), ('L01', 'a'), ('L01', 'company'), ('L01', 'Palantir'), ('L01', 'knows'), ('L01', 'everything'),
-           ('L01', 'about'), ('L01', 'you.'), ('L02', 'one'), ('L02', 'of'), ('L02', 'its'),
+           ('L01', 'about'), ('L01', 'you.'), ('L02', 'Alex'), ('L02', 'Karp,'), ('L02', 'one'), ('L02', 'of'), ('L02', 'its'),
            ('L02', 'first'), ('L02', 'investors'), ('L02', 'the'), ('L02', "CIA's"), ('L02', 'venture'), ('L02', 'fund.'),
            ('L03', 'IRS'), ('L03', 'over'), ('L03', 'a'), ('L03', 'hundred'), ('L03', 'and'), ('L03', 'thirty'),
            ('L03', 'million'), ('L03', 'dollars'), ('L07', 'spy'), ('L07', 'on'), ('L07', 'people.'), ('L08', 'They'),
@@ -1570,7 +1328,11 @@ CUTS = [52, 86, 150, 207, 243, 285, 317, 372, 425, 458, 530, 577, 619, 639, 664,
 
 
 def cap_y(f):
-    return 1363      # one caption line for the whole reel
+    if 372 <= f < 425:
+        return 550
+    if 458 <= f < 530:
+        return 380
+    return 1363
 
 
 def cap_box(f):
@@ -1642,21 +1404,18 @@ def span_group(name, nodes, preset):
     return g
 
 
-TYPE_GROUPS = [span_group("TYPE impact block, Scene 1 (Archivo Black)", [n for n in TYPE_IMPACT if n.start < 300], 'impact'),
-               span_group("TYPE impact block, Scene 9 (Archivo Black)", [n for n in TYPE_IMPACT if n.start > 1000], 'impact'),
-               span_group("TYPE red 'YOU.' (Archivo Black)", [n for n in TYPE_RED if n.start < 300], 'red'),
+TYPE_GROUPS = [span_group("TYPE impact block, Scene 1 (Anton)", [n for n in TYPE_IMPACT if n.start < 300], 'impact'),
+               span_group("TYPE impact block, Scene 9 (Anton)", [n for n in TYPE_IMPACT if n.start > 1000], 'impact'),
+               span_group("TYPE red 'YOU.' (Anton)", [n for n in TYPE_RED if n.start < 300], 'red'),
                span_group("TYPE red 'spy on people.' (Archivo Black)", [n for n in TYPE_RED if 800 < n.start < 1000] + [pad], 'red'),
-               span_group("TYPE red 'HINT.' (Archivo Black)", [n for n in TYPE_RED if n.start > 1000], 'red')]
+               span_group("TYPE red 'HINT.' (Anton)", [n for n in TYPE_RED if n.start > 1000], 'red')]
 
 shot_groups = {s['k']: build_shot(s) for s in SHOTS}
 order = [s['k'] for s in SHOTS][::-1]
 i7, i8 = order.index('S7c'), order.index('S8a')
 order[i7], order[i8] = order[i8], order[i7]
-master_kids = [grain, halftone, vign, edge, bottom, lift, black_end] + TYPE_GROUPS + [g_caps, g_num, g_title, g_label] + \
-              [shot_groups[k] for k in order] + [rect("BG black", 0, TOTAL_F, 0, 0, W, H, [1, 0, 1, 1] if DEBUG_COVERAGE else [0, 0, 0, 1])]
-if DEBUG_COVERAGE:
-    for n_ in (grain, halftone, vign, edge, bottom, lift, black_end):
-        n_.spec["transform"]["opacity"] = 0
+master_kids = [grain, halftone, vign, edge, bottom, lift, black_end] + TYPE_GROUPS + [g_caps, g_num, g_title] + \
+              [shot_groups[k] for k in order] + [rect("BG black", 0, TOTAL_F, 0, 0, W, H, [0, 0, 0, 1])]
 master = group("MASTER (picture steps at 20 fps like the reference)", 0, TOTAL_F, master_kids)
 for n in [master, map_layer]:
     n.emit()
@@ -1670,25 +1429,20 @@ A.append({"type": "updateFxComposition", "compositionId": "main", "startTimeMs":
 effect(master.id, {"type": "posterizeTime", "frameRate": 20})
 effect(grain.id, {"type": "grain", "amount": 0.32, "size": 1.3, "softness": 0.2, "seed": 1, "aspectRatio": 1},
        {"seed": "return Math.floor(t*30)%997+1;"})
-PAGE_T = "const P=(t>=1.7333&&t<2.8667)||(t>=23.4333&&t<24.5667);"   # the two white article pages
 effect(halftone.id, {"type": "customShader", "name": "halftoneScreen",
                      "description": "Fine dark round-dot screen over everything below, 7 px pitch at 1080 px wide.",
                      "wgsl": open(f'{WORK}/calib/halftone.wgsl').read(),
                      "params": [{"name": "pitch", "description": "Dot pitch in pixels on a 1080-wide canvas.", "min": 2, "max": 40, "default": 7},
                                 {"name": "strength", "description": "How dark the dots are, 0..1.", "min": 0, "max": 1, "default": 0.18}],
-                     "textureInputs": []}, {"strength": PAGE_T + "return P?0.06:0.18;"})
-if not DEBUG_COVERAGE:
-    prop_js(vign.id, 'opacity', PAGE_T + "return P?50:100;")
+                     "textureInputs": []})
 effect(edge.id, {"type": "customShader", "name": "edgeBlur",
                  "description": "Sharp centre, blur growing toward the frame edges on an elliptical falloff (13-tap disk).",
                  "wgsl": open(f'{WORK}/shaders/edge_blur.wgsl').read(),
                  "params": [{"name": "radius", "description": "Blur radius at the edges, pixels on a 1080-wide canvas.", "min": 0, "max": 40, "default": 13},
                             {"name": "inner", "description": "Ellipse distance where the blur starts (1 = sharp-area ellipse edge).", "min": 0, "max": 3, "default": 0.85},
                             {"name": "outer", "description": "Ellipse distance where the blur reaches full radius.", "min": 0, "max": 3, "default": 1.45}],
-                 "textureInputs": []}, {"radius": PAGE_T + "return P?7:13;"})
+                 "textureInputs": []})
 effect(lift.id, {"type": "levels", "gamma": 1, "inputBlack": 0, "inputWhite": 255, "outputBlack": 10, "outputWhite": 255})
-for s in SHOTS:
-    transition_offsets(s)
 for s in SHOTS:
     camera_motion(s)
     transitions(s)
