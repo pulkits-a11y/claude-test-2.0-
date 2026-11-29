@@ -1,0 +1,879 @@
+{
+ "fps": 30,
+ "duration": 37.163,
+ "total_frames": 1115,
+ "lines": [
+  {
+   "line": "L01",
+   "text": "There's a company Bloomberg described in five words. Palantir knows everything about you.",
+   "start": 0.0,
+   "end": 4.963,
+   "length": 4.963,
+   "frame_start": 0,
+   "frame_end": 149,
+   "frames": 149
+  },
+  {
+   "line": "L02",
+   "text": "It's run by Alex Karp, and one of its first investors was the CIA's venture fund.",
+   "start": 4.963,
+   "end": 9.497,
+   "length": 4.534,
+   "frame_start": 149,
+   "frame_end": 285,
+   "frames": 136
+  },
+  {
+   "line": "L03",
+   "text": "The IRS has paid it over a hundred and thirty million dollars to analyze tax returns.",
+   "start": 9.497,
+   "end": 14.178,
+   "length": 4.681,
+   "frame_start": 285,
+   "frame_end": 425,
+   "frames": 140
+  },
+  {
+   "line": "L04",
+   "text": "The ICE uses a Palantir app that finds people to deport, partly through Medicaid data.",
+   "start": 14.178,
+   "end": 19.235,
+   "length": 5.057,
+   "frame_start": 425,
+   "frame_end": 577,
+   "frames": 152
+  },
+  {
+   "line": "L05",
+   "text": "It also works for the US Army and Britain's NHS.",
+   "start": 19.235,
+   "end": 22.135,
+   "length": 2.9,
+   "frame_start": 577,
+   "frame_end": 664,
+   "frames": 87
+  },
+  {
+   "line": "L06",
+   "text": "And Karp has said Palantir is responsible for most of the targeting in Ukraine.",
+   "start": 22.135,
+   "end": 26.15,
+   "length": 4.015,
+   "frame_start": 664,
+   "frame_end": 784,
+   "frames": 120
+  },
+  {
+   "line": "L07",
+   "text": "It's named after the seeing stones in Lord of the Rings that the dark lord used to spy on people.",
+   "start": 26.15,
+   "end": 30.753,
+   "length": 4.603,
+   "frame_start": 784,
+   "frame_end": 923,
+   "frames": 139
+  },
+  {
+   "line": "L08",
+   "text": "Nobody forced that name on them. They chose it.",
+   "start": 30.753,
+   "end": 32.957,
+   "length": 2.204,
+   "frame_start": 923,
+   "frame_end": 989,
+   "frames": 66
+  },
+  {
+   "line": "L09",
+   "text": "And honestly, when a company that knows everything about you picks that name, I'd take the hint.",
+   "start": 32.957,
+   "end": 37.163,
+   "length": 4.206,
+   "frame_start": 989,
+   "frame_end": 1115,
+   "frames": 126
+  }
+ ],
+ "words": [
+  {
+   "line": "L01",
+   "word": "There's",
+   "start": 0.0,
+   "end": 0.22
+  },
+  {
+   "line": "L01",
+   "word": "a",
+   "start": 0.22,
+   "end": 0.3
+  },
+  {
+   "line": "L01",
+   "word": "company",
+   "start": 0.3,
+   "end": 0.62
+  },
+  {
+   "line": "L01",
+   "word": "Bloomberg",
+   "start": 0.62,
+   "end": 1.08
+  },
+  {
+   "line": "L01",
+   "word": "described",
+   "start": 1.08,
+   "end": 1.6
+  },
+  {
+   "line": "L01",
+   "word": "in",
+   "start": 1.6,
+   "end": 1.88
+  },
+  {
+   "line": "L01",
+   "word": "five",
+   "start": 1.88,
+   "end": 2.2
+  },
+  {
+   "line": "L01",
+   "word": "words.",
+   "start": 2.2,
+   "end": 2.68
+  },
+  {
+   "line": "L01",
+   "word": "Palantir",
+   "start": 2.98,
+   "end": 3.36
+  },
+  {
+   "line": "L01",
+   "word": "knows",
+   "start": 3.36,
+   "end": 3.66
+  },
+  {
+   "line": "L01",
+   "word": "everything",
+   "start": 3.66,
+   "end": 4.26
+  },
+  {
+   "line": "L01",
+   "word": "about",
+   "start": 4.26,
+   "end": 4.64
+  },
+  {
+   "line": "L01",
+   "word": "you.",
+   "start": 4.64,
+   "end": 4.92
+  },
+  {
+   "line": "L02",
+   "word": "It's",
+   "start": 5.06,
+   "end": 5.18
+  },
+  {
+   "line": "L02",
+   "word": "run",
+   "start": 5.18,
+   "end": 5.32
+  },
+  {
+   "line": "L02",
+   "word": "by",
+   "start": 5.32,
+   "end": 5.54
+  },
+  {
+   "line": "L02",
+   "word": "Alex",
+   "start": 5.54,
+   "end": 5.9
+  },
+  {
+   "line": "L02",
+   "word": "Karp,",
+   "start": 5.9,
+   "end": 6.26
+  },
+  {
+   "line": "L02",
+   "word": "and",
+   "start": 6.5,
+   "end": 6.64
+  },
+  {
+   "line": "L02",
+   "word": "one",
+   "start": 6.64,
+   "end": 6.78
+  },
+  {
+   "line": "L02",
+   "word": "of",
+   "start": 6.78,
+   "end": 6.88
+  },
+  {
+   "line": "L02",
+   "word": "its",
+   "start": 6.88,
+   "end": 6.98
+  },
+  {
+   "line": "L02",
+   "word": "first",
+   "start": 6.98,
+   "end": 7.3
+  },
+  {
+   "line": "L02",
+   "word": "investors",
+   "start": 7.3,
+   "end": 7.78
+  },
+  {
+   "line": "L02",
+   "word": "was",
+   "start": 7.78,
+   "end": 8.04
+  },
+  {
+   "line": "L02",
+   "word": "the",
+   "start": 8.04,
+   "end": 8.2
+  },
+  {
+   "line": "L02",
+   "word": "CIA's",
+   "start": 8.2,
+   "end": 8.86
+  },
+  {
+   "line": "L02",
+   "word": "venture",
+   "start": 8.86,
+   "end": 9.06
+  },
+  {
+   "line": "L02",
+   "word": "fund.",
+   "start": 9.06,
+   "end": 9.38
+  },
+  {
+   "line": "L03",
+   "word": "The",
+   "start": 9.58,
+   "end": 9.62
+  },
+  {
+   "line": "L03",
+   "word": "IRS",
+   "start": 9.62,
+   "end": 9.98
+  },
+  {
+   "line": "L03",
+   "word": "has",
+   "start": 9.98,
+   "end": 10.3
+  },
+  {
+   "line": "L03",
+   "word": "paid",
+   "start": 10.3,
+   "end": 10.52
+  },
+  {
+   "line": "L03",
+   "word": "it",
+   "start": 10.52,
+   "end": 10.66
+  },
+  {
+   "line": "L03",
+   "word": "over",
+   "start": 10.66,
+   "end": 10.9
+  },
+  {
+   "line": "L03",
+   "word": "a",
+   "start": 10.9,
+   "end": 10.943
+  },
+  {
+   "line": "L03",
+   "word": "hundred",
+   "start": 10.943,
+   "end": 11.246
+  },
+  {
+   "line": "L03",
+   "word": "and",
+   "start": 11.246,
+   "end": 11.375
+  },
+  {
+   "line": "L03",
+   "word": "thirty",
+   "start": 11.375,
+   "end": 11.635
+  },
+  {
+   "line": "L03",
+   "word": "million",
+   "start": 11.635,
+   "end": 11.937
+  },
+  {
+   "line": "L03",
+   "word": "dollars",
+   "start": 11.937,
+   "end": 12.24
+  },
+  {
+   "line": "L03",
+   "word": "to",
+   "start": 12.62,
+   "end": 12.9
+  },
+  {
+   "line": "L03",
+   "word": "analyze",
+   "start": 12.9,
+   "end": 13.24
+  },
+  {
+   "line": "L03",
+   "word": "tax",
+   "start": 13.24,
+   "end": 13.6
+  },
+  {
+   "line": "L03",
+   "word": "returns.",
+   "start": 13.6,
+   "end": 13.98
+  },
+  {
+   "line": "L04",
+   "word": "The",
+   "start": 14.22,
+   "end": 14.3
+  },
+  {
+   "line": "L04",
+   "word": "ICE",
+   "start": 14.3,
+   "end": 14.64
+  },
+  {
+   "line": "L04",
+   "word": "uses",
+   "start": 14.64,
+   "end": 15.28
+  },
+  {
+   "line": "L04",
+   "word": "a",
+   "start": 15.28,
+   "end": 15.48
+  },
+  {
+   "line": "L04",
+   "word": "Palantir",
+   "start": 15.48,
+   "end": 15.98
+  },
+  {
+   "line": "L04",
+   "word": "app",
+   "start": 15.98,
+   "end": 16.2
+  },
+  {
+   "line": "L04",
+   "word": "that",
+   "start": 16.2,
+   "end": 16.38
+  },
+  {
+   "line": "L04",
+   "word": "finds",
+   "start": 16.38,
+   "end": 16.68
+  },
+  {
+   "line": "L04",
+   "word": "people",
+   "start": 16.68,
+   "end": 16.98
+  },
+  {
+   "line": "L04",
+   "word": "to",
+   "start": 16.98,
+   "end": 17.18
+  },
+  {
+   "line": "L04",
+   "word": "deport,",
+   "start": 17.18,
+   "end": 17.56
+  },
+  {
+   "line": "L04",
+   "word": "partly",
+   "start": 17.78,
+   "end": 18.06
+  },
+  {
+   "line": "L04",
+   "word": "through",
+   "start": 18.06,
+   "end": 18.34
+  },
+  {
+   "line": "L04",
+   "word": "Medicaid",
+   "start": 18.34,
+   "end": 18.7
+  },
+  {
+   "line": "L04",
+   "word": "data.",
+   "start": 18.7,
+   "end": 19.08
+  },
+  {
+   "line": "L05",
+   "word": "It",
+   "start": 19.28,
+   "end": 19.34
+  },
+  {
+   "line": "L05",
+   "word": "also",
+   "start": 19.34,
+   "end": 19.62
+  },
+  {
+   "line": "L05",
+   "word": "works",
+   "start": 19.62,
+   "end": 19.88
+  },
+  {
+   "line": "L05",
+   "word": "for",
+   "start": 19.88,
+   "end": 20.08
+  },
+  {
+   "line": "L05",
+   "word": "the",
+   "start": 20.08,
+   "end": 20.16
+  },
+  {
+   "line": "L05",
+   "word": "US",
+   "start": 20.16,
+   "end": 20.42
+  },
+  {
+   "line": "L05",
+   "word": "Army",
+   "start": 20.42,
+   "end": 20.74
+  },
+  {
+   "line": "L05",
+   "word": "and",
+   "start": 20.74,
+   "end": 20.98
+  },
+  {
+   "line": "L05",
+   "word": "Britain's",
+   "start": 20.98,
+   "end": 21.4
+  },
+  {
+   "line": "L05",
+   "word": "NHS.",
+   "start": 21.4,
+   "end": 21.76
+  },
+  {
+   "line": "L06",
+   "word": "And",
+   "start": 22.16,
+   "end": 22.42
+  },
+  {
+   "line": "L06",
+   "word": "Karp",
+   "start": 22.42,
+   "end": 22.56
+  },
+  {
+   "line": "L06",
+   "word": "has",
+   "start": 22.56,
+   "end": 22.74
+  },
+  {
+   "line": "L06",
+   "word": "said",
+   "start": 22.74,
+   "end": 22.94
+  },
+  {
+   "line": "L06",
+   "word": "Palantir",
+   "start": 22.94,
+   "end": 23.52
+  },
+  {
+   "line": "L06",
+   "word": "is",
+   "start": 23.52,
+   "end": 23.68
+  },
+  {
+   "line": "L06",
+   "word": "responsible",
+   "start": 23.68,
+   "end": 24.04
+  },
+  {
+   "line": "L06",
+   "word": "for",
+   "start": 24.04,
+   "end": 24.4
+  },
+  {
+   "line": "L06",
+   "word": "most",
+   "start": 24.4,
+   "end": 24.68
+  },
+  {
+   "line": "L06",
+   "word": "of",
+   "start": 24.68,
+   "end": 24.86
+  },
+  {
+   "line": "L06",
+   "word": "the",
+   "start": 24.86,
+   "end": 24.98
+  },
+  {
+   "line": "L06",
+   "word": "targeting",
+   "start": 24.98,
+   "end": 25.34
+  },
+  {
+   "line": "L06",
+   "word": "in",
+   "start": 25.34,
+   "end": 25.62
+  },
+  {
+   "line": "L06",
+   "word": "Ukraine.",
+   "start": 25.62,
+   "end": 25.98
+  },
+  {
+   "line": "L07",
+   "word": "It's",
+   "start": 26.2,
+   "end": 26.38
+  },
+  {
+   "line": "L07",
+   "word": "named",
+   "start": 26.38,
+   "end": 26.52
+  },
+  {
+   "line": "L07",
+   "word": "after",
+   "start": 26.52,
+   "end": 26.8
+  },
+  {
+   "line": "L07",
+   "word": "the",
+   "start": 26.8,
+   "end": 27.02
+  },
+  {
+   "line": "L07",
+   "word": "seeing",
+   "start": 27.02,
+   "end": 27.32
+  },
+  {
+   "line": "L07",
+   "word": "stones",
+   "start": 27.32,
+   "end": 27.64
+  },
+  {
+   "line": "L07",
+   "word": "in",
+   "start": 27.64,
+   "end": 27.92
+  },
+  {
+   "line": "L07",
+   "word": "Lord",
+   "start": 27.92,
+   "end": 28.06
+  },
+  {
+   "line": "L07",
+   "word": "of",
+   "start": 28.06,
+   "end": 28.22
+  },
+  {
+   "line": "L07",
+   "word": "the",
+   "start": 28.22,
+   "end": 28.32
+  },
+  {
+   "line": "L07",
+   "word": "Rings",
+   "start": 28.32,
+   "end": 28.52
+  },
+  {
+   "line": "L07",
+   "word": "that",
+   "start": 28.52,
+   "end": 28.78
+  },
+  {
+   "line": "L07",
+   "word": "the",
+   "start": 28.78,
+   "end": 28.92
+  },
+  {
+   "line": "L07",
+   "word": "dark",
+   "start": 28.92,
+   "end": 29.18
+  },
+  {
+   "line": "L07",
+   "word": "lord",
+   "start": 29.18,
+   "end": 29.4
+  },
+  {
+   "line": "L07",
+   "word": "used",
+   "start": 29.4,
+   "end": 29.68
+  },
+  {
+   "line": "L07",
+   "word": "to",
+   "start": 29.68,
+   "end": 29.88
+  },
+  {
+   "line": "L07",
+   "word": "spy",
+   "start": 29.88,
+   "end": 30.14
+  },
+  {
+   "line": "L07",
+   "word": "on",
+   "start": 30.14,
+   "end": 30.34
+  },
+  {
+   "line": "L07",
+   "word": "people.",
+   "start": 30.34,
+   "end": 30.62
+  },
+  {
+   "line": "L08",
+   "word": "Nobody",
+   "start": 30.9,
+   "end": 30.96
+  },
+  {
+   "line": "L08",
+   "word": "forced",
+   "start": 30.96,
+   "end": 31.38
+  },
+  {
+   "line": "L08",
+   "word": "that",
+   "start": 31.38,
+   "end": 31.62
+  },
+  {
+   "line": "L08",
+   "word": "name",
+   "start": 31.62,
+   "end": 31.82
+  },
+  {
+   "line": "L08",
+   "word": "on",
+   "start": 31.82,
+   "end": 32.0
+  },
+  {
+   "line": "L08",
+   "word": "them.",
+   "start": 32.0,
+   "end": 32.18
+  },
+  {
+   "line": "L08",
+   "word": "They",
+   "start": 32.32,
+   "end": 32.36
+  },
+  {
+   "line": "L08",
+   "word": "chose",
+   "start": 32.36,
+   "end": 32.64
+  },
+  {
+   "line": "L08",
+   "word": "it.",
+   "start": 32.64,
+   "end": 32.9
+  },
+  {
+   "line": "L09",
+   "word": "And",
+   "start": 33.02,
+   "end": 33.08
+  },
+  {
+   "line": "L09",
+   "word": "honestly,",
+   "start": 33.08,
+   "end": 33.38
+  },
+  {
+   "line": "L09",
+   "word": "when",
+   "start": 33.56,
+   "end": 33.7
+  },
+  {
+   "line": "L09",
+   "word": "a",
+   "start": 33.7,
+   "end": 33.82
+  },
+  {
+   "line": "L09",
+   "word": "company",
+   "start": 33.82,
+   "end": 34.04
+  },
+  {
+   "line": "L09",
+   "word": "that",
+   "start": 34.04,
+   "end": 34.28
+  },
+  {
+   "line": "L09",
+   "word": "knows",
+   "start": 34.28,
+   "end": 34.46
+  },
+  {
+   "line": "L09",
+   "word": "everything",
+   "start": 34.46,
+   "end": 34.9
+  },
+  {
+   "line": "L09",
+   "word": "about",
+   "start": 34.9,
+   "end": 35.26
+  },
+  {
+   "line": "L09",
+   "word": "you",
+   "start": 35.26,
+   "end": 35.46
+  },
+  {
+   "line": "L09",
+   "word": "picks",
+   "start": 35.46,
+   "end": 35.64
+  },
+  {
+   "line": "L09",
+   "word": "that",
+   "start": 35.64,
+   "end": 35.88
+  },
+  {
+   "line": "L09",
+   "word": "name,",
+   "start": 35.88,
+   "end": 36.1
+  },
+  {
+   "line": "L09",
+   "word": "I'd",
+   "start": 36.3,
+   "end": 36.42
+  },
+  {
+   "line": "L09",
+   "word": "take",
+   "start": 36.42,
+   "end": 36.62
+  },
+  {
+   "line": "L09",
+   "word": "the",
+   "start": 36.62,
+   "end": 36.76
+  },
+  {
+   "line": "L09",
+   "word": "hint.",
+   "start": 36.76,
+   "end": 36.96
+  }
+ ]
+}

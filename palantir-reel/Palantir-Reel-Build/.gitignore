@@ -1,0 +1,13 @@
+# Tesseract scratch: routine checks, renders for review, critic folders and regenerable files
+.tesseract-work/checks/
+.tesseract-work/full2/
+.tesseract-work/mp4check/
+.tesseract-work/contact/
+.tesseract-work/critic-input/
+.tesseract-work/critic-frames/
+.tesseract-work/export_*.json
+.tesseract-work/export_*.ndjson
+.tesseract-work/editable.json
+.tesseract-work/build-actions.json
+.tesseract-work/blend-modes.json
+.tesseract-work/*.schema.json
