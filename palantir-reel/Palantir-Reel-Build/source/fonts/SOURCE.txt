@@ -1,10 +1,10 @@
 Source: Google Fonts (fonts.google.com / fonts.gstatic.com), downloaded 2026-11-29. All families are under the SIL Open Font License 1.1, which allows embedding.
 
 Used in the project:
-- Outfit (Light, Regular, SemiBold): titles, labels, "over", phone and TV interface text
+- Outfit (Regular, SemiBold, ExtraBold): "first investors" and the CIA label (ExtraBold), smaller titles, phone and TV interface text. Outfit Light is still packaged in the project but no layer uses it.
 - Archivo Black: red type, the Scene 1 and ending blocks, screen wordmarks
 - Anton: THEY CHOSE IT. (grunge)
-- JetBrains Mono (Regular, Bold): screens, the ID card, "$130 MILLION"
+- JetBrains Mono (Regular, Bold, ExtraBold): screens, the ID card, "over" and "$130 MILLION" (ExtraBold)
 - Space Mono: captions
 
 Inter and Archivo (Light, Regular, SemiBold) were used in earlier versions and are no longer in the project.
