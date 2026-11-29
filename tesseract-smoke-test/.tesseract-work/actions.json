@@ -1,0 +1,7 @@
+[
+  {"type":"createFxTextLayer","compositionId":"main","insertIndex":0,"layerId":1,"name":"Title",
+   "activeRange":{"start":0,"duration":3000},
+   "transform":{"anchorPoint":[0,0],"position":[540,960],"scale":[100,100],"rotation":0,"opacity":100},
+   "sourceText":{"text":"Tesseract ready","fontFamily":"Inter","fontStyle":"Bold","fontSize":96,
+     "fillColor":[1,1,1,1],"justification":"center"}}
+]
