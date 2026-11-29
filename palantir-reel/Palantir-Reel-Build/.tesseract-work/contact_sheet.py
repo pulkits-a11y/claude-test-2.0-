@@ -12,10 +12,10 @@ os.makedirs(TMP, exist_ok=True)
 # (shot, source, frame shown, what it is)
 SHOTS = [
     ('S1a', 'A01', 20, 'red type on the tower'), ('S1b', 'A02', 47, 'tracking box'), ('S1c', 'B01', 80, 'Bloomberg, circled'),
-    ('S1d', 'A03', 145, 'stacked words'), ('S2a', 'A04', 205, 'brackets + ID card'), ('S2b', 'A05', 230, 'two-tier title'),
+    ('S1d', 'A03', 145, 'stacked words'), ('Wipe', 'A04 shape', 153, 'silhouette wipe'), ('S2a', 'A04', 200, 'brackets + ID card'), ('S2b', 'A05', 230, 'two-tier title'),
     ('S2c', 'A06', 280, 'B&W to colour, label'), ('S3a', 'A08', 312, 'IRS on the TV'), ('S3b', 'A07', 365, '$130 MILLION'),
-    ('S3c', 'A09', 415, 'tracking box, captions'), ('S4a', 'A10', 445, 'street aerial'), ('S4b', 'A11+B08', 472, 'phone: 404 Media'),
-    ('S4b', 'A11', 515, 'phone: map + dots'), ('S4c', 'A12', 560, 'clinic'), ('S5a', 'A13', 610, 'map wall'),
+    ('S3c', 'A09', 415, 'tracking box, captions'), ('S4a', 'A10', 445, 'street aerial'), ('S4b', 'A11+B08', 472, 'phone: 404 Media, then map'),
+    ('S4c', 'A12', 560, 'clinic'), ('S5a', 'A13', 610, 'map wall'),
     ('S5b', 'A15', 632, 'hospital'), ('S5c', 'A14', 655, 'corridor'), ('S6a', 'A16', 690, 'Karp interview'),
     ('S6b', 'B11', 725, 'Reuters page'), ('S6c', 'A17', 750, 'snowy field'), ('S6d', 'A18+B12', 775, 'laptop: Maven clip'),
     ('S7a', 'A19', 820, 'stone + red halo'), ('S7b', 'A21', 870, 'hooded figure'), ('S7c', 'A20', 915, 'spy on people.'),
