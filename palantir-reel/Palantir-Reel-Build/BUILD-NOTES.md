@@ -12,7 +12,7 @@ Built in Tesseract from `Palantir-Reel-Edit-Plan.md` with the files from your Dr
 | `source/` | Everything the project is built from (images, pages, the Maven clip, voiceover, fonts, reference) |
 | `.tesseract-work/build_reel.py` | The script that builds the project. Every camera path, easing curve, timing and position is in it |
 | `.tesseract-work/shaders/` | The custom shaders: text texture (`vox_type.wgsl`) and edge blur (`edge_blur.wgsl`) |
-| `Versions/` | Earlier reviewed versions: `Palantir-Reel-revision-round-1.json` (revision 3) and `Palantir-Reel-revision-round-2.json` (revision 4, with its build script) |
+| `Versions/` | The reviewed versions: `Palantir-Reel-revision-round-1.json` (revision 3), `-round-2.json` (revision 4) and `-round-3.json` (revision 5 as scored, before the post-review fixes), with their build scripts |
 
 ## What changed in this revision (your notes)
 
@@ -24,7 +24,9 @@ Every shot sits on a 3D camera rig. It is as if the picture lies on a table and 
 - **Paths:** every shot travels between two named focus points, 300–560 px on screen, while the tilt swings 4–8° (for example: the lit doorway to the car, the stone to the lobby windows, the tyre tracks to the target, Karp's hands to his face). The camera is already moving on each shot's first frame.
 - **Measured against the reference:** it moves 150–1,270 px and rolls 1–8° per shot, with 3–11 px of shake. The camera moves here are in that range.
 - **Handheld shake:** on every shot, seeded and stepped, 2–7 px and 0.07–0.25° (strongest on the hook and the eye in the stone, calmest on the article pages).
-- **Coverage:** Tesseract's perspective was measured (a test plate with corner markers), and every frame is checked so the tilted picture always covers the frame, shake included. Graphics that sit on a picture (the ID card, THEY CHOSE IT.) are placed through the same perspective.
+- **How the rig is built:** a 2D camera group (focus, zoom, roll, shake) holds the picture, which tilts itself in 3D about the focus point, and a sibling group of overlays (the ID card, screens, boxes, type on the picture) that carries exactly the same tilt, so they stay locked to the picture.
+- **Coverage:** Tesseract's perspective was measured with a marker plate. A tilted *group* is clipped to the screen before it tilts (its far edge pulls into the frame), but a tilted picture layer is not, so the tilt lives on the picture. Every frame is checked so the picture covers the frame, shake included, and a debug build with a magenta background was scanned across the reel: no exposed edges.
+- **Pages:** the two article pages stay flat (no tilt), like paper under a camera that only drifts and pushes.
 
 ### Frame rate
 
@@ -58,8 +60,8 @@ No linear moves, no fade-ins on type, no uniform slow pushes, no bounce or overs
 |---|---|---|
 | 0:01 | zoom-through | accelerates into the warm window and lands on the bedroom with a red radial smear |
 | 0:02 | punch cut | cut to the article, with a small zoom-out landing |
-| 0:05 | silhouette flicker | Karp's white silhouette (cut from A04 itself, curly hair included) flickers over the eye at exactly the place he lands, flashes, then flickers again over him after the cut |
-| 0:07 / 0:21 | whip | velocity blur and a slight roll |
+| 0:05 | silhouette flicker | Karp's white silhouette (cut from A04 itself, curly hair included) flickers over the eye at exactly the place he lands, flashes across the cut, then ghosts once over him. Three flashes in all, the most allowed in any second for photosensitive viewers |
+| 0:07 / 0:21 | whip | velocity blur and a slight roll; each shot moves as a card clipped to its own frame, edge to edge |
 | 0:08 / 0:26 | red flash | red smear into black and white, regaining colour |
 | 0:09 / 0:27 | curved push-down | the incoming picture has a lens-curved leading edge |
 | 0:12 / 0:33 | push-up | the type rides out with its picture |
@@ -92,7 +94,7 @@ No linear moves, no fade-ins on type, no uniform slow pushes, no bounce or overs
 ### Graphics
 
 - **Bloomberg page:** your screenshot recomposed as a mobile article page from crops of it (masthead and section bar, "EXCLUSIVE", the headline in three big lines, the dek and byline reflowed at their word gaps; every word is the article's own). A yellow highlighter marks "Palantir Knows / Everything / About You" line by line, and the whole marked headline holds to the cut.
-- **Reuters page:** recomposed the same way (the headline in three lines, the photo of Karp, the article's first lines), with the quote "responsible for most of the targeting in Ukraine" highlighted as the voice says it.
+- **Reuters page:** recomposed the same way: the headline in three lines, the photo of Karp, then the quote itself, '"responsible for most of the / targeting in Ukraine,"' cut large from the article's own text and highlighted as the voice says it.
 - **Snowy field:** the camera follows the tyre tracks to a red targeting box that draws on with "targeting".
 - **ID card**, crafted after the reference frame:
   - red corner brackets on Karp's face and a connector line up to the card, each drawing on with a subtle red glow;
@@ -120,6 +122,32 @@ No linear moves, no fade-ins on type, no uniform slow pushes, no bounce or overs
 - A hard vignette (clear to 45% of the radius, 85% black at the corners).
 - The existing halftone dot screen, grain stepping at 20 fps, a lift and slight bottom darkening.
 - On the two white article pages the halftone, vignette and edge blur ease off, so the paper stays clean.
+
+## Critic review
+
+Two independent critics (an art director and an Instagram Reels strategist) scored each version from stills, crops and measurements, with a pass mark of 8.5 from both and at most three rounds.
+
+| Round | Art director | Reels strategist | Panel (lower score) |
+|---|---|---|---|
+| 1 (revision 3) | 7.0 | 7.8 | 7.0 |
+| 2 (revision 4) | 7.5 | 8.4 | 7.5 |
+| 3 (revision 5) | 7.6 | 8.2 | 7.6 |
+
+The panel did not reach 8.5. Revision 5 scored highest, so it is the one delivered.
+
+**Changed after the final round** (the scores above apply to the reviewed version, not to these fixes):
+
+- Black wedges at some frame edges (from the camera tilt) are gone: the rig was rebuilt so the picture tilts itself, and a full-reel scan found no exposed edges.
+- The two whips and two push-ups no longer show the next shot early; both shots move edge to edge.
+- "the CIA's venture fund." now ends when the IRS screen pushes in.
+- The silhouette flicker was cut from four flashes to three, within the photosensitivity limit.
+- The article pages are flat and framed so the captions land in clear space; the Reuters quote is set large enough to read.
+
+**Remaining notes from the critics, not acted on:**
+
+- The art director would set "first investors" and the CIA label in a heavier grotesque instead of Outfit, regrade the snowy field darker, and make the whip start moving on its first frame.
+- The strategist would add display type for "MEDICAID DATA." and "UKRAINE." (not in the plan), master to −14 LUFS (now −15.1; the plan sets no target), and hold "I'D TAKE THE HINT." longer (the runtime is fixed).
+- The art director suggested 15 fps on twos; the 20 fps stepping stays because it matches your reference.
 
 ## Changed after the second critic review
 

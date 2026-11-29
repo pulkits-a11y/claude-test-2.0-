@@ -66,3 +66,40 @@ Changes for round 3:
 - Silhouette: keyed from A04 (hair, face, hands) with a solid head and the traced jacket, placed with an exact copy of the S2a camera at f150; flickers on the 20 fps slots at f144 (offset), f149 (with a flash), f150, f153 (offset) and f157. The Scene 1 type has a dark edge so it reads over white.
 - Ending: "I'D TAKE" cuts on "I'd", "THE HINT." on "the", so the full line holds 11 frames (the black at 1110 is fixed by the plan).
 - Not changed: 20 fps stepping (it matches the reference's measured pattern, every third frame repeats); the extra display hits for Medicaid and Ukraine (not in the plan; a question for the user); the logo (not supplied).
+
+## Round 3 (final round)
+Version reviewed: commit 684069e (revision 5), Palantir-Reel.tsrct built by build_reel.py (1464 actions, 732 layers).
+Export: Previews/Palantir-Reel_preview_720p.mp4 (-15.1 LUFS, -1.3 dBTP).
+
+Scores: art director 7.6/10, Instagram Reels strategist 8.2/10. Panel score 7.6 (below 8.5). Highest panel score of the
+three rounds (7.0, 7.5, 7.6), so this version is the one delivered. Reviewed build script kept at
+Versions/build_reel_revision_round3_reviewed.py.
+
+Art director, main issues:
+1. Whip 1 (207-211) sits as a static diagonal split with the incoming plate covering ~40% for five frames; whip 2 creeps in.
+2. Plate edges show as black wedges (2.0-2.9 s Bloomberg, ~5.0 s, 23.4-24.6 s Reuters); the Bloomberg caption lands on the byline.
+3. "the CIA's venture fund." stays over the IRS push-down (285-294).
+4. Five type treatments; the rounded geometric Outfit lines look soft next to the heavy faces.
+5. The Reuters quote is too small (18 px cap); the snowy field is flat milky grey.
+
+Reels strategist, main issues:
+1. The silhouette flicker strobes 4 times in 0.53 s, over the 3-flashes-per-second limit (WCAG 2.3.1 / Harding).
+2. The Reuters quote is unreadable on a phone.
+3. The CIA label over the IRS screen.
+4. The Bloomberg page sits low (caption on the byline; black band on the bottom edge; slivers on the Reuters page).
+5. -15.1 LUFS is about 1 LU under the common -14 LUFS.
+
+Changes made after the final round (technical defects, the flash limit, and the quote both critics flagged; not re-scored):
+- Root cause of the black edges: Tesseract clips a 3D-tilted group to the screen before tilting it, so receding edges
+  pull into the frame. The rig is now a 2D camera group with the picture layer tilting itself (an image layer is not
+  clipped) and the overlays in a sibling group with the same tilt. A magenta-background debug build was scanned on every
+  second frame of the reel and every frame of each whip and push: no exposed edges.
+- Whips and push-ups: each moving shot is clipped to its own frame, so the cards move edge to edge with no early sliver;
+  both shots in a whip share one roll curve.
+- The CIA label ends at 285, when the IRS push-down starts.
+- The flicker has three flashes (f144, f149-151 across the cut, f153); the f157 ghost is gone.
+- Pages are flat (no tilt); the Bloomberg page is tightened so the byline ends above the caption line; the Reuters quote
+  is set large (two lines cut from the article text, 1.55x) under a smaller photo and highlighted as it is spoken.
+- Not changed (suggestions): the type system (Outfit vs. a heavy grotesque), the snowy field's grade, the whip easing,
+  20 fps stepping (matches the reference), loudness (-15.1 LUFS; no target in the plan), extra display type for
+  Medicaid/Ukraine (not in the plan), the logo (not supplied), the ending hold (runtime fixed).
