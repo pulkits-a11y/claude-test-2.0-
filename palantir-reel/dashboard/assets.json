@@ -1,0 +1,245 @@
+{
+ "A": {
+  "A01": {
+   "line": "L01",
+   "title": "Aerial: tower block of lit windows",
+   "prompt": "Aerial drone shot looking straight down at night onto a dense modern apartment block, hundreds of identical lit windows in a tight grid, most cold blue, one single window warm orange near the centre, light haze between the buildings, wet rooftops. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A02": {
+   "line": "L01",
+   "title": "The 'you': alone at night with a phone",
+   "prompt": "Inside a small apartment at night, a young adult seen from behind and slightly to the side, sitting on the edge of an unmade bed, face lit only by the cold glow of a phone held in both hands, city lights through a large window beyond, camera placed high in the corner of the room like a security camera looking down. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, warm tungsten practical lights against teal shadows, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A03": {
+   "line": "L01",
+   "title": "Extreme close-up: eye lit by a phone",
+   "prompt": "Extreme macro close-up of a single human eye in a dark room, the cold white-blue glow of a phone screen reflected as a small rectangle in the iris, eyelashes sharp, skin texture visible, everything else falling to black. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A04": {
+   "line": "L02",
+   "title": "Karp on a dark conference stage",
+   "prompt": "Use a real photo of Alex Karp (B02 or B03) as the face and character reference so the likeness is accurate. Alex Karp speaking on a dark conference stage under one hard white spotlight, mid-gesture, wild curly grey hair catching the light, dark casual jacket, the backs of audience heads as soft black silhouettes in the foreground, large dark screen behind him. A scene of the kind he has done many times; nothing invented. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A05": {
+   "line": "L02",
+   "title": "Karp walking through snow in Davos",
+   "prompt": "Use a real photo of Alex Karp (B02 or B03) as the face and character reference so the likeness is accurate. Alex Karp walking alone along a snowy street in Davos, Switzerland at night during the World Economic Forum in January, dark winter coat, light snow falling, warm hotel windows and street lamps blurred behind him, shot from a low angle at medium distance. He attended Davos in January 2026; nothing invented. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A06": {
+   "line": "L02",
+   "title": "Aerial: a government HQ in the forest",
+   "prompt": "Aerial shot at dusk of a large, plain modernist government headquarters building surrounded by dense dark forest, wet access roads, cold mist hanging in the trees, a few lit office windows, no identifiable signs or seals. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A07": {
+   "line": "L03",
+   "title": "Endless archive of paper files",
+   "prompt": "A vast dim archive hall with endless rows of tall metal shelves packed with paper files, folders and boxes up to the ceiling, receding into fog, a single cold overhead light in the middle aisle, dust in the air, no readable labels. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A08": {
+   "line": "L03",
+   "title": "Wall TV in a dark office (screen for comp)",
+   "prompt": "A large flat TV mounted on a plain wall in a dark government office at night, the screen evenly glowing a flat dark blue with nothing on it, a long desk with a closed laptop below, a desk lamp off to one side, the screen kept flat and front-on so footage can be placed onto it. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A09": {
+   "line": "L03",
+   "title": "Tax form under a desk lamp",
+   "prompt": "Top-down close-up of a wooden desk at night, a single printed government form lying under a warm desk lamp, its lines and boxes made of tiny illegible grey marks with no readable words or numbers, a pen and a calculator beside it, the edges of the frame falling into darkness. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, warm tungsten practical lights against teal shadows, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A10": {
+   "line": "L04",
+   "title": "Aerial: quiet street of small houses",
+   "prompt": "Aerial drone shot looking straight down at night onto a quiet suburban street of small single-storey houses, porch lights on, parked cars, wet asphalt reflecting streetlights, no people anywhere, calm and ordinary. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A11": {
+   "line": "L04",
+   "title": "Phone in a hand inside a dark car",
+   "prompt": "Close-up of a hand holding a smartphone inside a dark parked car at night, the phone screen glowing an even flat blue with nothing on it, held front-on so a map can be placed onto it, raindrops on the windscreen, streetlights as soft bokeh, no face visible. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A12": {
+   "line": "L04",
+   "title": "Empty clinic waiting room at night",
+   "prompt": "An empty public health clinic waiting room at night, rows of plastic chairs, one clipboard with a blank form resting on a chair, harsh flickering fluorescent light, a dark window, no people, no signage. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A13": {
+   "line": "L05",
+   "title": "Soldiers at a wall of screens",
+   "prompt": "Inside a dark military command tent, three soldiers in plain camouflage seen from behind, faces not visible, standing in front of a wall of large screens that glow an even flat blue with nothing on them, cables on the floor, no insignia, no flags, no readable patches. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A14": {
+   "line": "L05",
+   "title": "Hospital corridor at night",
+   "prompt": "A long empty hospital corridor at night, pale blue and white walls, an empty trolley bed against the wall, overhead fluorescent lights receding into the distance, polished floor reflections, no signs, no logos, no people. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A15": {
+   "line": "L05",
+   "title": "Hospital building at night",
+   "prompt": "Exterior of a large modern public hospital at night seen from across a wet car park, many lit windows, two ambulances parked at the entrance with no markings, light rain, no signs or logos. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A16": {
+   "line": "L06",
+   "title": "Karp in a TV interview chair",
+   "prompt": "Use a real photo of Alex Karp (B02 or B03) as the face and character reference so the likeness is accurate. Alex Karp seated in a TV interview chair in a dark studio, mid-sentence, leaning slightly forward, wild curly grey hair, dark sweater, soft key light from one side, studio lights and a camera out of focus in the background. He has given many such interviews; nothing invented. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, warm tungsten practical lights against teal shadows, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A17": {
+   "line": "L06",
+   "title": "Drone view of an empty snowy field",
+   "prompt": "Drone camera view looking straight down onto an empty snowy field in winter, dark lines of bare trees along the edges, faint vehicle tracks crossing the snow, flat overcast light, muted and quiet, no people, no vehicles, no smoke, no damage. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A18": {
+   "line": "L06",
+   "title": "Laptop in a dark bunker (screen for comp)",
+   "prompt": "A rugged laptop open on a metal table in a dark underground concrete bunker, the screen glowing an even flat blue with nothing on it, held front-on so a map can be placed onto it, a single bare bulb overhead, cables, no people, no hands. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A19": {
+   "line": "L07",
+   "title": "The seeing stone on its pedestal",
+   "prompt": "A smooth black glass orb the size of a football resting on a carved dark stone pedestal in a round stone tower chamber, a faint swirl of red-orange fire deep inside the glass, thin cold moonlight falling through a narrow window behind, ancient and ominous. Original design; do not copy any film's prop. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film, shallow depth of field, almost black frame, a single source of red-orange inner light, deep but slightly lifted blacks, soft bloom, subtle natural film grain, realistic textures, no text, no letters, no logos, no watermarks."
+  },
+  "A20": {
+   "line": "L07",
+   "title": "The stone, extreme close-up",
+   "prompt": "Extreme close-up filling the frame with the curved surface of a black glass orb, molten red-orange fire swirling deep inside it and gathering into a vague vertical slit like a watching eye, tiny embers, reflections on the glass, everything else black. Original design; do not copy any film's prop. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film, shallow depth of field, almost black frame, a single source of red-orange inner light, deep but slightly lifted blacks, soft bloom, subtle natural film grain, realistic textures, no text, no letters, no logos, no watermarks."
+  },
+  "A21": {
+   "line": "L07",
+   "title": "Hands over the glowing stone",
+   "prompt": "Use your A20 result as the reference for the stone so it is the same object. A hooded figure leaning over the black glass orb, only long pale hands visible hovering just above it, the face lost in shadow under the hood, the orb's red-orange light glowing up onto the fingers, dark stone chamber behind. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film, shallow depth of field, almost black frame, a single source of red-orange inner light, deep but slightly lifted blacks, soft bloom, subtle natural film grain, realistic textures, no text, no letters, no logos, no watermarks."
+  },
+  "A22": {
+   "line": "L08",
+   "title": "Dark grunge plate for the type card",
+   "prompt": "A flat, almost black textured surface filling the whole frame: scratched dark concrete with fine dust, specks and faint scuffs, evenly lit, no objects, made to sit behind large white type. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film, shallow depth of field, almost black frame, a single source of red-orange inner light, deep but slightly lifted blacks, soft bloom, subtle natural film grain, realistic textures, no text, no letters, no logos, no watermarks."
+  },
+  "A23": {
+   "line": "L08",
+   "title": "The stone inside a glass HQ lobby",
+   "prompt": "Use your A20 result as the reference for the stone so it is the same object. A modern glass corporate headquarters lobby at night, empty, polished black stone floor, tall glass walls with city lights outside, and on a plain pedestal in the centre of the lobby the black glass orb glowing faintly red from within, symmetrical and still. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A24": {
+   "line": "L09",
+   "title": "The 'you' looks up from the phone",
+   "prompt": "Use your A02 result as the character and room reference so it is the same person and the same apartment. The same person in the same small apartment at night now looking up from the phone toward the window, face mostly in shadow, the phone's cold light under the chin, a faint unexplained orange glow in the night sky beyond the window. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, warm tungsten practical lights against teal shadows, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A25": {
+   "line": "L09",
+   "title": "Phone face-down, glowing at the edges",
+   "prompt": "Use your A02 result as the character and room reference so it is the same person and the same apartment. The phone lying face-down on the same unmade bed in the dark apartment, a thin line of cold light leaking out around its edges onto the sheets, the window and city lights soft in the background. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, warm tungsten practical lights against teal shadows, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A26": {
+   "line": "L09",
+   "title": "Pull back: the whole city at night",
+   "prompt": "Very high aerial shot of an entire city at night, an endless grid of lights fading into haze to the horizon, cold blue, one tiny warm window just visible in the centre of the frame. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film with a 35mm lens, shallow depth of field, low-key moody lighting, cold blue-teal night palette, deep but slightly lifted blacks, soft bloom on every light source, subtle natural film grain, realistic textures, no text, no letters, no numbers, no logos, no watermarks."
+  },
+  "A27": {
+   "line": "L09",
+   "title": "The stone reflected in a phone screen",
+   "prompt": "Use your A20 result as the reference for the stone so it is the same object. Close-up of a dark phone screen lying on a bed in a black room, and reflected faintly in its glass the black orb with its red-orange inner fire, as if the phone were looking back. Photorealistic cinematic film still, vertical 9:16 composition, shot on 35mm film, shallow depth of field, almost black frame, a single source of red-orange inner light, deep but slightly lifted blacks, soft bloom, subtle natural film grain, realistic textures, no text, no letters, no logos, no watermarks."
+  }
+ },
+ "B": {
+  "01": {
+   "line": "L01",
+   "type": "image",
+   "title": "Bloomberg feature headline: \"Palantir Knows Everything About You\" (19 Apr 2018)",
+   "url": "https://www.bloomberg.com/news/features/2018-04-19/palantir-knows-everything-about-you",
+   "timestamp": "by hand",
+   "grab": "Screenshot the headline and byline at full width (paywalled: the headline shows before the wall). If it won't load, the headline text is on https://benton.org/node/207808. Used as a real page, red circle on 'Knows Everything About You'."
+  },
+  "02": {
+   "line": "L02",
+   "type": "image",
+   "title": "Photo: Alex Karp at the AI Summit, Bletchley Park, 1 Nov 2023 (UK Government, Open Government Licence)",
+   "url": "https://commons.wikimedia.org/wiki/File:Alex_Karp_attends_AI_Summit_(53302457013)_4-5_ratio.jpg",
+   "timestamp": "by hand",
+   "grab": "Download the original file. For the ID-card photo (B&W, halftone) and as the face reference for every AI Karp prompt."
+  },
+  "03": {
+   "line": "L02",
+   "type": "image",
+   "title": "Photo: Alex Karp at Davos, 21 Jan 2026 (Public Domain Mark)",
+   "url": "https://commons.wikimedia.org/wiki/File:REUNI%C3%93N_CON_ALEX_KARP,_CEO_DE_PALANTIR_TECHNOLOGIES._DAVOS,_21_DE_ENERO_2026._(55053421059).jpg",
+   "timestamp": "by hand",
+   "grab": "Download the original file. Second face reference; crop to Karp only."
+  },
+  "04": {
+   "line": "L02",
+   "type": "video",
+   "title": "CIA headquarters: rare aerial views at different times of day",
+   "url": "https://www.youtube.com/watch?v=s7DEQ5rVvDI",
+   "timestamp": "find on watch",
+   "grab": "A wide aerial of the main building in the trees, ideally dusk. (I couldn't open the video from here, so no timestamp.)"
+  },
+  "05": {
+   "line": "L02",
+   "type": "video",
+   "title": "CNBC: full interview with Palantir CEO Alex Karp at Davos",
+   "url": "https://www.youtube.com/watch?v=MeL4BWVk5-k",
+   "timestamp": "find on watch",
+   "grab": "Any 2-3 s medium close-up of Karp talking, as a real fallback for the AI Karp shots. (Older interview; couldn't open it from here.)"
+  },
+  "06": {
+   "line": "L03",
+   "type": "image",
+   "title": "The Intercept: Palantir paid more than $130 million by the IRS (24 Apr 2026)",
+   "url": "https://theintercept.com/2026/04/24/palantir-irs-contract-data/",
+   "timestamp": "by hand",
+   "grab": "Screenshot the headline and the subhead with '$130 million'. Real page, red circle on the figure."
+  },
+  "07": {
+   "line": "L03",
+   "type": "video",
+   "title": "Palantir Gotham for Defense Decision Making (official, notional demo)",
+   "url": "https://www.youtube.com/watch?v=rxKghrZU5w8",
+   "timestamp": "find on watch",
+   "grab": "Screen-recording moments of the interface (maps, linked records, graphs) to play inside A08's TV or A18's laptop. (Couldn't open it from here.)"
+  },
+  "08": {
+   "line": "L04",
+   "type": "image",
+   "title": "404 Media: 'ELITE': The Palantir App ICE Uses to Find Neighborhoods to Raid (15 Jan 2026)",
+   "url": "https://www.404media.co/elite-the-palantir-app-ice-uses-to-find-neighborhoods-to-raid/",
+   "timestamp": "by hand",
+   "grab": "Screenshot the headline and first paragraph. Real page."
+  },
+  "09": {
+   "line": "L04",
+   "type": "image",
+   "title": "Fortune: ICE allegedly uses Palantir tool tracking Medicaid data (26 Jan 2026)",
+   "url": "https://fortune.com/2026/01/26/ice-allegedly-uses-palantir-tool-tracking-medicaid-data/",
+   "timestamp": "by hand",
+   "grab": "Screenshot the headline. Real page, underline 'Medicaid data'."
+  },
+  "10": {
+   "line": "L05",
+   "type": "image",
+   "title": "U.S. Army: Enterprise Agreement with Palantir, up to $10 billion (31 Jul 2025)",
+   "url": "https://www.army.mil/article/287506/",
+   "timestamp": "by hand",
+   "grab": "Screenshot the headline and the '$10 billion cap' sentence."
+  },
+  "11": {
+   "line": "L06",
+   "type": "image",
+   "title": "Reuters via Euronews: Ukraine is using Palantir's software for 'targeting,' CEO says (2 Feb 2023)",
+   "url": "https://www.euronews.com/next/2023/02/02/ukraine-crisis-palantir",
+   "timestamp": "by hand",
+   "grab": "Screenshot the headline and the first sentence with Karp's quote. Real page; keep plain (restraint)."
+  },
+  "12": {
+   "line": "L06",
+   "type": "video",
+   "title": "Pentagon CTO demonstrates Palantir's Maven system",
+   "url": "https://www.youtube.com/watch?v=Q5uVckUvGcQ",
+   "timestamp": "find on watch",
+   "grab": "Only the on-screen map/interface moments, no strike footage (restraint). To play inside A18's laptop. (Couldn't open it from here.)"
+  },
+  "13": {
+   "line": "L07",
+   "type": "video",
+   "title": "The Return of the King: 'The Palantir' (film scene)",
+   "url": "https://www.youtube.com/watch?v=fjCWq5zLAJo",
+   "timestamp": "find on watch",
+   "grab": "About 1 s of the stone glowing or Pippin's face in its light, like the reference's 1 s game-trailer moment. Copyrighted film footage: keep it to a second. (Couldn't open it from here.)"
+  }
+ }
+}
