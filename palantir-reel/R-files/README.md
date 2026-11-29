@@ -24,7 +24,7 @@ These are the dashboard copies (720 × 1280 JPEG) of the user's AI generations. 
 | L06-ref3.jpg | A18 laptop in a bunker (screen for comp) | L06 |
 | L07-ref1.jpg | A19 the stone on its pedestal | L07 |
 | L07-ref2.jpg | A20 the stone, extreme close-up | L07 |
-| L07-ref3.jpg | A21 hands over the stone (off-model, see plan) | L07 |
+| L07-ref3.jpg | A21 hands over the stone (regenerated, on-model) | L07 |
 | L08-ref1.jpg | A22 dark grunge plate | L08 |
 | L08-ref2.jpg | A23 the stone in a glass lobby | L08 |
 | L09-ref1.jpg | A24 the "you" looks up | L09 |
