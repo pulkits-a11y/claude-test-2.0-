@@ -13,3 +13,5 @@
 .tesseract-work/*.schema.json
 .tesseract-work/refanalysis/
 .tesseract-work/full3/
+.tesseract-work/critic-tmp/
+.tesseract-work/export_*.err

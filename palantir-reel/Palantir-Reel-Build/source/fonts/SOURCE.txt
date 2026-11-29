@@ -1,3 +1,10 @@
-Source: Google Fonts (fonts.google.com), downloaded 2026-11-29. All families are under the SIL Open Font License 1.1, which allows embedding.
-Archivo Black, Space Mono (round 1); Anton, Archivo (Light, Regular, SemiBold), JetBrains Mono (Regular, Bold) added in the revision.
-Inter is no longer used in the project.
+Source: Google Fonts (fonts.google.com / fonts.gstatic.com), downloaded 2026-11-29. All families are under the SIL Open Font License 1.1, which allows embedding.
+
+Used in the project:
+- Outfit (Light, Regular, SemiBold): titles, labels, "over", phone and TV interface text
+- Archivo Black: red type, the Scene 1 and ending blocks, screen wordmarks
+- Anton: THEY CHOSE IT. (grunge)
+- JetBrains Mono (Regular, Bold): screens, the ID card, "$130 MILLION"
+- Space Mono: captions
+
+Inter and Archivo (Light, Regular, SemiBold) were used in earlier versions and are no longer in the project.
