@@ -11,3 +11,5 @@
 .tesseract-work/build-actions.json
 .tesseract-work/blend-modes.json
 .tesseract-work/*.schema.json
+.tesseract-work/refanalysis/
+.tesseract-work/full3/
