@@ -7,7 +7,7 @@ SHOTS=[
 (4,425,458,'A10','Plain (restraint)'),(4,458,530,'A11 + B08','Screen insert (restraint)'),(4,530,577,'A12','Plain (restraint)'),
 (5,577,619,'A13','Screen insert'),(5,619,639,'A15','Plain'),(5,639,664,'A14','Plain'),
 (6,664,703,'A16','Cutout parallax (restraint)'),(6,703,737,'B11','Real article page (restraint)'),(6,737,757,'A17','Plain (restraint)'),(6,757,784,'A18 + B12','Screen insert (restraint)'),
-(7,784,828,'A19','B&W regaining colour + red halo'),(7,828,862,'B13','One second of real footage'),(7,862,893,'A21','Cutout parallax'),(7,893,923,'A20','Plain + red heavy type'),
+(7,784,828,'A19','B&W regaining colour + red halo'),(7,828,893,'A21','Cutout parallax'),(7,893,923,'A20','Plain + red heavy type'),
 (8,923,967,'A23','Plain'),(8,967,989,'A22','Heavy caps card (Text Centerpiece)'),
 (9,989,1022,'A24','Cutout parallax'),(9,1022,1055,'A27','Plain'),(9,1055,1086,'A25','Plain'),(9,1086,1110,'A26','Stacked-words card on the still'),(9,1110,1115,'black','Hard stop'),
 ]
