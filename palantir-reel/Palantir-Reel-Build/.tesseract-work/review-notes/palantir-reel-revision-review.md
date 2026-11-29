@@ -35,3 +35,34 @@ Changes for round 2:
 - Hook type 60 px on the tower; the camera's zoom kept so the line stays inside the safe area.
 - CIA label in Outfit SemiBold with a heavier shadow, lighter texture and a soft dark pad.
 - "ELITE" replaced by a generic "Locations" header.
+
+## Round 2
+Version reviewed: commit eea47cc (revision 4), Palantir-Reel.tsrct built by build_reel.py (1356 actions, 673 layers).
+Export: Previews/Palantir-Reel_preview_720p.mp4 (-15.1 LUFS, -1.3 dBTP).
+
+Scores: art director 7.5/10, Instagram Reels strategist 8.4/10. Panel score 7.5 (below 8.5).
+Checkpoint of the reviewed version: Versions/Palantir-Reel-revision-round-2.json (script: Versions/build_reel_revision_round2.py)
+
+Art director, main issues:
+1. The camera reads as flat 2D push-ins (lobby orb grows 10% with a fixed centre; the street drifts under 5%); no visible plane tilt. Also asked for 15 fps on twos.
+2. The phone map still looks like a wireframe (equal-weight grid, faint squares, skeleton rows, caption on the sheet).
+3. Thin geometric sans on "one of its / first investors", "the CIA's venture fund." and "over" is weak next to the heavy type.
+4. Near-empty frames: the Bloomberg page (headline never whole, blank white bands), the Reuters page, and A17 as grey texture.
+5. The silhouette before the cut is a generic blob without Karp's hair.
+
+Reels strategist, main issues:
+1. "I'D TAKE THE HINT." is complete for only 6 frames (needs the user: runtime and black are fixed).
+2. Bloomberg: the highlighter skips "Palantir"; the headline is never whole; a blank band at the top.
+3. The silhouette flicker blanks the white Scene 1 type (white on white).
+4. "$130 MILLION" reads light, and the letter build shows a partial "$1" for 13 frames.
+5. No display type for 17 s (asks for "MEDICAID DATA." and "UKRAINE." hits; needs the user's OK, not in the plan).
+
+Changes for round 3:
+- Camera: every shot travels between two named focus points (300-560 px on screen) with a 4-8 deg animated tilt. The coverage check now uses Tesseract's measured perspective (distance 1480 px, X tilt then Y tilt then roll, projected from the frame centre), and tracked graphics use the matching inverse mapping.
+- Phone map rebuilt: blocks, wider main roads, a river, a park, a highway, street labels; red pins drop on the words with pulses and small camera nudges; a results card with redacted house numbers and distances, clear of the caption line.
+- Titles: Outfit ExtraBold for "first investors" and the CIA label (now screen-fixed over the dark forest, about twice the size); "over" in mono; "$130" on "hundred" and "MILLION" on "million" in JetBrains Mono ExtraBold.
+- Pages: Bloomberg recomposed as a mobile page from crops of the screenshot (three-line headline, highlighter over all five words line by line, held to the cut); Reuters recomposed (three-line headline, the photo, the quote highlighted as it is spoken); halftone, vignette and edge blur eased on white pages.
+- A17: the camera follows the tyre tracks to a red targeting box drawn on "targeting".
+- Silhouette: keyed from A04 (hair, face, hands) with a solid head and the traced jacket, placed with an exact copy of the S2a camera at f150; flickers on the 20 fps slots at f144 (offset), f149 (with a flash), f150, f153 (offset) and f157. The Scene 1 type has a dark edge so it reads over white.
+- Ending: "I'D TAKE" cuts on "I'd", "THE HINT." on "the", so the full line holds 11 frames (the black at 1110 is fixed by the plan).
+- Not changed: 20 fps stepping (it matches the reference's measured pattern, every third frame repeats); the extra display hits for Medicaid and Ukraine (not in the plan; a question for the user); the logo (not supplied).

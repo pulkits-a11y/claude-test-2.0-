@@ -1,4 +1,4 @@
-# Palantir reel: build notes (preview, revision 4)
+# Palantir reel: build notes (preview, revision 5)
 
 Built in Tesseract from `Palantir-Reel-Edit-Plan.md` with the files from your Drive folder, then rebuilt after your notes with `Video-24290.mp4` as the reference for motion, transitions and type.
 
@@ -12,7 +12,7 @@ Built in Tesseract from `Palantir-Reel-Edit-Plan.md` with the files from your Dr
 | `source/` | Everything the project is built from (images, pages, the Maven clip, voiceover, fonts, reference) |
 | `.tesseract-work/build_reel.py` | The script that builds the project. Every camera path, easing curve, timing and position is in it |
 | `.tesseract-work/shaders/` | The custom shaders: text texture (`vox_type.wgsl`) and edge blur (`edge_blur.wgsl`) |
-| `Versions/` | Earlier reviewed versions, including `Palantir-Reel-revision-round-1.json` (revision 3, as first reviewed after your notes) |
+| `Versions/` | Earlier reviewed versions: `Palantir-Reel-revision-round-1.json` (revision 3) and `Palantir-Reel-revision-round-2.json` (revision 4, with its build script) |
 
 ## What changed in this revision (your notes)
 
@@ -20,11 +20,11 @@ Built in Tesseract from `Palantir-Reel-Edit-Plan.md` with the files from your Dr
 
 Every shot sits on a 3D camera rig. It is as if the picture lies on a table and the camera looks down and travels over it.
 
-- **The rig:** a focus point (the spot held at frame centre), zoom, roll and an X/Y tilt for perspective.
-- **Paths:** each shot has 2–4 camera keys and travels between them (for example, Karp's body to his face, the archive floor to the light, the stone to the slit). The camera is already moving on each shot's first frame.
+- **The rig:** a focus point (the spot held at frame centre), zoom, roll and an X/Y tilt with real perspective, so the far side of the picture recedes.
+- **Paths:** every shot travels between two named focus points, 300–560 px on screen, while the tilt swings 4–8° (for example: the lit doorway to the car, the stone to the lobby windows, the tyre tracks to the target, Karp's hands to his face). The camera is already moving on each shot's first frame.
 - **Measured against the reference:** it moves 150–1,270 px and rolls 1–8° per shot, with 3–11 px of shake. The camera moves here are in that range.
 - **Handheld shake:** on every shot, seeded and stepped, 2–7 px and 0.07–0.25° (strongest on the hook and the eye in the stone, calmest on the article pages).
-- **Coverage:** a check keeps the picture covering the frame at every zoom, roll and tilt.
+- **Coverage:** Tesseract's perspective was measured (a test plate with corner markers), and every frame is checked so the tilted picture always covers the frame, shake included. Graphics that sit on a picture (the ID card, THEY CHOSE IT.) are placed through the same perspective.
 
 ### Frame rate
 
@@ -58,7 +58,7 @@ No linear moves, no fade-ins on type, no uniform slow pushes, no bounce or overs
 |---|---|---|
 | 0:01 | zoom-through | accelerates into the warm window and lands on the bedroom with a red radial smear |
 | 0:02 | punch cut | cut to the article, with a small zoom-out landing |
-| 0:05 | silhouette flicker | Karp's white silhouette flickers over the eye, flashes, then flickers again over him after the cut |
+| 0:05 | silhouette flicker | Karp's white silhouette (cut from A04 itself, curly hair included) flickers over the eye at exactly the place he lands, flashes, then flickers again over him after the cut |
 | 0:07 / 0:21 | whip | velocity blur and a slight roll |
 | 0:08 / 0:26 | red flash | red smear into black and white, regaining colour |
 | 0:09 / 0:27 | curved push-down | the incoming picture has a lens-curved leading edge |
@@ -68,19 +68,21 @@ No linear moves, no fade-ins on type, no uniform slow pushes, no bounce or overs
 ### Type
 
 - **Fonts (no Inter, and no Inter look-alike):**
-  - Outfit (a geometric sans) for titles, labels and interface text;
+  - Outfit (a geometric sans): ExtraBold for "first investors" and "the CIA's venture fund.", SemiBold and Regular for smaller lines and interface text;
   - Archivo Black for the red type and the heavy blocks;
   - Anton for THEY CHOSE IT.;
-  - JetBrains Mono for the screens, the ID card and "$130 MILLION";
+  - JetBrains Mono for the screens, the ID card, "over" and "$130 MILLION" (ExtraBold);
   - Space Mono for captions.
 - **Red type is restyled after the reference:**
   - "There's a company" and "spy on people." have an inner bevel, a dark-red extrusion, a drop shadow and a red glow;
   - "spy on people." is brighter, with a heavier black shadow and a wider glow, on a near-black soft band.
 - **No stacked words:**
   - "PALANTIR KNOWS / EVERYTHING / ABOUT YOU." and "I'D TAKE / THE HINT." are justified blocks in Archivo Black;
-  - each word hard-cuts on as it's spoken, and "YOU." and "HINT." are red;
+  - the Scene 1 block hard-cuts on word by word as it's spoken; the ending cuts on by line ("I'D TAKE" on "I'd", "THE HINT." on "the") so the full line holds before the black; "YOU." and "HINT." are red;
+  - the Scene 1 block carries a dark edge so it stays readable when the white silhouette flickers behind it;
   - "THEY / CHOSE IT." is a heavy grunge block in Anton, so the last two big lines look different;
-  - "$130 MILLION" is a JetBrains Mono Bold readout that builds piece by piece with the voice.
+  - "$130 MILLION" is a heavy mono readout: "$130" lands on "hundred" and "MILLION" on "million", so no partial figure shows;
+  - "one of its / first investors" and "the CIA's / venture fund." are heavy Outfit lines with the same texture; the label sits over the dark forest.
 - **Captions:**
   - the Space Mono captions on a dark box run throughout, for every spoken word that isn't shown as designed type, on one line (y 1363 of 1920) from start to end;
   - words shorter than 5 frames share a box with the next word ("It's run", "Nobody forced", "And honestly,"), so nothing flickers;
@@ -89,7 +91,9 @@ No linear moves, no fade-ins on type, no uniform slow pushes, no bounce or overs
 
 ### Graphics
 
-- **Bloomberg page:** a flat mobile-style layout of your screenshot (masthead with the Bloomberg logo, then the article block). A yellow highlighter sweeps across "Knows Everything About You" while the camera pans along the headline.
+- **Bloomberg page:** your screenshot recomposed as a mobile article page from crops of it (masthead and section bar, "EXCLUSIVE", the headline in three big lines, the dek and byline reflowed at their word gaps; every word is the article's own). A yellow highlighter marks "Palantir Knows / Everything / About You" line by line, and the whole marked headline holds to the cut.
+- **Reuters page:** recomposed the same way (the headline in three lines, the photo of Karp, the article's first lines), with the quote "responsible for most of the targeting in Ukraine" highlighted as the voice says it.
+- **Snowy field:** the camera follows the tyre tracks to a red targeting box that draws on with "targeting".
 - **ID card**, crafted after the reference frame:
   - red corner brackets on Karp's face and a connector line up to the card, each drawing on with a subtle red glow;
   - the card pops from its corner as its red frame draws on, then a black-and-white head-and-shoulders photo wipes in;
@@ -101,7 +105,9 @@ No linear moves, no fade-ins on type, no uniform slow pushes, no bounce or overs
   - it shows analysis rather than hacking, so it doesn't imply Palantir broke into the IRS.
 - **Phone (ICE):**
   - a mobile browser with the 404 Media article (status bar, URL bar, slow scroll);
-  - then a map app ("Locations"): search field, a street map, a scan line, 4 dots with pulse rings, and a bottom sheet sliding up ("4 locations in this area").
+  - then a dark-mode map app ("Locations"): city blocks, wider main roads, a river, a park, a highway and street labels;
+  - four red pins drop on the words ("people … to deport,"), each with a red pulse and a small camera nudge;
+  - a results card slides up ("4 locations in this area") with redacted house numbers, street names and distances, clear of the captions.
 - **Wall of screens (US Army):** six different desktops in the style of your example image:
   - each has a menu bar, a terminal printing its own log, a window with a plain wordmark and a task with a progress bar, and a dock;
   - the wordmarks are U.S. ARMY, MAVEN, TITAN, VANTAGE, GOTHAM and AIP (Palantir's Army programmes and platforms), as plain text with no insignia;
@@ -113,6 +119,17 @@ No linear moves, no fade-ins on type, no uniform slow pushes, no bounce or overs
 - Blur toward the frame edges (a custom edge-blur shader, sharp centre).
 - A hard vignette (clear to 45% of the radius, 85% black at the corners).
 - The existing halftone dot screen, grain stepping at 20 fps, a lift and slight bottom darkening.
+- On the two white article pages the halftone, vignette and edge blur ease off, so the paper stays clean.
+
+## Changed after the second critic review
+
+- The camera now travels between real focus points with a visible perspective tilt on every shot (it had read as flat push-ins).
+- The phone map was rebuilt (it had read as a wireframe).
+- "first investors", the CIA label and "over" got heavier type; "$130 MILLION" lands in two cuts.
+- The Bloomberg and Reuters pages were recomposed to fill the frame; the highlighter now marks all five words.
+- The silhouette is cut from Karp himself, with his hair, and lands exactly on him.
+- The snowy field got a subject (the targeting box).
+- The ending cuts on by line so "I'D TAKE THE HINT." holds about twice as long.
 
 ## Changed after the first critic review of this revision
 
@@ -145,11 +162,12 @@ No linear moves, no fade-ins on type, no uniform slow pushes, no bounce or overs
 5. **No cutout parallax.** Tesseract's person-cutout model can't be downloaded in this environment, so the silhouette is a traced vector outline of Karp. The 3D camera tilt stands in for the parallax depth.
 6. **Brighter plates.** Your AI images are darker than the reference, so each shot gets its own levels lift.
 7. **Layout moves to fit the pictures and the safe area:**
-   - "There's a company" is 60 px on the building.
+   - "There's a company" is 52 px on the building; the camera pans with the words so the line stays inside the safe area.
    - The Scene 1 block sits above the eye.
-   - The two-tier title is at y 392/520.
-   - The CIA label sits higher, on a soft dark pad.
+   - The two-tier title is at y 410/548.
+   - The CIA label is fixed on screen over the forest (y 1150/1288), not tracked on the building.
    - The ID card's red name was dropped; the name is on the card and in the captions.
+   - The two article pages are recomposed from crops of the real screenshots, not shown whole.
 8. **Constant-rate rotation:** none left; the radar was removed with the old wall screens.
 9. **Image resolution.** The AI images are 940 × 1672. That's fine for 720p; a 1080p master would need them upscaled.
 10. **Wall wordmarks.** The six screens name real Palantir programmes and platforms used with the US Army (Army Vantage, TITAN, Maven Smart System, Gotham, AIP). Swap them for generic labels in `WALL` in the build script if you'd rather not name them.
