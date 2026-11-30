@@ -278,10 +278,8 @@ sfx('wh_up', "push-up into the ending (music back)", 993, -16, align='peak')
 sfx('hit_body', "I'D (music slam)", 1089, -11, src=(0, 0.9), fade_out=0.3)
 sfx('hit_word', "TAKE", 1093, -19)
 sfx('hit_word', "THE", 1099, -20)
-sfx('hit_boom', "HINT. (music stops)", 1103, -9, until=TOTAL_F, fade_out=0.7)
-# The end card now holds ~1.5 s: the boom rings out over a low drone, and a power-down lands on the cut to black.
-sfx('drone', "low drone under the held end card", 1104, -29, src=(2.0, 3.9), until=TOTAL_F, fade_in=0.35, fade_out=0.45)
-sfx('pwr_down', "shut-off into the black", END_CUT, -17, align=0.38, until=TOTAL_F, fade_out=0.18)
+sfx('hit_boom', "HINT. (music stops)", 1103, -9)
+sfx('pwr_down', "shut-off into the black", 1104, -18)
 
 # Words coming on screen: a soft keystroke for each caption and each title word (five different keys in turn,
 # alternating slightly left and right), slightly firmer on a title's key line. Skipped where a bigger sound

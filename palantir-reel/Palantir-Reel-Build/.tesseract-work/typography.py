@@ -93,11 +93,7 @@ def make_title(name, lines, x, y_top, end, align='center', segs=None, red=(), sc
     return outer
 
 
-# ---- T01 (0:00.6-0:02.9) "Bloomberg described in / five words." white over the tower and bedroom, ink on the page
-SCREEN_TITLES.append(make_title(
-    "T01 title 'Bloomberg described in / five words.'",
-    [(LEAD, [("Bloomberg", 19), ("described", 32), ("in", 48)]), (KEY, [("five", 56), ("words.", 66)])],
-    CX, 300, 86, segs=[(0, 52, WHITE), (52, 86, INK)], scrim_a=0.42, scrim_end=52))
+# T01 (0:00-0:02) removed at the user's request: that line is back to the grey-box captions.
 
 # ---- T02 (0:05) "It's run by" over the red "Alex Karp", tracked on the stage shot (plate px, zoom 1.12 at f152)
 _z = cam_state(SH['S2a'], 152)[2]
@@ -108,27 +104,32 @@ _g2 = group("T02 lead 'It's run by' (tracked over the red name)", 152, 215, _n2)
 vox(_g2, 'title')
 TRACKED['S2a'].insert(0, _g2)
 
-# ---- T03 (0:08.1-0:09.8) "was the / CIA's / venture fund." in the fog above the compound; CIA's in reference red type
+# ---- T03 (0:08.1-0:09.8) in the "$130 MILLION" style: small lead "was the" over a white Anton key line
 TITLE_COVER.update({233, 241})
-SCREENFX['S2c'].append(make_title(
-    "T03 title 'was the / CIA's / venture fund.'",
-    [(LEAD, [("was", 243), ("the", 243)]), (REDKEY, [("CIA's", 246)]), (TAIL, [("venture", 266), ("fund.", 272)])],
-    CX, 268, 295))
+_k3 = "CIA'S VENTURE FUND."
+_s3 = 880 / tw('Anton', 100, _k3) * 100
+_l3, (_, _, _, _l3y) = title_nodes("T03 lead", [(LEAD, [("was", 243), ("the", 243)])], CX, 290, 295)
+_b3 = _l3y + 46 + capH('Anton', _s3)
+_k3n = []
+for _wd, _f in [("CIA'S", 246), ("VENTURE", 266), ("FUND.", 272)]:
+    _pre = _k3[:_k3.index(_wd)]
+    _n = text(f"T03 key '{_wd}'", _f, 295, _wd, 'Anton', _s3, CX - 440 + tw('Anton', _s3, _pre), _b3, WHITE, "left")
+    fx_shadow(_n, 22, 0.65, 6)
+    _k3n.append(_n)
+    TITLE_COVER.add(_f)
+    TITLE_WORDS.append((_f, 'key'))
+_g3l = group("T03 lead 'was the'", 243, 295, _l3)
+vox(_g3l, 'title')
+_g3k = group("T03 key 'CIA'S VENTURE FUND.'", 246, 295, _k3n)
+vox(_g3k, 'impact')
+SCREENFX['S2c'].append(group("T03 title 'was the / CIA'S VENTURE FUND.'", 243, 295, [_g3l, _g3k]))
 
-# ---- T05 (0:12.6-0:14.2) on the tax form itself: typed lead "to analyze" and a red rubber stamp "TAX RETURNS."
+# ---- T05 (0:13.2-0:14.2) on the tax form itself: a red rubber stamp "TAX RETURNS." (the typed "to analyze" was removed)
 _pa = math.degrees(math.atan2(PAPER[1][1] - PAPER[0][1], PAPER[1][0] - PAPER[0][0]))      # paper top edge, about -8.4 deg
 _u = (math.cos(math.radians(_pa)), math.sin(math.radians(_pa)))
 _v = (-_u[1], _u[0])
 _pc = (sum(p[0] for p in PAPER) / 4, sum(p[1] for p in PAPER) / 4)
 _at = lambda du, dv: (_pc[0] + du * _u[0] + dv * _v[0], _pc[1] + du * _u[1] + dv * _v[1])
-_lx, _ly = _at(-10, -250)
-_ls = 46
-_lw = tline_w('Mono', _ls, "to analyze", 0)
-_lead = [text("T05 typed lead 'to'", 379, 425, "to", 'Mono', _ls, -_lw / 2, 0, INK, "left"),
-         text("T05 typed lead 'analyze'", 387, 425, "analyze", 'Mono', _ls, -_lw / 2 + tw('Mono', _ls, "to "), 0, INK, "left")]
-_g5a = group("T05 typed 'to analyze' (on the paper)", 379, 425, _lead, TF(_lx, _ly, 0, 0, rot=_pa))
-_g5a.spec["transform"]["opacity"] = 88
-vox(_g5a, 'ui')
 _ss = 470 / tw('Anton', 100, "TAX RETURNS.") * 100
 _sw, _sch = tw('Anton', _ss, "TAX RETURNS."), capH('Anton', _ss)
 _pad = 26
@@ -143,13 +144,11 @@ _sx, _sy = _at(10, -70)
 _g5b = group("T05 red stamp 'TAX RETURNS.' (on the paper)", 397, 425, _st_kids, TF(_sx, _sy, 0, 0, rot=_pa - 5.5))
 _g5b.spec["transform"]["opacity"] = 90
 BLEND[_g5b.id] = 'multiply'
-BLEND[_g5a.id] = 'multiply'
 POSTFX.append(lambda: (prop_js(_g5b.id, 'scaleX', "return 118-18*rp(0,0.1,'SETTLE');"),
                        prop_js(_g5b.id, 'scaleY', "return 118-18*rp(0,0.1,'SETTLE');")))
 vox(_g5b, 'grunge')
-TRACKED['S3c'] = [_g5b, _g5a] + TRACKED['S3c']
+TRACKED['S3c'] = [_g5b] + TRACKED['S3c']
 TITLE_COVER.update({379, 387, 397, 408})
-TITLE_WORDS += [(379, 'lead'), (387, 'lead')]
 
 # ---- T06 (0:14.2-0:16.2) "The ICE uses a / Palantir app" from the drone feed into the car
 SCREEN_TITLES.append(make_title(
@@ -167,7 +166,7 @@ SCREENFX['S4b'].append(make_title(
 SCREENFX['S4c'].append(make_title(
     "T08 title 'partly through / Medicaid data.'",
     [(LEAD, [("partly", 533), ("through", 542)]), (KEY, [("Medicaid", 550), ("data.", 561)])],
-    CX, 290, 577))
+    CX, 1070, 577, scrim_a=0.45, scrim_pad=150))
 
 # ---- T09 (0:19.3-0:20.9) "It also works for the / US Army" under the tent roof, rides out with the whip
 SCREENFX['S5a'].append(make_title(
@@ -209,10 +208,10 @@ SCREENFX['S7a'].append(make_title(
 SCREENFX['S7b'].append(make_title(
     "T15 title 'in / Lord of the Rings'",
     [(LEAD, [("in", 829)]), (KEY, [("Lord", 838), ("of", 842), ("the", 847), ("Rings", 850)])],
-    CX, 300, 856))
+    CX, 1290, 856, scrim_a=0.5, scrim_pad=150))
 
 # ---- T16 (0:28.5-0:29.8) "that the / dark lord / used to" leading into the red "spy on people."
 SCREENFX['S7b'].append(make_title(
     "T16 title 'that the / dark lord / used to'",
     [(LEAD, [("that", 856), ("the", 863)]), (KEY, [("dark", 868), ("lord", 875)]), (LEAD, [("used", 882), ("to", 890)])],
-    CX, 270, 893))
+    CX, 1260, 893, scrim_a=0.5, scrim_pad=150))

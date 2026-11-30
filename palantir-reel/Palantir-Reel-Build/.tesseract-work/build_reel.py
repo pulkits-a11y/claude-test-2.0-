@@ -28,8 +28,8 @@ PROJ = f'{ROOT}/Palantir-Reel.tsrct'
 WORK = f'{ROOT}/.tesseract-work'
 SRC = f'{ROOT}/source'
 FPS = 30
-TOTAL_F = 1160          # 38.67 s: the end card now holds after 'HINT.' (was 1115)
-END_CUT = 1148          # hard cut to black (was f1110)
+TOTAL_F = 1115
+END_CUT = 1110          # hard cut to black
 W, H = 1080, 1920
 CX, CY = 540, 960
 RED = [0.89, 0.08, 0.12, 1.0]
@@ -1392,16 +1392,22 @@ vox(_g4n, 'impact')
 g_num = group("T04 'The IRS has paid it over / $130 MILLION' (rides out with the push-up)", 287, 380, [_g4l, _g4n])
 POSTFX.append(lambda: ride(g_num, 372, 'pushup_out'))
 
-# Scene 2: two-tier title "one of its / first investors" (hard cuts f207, f209, f219), rides in with the whip
-t_small = text("S2b title 'one of its'", 207, 243, "one of its", 'Archivo', 52, CX, 392, WHITE, "center", tracking=-10)
-big_w = tw('ArchivoLight', 118, "first investors")
-t_first = text("S2b title 'first'", 209, 243, "first", 'ArchivoLight', 118, CX - big_w / 2, 520, WHITE, "left", tracking=-20)
-t_inv = text("S2b title 'investors'", 219, 243, "investors", 'ArchivoLight', 118, CX - big_w / 2 + tw('ArchivoLight', 118, "first "),
-             520, WHITE, "left", tracking=-20)
-for n in (t_small, t_first, t_inv):
-    fx_shadow(n, 14, 0.6, 3)
-g_title = group("S2b two-tier title (rides in with the whip)", 207, 243, [t_small, t_first, t_inv])
-vox(g_title, 'title')
+# Scene 2: "one of its / FIRST INVESTORS" in the "$130 MILLION" style (hard cuts f207, f209, f219), rides in with the whip
+t_small = text("S2b title 'one of its'", 207, 243, "one of its", 'Archivo', 54, CX, 392, WHITE, "center", tracking=-10)
+fx_shadow(t_small, 14, 0.6, 3)
+_k2 = "FIRST INVESTORS"
+_s2 = 880 / tw('Anton', 100, _k2) * 100
+_b2 = 392 + 46 + capH('Anton', _s2)
+t_first = text("S2b title 'FIRST'", 209, 243, "FIRST", 'Anton', _s2, CX - 440, _b2, WHITE, "left")
+t_inv = text("S2b title 'INVESTORS'", 219, 243, "INVESTORS", 'Anton', _s2, CX - 440 + tw('Anton', _s2, "FIRST "), _b2, WHITE, "left")
+for n in (t_first, t_inv):
+    fx_shadow(n, 22, 0.65, 6)
+_g2l = group("S2b lead 'one of its'", 207, 243, [t_small])
+vox(_g2l, 'title')
+_g2k = group("S2b key 'FIRST INVESTORS'", 209, 243, [t_first, t_inv])
+vox(_g2k, 'impact')
+g_title = group("S2b two-tier title (rides in with the whip)", 207, 243, [_g2l, _g2k])
+
 POSTFX.append(lambda: ride(g_title, 207, 'whip_in'))
 
 # Scene 7: "spy on people." reference red type below the slit (f896, f904, f910), on a soft dark pad
