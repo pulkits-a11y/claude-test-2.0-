@@ -113,8 +113,12 @@ _b3 = _l3y + 46 + capH('Anton', _s3)
 _k3n = []
 for _wd, _f in [("CIA'S", 246), ("VENTURE", 266), ("FUND.", 272)]:
     _pre = _k3[:_k3.index(_wd)]
-    _n = text(f"T03 key '{_wd}'", _f, 295, _wd, 'Anton', _s3, CX - 440 + tw('Anton', _s3, _pre), _b3, WHITE, "left")
-    fx_shadow(_n, 22, 0.65, 6)
+    _n = text(f"T03 key '{_wd}'", _f, 295, _wd, 'Anton', _s3, CX - 440 + tw('Anton', _s3, _pre), _b3,
+              RED if _wd == "CIA'S" else WHITE, "left")
+    if _wd == "CIA'S":
+        fx_red(_n)            # same red treatment as "HINT."
+    else:
+        fx_shadow(_n, 22, 0.65, 6)
     _k3n.append(_n)
     TITLE_COVER.add(_f)
     TITLE_WORDS.append((_f, 'key'))
@@ -174,11 +178,20 @@ SCREENFX['S5a'].append(make_title(
     [(LEAD, [("It", 578), ("also", 580), ("works", 589), ("for", 596), ("the", 602)]), (KEY, [("US", 605), ("Army", 613)])],
     CX, 290, 627))
 
-# ---- T10 (0:20.7-0:22.1) "and Britain's / NHS." low in frame, rides in with the whip, across the cut to the corridor
-SCREEN_TITLES.append(make_title(
-    "T10 title 'and Britain's / NHS.'",
-    [(LEAD, [("and", 622), ("Britain's", 629)]), (KEY, [("NHS.", 642)])],
-    CX, 1180, 664, scrim_a=0.45, scrim_pad=150, ride_=(619, 'whip_in')))
+# ---- T10 (0:20.7-0:22.1) "and Britain's" with the user's white NHS logo landing on "NHS." (f642); rides in with the whip
+run(['project', 'import-asset', '--project', PROJ, '--file', f'{SRC}/B/NHS-logo-white.png', '--asset-id', 'nhs_logo', '--kind', 'image'])
+_t10 = make_title("T10 title 'and Britain's / [NHS logo]'", [(LEAD, [("and", 622), ("Britain's", 629)])],
+                  CX, 1180, 664, scrim_a=0.45, scrim_pad=190, ride_=(619, 'whip_in'))
+_LW, _LH = 340, 340 * 506 / 1296
+_nhs = image('nhs_logo', "T10 NHS logo (supplied, white)", 642, 664, tf=TF(CX, 1262 + _LH / 2, _LW / 2, _LH / 2),
+             rect={"x": 0, "y": 0, "width": _LW, "height": _LH}, fit="stretch")
+fx_shadow(_nhs, 14, 0.6, 3)
+POSTFX.append(lambda: (prop_js(_nhs.id, 'scaleX', "return 112-12*rp(0,0.1333,'SETTLE');"),
+                       prop_js(_nhs.id, 'scaleY', "return 112-12*rp(0,0.1333,'SETTLE');")))
+_t10.children.insert(0, _nhs)
+TITLE_COVER.add(642)
+TITLE_WORDS.append((642, 'key'))
+SCREEN_TITLES.append(_t10)
 
 # ---- T11 (0:22.2-0:23.4) "And Karp has said / Palantir" under his chin, right of his hand
 SCREENFX['S6a'].append(make_title(
