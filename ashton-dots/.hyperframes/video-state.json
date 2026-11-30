@@ -831,9 +831,9 @@
   },
   "renders": {
     "latest": {
-      "id": "1705fd83-1b7e-40c0-a458-2f762ffb4d78",
-      "completedAt": 1796020655804,
-      "output": "/tmp/claude-0/-home-user-claude-test-2-0-/4221c9d1-f768-5cd7-941a-825787e1cdba/scratchpad/ashton/build/hf240_p0.mp4",
+      "id": "9e6da7d5-53f3-4978-abfb-34e3267e9e54",
+      "completedAt": 1796021033264,
+      "output": "/tmp/claude-0/-home-user-claude-test-2-0-/4221c9d1-f768-5cd7-941a-825787e1cdba/scratchpad/ashton/build/hf240_p2.mp4",
       "status": "completed",
       "revision": "2a4a9135-05f5-438c-9fe1-8d61e16c9304"
     },
