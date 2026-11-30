@@ -5,12 +5,13 @@ import { INK, clamp, easeInCubic, easeInOutSine, easeOutCubic, sec, wiggle, word
 
 // Beat A: "but he wasn't just bringing money," -- reference 3.4-4.2 s ("it fools you into thinking" + doodle icon):
 // one centred line that grows word by word and re-centres, then a hand-drawn icon strokes on.
-const SIZE = 78;
+const SIZE = 100; // the reference's kinetic line is ~115 px on screen at 1080p
 const BASELINE = 566;
+const LINE_CX = 1030; // line centre (world); the camera drifts right through the beat, so this keeps it balanced on screen
 const WORDS: [string, number][] = [["but", 0.36], ["he", 0.49], ["wasn't", 0.62], ["just", 0.8], ["bringing", 1.15], ["money", 1.41]];
 const ICON_T = 1.5;
-const ICON_SCALE = 0.72;
-const ICON_W = 150;
+const ICON_SCALE = 0.92;
+const ICON_W = 192;
 const GAP = wordWidth(" ", SIZE);
 
 function lineLayout(frame: number) {
@@ -59,9 +60,9 @@ export const Kinetic: React.FC<{ frame: number }> = ({ frame }) => {
       <Camera frame={frame} seed={11} cx={960 + 150 * easeInOutSine(t) + 480 * easeInCubic((frame - 59.5) / 4.5)} cy={540 + 10 * t - 24 * easeInCubic((frame - 59.5) / 4.5)} zoom={(1.05 - 0.07 * easeInOutSine(t)) * (1 + 0.12 * easeInCubic((frame - 59.5) / 4.5))}>
         <Paper x={-420} y={-240} w={2760} h={1553} />
         {WORDS.map(([w, ts], wi) => (
-          <Word key={wi} frame={frame} text={w} start={sec(ts)} x={960 + lay.offset + lay.xs[wi]} baseline={BASELINE} size={SIZE} seed={wi + 1} />
+          <Word key={wi} frame={frame} text={w} start={sec(ts)} x={LINE_CX + lay.offset + lay.xs[wi]} baseline={BASELINE} size={SIZE} seed={wi + 1} />
         ))}
-        <Doodle frame={frame} start={sec(ICON_T)} x={960 + lay.offset + lay.xs[WORDS.length] - 2} y={BASELINE - 96} />
+        <Doodle frame={frame} start={sec(ICON_T)} x={LINE_CX + lay.offset + lay.xs[WORDS.length] - 2} y={BASELINE - 123} />
       </Camera>
     </AbsoluteFill>
   );

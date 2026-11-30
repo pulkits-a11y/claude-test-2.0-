@@ -126,7 +126,8 @@ export const Graph: React.FC<{ frame: number }> = ({ frame }) => {
           <path d={path} fill="none" stroke={col} strokeWidth={5} strokeLinejoin="round" strokeLinecap="round" />
         </svg>
         {CLIMB_LAYOUT.map(({ w, ts, x, y }, i) => <Word key={i} frame={frame} text={w} start={sec(ts)} x={x} baseline={y} size={62} seed={400 + i} />)}
-        <Word frame={frame} text="websites" start={sec(9.58)} x={peak[0] + 62} baseline={peak[1] + 66} size={150} seed={420} />
+        {/* like "spike" in the reference: sits on the peak level and leaves through the top as the camera drops */}
+        <Word frame={frame} text="websites" start={sec(9.58)} x={peak[0] + 62} baseline={peak[1] - 8} size={150} seed={420} />
         <Word frame={frame} text="would" start={sec(10.07)} x={1792} baseline={358} size={74} seed={421} />
         <Word frame={frame} text="literally" start={sec(10.31)} x={2064} baseline={428} size={74} seed={422} />
         <Word frame={frame} text="CRASH" start={crashStart} x={1952} baseline={619} size={160} color="#d64f53" seed={423} opacityMul={crashOp} />
