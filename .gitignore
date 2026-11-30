@@ -14,3 +14,7 @@ snapshots/
 node_modules/
 
 .DS_Store
+
+# Project media the compositions need (small source clips, not renders)
+!ashton-dots/assets/media/*.mp4
+!remotion-video/public/ashton/media/*.mp4

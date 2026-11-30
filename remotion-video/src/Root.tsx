@@ -1,5 +1,6 @@
 import { Composition, Folder } from "remotion";
 import { HelloWorld } from "./HelloWorld";
+import { AshtonDots } from "./AshtonDots/AshtonDots";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -51,6 +52,8 @@ export const RemotionRoot: React.FC = () => {
         }}
       />
 
+      {/* "Insider trading" polaroid camera move: 1080x1920, 30 fps, 8 s */}
+      <Composition id="AshtonDots" component={AshtonDots} durationInFrames={240} fps={30} width={1080} height={1920} />
     </>
   );
 };

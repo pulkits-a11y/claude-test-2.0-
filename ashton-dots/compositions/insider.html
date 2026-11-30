@@ -1,0 +1,177 @@
+<template>
+  <style>
+    @font-face { font-family: "Inter"; font-weight: 800; font-style: normal; src: url("assets/fonts/Inter-ExtraBold.ttf") format("truetype"); }
+    #root { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #ffffff; --red: #8f1b17; }
+    #root .layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; backface-visibility: visible; }
+    #root .card { overflow: hidden; background: #000; }
+    #root .card video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #root .photo { object-fit: cover; }
+    #root .txt { white-space: nowrap; font-family: "Inter", sans-serif; font-weight: 800; line-height: 1; color: var(--red); -webkit-font-smoothing: antialiased; }
+    #root .txt span { display: inline; }
+  </style>
+  <!-- One 3D scene (measured from the reference): a pinhole camera (F = 2626.88 px) flies through flat layers.
+       Every layer gets a per-frame matrix3d homography from renderAt(t). Edit photos/words here; camera/layout data lives in the script. -->
+  <div id="root" data-composition-id="insider" data-width="1080" data-height="1920" data-start="0" data-duration="8" data-layout-allow-overflow data-layout-allow-overlap>
+      <div class="layer card" id="card-l" data-g="card" data-sub="0" data-x="-464.355" data-y="-398.01" style="width:1857.42px;height:1592.04px;border-radius:92px">
+        <video id="card-video" class="clip" data-start="0" data-duration="6" data-track-index="1" muted playsinline src="assets/media/card_clip.mp4"></video>
+      </div>
+      <div class="layer txt cap" id="cap-0" data-g="card" data-sub="1" data-anchor="middle" data-tx="0" data-base="198.9" style="font-size:174px;letter-spacing:-0.03em;color:#fff"><span id="cap-w0-0" class="clip" data-start="0.14" data-duration="0.52" data-track-index="2">he&#x27;s</span> <span id="cap-w0-1" class="clip" data-start="0.28" data-duration="0.38" data-track-index="2">been</span> <span id="cap-w0-2" class="clip" data-start="0.55" data-duration="0.11" data-track-index="2">so</span></div>
+      <div class="layer txt cap" id="cap-1" data-g="card" data-sub="1" data-anchor="middle" data-tx="0" data-base="198.9" style="font-size:174px;letter-spacing:-0.03em;color:#fff"><span id="cap-w1-0" class="clip" data-start="0.66" data-duration="0.44" data-track-index="2">early</span> <span id="cap-w1-1" class="clip" data-start="0.96" data-duration="0.14" data-track-index="2">to</span></div>
+      <div class="layer txt cap" id="cap-2" data-g="card" data-sub="1" data-anchor="middle" data-tx="0" data-base="198.9" style="font-size:174px;letter-spacing:-0.03em;color:#fff"><span id="cap-w2-0" class="clip" data-start="1.1" data-duration="0.7" data-track-index="2">generational</span></div>
+      <div class="layer txt cap" id="cap-3" data-g="card" data-sub="1" data-anchor="middle" data-tx="0" data-base="198.9" style="font-size:174px;letter-spacing:-0.03em;color:#fff"><span id="cap-w3-0" class="clip" data-start="1.8" data-duration="0.733333" data-track-index="2">companies</span></div>
+      <img class="layer photo" id="pTL-photo" data-g="pTL" data-sub="0" data-x="-316.0" data-y="-322.75" src="assets/photos/p_disrupt_closeup.jpg" alt="" style="width:1264.0px;height:1291.0px" />
+      <img class="layer" id="pTL-frame" data-g="pTL" data-sub="1" data-x="-368.534005" data-y="-370.394048" src="assets/polaroid_frame.png" alt="" style="width:1470.952141px;height:1775.125px" />
+      <img class="layer" id="pTL-clover" data-g="pTL" data-sub="2" data-x="201.942065" data-y="366.120617" src="assets/clover.png" alt="" style="width:200.0px;height:198.245614px" />
+      <img class="layer photo" id="pTR-photo" data-g="pTR" data-sub="0" data-x="-316.0" data-y="-322.75" src="assets/photos/p_plaid_jacket.jpg" alt="" style="width:1264.0px;height:1291.0px" />
+      <img class="layer" id="pTR-frame" data-g="pTR" data-sub="1" data-x="-368.534005" data-y="-370.394048" src="assets/polaroid_frame.png" alt="" style="width:1470.952141px;height:1775.125px" />
+      <img class="layer" id="pTR-clover" data-g="pTR" data-sub="2" data-x="201.942065" data-y="366.120617" src="assets/clover.png" alt="" style="width:200.0px;height:198.245614px" />
+      <img class="layer photo" id="pR-photo" data-g="pR" data-sub="0" data-x="-316.0" data-y="-322.75" src="assets/photos/p_yc_stage.jpg" alt="" style="width:1264.0px;height:1291.0px" />
+      <img class="layer" id="pR-frame" data-g="pR" data-sub="1" data-x="-368.534005" data-y="-370.394048" src="assets/polaroid_frame.png" alt="" style="width:1470.952141px;height:1775.125px" />
+      <img class="layer" id="pR-clover" data-g="pR" data-sub="2" data-x="201.942065" data-y="366.120617" src="assets/clover.png" alt="" style="width:200.0px;height:198.245614px" />
+      <img class="layer photo" id="pBR-photo" data-g="pBR" data-sub="0" data-x="-316.0" data-y="-322.75" src="assets/photos/p_with_arrington.jpg" alt="" style="width:1264.0px;height:1291.0px" />
+      <img class="layer" id="pBR-frame" data-g="pBR" data-sub="1" data-x="-368.534005" data-y="-370.394048" src="assets/polaroid_frame.png" alt="" style="width:1470.952141px;height:1775.125px" />
+      <img class="layer" id="pBR-clover" data-g="pBR" data-sub="2" data-x="201.942065" data-y="366.120617" src="assets/clover.png" alt="" style="width:200.0px;height:198.245614px" />
+      <img class="layer photo" id="skype-photo" data-g="skype" data-sub="0" data-x="-316.0" data-y="-322.75" src="assets/photos/b_skype.jpg" alt="" style="width:1264.0px;height:1291.0px" />
+      <img class="layer" id="skype-frame" data-g="skype" data-sub="1" data-x="-368.534005" data-y="-370.394048" src="assets/polaroid_frame.png" alt="" style="width:1470.952141px;height:1775.125px" />
+      <img class="layer" id="skype-clover" data-g="skype" data-sub="2" data-x="201.942065" data-y="366.120617" src="assets/clover.png" alt="" style="width:200.0px;height:198.245614px" />
+      <div class="layer txt" id="skype-label" data-g="skype" data-sub="3" data-anchor="middle" data-tx="-8.55" data-base="710.3" style="font-size:331.8px;letter-spacing:-0.0248em"><span id="skype-label-w" class="clip" data-start="4.65" data-duration="3.35" data-track-index="3">skype.</span></div>
+      <div class="layer txt" id="kicker" data-g="skype" data-sub="3" data-anchor="start" data-tx="-326.3" data-base="-617.9526" style="font-size:152.0px;letter-spacing:-0.0298em"><span id="kicker-0" class="clip" data-start="2.4" data-duration="5.6" data-track-index="3">it</span> <span id="kicker-1" class="clip" data-start="2.64" data-duration="5.36" data-track-index="3">almost</span> <span id="kicker-2" class="clip" data-start="3.0" data-duration="5.0" data-track-index="3">feels</span> <span id="kicker-3" class="clip" data-start="3.16" data-duration="4.84" data-track-index="3">like</span></div>
+      <div class="layer txt" id="insider" data-g="skype" data-sub="3" data-anchor="start" data-tx="-326.3" data-base="-511.4" style="font-size:249.8px;letter-spacing:-0.0254em"><span id="insider-w" class="clip" data-start="3.32" data-duration="4.68" data-track-index="3">insider</span></div>
+      <div class="layer txt" id="trading" data-g="skype" data-sub="3" data-anchor="start" data-tx="-154.6" data-base="-412.6" style="font-size:256.2px;letter-spacing:-0.0321em"><span id="trading-w" class="clip" data-start="3.74" data-duration="4.26" data-track-index="3">trading</span></div>
+      <img class="layer photo" id="spotify-photo" data-g="spotify" data-sub="0" data-x="-316.0" data-y="-322.75" src="assets/photos/b_spotify.jpg" alt="" style="width:1264.0px;height:1291.0px" />
+      <img class="layer" id="spotify-frame" data-g="spotify" data-sub="1" data-x="-368.534005" data-y="-370.394048" src="assets/polaroid_frame.png" alt="" style="width:1470.952141px;height:1775.125px" />
+      <img class="layer" id="spotify-clover" data-g="spotify" data-sub="2" data-x="201.942065" data-y="366.120617" src="assets/clover.png" alt="" style="width:200.0px;height:198.245614px" />
+      <div class="layer txt" id="spotify-label" data-g="spotify" data-sub="3" data-anchor="middle" data-tx="-8.55" data-base="710.3" style="font-size:331.8px;letter-spacing:-0.0248em"><span id="spotify-label-w" class="clip" data-start="5.37" data-duration="2.63" data-track-index="3">spotify.</span></div>
+      <img class="layer photo" id="uber-photo" data-g="uber" data-sub="0" data-x="-316.0" data-y="-322.75" src="assets/photos/b_uber.jpg" alt="" style="width:1264.0px;height:1291.0px" />
+      <img class="layer" id="uber-frame" data-g="uber" data-sub="1" data-x="-368.534005" data-y="-370.394048" src="assets/polaroid_frame.png" alt="" style="width:1470.952141px;height:1775.125px" />
+      <img class="layer" id="uber-clover" data-g="uber" data-sub="2" data-x="201.942065" data-y="366.120617" src="assets/clover.png" alt="" style="width:200.0px;height:198.245614px" />
+      <div class="layer txt" id="uber-label" data-g="uber" data-sub="3" data-anchor="middle" data-tx="-8.55" data-base="710.3" style="font-size:331.8px;letter-spacing:-0.0248em"><span id="uber-label-w" class="clip" data-start="6.36" data-duration="1.64" data-track-index="3">uber.</span></div>
+      <img class="layer photo" id="airbnb-photo" data-g="airbnb" data-sub="0" data-x="-316.0" data-y="-322.75" src="assets/photos/b_airbnb.jpg" alt="" style="width:1264.0px;height:1291.0px" />
+      <img class="layer" id="airbnb-frame" data-g="airbnb" data-sub="1" data-x="-368.534005" data-y="-370.394048" src="assets/polaroid_frame.png" alt="" style="width:1470.952141px;height:1775.125px" />
+      <img class="layer" id="airbnb-clover" data-g="airbnb" data-sub="2" data-x="201.942065" data-y="366.120617" src="assets/clover.png" alt="" style="width:200.0px;height:198.245614px" />
+      <div class="layer txt" id="airbnb-label" data-g="airbnb" data-sub="3" data-anchor="middle" data-tx="-8.55" data-base="710.3" style="font-size:331.8px;letter-spacing:-0.0248em"><span id="airbnb-label-w" class="clip" data-start="7.01" data-duration="0.99" data-track-index="3">airbnb.</span></div>
+      <img class="layer photo" id="pass1-photo" data-g="pass1" data-sub="0" data-x="-316.0" data-y="-322.75" src="assets/photos/p_fedora.jpg" alt="" style="width:1264.0px;height:1291.0px" />
+      <img class="layer" id="pass1-frame" data-g="pass1" data-sub="1" data-x="-368.534005" data-y="-370.394048" src="assets/polaroid_frame.png" alt="" style="width:1470.952141px;height:1775.125px" />
+      <img class="layer" id="pass1-clover" data-g="pass1" data-sub="2" data-x="201.942065" data-y="366.120617" src="assets/clover.png" alt="" style="width:200.0px;height:198.245614px" />
+      <img class="layer photo" id="pass2-photo" data-g="pass2" data-sub="0" data-x="-316.0" data-y="-322.75" src="assets/photos/p_with_oseary.jpg" alt="" style="width:1264.0px;height:1291.0px" />
+      <img class="layer" id="pass2-frame" data-g="pass2" data-sub="1" data-x="-368.534005" data-y="-370.394048" src="assets/polaroid_frame.png" alt="" style="width:1470.952141px;height:1775.125px" />
+      <img class="layer" id="pass2-clover" data-g="pass2" data-sub="2" data-x="201.942065" data-y="366.120617" src="assets/clover.png" alt="" style="width:200.0px;height:198.245614px" />
+      <img class="layer photo" id="pass3-photo" data-g="pass3" data-sub="0" data-x="-316.0" data-y="-322.75" src="assets/photos/p_omr_stage.jpg" alt="" style="width:1264.0px;height:1291.0px" />
+      <img class="layer" id="pass3-frame" data-g="pass3" data-sub="1" data-x="-368.534005" data-y="-370.394048" src="assets/polaroid_frame.png" alt="" style="width:1470.952141px;height:1775.125px" />
+      <img class="layer" id="pass3-clover" data-g="pass3" data-sub="2" data-x="201.942065" data-y="366.120617" src="assets/clover.png" alt="" style="width:200.0px;height:198.245614px" />
+  </div>
+  <script>
+      (() => {
+        const D = {"F": 2626.877225, "CX": 540, "CY": 960, "NF": 240, "RES": 2, "PUSH0": 0.025, "D0": 62.0, "D1": 83.0, "HOLD_PUSH": 0.022, "REF_PAN": [28.0, 24.0, 24.0, 24.0], "PAN_STARTS": [127.5, 150.814286, 180.514286, 200.014286], "DB": [0.7079096383179947, 0.08304159858603817, 0.18840343995043685, 1.0816302009665333], "PB": [0.7525555450899961, 0.03485767961805237, 0.19598865562492204, 0.9821286214142847], "d0": 2562.807049, "d34": 7050.138795, "T34": [0.203381, 6.067997, 0.0], "R34": [0.999789539, -0.000850979, 0.020497657, 0.002651414, 0.996119596, -0.087969998, -0.020343257, 0.088005832, 0.995912208], "POSES": [[[720.694917, 251.813471, -5741.611801], [0.899906004, 0.0287509, -0.435135117, 0.149645134, 0.916874853, 0.370063288, 0.409604099, -0.398138028, 0.820798753]], [[-618.333265, 1463.060685, -5408.537313], [0.975388244, 0.193651486, 0.105436595, -0.205359789, 0.623739936, 0.754172294, 0.08028157, -0.757263227, 0.648156829]], [[506.582421, 2834.271061, -5216.241168], [0.949098928, 0.158135028, -0.272405098, 0.243480783, 0.180314142, 0.952997334, 0.199820752, -0.970814155, 0.132633118]], [[-542.298777, 4030.602777, -6132.589114], [0.923094249, 0.227982987, 0.309710777, -0.234519633, -0.304552812, 0.923172859, 0.304790994, -0.924808814, -0.227664463]]], "END_PUSH": 0.012, "LAND_DIST": 2497.6, "CAP_FADE": [2.366667, 2.533333]};
+        const G = {"card": {"P": [0, 0, 0], "Q": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0], "rect": [-464.355, -398.01, 928.71, 796.02]}, "pTL": {"P": [-491.56893, -379.444746, -2955.301523], "Q": [0.931749243, -0.08804272, -0.352266698, -0.034349701, 0.944434567, -0.326899751, 0.36147399, 0.316688852, 0.876951952], "rect": [-368.534005, -630.394048, 735.476071, 1567.5625]}, "pTR": {"P": [417.074006, -992.827559, -2172.978916], "Q": [0.813953701, 0.059829331, 0.577840656, 0.243536149, 0.867915681, -0.43291167, -0.527417782, 0.493095144, 0.691872576], "rect": [-368.534005, -630.394048, 735.476071, 1567.5625]}, "pR": {"P": [506.923291, 222.089351, -2850.178955], "Q": [0.903969468, 0.135561201, 0.405539593, 0.115588407, 0.835636071, -0.53698387, -0.411677691, 0.532292699, 0.739720191], "rect": [-368.534005, -630.394048, 735.476071, 1567.5625]}, "pBR": {"P": [646.01846, 1416.343883, -369.915351], "Q": [0.945687222, -0.059309436, 0.31962176, -0.034321645, 0.9595039, 0.279596659, -0.323261046, -0.275380932, 0.905354979], "rect": [-368.534005, -630.394048, 735.476071, 1567.5625]}, "skype": {"P": [-367.701747, 1117.60532, -3666.803335], "Q": [0.894260621, 0.018439393, -0.447166559, 0.152620563, 0.926694691, 0.343429633, 0.42071951, -0.375362408, 0.825892339], "rect": [-368.534005, -630.394048, 735.476071, 1567.5625]}, "spotify": {"P": [-388.18153, 3239.050144, -3664.33977], "Q": [0.976285051, 0.197890619, 0.087788391, -0.196939132, 0.643426142, 0.739741697, 0.089902597, -0.73948773, 0.667139731], "rect": [-368.534005, -630.394048, 735.476071, 1567.5625]}, "uber": {"P": [-199.682236, 5180.789066, -4721.896212], "Q": [0.945272489, 0.15221519, -0.288600861, 0.255210528, 0.206173646, 0.94464809, 0.20329168, -0.96660383, 0.156043356], "rect": [-368.534005, -630.394048, 735.476071, 1567.5625]}, "airbnb": {"P": [191.575964, 6384.526104, -6544.664695], "Q": [0.92652193, 0.237607921, 0.291718337, -0.222227135, -0.280044267, 0.933911296, 0.30359877, -0.930117027, -0.206664227], "rect": [-368.534005, -630.394048, 735.476071, 1567.5625]}, "pass1": {"P": [-1562.033586, 4266.391302, -3461.168772], "Q": [0.920238342, 0.341300599, 0.191507952, -0.389239258, 0.849041752, 0.35724068, -0.040671789, -0.403288984, 0.914168366], "rect": [-368.534005, -630.394048, 735.476071, 1567.5625]}, "pass2": {"P": [755.544378, 6291.269004, -4630.201293], "Q": [0.847278998, 0.104278518, -0.520811185, 0.502628662, 0.15956894, 0.849648269, 0.171705351, -0.981663763, 0.08278604], "rect": [-368.534005, -630.394048, 735.476071, 1567.5625]}, "pass3": {"P": [-603.713047, 7331.382645, -7335.33969], "Q": [0.889893545, 0.208488195, 0.405736554, -0.421015538, 0.032988698, 0.906453343, 0.175600101, -0.977468372, 0.117133199], "rect": [-368.534005, -630.394048, 735.476071, 1567.5625]}};
+        const I3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+        const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+        const sineIO = (t) => 0.5 - 0.5 * Math.cos(Math.PI * clamp01(t));
+        function bez(t, x1, y1, x2, y2) {
+          t = clamp01(t); let s = t;
+          for (let i = 0; i < 40; i++) {
+            const x = 3 * (1 - s) * (1 - s) * s * x1 + 3 * (1 - s) * s * s * x2 + s * s * s;
+            const dx = 3 * (1 - s) * (1 - s) * x1 + 6 * (1 - s) * s * (x2 - x1) + 3 * s * s * (1 - x2);
+            s = clamp01(s - (x - t) / (Math.abs(dx) > 1e-9 ? dx : 1e-9));
+          }
+          return 3 * (1 - s) * (1 - s) * s * y1 + 3 * (1 - s) * s * s * y2 + s * s * s;
+        }
+        const mm = (A, B) => { const o = new Array(9); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) o[r * 3 + c] = A[r * 3] * B[c] + A[r * 3 + 1] * B[3 + c] + A[r * 3 + 2] * B[6 + c]; return o; };
+        const tr = (A) => [A[0], A[3], A[6], A[1], A[4], A[7], A[2], A[5], A[8]];
+        function logR(R) {
+          const a = Math.acos(Math.min(1, Math.max(-1, (R[0] + R[4] + R[8] - 1) / 2)));
+          if (a < 1e-9) return [0, 0, 0];
+          const k = a / (2 * Math.sin(a)); return [(R[7] - R[5]) * k, (R[2] - R[6]) * k, (R[3] - R[1]) * k];
+        }
+        function expR(v) {
+          const a = Math.hypot(v[0], v[1], v[2]); if (a < 1e-12) return I3.slice();
+          const x = v[0] / a, y = v[1] / a, z = v[2] / a, c = Math.cos(a), s = Math.sin(a), C1 = 1 - c;
+          return [c + x * x * C1, x * y * C1 - z * s, x * z * C1 + y * s, y * x * C1 + z * s, c + y * y * C1, y * z * C1 - x * s, z * x * C1 - y * s, z * y * C1 + x * s, c + z * z * C1];
+        }
+        const rinterp = (Ra, Rb, u) => { const v = logR(mm(tr(Ra), Rb)); return mm(Ra, expR([v[0] * u, v[1] * u, v[2] * u])); };
+        // camera pose at frame f (fractional): card push -> whip (orbit dolly) -> collage push -> four chained swoops -> end push
+        function camAt(f) {
+          if (f <= D.D0) { const d = D.F / (1 + D.PUSH0 * sineIO(f / D.D0)); return { C: [0, 0, -d], R: I3 }; }
+          const u = bez((f - D.D0) / (D.D1 - D.D0), ...D.DB);
+          const R = rinterp(I3, D.R34, u);
+          let d = Math.exp((1 - u) * Math.log(D.d0) + u * Math.log(D.d34));
+          d *= 1 - D.HOLD_PUSH * sineIO((f - D.D1) / (D.PAN_STARTS[0] - D.D1));
+          const CA = [D.T34[0] * u - d * R[2], D.T34[1] * u - d * R[5], D.T34[2] * u - d * R[8]];
+          const seq = [[CA, R]].concat(D.POSES.map((p) => [p[0].slice(), p[1]]));
+          const e = D.END_PUSH * D.LAND_DIST * sineIO((f - (D.PAN_STARTS[3] + 16)) / (D.NF - (D.PAN_STARTS[3] + 16)));
+          const L4 = seq[4]; L4[0] = [L4[0][0] + L4[1][2] * e, L4[0][1] + L4[1][5] * e, L4[0][2] + L4[1][8] * e];
+          let s = 0; for (let k = 0; k < 4; k++) s += bez((f - D.PAN_STARTS[k]) / D.REF_PAN[k], ...D.PB);
+          const j = Math.min(Math.floor(s), 3), w = s - j;
+          const [Ca, Ra] = seq[j], [Cb, Rb] = seq[j + 1];
+          return { C: [Ca[0] + (Cb[0] - Ca[0]) * w, Ca[1] + (Cb[1] - Ca[1]) * w, Ca[2] + (Cb[2] - Ca[2]) * w], R: rinterp(Ra, Rb, w) };
+        }
+        // camera coords of world vector v: R^T v
+        const rt = (R, v) => [R[0] * v[0] + R[3] * v[1] + R[6] * v[2], R[1] * v[0] + R[4] * v[1] + R[7] * v[2], R[2] * v[0] + R[5] * v[1] + R[8] * v[2]];
+        const root = document.getElementById("root");
+        const layers = [];
+        function setup() {
+          const ctx = document.createElement("canvas").getContext("2d");
+          for (const el of root.querySelectorAll(".layer")) {
+            const g = G[el.dataset.g];
+            const L = { el, g, sub: +el.dataset.sub, x: +el.dataset.x, y: +el.dataset.y, cap: el.classList.contains("cap") };
+            if (el.classList.contains("txt")) {
+              // measure ink once: place the first glyph's ink (or the line's ink centre) and the baseline exactly
+              const cs = getComputedStyle(el);
+              ctx.font = `800 ${cs.fontSize} Inter`; ctx.letterSpacing = cs.letterSpacing;
+              const m = ctx.measureText(el.textContent.replace(/\s+/g, " ").trim());
+              const mk = document.createElement("span"); mk.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+              el.appendChild(mk); const base = mk.offsetTop + mk.offsetHeight; el.removeChild(mk);
+              const tx = +el.dataset.tx;
+              L.x = el.dataset.anchor === "middle" ? tx - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / (2 * D.RES) : tx + m.actualBoundingBoxLeft / D.RES;
+              L.y = +el.dataset.base - base / D.RES;
+            }
+            layers.push(L);
+          }
+        }
+        function renderAt(t) {
+          const off = typeof window.__hfGetTimeOffset === "function" ? window.__hfGetTimeOffset() : 0; // render-only sub-frame offset (motion-blur passes)
+          const f = (t + off) * 30;
+          const { C, R } = camAt(f);
+          for (const id in G) {
+            const g = G[id], Q = G[id].Q;
+            const q0 = [Q[0], Q[3], Q[6]], q1 = [Q[1], Q[4], Q[7]];
+            g.a = rt(R, q0); g.b = rt(R, q1);
+            const o = [g.P[0] - C[0], g.P[1] - C[1], g.P[2] - C[2]]; g.o = rt(R, o);
+            const [rx, ry, rw, rh] = g.rect; let zmin = Infinity;
+            for (const [u, v] of [[rx, ry], [rx + rw, ry], [rx + rw, ry + rh], [rx, ry + rh]]) zmin = Math.min(zmin, g.o[2] + g.a[2] * u + g.b[2] * v);
+            g.ok = zmin > 50; g.depth = g.o[2];
+          }
+          const capFade = 1 - clamp01((t + off - D.CAP_FADE[0]) / (D.CAP_FADE[1] - D.CAP_FADE[0]));
+          const s = 1 / D.RES, F = D.F, CX = D.CX, CY = D.CY;
+          for (const L of layers) {
+            const g = L.g;
+            const op = (g.ok ? 1 : 0) * (L.cap ? capFade : 1);
+            L.el.style.opacity = op;
+            if (!g.ok) continue;
+            const a = g.a, b = g.b;
+            const c = [g.o[0] + a[0] * L.x + b[0] * L.y, g.o[1] + a[1] * L.x + b[1] * L.y, g.o[2] + a[2] * L.x + b[2] * L.y];
+            const n = 1 / c[2];
+            const m = [
+              (F * a[0] + CX * a[2]) * s * n, (F * a[1] + CY * a[2]) * s * n, 0, a[2] * s * n,
+              (F * b[0] + CX * b[2]) * s * n, (F * b[1] + CY * b[2]) * s * n, 0, b[2] * s * n,
+              0, 0, 1, 0,
+              (F * c[0] + CX * c[2]) * n, (F * c[1] + CY * c[2]) * n, 0, 1,
+            ];
+            L.el.style.transform = `matrix3d(${m.join(",")})`;
+            L.el.style.zIndex = String(Math.round(2e6 - g.depth * 20) * 10 + L.sub);
+          }
+        }
+        window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+        window.__hf.buildReady["insider"] = (async () => {
+          await document.fonts.load("800 100px Inter");
+          await document.fonts.ready;
+          setup();
+          const tl = gsap.timeline({ paused: true, onUpdate: () => renderAt(tl.time()) });
+          tl.to({ p: 0 }, { p: 1, duration: 8, ease: "none" }, 0);
+          window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+          renderAt(0);
+          window.__timelines["insider"] = tl;
+        })();
+      })();
+  </script>
+</template>
