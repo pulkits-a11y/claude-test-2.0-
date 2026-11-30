@@ -76,6 +76,7 @@ for i in range(1, 28):
          '--asset-id', pid.lower(), '--kind', 'image'])
 for b in ['B01', 'B08', 'B11']:
     run(['project', 'import-asset', '--project', PROJ, '--file', f'{SRC}/B/{b}.png', '--asset-id', b.lower(), '--kind', 'image'])
+run(['project', 'import-asset', '--project', PROJ, '--file', f'{SRC}/B/IRS-logo-white.png', '--asset-id', 'irs_logo', '--kind', 'image'])
 B12 = run(['project', 'import-video', '--project', PROJ, '--file', f'{SRC}/B/B12.mp4', '--asset-id', 'b12'])
 run(['project', 'import-asset', '--project', PROJ, '--file', f'{SRC}/audio/VO_processed_110.wav', '--asset-id', 'vo', '--kind', 'audio'])
 VO_MS = 37163
@@ -765,12 +766,13 @@ def tv_ui():
     POSTFX.append(lambda: prop_js(fill.id, 'scaleX', f"return 97*rp(0,{(e_ - 292) / FPS:.4f},'DRIFT');"))
     track = rect("TV progress track", 292, e_, RX + 20, RY + 326, RW - 110, 10, [0.12, 0.16, 0.14, 1])
     lab = text("TV 'Analyzing tax returns...'", 291, e_, "Analyzing tax returns...", 'Mono', 16, RX + 20, RY + 310, UI_WHITE, "left")
-    irs = text("TV 'IRS' wordmark", 289, e_, "IRS", 'ArchivoBlack', 118, RX + RW / 2, RY + 196, UI_WHITE, "center",
-               (0, -capH('ArchivoBlack', 118) / 2))
+    LW_, LH_ = 300, 300 * 260 / 775          # the user's IRS logo (made white), its own aspect
+    irs = image('irs_logo', "TV IRS logo (supplied, white)", 289, e_, tf=TF(RX + RW / 2, RY + 185, LW_ / 2, LH_ / 2),
+                rect={"x": 0, "y": 0, "width": LW_, "height": LH_}, fit="stretch")
+    BLEND[irs.id] = 'screen'                 # white-on-black logo, screened onto the dark window
     irs_sub = text("TV 'INTERNAL REVENUE SERVICE'", 289, e_, "INTERNAL REVENUE SERVICE", 'ArchivoSemi', 13, RX + RW / 2,
-                   RY + 252, UI_GREY, "center", tracking=180)
+                   RY + 280, UI_GREY, "center", tracking=180)
     pop(irs, 4, 108)
-    vox(irs, 'ui')
     kids += [pct, fill, track, lab, irs, irs_sub]
     kids.append(rect("TV right window title bar", 289, e_, RX, RY, RW, 22, [0.08, 0.10, 0.09, 1]))
     kids.append(rect("TV right window", 289, e_, RX, RY, RW, RH, [0.02, 0.03, 0.025, 0.97], stroke=GREEN_DIM, sw=1.5))
@@ -808,7 +810,13 @@ quad = [(x + (x - pcx) / math.hypot(x - pcx, y - pcy) * 14, y + (y - pcy) / math
 box2 = shape("S3c red tracking box", 394, 425, poly_path(quad), stroke=RED, sw=4, dashes=[20, 10], trim_end=0)
 POSTFX.append(lambda: keyframes(box2.id, 'trimEnd', [(0, fval(0), LIN), (ms(402) - ms(394), fval(100), kz('DRAW'))]))
 fx_glow(box2, RED, 10, 0.7)
-TRACKED['S3c'].append(box2)
+# subtle glow: a wider, blurred copy of the dashed outline underneath, drawing on with it
+box2g = shape("S3c red tracking box glow", 394, 425, poly_path(quad), stroke=RED, sw=12, dashes=[20, 10], trim_end=0)
+POSTFX.append(lambda: (keyframes(box2g.id, 'trimEnd', [(0, fval(0), LIN), (ms(402) - ms(394), fval(100), kz('DRAW'))]),
+                       effect(box2g.id, {"type": "gaussianBlur", "blurriness": 14})))
+box2g.spec["transform"]["opacity"] = 75
+BLEND[box2g.id] = 'screen'
+TRACKED['S3c'] += [box2, box2g]
 
 
 def screen_matte(s, name):
