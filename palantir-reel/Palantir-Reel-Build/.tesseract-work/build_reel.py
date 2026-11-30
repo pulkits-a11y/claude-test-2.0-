@@ -71,8 +71,7 @@ for k, f in FONT_FILES.items():
 # The Drive files A01-A06 are named in a different order from the plan's IDs; mapped by content.
 DRIVE_FILE = {'A01': 'A04', 'A02': 'A02', 'A03': 'A01', 'A04': 'A03', 'A05': 'A06', 'A06': 'A05'}
 # Replacement stills supplied by the user (revision 3 + new images)
-NEW_PLATES = {'A03': 'new/A03-eye-v2', 'A05': 'new/A05-investors-v2', 'A16': 'new/A16-karp-interview-v2',
-              'A21': 'new/A21-hooded-figure-v2', 'A25': 'new/A25-boardroom-orb-v2', 'A27': 'new/A27-window-watched-v2'}
+NEW_PLATES = {'A05': 'new/A05-investors-v2', 'A16': 'new/A16-karp-interview-v2', 'A21': 'new/A21-hooded-figure-v2'}
 for i in range(1, 28):
     pid = f'A{i:02d}'
     run(['project', 'import-asset', '--project', PROJ, '--file', f"{SRC}/A/{NEW_PLATES.get(pid, DRIVE_FILE.get(pid, pid))}.png",
@@ -461,7 +460,7 @@ SHOTS = [
          cam=[(52, 400, 845, 1.30, -0.3, 0, 0, 'DRIFT'), (58, 410, 845, 1.31, -0.25, 0, 0, 'DRIFT'),
               (72, 760, 848, 1.34, 0.15, 0, 0, 'DRIFT'), (92, 560, 840, 1.12, 0.3, 0, 0, 'DRIFT')]),
     dict(k='S1d', a='a03', gs=86, ge=150, tin='hard', tout='hard', shake=4, grade='cold', dim=0.30,
-         cam=[(80, 690, 1060, 1.12, -0.8, 3, 2, 'DRIFT'), (156, 700, 980, 1.30, 0.7, -2, -2, 'DRIFT')]),       # new eye at (728, 912)
+         cam=[(80, 660, 1060, 1.12, -0.8, 3, 2, 'DRIFT'), (156, 640, 1000, 1.30, 0.7, -2, -2, 'DRIFT')]),
     dict(k='S2a', a='a04', gs=150, ge=215, tin='hard', tout='whip', shake=4, grade='cold',
          cam=[(150, 520, 1080, 1.10, -1.0, -3, 3, 'DRIFT'), (157, 515, 1062, 1.13, -0.8, -2, 2, 'DRIFT'),
               (180, 478, 845, 1.42, 0.3, 1, -1, 'PUNCH'), (225, 470, 825, 1.50, 0.9, 2, -2, 'DRIFT')]),
@@ -509,10 +508,10 @@ SHOTS = [
          cam=[(962, 540, 960, 1.07, -0.2, 0, 0, 'DRIFT'), (1002, 545, 950, 1.11, 0.4, 0, 0, 'DRIFT')]),
     dict(k='S9a', a='a24', gs=989, ge=1022, tin='pushup', tout='hard', shake=4, grade='warm',
          cam=[(989, 600, 820, 1.12, 0.6, -2, 3, 'DRIFT'), (1028, 690, 660, 1.30, -0.6, 2, -1, 'DRIFT')]),
-    dict(k='S9b', a='a27', gs=1022, ge=1055, tin='hard', tout='hard', shake=4, grade='warm',   # watched through the window
-         cam=[(1018, 620, 1000, 1.10, -0.8, 3, 2, 'DRIFT'), (1060, 660, 990, 1.30, 0.8, -1, -1, 'DRIFT')]),
-    dict(k='S9c', a='a25', gs=1055, ge=1086, tin='hard', tout='hard', shake=4, grade='stone', lift=45,  # boardroom orb
-         cam=[(1050, 540, 1080, 1.08, -1.0, -2, 3, 'DRIFT'), (1090, 540, 1000, 1.28, 1.0, 2, -1, 'DRIFT')]),
+    dict(k='S9b', a='a27', gs=1022, ge=1055, tin='hard', tout='hard', shake=4, grade='stone', lift=45,
+         cam=[(1018, 560, 1150, 1.10, -0.8, 3, 2, 'DRIFT'), (1060, 560, 1060, 1.34, 0.8, -1, -1, 'DRIFT')]),
+    dict(k='S9c', a='a25', gs=1055, ge=1086, tin='hard', tout='hard', shake=4, grade='warm',
+         cam=[(1050, 560, 1150, 1.10, -1.0, -2, 3, 'DRIFT'), (1090, 560, 1250, 1.28, 1.0, 2, -1, 'DRIFT')]),
     dict(k='S9d', a='a26', gs=1086, ge=1110, tin='hard', tout='hard', shake=3, grade='cold', dim=0.32, lift=60,
          cam=[(1086, 540, 1000, 1.36, 1.0, -3, -2, 'DRIFT'), (1112, 540, 960, 1.10, -0.5, 1, 1, 'DRIFT')]),
 ]
@@ -582,13 +581,13 @@ GRADE = {
     'stone': {"temperature": 0.0, "tint": 0.0, "saturation": 0.08, "contrast": 0.10},
     'neutral': {"temperature": 0.03, "tint": 0.0, "saturation": 0.0, "contrast": 0.10},
 }
-PLATE_STATS = {'a01': (35.5, 162.5), 'a02': (19.3, 171.5), 'a03': (28.7, 125.2), 'a04': (8.9, 156.4),
+PLATE_STATS = {'a01': (35.5, 162.5), 'a02': (19.3, 171.5), 'a03': (15.6, 81.1), 'a04': (8.9, 156.4),
                'a05': (16.2, 246.9), 'a06': (23.7, 87.9), 'a07': (27.2, 173.4), 'a08': (23.4, 189.5),
                'a09': (24.0, 209.3), 'a10': (14.4, 150.2), 'a11': (17.7, 166.8), 'a12': (26.1, 247.6),
                'a13': (19.2, 142.9), 'a14': (41.0, 205.1), 'a15': (19.1, 192.3), 'a16': (16.9, 180.0),
                'a17': (127.8, 149.9), 'a18': (27.2, 197.3), 'a19': (11.9, 113.7), 'a20': (11.2, 157.9),
                'a21': (14.0, 90.1), 'a22': (15.5, 34.2), 'a23': (19.5, 138.3), 'a24': (9.9, 73.9),
-               'a25': (23.6, 192.9), 'a26': (14.1, 98.4), 'a27': (14.9, 111.1)}
+               'a25': (11.1, 119.3), 'a26': (14.1, 98.4), 'a27': (9.4, 56.5)}
 LIFT_SCALE = {"S1a": 0.933, "S1b": 0.876, "S2a": 0.82, "S2c": 0.936, "S3a": 0.938, "S3b": 0.944, "S3c": 0.824,
               "S4a": 0.878, "S4c": 0.956, "S5b": 0.908, "S5c": 0.951, "S6a": 0.906, "S6d": 0.932, "S9a": 0.868,
               "S9c": 0.859}
@@ -1051,7 +1050,15 @@ POSTFX.append(lambda: track_matte(walls, mt5))
 
 # ---- S6b: Reuters page (flat), camera travels from the headline down to Karp's quote
 B11S = 0.53
-PAGES['S6b'] = [image('b11', "S6b B11 Reuters page (real screenshot)", 703, 737, tf=TF(540 - 1796 * B11S / 2, 330, s=B11S * 100),
+_bx, _by = 540 - 1796 * B11S / 2, 330
+_hl = []
+for (sx0, sy0, sx1, sy1), f0, nf in [((48, 132, 1636, 226), 706, 9), ((48, 236, 893, 330), 715, 7)]:
+    h_ = rect(f"S6b yellow highlighter on the headline f{f0}", f0, 737, _bx + sx0 * B11S - 4, _by + sy0 * B11S, (sx1 - sx0) * B11S + 8,
+              (sy1 - sy0) * B11S, [1.0, 0.84, 0.08, 1], rnd=4)
+    BLEND[h_.id] = 'multiply'
+    POSTFX.append(lambda h_=h_, nf=nf: prop_js(h_.id, 'scaleX', f"return 100*rp(0,{nf / FPS:.4f},'DRAW');"))
+    _hl.append(h_)
+PAGES['S6b'] = _hl + [image('b11', "S6b B11 Reuters page (real screenshot)", 703, 737, tf=TF(540 - 1796 * B11S / 2, 330, s=B11S * 100),
                       rect={"x": 0, "y": 0, "width": 1796, "height": 2044}, fit="stretch"),
                 rect("S6b page white", 703, 737, -1200, -1200, 3480, 4320, [0.985, 0.985, 0.98, 1])]
 
@@ -1282,7 +1289,7 @@ for n, isred in block_lines("S9d block", [[("I'D", 1089), ("TAKE", 1093)], [("TH
         TYPE_IMPACT.append(n)
 
 # Scene 3: "over" + "$130 MILLION" letter pop (hard cuts "$1" f328, "30" f341, M-I-L-L-I-O-N f349-361); rides out with the push-up
-over_ = text("S3b 'over'", 320, 380, "over", 'Archivo', 58, CX, 742, WHITE, "center")
+over_ = text("S3b 'over'", 320, 380, "over", 'Archivo', 58, CX, 900 - capH('Anton', 880 / tw('Anton', 100, "$130 MILLION") * 100) - 46, WHITE, "center")
 fx_shadow(over_, 14, 0.6, 3)
 NUM = "$130 MILLION"
 nsz = 880 / tw('Anton', 100, NUM) * 100

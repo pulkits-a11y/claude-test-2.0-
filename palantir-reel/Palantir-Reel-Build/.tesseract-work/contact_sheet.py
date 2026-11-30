@@ -20,7 +20,7 @@ SHOTS = [
     ('S6b', 'B11', 725, 'Reuters page'), ('S6c', 'A17', 750, 'snowy field'), ('S6d', 'A18+B12', 775, 'laptop: Maven clip'),
     ('S7a', 'A19', 820, 'stone + red halo'), ('S7b', 'A21', 870, 'hooded figure'), ('S7c', 'A20', 915, 'spy on people.'),
     ('S8a', 'A23', 950, 'stone in the lobby'), ('S8b', 'A22', 985, 'THEY CHOSE IT.'), ('S9a', 'A24', 1010, 'window'),
-    ('S9b', 'A27 v2', 1045, 'watched through the window'), ('S9c', 'A25 v2', 1075, 'boardroom orb'), ('S9d', 'A26', 1107, "I'd take the hint."),
+    ('S9b', 'A27', 1045, 'stone in the phone'), ('S9c', 'A25', 1075, 'phone on the bed'), ('S9d', 'A26', 1107, "I'd take the hint."),
 ]
 
 SHOTS = sorted(SHOTS, key=lambda r: r[2])   # ffmpeg returns selected frames in time order
