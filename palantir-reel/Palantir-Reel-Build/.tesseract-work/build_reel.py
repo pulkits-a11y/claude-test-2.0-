@@ -678,6 +678,16 @@ for (a_, b_, op, dx) in [(150, 152, 100, 0), (152, 154, 55, 0), (157, 160, 45, 8
     TRACKED['S2a'].append(shape(f"Silhouette flicker {a_}-{b_} on Karp (white)", a_, b_, smooth_path(KARP),
                                 fill=[1, 1, 1, 1], tf=TF(dx, 0, 0, 0, o=op)))
 
+# ---- S6a (0:22): a quick white silhouette blip on Karp, traced from the new interview still (plate px)
+KARP16 = [(0, 1920), (0, 1070), (80, 1010), (180, 975), (290, 945), (345, 905), (300, 860), (255, 805), (220, 745),
+          (195, 680), (185, 605), (190, 530), (205, 460), (235, 395), (265, 345), (300, 295), (345, 250), (400, 212),
+          (455, 182), (510, 162), (555, 145), (600, 175), (645, 205), (690, 245), (725, 295), (755, 345), (772, 400),
+          (780, 460), (792, 505), (815, 522), (812, 556), (790, 600), (772, 680), (762, 780), (765, 870), (778, 950),
+          (880, 990), (980, 1030), (1080, 1090), (1080, 1920)]
+for (a_, b_, op) in [(669, 670.5, 100), (670.5, 672, 35)]:   # picture steps 22.30 s and 22.35 s
+    TRACKED['S6a'].append(shape(f"Karp white flash {a_}-{b_} (0:22 blip)", a_, b_, smooth_path(KARP16),
+                                fill=[1, 1, 1, 1], tf=TF(0, 0, 0, 0, o=op)))
+
 # ---- S2a: brackets, connector, ID card and the red name (all tracked; the camera punches into the face)
 fx0_, fy0_, fx1_, fy1_, arm = 368, 694, 606, 982, 40
 br_cmds = [M(fx0_, fy0_ + arm), L(fx0_, fy0_), L(fx0_ + arm, fy0_), M(fx1_ - arm, fy0_), L(fx1_, fy0_), L(fx1_, fy0_ + arm),

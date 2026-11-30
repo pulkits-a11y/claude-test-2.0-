@@ -22,26 +22,26 @@ Back on revision 3, with these changes only:
 
 Everything is native audio layers in the project, built by `.tesseract-work/sound_design.py`. The full cue list (frame, sound, file, level) is in `.tesseract-work/sfx-cue-list.json`.
 
-### Music: "do i clench my fists"
+### Music: "Alchemist (instrumental)", from 1:45
 
-From your SOME TRACKS folder. I compared all the dark candidates there. This one has the darkest tone (D minor, 140 BPM) and steady 808 phrases every 6.0 s, with natural bass gaps that work as drops.
+Your pick. Only the part from 1:45 onwards is used. The project holds a lossless trim of 1:45.000–2:36 (`source/audio/music/alchemist-instrumental_from-1m45.wav`), so nothing earlier in the track can be played. From 1:45 it is a steady trap groove at about 157 BPM, with a kick on every bar (every 1.53 s).
 
 The music is edited around the story rather than laid underneath it:
 
 | Time | What the music does |
 |---|---|
-| 0:00–0:02.8 | Muffled tease: low-passed and quieter, opening up under "Bloomberg described in five words." A riser builds into the next beat. |
+| 0:00–0:02.8 | The track from 1:45 as a muffled tease: low-passed and quieter, opening up under "Bloomberg described in five words." A riser builds into the next beat. |
 | 0:02.8 | Dropout: 0.2 s of silence before the reveal. |
-| 0:02.97 | Drop on "PALANTIR": a natural 808 entrance in the track lands on the word, with a deep boom. |
+| 0:02.97 | Drop on "PALANTIR": a kick downbeat of the track (1:49.03) lands on the word, with a deep boom. |
 | 0:03–0:14 | Full beat under Karp, the CIA and the IRS. A short dip clears space before "MILLION". |
 | 0:14.2–0:19.2 | ICE section: the bass is filtered out and the top is dulled. This is the most serious stretch, and the beat steps back. |
 | 0:19.2 | US Army: bass back in with a hit. |
 | 0:26–0:29.6 | Lord of the Rings: the music slowly closes down to a muffle while a riser builds. |
-| 0:29.6 | Dropout, then the track's biggest drop (after its own breakdown) lands on "spy". |
+| 0:29.6 | Dropout, then the start of an 8-bar phrase (2:22.66) lands on "spy". |
 | 0:30.8–0:32.1 | "Nobody forced that name on them.": music sinks to a dark muffle over a low drone. |
 | 0:32.1–0:33.0 | Silence for "They chose it.", carried only by two hits. |
-| 0:33.0 | The beat returns on the push-up into the ending. It closes down before a final dropout. |
-| 0:36.3 | One bar slams in on "I'D". It stops dead on "HINT." with a boom and a power-down into the black. |
+| 0:33.0 | The beat returns on a downbeat (2:25.72) with the push-up into the ending. The filter closes as the build into a final dropout. |
+| 0:36.3 | One bar (2:31.83) slams in on "I'D". It stops dead on "HINT." with a boom and a power-down into the black. |
 
 - **Ducking:** a compressor keyed by the voiceover lowers the music by about 4 dB while Karp's lines are spoken. It comes back up in the pauses.
 - **Voice space:** a 3 dB dip around 2.6 kHz on the music keeps the consonants clear.
@@ -49,7 +49,7 @@ The music is edited around the story rather than laid underneath it:
 
 ### Effects
 
-There are 63 placed effects, each aligned so its attack or peak lands on the frame of its visual event:
+There are 62 placed effects, each aligned so its attack or peak lands on the frame of its visual event:
 
 - **Transitions:** whooshes on the zoom-through, both whips, both curved push-downs, both push-ups and the pull-back.
 - **Reveals:**
@@ -58,8 +58,7 @@ There are 63 placed effects, each aligned so its attack or peak lands on the fra
   - lighter punches on each word of the type blocks.
 - **Graphics:**
   - a lens-lock sound on the red tracking boxes and the brackets;
-  - glitches on the silhouette flicker and the Maven laptop;
-  - data blips as the ID card types;
+  - glitches on both silhouette flashes (0:05 and 0:22) and the Maven laptop;
   - a terminal readout on the IRS TV;
   - a scan line, four pin blips and a slide on the ELITE map;
   - screens powering on for the Army wall;
@@ -68,7 +67,7 @@ There are 63 placed effects, each aligned so its attack or peak lands on the fra
   - flashes on both red flashes.
 - **Captions:** a soft keystroke on each caption, using five different keys in turn and alternating slightly left and right. It sounds like a transcript being logged. A keystroke is skipped where a bigger sound already lands.
 
-All effects come from your Audio Arcade, Botanica v4 and PRISFX packs. The 31 files used are in `source/audio/sfx/`.
+All effects come from your Audio Arcade, Botanica v4 and PRISFX packs. The 29 files used are in `source/audio/sfx/`. At your request, the ID card typing blips (0:06) and the riser into "I'D" (0:35) were removed.
 
 ## What's here
 
@@ -127,6 +126,7 @@ No linear moves, no fade-ins on type, no uniform slow pushes, no bounce or overs
 | 0:01 | zoom-through | accelerates into the warm window and lands on the bedroom with a red radial smear |
 | 0:02 | punch cut | cut to the article, with a small zoom-out landing |
 | 0:05 | silhouette flicker | Karp's white silhouette flickers over the eye, flashes, then flickers again over him after the cut |
+| 0:22.3 | silhouette blip | a two-frame white flash of Karp's silhouette, then a faint echo, a few frames after the cut to the interview |
 | 0:07 / 0:21 | whip | velocity blur and a slight roll |
 | 0:08 / 0:26 | red flash | red smear into black and white, regaining colour |
 | 0:09 / 0:27 | curved push-down | the incoming picture has a lens-curved leading edge |

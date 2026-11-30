@@ -2,22 +2,23 @@
 # Exec'd by build_reel.py just before the actions are applied, so it uses that script's
 # globals: run, PROJ, SRC, FPS, A, POST, nid, neid, vo (the VO layer id) and merged (the captions).
 #
-# Music: "do i clench my fists" (D minor, 140 BPM, 808 phrases every 6.0 s). Four layers:
-#   M1  f0-f889   pre-roll tease (low-passed), dropout f83-f89, drop on a natural 808 re-entry at
-#                 "PALANTIR" (f89), bass-out dim for the ICE section (f425-f577), filter closing
-#                 through the Lord of the Rings line, dropout f889-f896.
-#   M2  f896-f964 re-enters on the track's big post-breakdown drop at "spy", dims under
-#                 "Nobody forced that name on them.", then cuts out for "They chose it."
-#   M3  f989-f1083 back in on the push-up, dropout before "I'd".
-#   M4  f1089-f1103 one bar slammed in on "I'D", hard stop on "HINT."
-# Every music layer is ducked by the voice through a sidechain compressor and has an EQ with a
-# presence dip (room for the voice) plus automated low-cut / high-cut bands for the dims.
+# Music: "Alchemist (instrumental)", used only from 1:45 on (the project holds the part from 1:45.000
+# to 2:36, trimmed losslessly). It is a steady trap groove at about 157 BPM with a kick on every bar
+# (every 1.53 s). Times below are in track time; the file starts at TRACK_OFF = 105.0 s.
+#   M0  f0-f84     the 1:45 section start, low-passed and quieter (tease), then a dropout f84-f89.
+#   M1  f89-f889   drops on a kick downbeat (1:49.03) at "PALANTIR", bass-out dim for the ICE section
+#                  (f425-f577), filter closing through the Lord of the Rings line, dropout f889-f896.
+#   M2  f896-f964  re-enters on the 8-bar phrase start at 2:22.66 on "spy", dims under "Nobody forced
+#                  that name on them.", then cuts out for "They chose it."
+#   M3  f989-f1083 back in on a downbeat (2:25.72) on the push-up; the filter closes into the last dropout.
+#   M4  f1089-f1103 one bar (2:31.83) slammed in on "I'D", hard stop on "HINT."
 import subprocess
 import numpy as np
 
 SND_SR = 22050
 SFXD = f'{SRC}/audio/sfx'
-MUSIC_FILE = f'{SRC}/audio/music/do-i-clench-my-fists.mp3'
+MUSIC_FILE = f'{SRC}/audio/music/alchemist-instrumental_from-1m45.wav'
+TRACK_OFF = 105.0   # the music file starts at 1:45.000 of the track
 SND_INFO = {}
 _snd_k = [0]
 
@@ -115,22 +116,22 @@ def sfx(aid, label, frame, level_db, align='onset', src=None, until=None, fade_i
 
 
 # ---------------------------------------------------------------- assets
-snd_asset('mus', 'do-i-clench-my-fists.mp3', f'{SRC}/audio/music')
+snd_asset('mus', 'alchemist-instrumental_from-1m45.wav', f'{SRC}/audio/music')
 for aid, fn in [('wh_zoom', 'Quick Intense Whoosh.wav'), ('wh_fast', 'Fast Whoosh.wav'), ('wh_whip', '25 Cool Whip A.wav'),
                 ('wh_push', 'simple whoosh 2.wav'), ('wh_up', 'Woosh 03.wav'), ('wh_deep', 'Deep Mini Whoosh 13.wav'),
                 ('hit_boom', 'Cinematic Hit 1.wav'), ('hit_body', 'Impact 02.wav'), ('hit_build', 'Impact 05.wav'),
                 ('hit_word', 'Hit Impact with fx 9.wav'), ('hit_low', 'Hit 1.mp3'), ('gl_hit', 'Glitch Impact.wav'),
                 ('gl_flick', 'Glitch Flicker Text 2.wav'), ('gl_tick', 'Glitch Flicker Text 19.wav'),
                 ('fl_lotr', 'flash 1.wav'), ('fl_cia', 'flash 2.wav'), ('rs_noise', 'Riser Layered.wav'),
-                ('rs_cine', 'Cinematic Riser.wav'), ('rs_tens', 'tension rise 3.wav'), ('lock', 'zoom 1.wav'),
-                ('dig_rows', 'Digital Text 05.wav'), ('dig_term', 'Digital Text 01.wav'), ('ui_blip', 'UI D.wav'),
+                ('rs_cine', 'Cinematic Riser.wav'), ('lock', 'zoom 1.wav'),
+                ('dig_term', 'Digital Text 01.wav'), ('ui_blip', 'UI D.wav'),
                 ('ui_click', 'Button Cursor Select 3.wav'), ('ui_slide', 'slide 3.wav'), ('marker', 'marker-lines.mp3'),
                 ('paper', 'paper 1.wav'), ('keys', 'Typing short v1.wav'), ('drone', '45 Drones.mp3'),
                 ('pwr_down', 'PowerDown 1 sec.wav'), ('scan', 'Scan Flicker Text 1.wav')]:
     snd_asset(aid, fn)
 
 # ---------------------------------------------------------------- music
-MUS_BED = 0.23          # bed gain before the voice duck: music about 10.5 LU under the voice
+MUS_BED = 0.16          # bed gain before the voice duck: music about 10.5 LU under the voice
 MUSIC_LAYERS = []
 
 
@@ -141,10 +142,10 @@ def music_layer(name, f0, f1, src_start, vol_keys, lpf_keys=None, hpf_keys=None)
     dur_ms = int(round((f1 - f0) / FPS * 1000))
     A.append({"type": "createFxAudioLayer", "compositionId": "main", "layerId": lid, "name": name,
               "activeRange": {"start": start_ms, "duration": dur_ms},
-              "sourceRange": {"start": int(round(src_start * 1000)), "duration": dur_ms},
+              "sourceRange": {"start": int(round((src_start - TRACK_OFF) * 1000)), "duration": dur_ms},
               "sourceIntrinsicDuration": int(round(SND_INFO['mus']['dur'] * 1000)), "source": {"assetId": "mus"},
               "volume": MUS_BED, "metadata": {"isAiEdit": False, "modality": "music", "source": "uploaded",
-                                              "sourceName": "do i clench my fists.mp3"}})
+                                              "sourceName": "Alchemist ( instrumental).wav, from 1:45"}})
     eq_id, b_pres, b_lc, b_hc, comp_id = neid(), neid(), neid(), neid(), neid()
     A.append({"type": "addFxMixerEffect", "compositionId": "main", "layerId": lid,
               "effect": {"id": eq_id, "enabled": True, "effect": {"type": "eq", "outputDb": 0, "bands": [
@@ -165,38 +166,40 @@ def music_layer(name, f0, f1, src_start, vol_keys, lpf_keys=None, hpf_keys=None)
     return lid
 
 
-# M1: a natural 808 re-entry of the track (13.24 s) lands on "PALANTIR" (f89).
-M1_SRC = 13.24 - 89 / FPS
-music_layer("MUSIC M1 tease -> drop on PALANTIR -> ICE dim -> LOTR filter-down", 0, 889, M1_SRC,
-            vol_keys=[(0, 0.0, 'linear'), (0.5, 0.62, 'linear'),            # tease, muffled
-                      (80, 0.78, 'out'), (83, 0.78, 'linear'), (84, 0.0, 'linear'),   # dropout f84-f89
-                      (88.6, 0.0, 'hold'), (89, 1.0, 'linear'),             # drop
+# M0: the section start at 1:45 as a muffled tease under the opening line, then a dropout.
+music_layer("MUSIC M0 tease from 1:45 (muffled), dropout before PALANTIR", 0, 85, 105.0,
+            vol_keys=[(0, 0.0, 'linear'), (0.5, 0.62, 'linear'), (80, 0.8, 'out'), (83, 0.8, 'linear'), (84, 0.0, 'linear')],
+            lpf_keys=[(0, 650, 'linear'), (80, 2400, 'in')])
+
+# M1: a kick downbeat (onset 1:49.026) lands on "PALANTIR" (f89).
+music_layer("MUSIC M1 drop on PALANTIR -> ICE dim -> LOTR filter-down", 89, 889, 109.02,
+            vol_keys=[(89, 0.0, 'linear'), (89.2, 1.0, 'linear'),             # drop
                       (343, 1.0, 'linear'), (344.5, 0.35, 'linear'),        # breath before "MILLION"
                       (348.6, 0.35, 'linear'), (349, 1.0, 'linear'),
                       (424, 1.0, 'linear'), (426, 0.82, 'linear'),          # ICE: quieter, bass out
                       (576, 0.82, 'linear'), (577, 1.0, 'linear'),          # US Army: full again
                       (790, 1.0, 'linear'), (884, 1.08, 'inout'),           # lean in under the riser
                       (888.2, 1.08, 'linear'), (889, 0.0, 'linear')],
-            lpf_keys=[(0, 650, 'linear'), (80, 2400, 'in'), (88.6, 2400, 'hold'), (89, 20000, 'hold'),
-                      (424, 20000, 'linear'), (426, 4200, 'linear'), (576, 4200, 'linear'), (577.5, 20000, 'linear'),
-                      (790, 20000, 'linear'), (886, 520, 'in')],
-            hpf_keys=[(0, 20, 'linear'), (424, 20, 'linear'), (426, 240, 'linear'), (576, 240, 'linear'),
+            lpf_keys=[(89, 20000, 'linear'), (424, 20000, 'linear'), (426, 4200, 'linear'), (576, 4200, 'linear'),
+                      (577.5, 20000, 'linear'), (790, 20000, 'linear'), (886, 520, 'in')],
+            hpf_keys=[(89, 20, 'linear'), (424, 20, 'linear'), (426, 240, 'linear'), (576, 240, 'linear'),
                       (577.5, 20, 'linear')])
 
-# M2: the track's biggest drop (58.58 s, after its 6 s breakdown) on "spy" (f896).
-music_layer("MUSIC M2 drop on 'spy' -> dim under 'Nobody forced' -> out for 'They chose it.'", 896, 964, 58.58,
-            vol_keys=[(896, 0.0, 'linear'), (896.25, 1.1, 'linear'), (922, 1.0, 'linear'), (930, 0.5, 'out'),
+# M2: the 8-bar phrase start at 2:22.656 on "spy" (f896).
+music_layer("MUSIC M2 drop on 'spy' -> dim under 'Nobody forced' -> out for 'They chose it.'", 896, 964, 142.65,
+            vol_keys=[(896, 0.0, 'linear'), (896.2, 1.1, 'linear'), (922, 1.0, 'linear'), (930, 0.5, 'out'),
                       (961, 0.5, 'linear'), (962.5, 0.0, 'linear')],
             lpf_keys=[(896, 20000, 'linear'), (922, 20000, 'linear'), (932, 600, 'out')])
 
-# M3: re-enters on the push-up into the ending (f989) on another 808 re-entry (69.98 s).
-music_layer("MUSIC M3 back in on the push-up, filter-in before the last dropout", 989, 1084, 69.98,
-            vol_keys=[(989, 0.0, 'linear'), (989.25, 1.0, 'linear'), (1050, 1.0, 'linear'), (1082, 0.85, 'inout'),
-                      (1083, 0.85, 'linear'), (1083.8, 0.0, 'linear')],
-            lpf_keys=[(989, 20000, 'linear'), (1050, 20000, 'linear'), (1083, 1400, 'in')])
+# M3: back in on a kick downbeat (2:25.715) on the push-up into the ending (f989); the filter closes
+# and the level leans in over the last second as the build into "I'D".
+music_layer("MUSIC M3 back in on the push-up, filter closes into the last dropout", 989, 1084, 145.71,
+            vol_keys=[(989, 0.0, 'linear'), (989.2, 1.0, 'linear'), (1048, 1.0, 'linear'), (1082, 1.12, 'in'),
+                      (1083, 1.12, 'linear'), (1083.8, 0.0, 'linear')],
+            lpf_keys=[(989, 20000, 'linear'), (1048, 20000, 'linear'), (1083, 900, 'in')])
 
-# M4: one 808 entrance (75.95 s) slammed in on "I'D", hard stop on "HINT."
-music_layer("MUSIC M4 slam on I'D, hard stop on HINT.", 1089, 1104, 75.95,
+# M4: one bar (kick onset 2:31.831) slammed in on "I'D", hard stop on "HINT."
+music_layer("MUSIC M4 slam on I'D, hard stop on HINT.", 1089, 1104, 151.825,
             vol_keys=[(1089, 0.0, 'linear'), (1089.2, 1.15, 'linear'), (1102.6, 1.15, 'linear'), (1103.2, 0.0, 'linear')])
 
 # ---------------------------------------------------------------- SFX (frame = picture event)
@@ -218,7 +221,6 @@ sfx('gl_hit', "silhouette flash", 148, -17)
 sfx('gl_tick', "flicker after the cut", 152, -21)
 sfx('lock', "red brackets lock on Karp", 170, -22, align='peak')
 sfx('ui_click', "ID card frame", 172, -23)
-sfx('dig_rows', "ID card rows typing", 181, -23, src=(0.0, 0.52))
 # Investors / CIA
 sfx('wh_fast', "whip to the investors", 211, -15, align='peak')
 sfx('hit_word', "'investors' title", 219, -23)
@@ -243,6 +245,7 @@ sfx('hit_word', "US Army wall (music back)", 577, -17)
 for k, f in enumerate([581, 585, 589]):
     sfx('ui_blip', f"screen {k + 1} comes on", f, -27, pan=[-0.2, 0.2, 0.0][k])
 sfx('wh_whip', "whip to the NHS", 622, -16, align='peak')
+sfx('gl_tick', "white flash on Karp (0:22)", 669, -24)
 sfx('paper', "cut to the Reuters page", 703, -21, src=(0.06, 0.62))
 sfx('marker', "highlighter, headline line 1", 706, -21, src=(3.25, 3.58), fade_out=0.06)
 sfx('marker', "highlighter, headline line 2", 715, -22, src=(6.40, 6.66), fade_out=0.06)
@@ -261,7 +264,6 @@ sfx('drone', "dark drone under 'Nobody forced... They chose it.'", 915, -27, src
 sfx('hit_boom', "THEY CHOSE", 970, -9, src=(0, 1.9), fade_out=0.6)
 sfx('hit_word', "IT.", 979, -15)
 sfx('wh_up', "push-up into the ending (music back)", 993, -16, align='peak')
-sfx('rs_tens', "riser into I'D", 1083, -18, align=1.25, until=1083)
 sfx('hit_body', "I'D (music slam)", 1089, -11, src=(0, 0.9), fade_out=0.3)
 sfx('hit_word', "TAKE", 1093, -19)
 sfx('hit_word', "THE", 1099, -20)
