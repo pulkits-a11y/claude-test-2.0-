@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { Camera } from "./Common";
-import { clamp, easeInOutCubic, easeInOutSine, easeInQuad, easeOutCubic, lerp, sec, wiggle } from "./fx";
+import { clamp, easeInCubic, easeInOutCubic, easeInOutSine, easeInQuad, easeOutCubic, lerp, sec, wiggle } from "./fx";
 
 // Beat C: "He was the first person on Twitter to hit a million followers." -- reference 0-2 s (METROMEDIA TIMES):
 // papers drop onto a wooden desk, slow push-in, a red marker sweeps the headline as it is read, a focus-pull cut closer.
@@ -156,11 +156,13 @@ export const Newspaper: React.FC<{ frame: number }> = ({ frame }) => {
   const tIn = easeOutCubic((frame - 117) / 7);
   const tPush = easeInOutSine((frame - 122) / 38);
   const tCut = easeInOutCubic((frame - 160) / 5);
-  const tEnd = easeInOutSine((frame - 165) / 48);
+  const tEnd = easeInOutSine((frame - 165) / 44);
   let cx = lerp(980 - 520, 980, tIn), cy = lerp(560 + 240, 560, tIn), zoom = lerp(1.1, 0.78, tIn), rot = lerp(4, 0, tIn);
-  cx = lerp(cx, 1000, tPush); cy = lerp(cy, 440, tPush); zoom = lerp(zoom, 1.02, tPush);
-  cx = lerp(cx, 1180, tCut); cy = lerp(cy, 317, tCut); zoom = lerp(zoom, 2.55, tCut); rot = lerp(rot, 2.3, tCut);
-  cx += 28 * tEnd; zoom *= 1 + 0.05 * tEnd;
+  cx = lerp(cx, 1010, tPush); cy = lerp(cy, 420, tPush); zoom = lerp(zoom, 1.2, tPush);
+  cx = lerp(cx, 1180, tCut); cy = lerp(cy, 317, tCut); zoom = lerp(zoom, 2.5, tCut); rot = lerp(rot, 2.3, tCut);
+  cx += 46 * tEnd; cy -= 6 * tEnd; zoom *= 1 + 0.14 * tEnd;
+  const whipOut = easeInCubic((frame - 207) / 6); // accelerate out into the graph
+  cx += 420 * whipOut / zoom; zoom *= 1 + 0.25 * whipOut;
   const defocus = frame >= 159 && frame <= 167 ? Math.sin(Math.PI * clamp((frame - 159) / 8)) * 7 : 0;
   const hl = {
     first: easeOutCubic((frame - sec(4.39)) / 9),

@@ -62,13 +62,13 @@ const Grain: React.FC = () => {
 
 // Motion blur only where things move fast. Stacking many samples in 8-bit tints flat paper, so still
 // frames render a single clean sample and only the whips, drops, zoom-cut and plunge get a 180-degree shutter.
-const SHUTTER = 180;
+const SHUTTER = 216;
 export const FAST: [number, number, number][] = [
-  [106, 134, 16], [157, 168, 16], [296, 343, 16],
+  [56, 72, 16], [106, 134, 16], [157, 168, 16], [204, 222, 16], [296, 345, 16],
 ];
 const samplesAt = (f: number) => {
   for (const [a, b, n] of FAST) if (f >= a && f < b) return n;
-  return 1;
+  return 8;
 };
 // subOffset (frames): render one exact sub-frame with no blur; scripts/render_distribution.sh averages 16 of
 // them per fast frame in full precision, which gives the same smear as CameraMotionBlur without its 8-bit tint.

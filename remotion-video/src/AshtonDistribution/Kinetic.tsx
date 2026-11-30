@@ -1,11 +1,11 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Camera, Paper, Word } from "./Common";
-import { INK, clamp, easeInOutSine, easeOutCubic, sec, wiggle, wordWidth } from "./fx";
+import { INK, clamp, easeInCubic, easeInOutSine, easeOutCubic, sec, wiggle, wordWidth } from "./fx";
 
 // Beat A: "but he wasn't just bringing money," -- reference 3.4-4.2 s ("it fools you into thinking" + doodle icon):
 // one centred line that grows word by word and re-centres, then a hand-drawn icon strokes on.
-const SIZE = 72;
+const SIZE = 78;
 const BASELINE = 566;
 const WORDS: [string, number][] = [["but", 0.36], ["he", 0.49], ["wasn't", 0.62], ["just", 0.8], ["bringing", 1.15], ["money", 1.41]];
 const ICON_T = 1.5;
@@ -56,7 +56,7 @@ export const Kinetic: React.FC<{ frame: number }> = ({ frame }) => {
   const lay = lineLayout(frame);
   return (
     <AbsoluteFill style={{ backgroundColor: "#f6f4f6" }}>
-      <Camera frame={frame} seed={11} cx={960 + 40 * easeInOutSine(t)} cy={540 + 4 * t} zoom={1.0 + 0.05 * t}>
+      <Camera frame={frame} seed={11} cx={960 + 150 * easeInOutSine(t) + 480 * easeInCubic((frame - 59.5) / 4.5)} cy={540 + 10 * t - 24 * easeInCubic((frame - 59.5) / 4.5)} zoom={(1.05 - 0.07 * easeInOutSine(t)) * (1 + 0.12 * easeInCubic((frame - 59.5) / 4.5))}>
         <Paper x={-420} y={-240} w={2760} h={1553} />
         {WORDS.map(([w, ts], wi) => (
           <Word key={wi} frame={frame} text={w} start={sec(ts)} x={960 + lay.offset + lay.xs[wi]} baseline={BASELINE} size={SIZE} seed={wi + 1} />

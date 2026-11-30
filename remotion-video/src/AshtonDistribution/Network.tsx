@@ -86,9 +86,10 @@ const Cutout: React.FC<{ frame: number; n: Node; i: number; start: number }> = (
 export const Network: React.FC<{ frame: number }> = ({ frame }) => {
   const t = clamp((frame - 64) / 53);
   const whip = easeInCubic((frame - 111) / 6); // fast camera whip out to the newspaper
-  const cx = 960 + 34 * easeInOutSine(t) + 900 * whip;
-  const cy = 540 - 10 * t - 260 * whip;
-  const zoom = (1.0 + 0.07 * easeInOutSine(t)) * (1 + 0.5 * whip);
+  const whipIn = 1 - easeOutCubic((frame - 64) / 4.5); // still moving as it arrives from the kinetic shot
+  const cx = 960 - 70 * easeInOutSine(t) + 900 * whip - 460 * whipIn;
+  const cy = 540 - 55 * easeInOutSine(t) - 260 * whip - 20 * whipIn;
+  const zoom = (1.26 - 0.26 * easeOutCubic(t * 1.15)) * (1 + 0.5 * whip) * (1 + 0.1 * whipIn);
   return (
     <AbsoluteFill style={{ backgroundColor: "#f6f4f6" }}>
       <Camera frame={frame} seed={23} cx={cx} cy={cy} zoom={zoom} rot={-2 * whip}>
@@ -114,8 +115,8 @@ export const Network: React.FC<{ frame: number }> = ({ frame }) => {
           })}
         </svg>
         {ALL.map((n, i) => <Cutout key={i} frame={frame} n={n} i={i} start={nodeStart(i)} />)}
-        <div style={{ position: "absolute", left: 960 - wordWidth("Distribution", 88) / 2 - 30, top: 540, width: wordWidth("Distribution", 88) + 60, height: 110, background: "radial-gradient(closest-side, rgba(247,245,247,0.92), rgba(247,245,247,0))", opacity: frame >= T_WORD ? 1 : 0 }} />
-        <Word frame={frame} text="Distribution" start={T_WORD} x={960 - wordWidth("Distribution", 88) / 2} baseline={620} size={88} seed={57} />
+        <div style={{ position: "absolute", left: 960 - wordWidth("Distribution", 112) / 2 - 36, top: 520, width: wordWidth("Distribution", 112) + 72, height: 140, background: "radial-gradient(closest-side, rgba(247,245,247,0.92), rgba(247,245,247,0))", opacity: frame >= T_WORD ? 1 : 0 }} />
+        <Word frame={frame} text="Distribution" start={T_WORD} x={960 - wordWidth("Distribution", 112) / 2} baseline={632} size={112} seed={57} />
       </Camera>
     </AbsoluteFill>
   );
