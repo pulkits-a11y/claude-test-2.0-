@@ -2,6 +2,20 @@
 
 Built in Tesseract from `Palantir-Reel-Edit-Plan.md` with the files from your Drive folder, then rebuilt after your notes with `Video-24290.mp4` as the reference for motion, transitions and type.
 
+## Update: your follow-up notes (1080p export)
+
+These changes are on top of the team-notes round below. Where the two conflict, this section wins.
+
+- **0:00–0:02:** back to the grey-box captions ("Bloomberg", "described", "in", "five", "words.") up to the "PALANTIR KNOWS…" block.
+- **0:07:** "one of its / FIRST INVESTORS" now uses the "over $130 MILLION" style. "INVESTORS" is in the same red as "HINT.".
+- **0:09:** "was the / CIA'S VENTURE FUND." uses the same style, with "CIA'S" in the "HINT." red.
+- **0:13:** the typed "to analyze" is removed. Only the red "TAX RETURNS." stamp remains.
+- **0:18:** "partly through / Medicaid data." sits a little below centre.
+- **0:21:** your white NHS logo appears on "NHS." under "and Britain's".
+- **0:28–0:29:** the Lord of the Rings titles sit in the lower centre, on the stand below the orb.
+- **Ending:** reverted to the original cut, so the video is 37.17 s again.
+- **Export:** 1080 × 1920 at `Previews/Palantir-Reel_1080p.mp4`.
+
 ## Update: your team's Frame.io notes
 
 All 11 comments from the Frame.io review, plus the longer ending. The video is now 38.67 s.

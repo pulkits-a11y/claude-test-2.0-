@@ -1399,9 +1399,9 @@ _k2 = "FIRST INVESTORS"
 _s2 = 880 / tw('Anton', 100, _k2) * 100
 _b2 = 392 + 46 + capH('Anton', _s2)
 t_first = text("S2b title 'FIRST'", 209, 243, "FIRST", 'Anton', _s2, CX - 440, _b2, WHITE, "left")
-t_inv = text("S2b title 'INVESTORS'", 219, 243, "INVESTORS", 'Anton', _s2, CX - 440 + tw('Anton', _s2, "FIRST "), _b2, WHITE, "left")
-for n in (t_first, t_inv):
-    fx_shadow(n, 22, 0.65, 6)
+t_inv = text("S2b title 'INVESTORS'", 219, 243, "INVESTORS", 'Anton', _s2, CX - 440 + tw('Anton', _s2, "FIRST "), _b2, RED, "left")
+fx_shadow(t_first, 22, 0.65, 6)
+fx_red(t_inv)             # same red treatment as "HINT."
 _g2l = group("S2b lead 'one of its'", 207, 243, [t_small])
 vox(_g2l, 'title')
 _g2k = group("S2b key 'FIRST INVESTORS'", 209, 243, [t_first, t_inv])
