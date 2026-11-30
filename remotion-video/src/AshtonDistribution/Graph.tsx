@@ -49,8 +49,8 @@ function camAt(t: number) {
   const zClimb = lerp(0.92, 1.14, easeInOutSine((t - 7.1) / 2.85));
   const d = easeInOutCubic((t - 10.0) / 0.62);
   const hold = easeInOutSine((t - 10.62) / 1.15);
-  const cx = lerp(fx2, peak[0] + 300, d) + 20 * hold, cy = lerp(fy2, peak[1] + 400, d) + 24 * hold;
-  const zoom = lerp(zClimb, 1.3, d) * (1 + 0.03 * hold);
+  const cx = lerp(fx2, peak[0] + 437, d) + 14 * hold, cy = lerp(fy2, peak[1] + 206, d) + 16 * hold;
+  const zoom = lerp(zClimb, 1.6, d) * (1 + 0.03 * hold);
   const rot = -3 * Math.sin(Math.PI * clamp((t - 10.0) / 0.7));
   return { cx, cy, zoom, rot };
 }
@@ -100,9 +100,9 @@ export const Graph: React.FC<{ frame: number }> = ({ frame }) => {
           return <Word key={i} frame={frame} text={w} start={sec(ts)} x={wx - 30} baseline={wy - 56} size={SMALL} seed={400 + i} />;
         })}
         <Word frame={frame} text="websites" start={sec(9.58)} x={peak[0] + 50} baseline={peak[1] + 40} size={104} seed={420} />
-        <Word frame={frame} text="would" start={sec(10.07)} x={peak[0] + 64} baseline={peak[1] + 330} size={SMALL + 4} seed={421} />
-        <Word frame={frame} text="literally" start={sec(10.31)} x={peak[0] + 200} baseline={peak[1] + 400} size={SMALL + 4} seed={422} />
-        <Word frame={frame} text="CRASH" start={crashStart} x={peak[0] + 96} baseline={peak[1] + 590} size={200} color="#d64f53" seed={423} opacityMul={crashOp} />
+        <Word frame={frame} text="would" start={sec(10.07)} x={peak[0] + 180} baseline={peak[1] + 150} size={58} seed={421} />
+        <Word frame={frame} text="literally" start={sec(10.31)} x={peak[0] + 395} baseline={peak[1] + 205} size={58} seed={422} />
+        <Word frame={frame} text="CRASH" start={crashStart} x={peak[0] + 250} baseline={peak[1] + 400} size={152} color="#d64f53" seed={423} opacityMul={crashOp} />
         <div style={{ position: "absolute", left: px - 56, top: py - 56, width: 112, height: 112, borderRadius: "50%", background: "#fdfdfc", boxShadow: "0 6px 14px rgba(30,20,30,0.30), 0 1px 3px rgba(30,20,30,0.3)", transform: `translate(${pinW.x}px, ${pinW.y}px) rotate(${pinW.r}deg)` }}>
           <Img src={staticFile("dist/img/pin_face.jpg")} style={{ position: "absolute", left: 8, top: 8, width: 96, height: 96, borderRadius: "50%", objectFit: "cover", filter: "saturate(0.8)" }} />
         </div>

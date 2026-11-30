@@ -63,20 +63,22 @@ const Grain: React.FC = () => {
 // Motion blur only where things move fast. Stacking many samples in 8-bit tints flat paper, so still
 // frames render a single clean sample and only the whips, drops, zoom-cut and plunge get a 180-degree shutter.
 const SHUTTER = 180;
-const FAST: [number, number, number][] = [
-  [106, 126, 16], [126, 134, 10], [157, 168, 16], [214, 296, 6], [296, 326, 16], [326, 342, 12],
+export const FAST: [number, number, number][] = [
+  [106, 134, 16], [157, 168, 16], [296, 343, 16],
 ];
 const samplesAt = (f: number) => {
   for (const [a, b, n] of FAST) if (f >= a && f < b) return n;
   return 1;
 };
-export const AshtonDistribution: React.FC<{ samples?: number }> = ({ samples }) => {
+// subOffset (frames): render one exact sub-frame with no blur; scripts/render_distribution.sh averages 16 of
+// them per fast frame in full precision, which gives the same smear as CameraMotionBlur without its 8-bit tint.
+export const AshtonDistribution: React.FC<{ samples?: number; subOffset?: number }> = ({ samples, subOffset }) => {
   const f = useCurrentFrame();
-  const n = samples ?? samplesAt(f);
+  const n = subOffset !== undefined ? 1 : samples ?? samplesAt(f);
   return (
     <AbsoluteFill style={{ backgroundColor: "#efecef" }}>
       {n <= 1 ? (
-        <Scene shift={0} />
+        <Scene shift={subOffset !== undefined ? -subOffset : 0} />
       ) : (
         <CameraMotionBlur shutterAngle={SHUTTER} samples={n}>
           <Scene shift={1 - SHUTTER / 720 - SHUTTER / 720 / n} />
