@@ -70,9 +70,12 @@ for k, f in FONT_FILES.items():
 
 # The Drive files A01-A06 are named in a different order from the plan's IDs; mapped by content.
 DRIVE_FILE = {'A01': 'A04', 'A02': 'A02', 'A03': 'A01', 'A04': 'A03', 'A05': 'A06', 'A06': 'A05'}
+# Replacement stills supplied by the user (revision 3 + new images)
+NEW_PLATES = {'A03': 'new/A03-eye-v2', 'A05': 'new/A05-investors-v2', 'A16': 'new/A16-karp-interview-v2',
+              'A21': 'new/A21-hooded-figure-v2', 'A25': 'new/A25-boardroom-orb-v2'}
 for i in range(1, 28):
     pid = f'A{i:02d}'
-    run(['project', 'import-asset', '--project', PROJ, '--file', f'{SRC}/A/{DRIVE_FILE.get(pid, pid)}.png',
+    run(['project', 'import-asset', '--project', PROJ, '--file', f"{SRC}/A/{NEW_PLATES.get(pid, DRIVE_FILE.get(pid, pid))}.png",
          '--asset-id', pid.lower(), '--kind', 'image'])
 for b in ['B01', 'B08', 'B11']:
     run(['project', 'import-asset', '--project', PROJ, '--file', f'{SRC}/B/{b}.png', '--asset-id', b.lower(), '--kind', 'image'])
@@ -458,12 +461,12 @@ SHOTS = [
          cam=[(52, 400, 845, 1.30, -0.3, 0, 0, 'DRIFT'), (58, 410, 845, 1.31, -0.25, 0, 0, 'DRIFT'),
               (72, 760, 848, 1.34, 0.15, 0, 0, 'DRIFT'), (92, 560, 840, 1.12, 0.3, 0, 0, 'DRIFT')]),
     dict(k='S1d', a='a03', gs=86, ge=150, tin='hard', tout='hard', shake=4, grade='cold', dim=0.30,
-         cam=[(80, 660, 1060, 1.12, -0.8, 3, 2, 'DRIFT'), (156, 640, 1000, 1.30, 0.7, -2, -2, 'DRIFT')]),
+         cam=[(80, 690, 1060, 1.12, -0.8, 3, 2, 'DRIFT'), (156, 700, 980, 1.30, 0.7, -2, -2, 'DRIFT')]),       # new eye at (728, 912)
     dict(k='S2a', a='a04', gs=150, ge=215, tin='hard', tout='whip', shake=4, grade='cold',
          cam=[(150, 520, 1080, 1.10, -1.0, -3, 3, 'DRIFT'), (157, 515, 1062, 1.13, -0.8, -2, 2, 'DRIFT'),
               (180, 478, 845, 1.42, 0.3, 1, -1, 'PUNCH'), (225, 470, 825, 1.50, 0.9, 2, -2, 'DRIFT')]),
     dict(k='S2b', a='a05', gs=207, ge=243, tin='whip', tout='hard', shake=4, grade='cold', dim=0.12,
-         cam=[(200, 390, 840, 1.22, 1.2, -2, -4, 'DRIFT'), (250, 360, 760, 1.38, -0.6, 2, 1, 'DRIFT')]),
+         cam=[(200, 560, 1120, 1.12, 1.2, -2, -4, 'DRIFT'), (250, 540, 1020, 1.30, -0.6, 2, 1, 'DRIFT')]),   # investors' map table
     dict(k='S2c', a='a06', gs=243, ge=295, tin='redflash', tout='curvedstay', shake=4, grade='cold',
          cam=[(240, 520, 920, 1.18, -1.2, 5, -2, 'DRIFT'), (300, 560, 840, 1.42, 1.0, 1, 2, 'DRIFT')]),
     dict(k='S3a', a='a08', gs=285, ge=317, tin='curved', tout='hard', shake=4, grade='cold',
@@ -485,9 +488,9 @@ SHOTS = [
     dict(k='S5c', a='a14', gs=639, ge=664, tin='hard', tout='hard', shake=4, grade='cold',
          cam=[(635, 760, 1000, 1.12, 1.0, -3, 2, 'DRIFT'), (670, 830, 930, 1.40, -1.0, 2, -1, 'DRIFT')]),
     dict(k='S6a', a='a16', gs=664, ge=703, tin='hard', tout='hard', shake=3, grade='neutral',
-         cam=[(660, 460, 800, 1.10, -0.6, -2, -3, 'DRIFT'), (710, 445, 650, 1.28, 0.6, 1, 2, 'DRIFT')]),
+         cam=[(660, 600, 960, 1.08, -0.6, -2, -3, 'DRIFT'), (710, 630, 760, 1.26, 0.6, 1, 2, 'DRIFT')]),     # new Karp, face at (650, 700)
     dict(k='S6b', a='page_b11', gs=703, ge=737, tin='hard', tout='hard', shake=2.5, page=True,
-         cam=[(700, 540, 760, 1.08, -0.3, 0, 0, 'DRIFT'), (740, 540, 1240, 1.24, 0.3, 0, 0, 'DRIFT')]),
+         cam=[(700, 540, 700, 1.00, -0.3, 0, 0, 'DRIFT'), (740, 540, 760, 1.08, 0.3, 0, 0, 'DRIFT')]),
     dict(k='S6c', a='a17', gs=737, ge=757, tin='hard', tout='hard', shake=3, grade='cold', dim=0.12,
          cam=[(733, 540, 960, 1.10, 2.0, 3, 3, 'DRIFT'), (762, 520, 900, 1.28, -1.0, -2, -2, 'DRIFT')]),
     dict(k='S6d', a='a18', gs=757, ge=784, tin='hard', tout='hard', shake=3, grade='cold',
@@ -495,7 +498,7 @@ SHOTS = [
     dict(k='S7a', a='a19', gs=784, ge=838, tin='redflash', tout='curvedstay', shake=4, grade='stone', lift=45,
          cam=[(780, 518, 1080, 1.08, -1.0, 4, -3, 'DRIFT'), (840, 518, 985, 1.28, 1.0, 0, 0, 'DRIFT')]),
     dict(k='S7b', a='a21', gs=828, ge=893, tin='curved', tout='hard', shake=4, grade='stone', lift=45,
-         cam=[(828, 540, 1060, 1.10, 0.8, -3, 2, 'DRIFT'), (898, 540, 980, 1.30, -0.8, 1, -1, 'DRIFT')]),
+         cam=[(828, 560, 1040, 1.10, 0.8, -3, 2, 'DRIFT'), (898, 560, 960, 1.30, -0.8, 1, -1, 'DRIFT')]),    # new figure, orb at (565, 1090)
     dict(k='S7c', a='a20', gs=893, ge=931, tin='hard', tout='pullback', shake=7, grade='stone', lift=45, dim=0.10,
          cam=[(888, 620, 900, 1.15, -1.5, 3, -3, 'DRIFT'), (923, 628, 810, 1.55, 1.2, -2, 2, 'DRIFT'),
               (935, 628, 800, 1.60, 1.5, -2, 2, 'DRIFT')]),
@@ -508,8 +511,8 @@ SHOTS = [
          cam=[(989, 600, 820, 1.12, 0.6, -2, 3, 'DRIFT'), (1028, 690, 660, 1.30, -0.6, 2, -1, 'DRIFT')]),
     dict(k='S9b', a='a27', gs=1022, ge=1055, tin='hard', tout='hard', shake=4, grade='stone', lift=45,
          cam=[(1018, 560, 1150, 1.10, -0.8, 3, 2, 'DRIFT'), (1060, 560, 1060, 1.34, 0.8, -1, -1, 'DRIFT')]),
-    dict(k='S9c', a='a25', gs=1055, ge=1086, tin='hard', tout='hard', shake=4, grade='warm',
-         cam=[(1050, 560, 1150, 1.10, -1.0, -2, 3, 'DRIFT'), (1090, 560, 1250, 1.28, 1.0, 2, -1, 'DRIFT')]),
+    dict(k='S9c', a='a25', gs=1055, ge=1086, tin='hard', tout='hard', shake=4, grade='stone', lift=45,  # boardroom orb
+         cam=[(1050, 540, 1080, 1.08, -1.0, -2, 3, 'DRIFT'), (1090, 540, 1000, 1.28, 1.0, 2, -1, 'DRIFT')]),
     dict(k='S9d', a='a26', gs=1086, ge=1110, tin='hard', tout='hard', shake=3, grade='cold', dim=0.32, lift=60,
          cam=[(1086, 540, 1000, 1.36, 1.0, -3, -2, 'DRIFT'), (1112, 540, 960, 1.10, -0.5, 1, 1, 'DRIFT')]),
 ]
@@ -579,13 +582,13 @@ GRADE = {
     'stone': {"temperature": 0.0, "tint": 0.0, "saturation": 0.08, "contrast": 0.10},
     'neutral': {"temperature": 0.03, "tint": 0.0, "saturation": 0.0, "contrast": 0.10},
 }
-PLATE_STATS = {'a01': (35.5, 162.5), 'a02': (19.3, 171.5), 'a03': (15.6, 81.1), 'a04': (8.9, 156.4),
-               'a05': (24.4, 148.9), 'a06': (23.7, 87.9), 'a07': (27.2, 173.4), 'a08': (23.4, 189.5),
+PLATE_STATS = {'a01': (35.5, 162.5), 'a02': (19.3, 171.5), 'a03': (28.7, 125.2), 'a04': (8.9, 156.4),
+               'a05': (16.2, 246.9), 'a06': (23.7, 87.9), 'a07': (27.2, 173.4), 'a08': (23.4, 189.5),
                'a09': (24.0, 209.3), 'a10': (14.4, 150.2), 'a11': (17.7, 166.8), 'a12': (26.1, 247.6),
-               'a13': (19.2, 142.9), 'a14': (41.0, 205.1), 'a15': (19.1, 192.3), 'a16': (18.1, 245.0),
+               'a13': (19.2, 142.9), 'a14': (41.0, 205.1), 'a15': (19.1, 192.3), 'a16': (16.9, 180.0),
                'a17': (127.8, 149.9), 'a18': (27.2, 197.3), 'a19': (11.9, 113.7), 'a20': (11.2, 157.9),
-               'a21': (10.0, 114.0), 'a22': (15.5, 34.2), 'a23': (19.5, 138.3), 'a24': (9.9, 73.9),
-               'a25': (11.1, 119.3), 'a26': (14.1, 98.4), 'a27': (9.4, 56.5)}
+               'a21': (14.0, 90.1), 'a22': (15.5, 34.2), 'a23': (19.5, 138.3), 'a24': (9.9, 73.9),
+               'a25': (23.6, 192.9), 'a26': (14.1, 98.4), 'a27': (9.4, 56.5)}
 LIFT_SCALE = {"S1a": 0.933, "S1b": 0.876, "S2a": 0.82, "S2c": 0.936, "S3a": 0.938, "S3b": 0.944, "S3c": 0.824,
               "S4a": 0.878, "S4c": 0.956, "S5b": 0.908, "S5c": 0.951, "S6a": 0.906, "S6d": 0.932, "S9a": 0.868,
               "S9c": 0.859}
@@ -1047,7 +1050,7 @@ TRACKED['S5a'] += [walls, mt5]
 POSTFX.append(lambda: track_matte(walls, mt5))
 
 # ---- S6b: Reuters page (flat), camera travels from the headline down to Karp's quote
-B11S = 0.55
+B11S = 0.53
 PAGES['S6b'] = [image('b11', "S6b B11 Reuters page (real screenshot)", 703, 737, tf=TF(540 - 1796 * B11S / 2, 330, s=B11S * 100),
                       rect={"x": 0, "y": 0, "width": 1796, "height": 2044}, fit="stretch"),
                 rect("S6b page white", 703, 737, -1200, -1200, 3480, 4320, [0.985, 0.985, 0.98, 1])]
