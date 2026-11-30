@@ -831,15 +831,15 @@
   },
   "renders": {
     "latest": {
-      "id": "97d2735e-4c66-4b24-a90f-bbcf101f9782",
-      "completedAt": 1796020394764,
-      "output": "/tmp/claude-0/-home-user-claude-test-2-0-/4221c9d1-f768-5cd7-941a-825787e1cdba/scratchpad/ashton/build/hf240_p1.mp4",
+      "id": "1705fd83-1b7e-40c0-a458-2f762ffb4d78",
+      "completedAt": 1796020655804,
+      "output": "/tmp/claude-0/-home-user-claude-test-2-0-/4221c9d1-f768-5cd7-941a-825787e1cdba/scratchpad/ashton/build/hf240_p0.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "2a4a9135-05f5-438c-9fe1-8d61e16c9304"
     },
     "retainedRevisions": [
-      "df2553b2-4550-47b7-b4b4-bf6aadca691f",
-      "a2442730-9373-4023-b964-beeced796b6a"
+      "2a4a9135-05f5-438c-9fe1-8d61e16c9304",
+      "df2553b2-4550-47b7-b4b4-bf6aadca691f"
     ]
   },
   "pendingArtifactCleanup": []
