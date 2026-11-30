@@ -2,6 +2,85 @@
 
 Built in Tesseract from `Palantir-Reel-Edit-Plan.md` with the files from your Drive folder, then rebuilt after your notes with `Video-24290.mp4` as the reference for motion, transitions and type.
 
+## Update: your team's Frame.io notes
+
+All 11 comments from the Frame.io review, plus the longer ending. The video is now 38.67 s.
+
+| Time | Note | What changed |
+|---|---|---|
+| 0:00–0:03, 0:05, 0:12–0:30 | "captions, not typography" | Each line in these ranges is now designed type placed in the shot, built like the reference's "Using only a / Hotel TV.": a small lead-in line over a big key phrase. Words cut on as they're spoken, at their final positions. There are no caption boxes in these ranges. |
+| 0:09 (two notes) | CIA line: "typography can be better", "bad typography" | "was the / CIA's / venture fund." sits in the fog above the compound, with CIA's in the reference red type. |
+| 0:10.4 | IRS line: "here also" | "The IRS has paid it over" is the lead line above the TV. It carries across the cut and sits above "$130 MILLION"; the whole block rides out with the push-up. |
+| 0:13.9 | tax form: "typography can be better" | The line is on the form itself: "to analyze" in typewriter ink and a red rubber stamp "TAX RETURNS." that lands on "tax". Both move with the paper. |
+| 0:14.8 | "visuals can be changed" | The aerial street is now an ICE drone feed: night-vision grade, scanlines, a HUD (unit, altitude, heading, REC timecode, zoom 4.0x to 8.0x, coordinates), and tracking boxes drawing onto two cars. A digital zoom step re-centres on the target, which locks red. |
+| 0:18 | "the same shaking motion feels repetitive" | Each shot now has its own camera move; the full list is below. Handheld shake is kept only on Karp on stage, in the car (a gentle road vibration) and on "spy on people.". A slow gimbal float is used on three shots, and the other shots don't shake at all. |
+| 0:19.6 | Army screens: "animation and captions can be better" | The six screens power on one after another (a CRT flash as each opens). Scan bands sweep them, and the text is about 1.5x larger. The reticle hunts across the map and snaps red onto the target on "US", the acquisition bar flips to a red TARGET ACQUIRED, and an imagery screen flags a red MATCH. The caption is now the title "It also works for the / US Army". |
+| 0:26.3 | Lord of the Rings: "typography can be better" | "It's named after the / seeing stones", then "in / Lord of the Rings", then "that the / dark lord / used to", leading into the red "spy on people.". |
+| End | "I'd take the hint" ends too abruptly | The end card now holds about 1.5 s after "HINT.", then cuts to black: 1.8 s of end card instead of 0.25 s. The boom rings out over a low drone, and a power-down lands on the cut. |
+
+### The titles
+
+| Time | Shot | Title |
+|---|---|---|
+| 0:00.6 | tower, then bedroom, then the Bloomberg page | "Bloomberg described in / five words." (white over the pictures, ink on the page) |
+| 0:05 | Karp on stage | "It's run by" above the red "Alex Karp" (moves with the camera) |
+| 0:08.1 | CIA compound | "was the / CIA's / venture fund." |
+| 0:09.6 | IRS TV, then the archive | "The IRS has paid it over / $130 MILLION" |
+| 0:12.6 | tax form | "to analyze" (typed) / "TAX RETURNS." (stamp) |
+| 0:14.2 | drone feed, then the phone | "The ICE uses a / Palantir app" |
+| 0:16.2 | phone | "that finds / people to deport," (deport, in red) |
+| 0:17.8 | waiting room | "partly through / Medicaid data." |
+| 0:19.3 | wall of screens | "It also works for the / US Army" |
+| 0:20.7 | hospital, then corridor | "and Britain's / NHS." |
+| 0:22.2 | Karp interview | "And Karp has said / Palantir" |
+| 0:23.5 | Reuters page | "is responsible for / most of the" (ink) |
+| 0:25.0 | shelled field, then Maven laptop | "targeting / in Ukraine." |
+| 0:26.2 | stone | "It's named after the / seeing stones" |
+| 0:27.6 | hooded figure | "in / Lord of the Rings" |
+| 0:28.5 | hooded figure | "that the / dark lord / used to" |
+
+- **Type:** Archivo for the lead line and Archivo Light for the key phrase, the same as the "one of its / first investors" title the team didn't flag.
+- **Placement:** each title sits in its shot's negative space. A soft dark band goes behind the type only where the picture is busy: the tower, the drone feed, the hospital, the shelled field and the stone.
+- **Motion:** each title drifts very slowly (a 2.5% scale) so it sits in the scene.
+- **Sound:** each word gets a soft keystroke as it appears.
+- **Captions still in place:** 0:30.9–0:36.3 ("Nobody forced that name on them." and "And honestly, when a company…") weren't in the flagged ranges, so they keep their captions. I removed the lone 4-frame "and" caption at 0:06.5. Say the word if you want the ending lines turned into titles too.
+
+### Shot changes
+
+- **0:24.9:** the Reuters page now holds until "targeting".
+- **0:25.0:** the shelled field (A17) is lifted in contrast, and a red reticle snaps onto a crater on "targeting".
+- **0:25.3:** the cut to the Maven laptop now lands on "in Ukraine.".
+
+### Camera moves, shot by shot
+
+| Shot | Move |
+|---|---|
+| Tower | accelerating push into the window (no shake) |
+| Bedroom | CCTV: locked, with a digital zoom step as the red box locks |
+| Bloomberg page | truck along the headline |
+| Eye | slow push in, gimbal float |
+| Karp on stage | handheld stage camera, punch-in on the face |
+| Investors | lateral truck across the table |
+| CIA compound | slow aerial pull-out |
+| IRS TV | locked frontal, slight push |
+| Archive | dolly push down the aisle |
+| Tax form | overhead slow rotation |
+| Drone feed | slow orbit with a digital zoom step onto the target |
+| Phone in the car | in-car vibration, slow push on the phone |
+| Waiting room | lateral truck along the chairs |
+| Army wall | dolly push toward the screens |
+| Hospital | crane up the building |
+| Corridor | locked one-point, snap zoom on "NHS." |
+| Karp interview | locked interview framing, slow push |
+| Reuters page | scroll down the page |
+| Shelled field | top-down with a quick rotation |
+| Maven laptop | push toward the screen |
+| Stone | slow orbit (truck plus 3D tilt) |
+| Hooded figure | slow push and tilt down to the hands, gimbal float |
+| "spy on people." | violent handheld push |
+| Lobby stone | locked, almost still |
+| Ending shots | truck, push, tilt down, then a slow pull-out under the end card |
+
 ## Update: revision 3 with your new images
 
 Back on revision 3, with these changes only:
@@ -41,7 +120,7 @@ The music is edited around the story rather than laid underneath it:
 | 0:30.8–0:32.1 | "Nobody forced that name on them.": music sinks to a dark muffle over a low drone. |
 | 0:32.1–0:33.0 | Silence for "They chose it.", carried only by two hits. |
 | 0:33.0 | The beat returns on a downbeat (2:25.72) with the push-up into the ending. The filter closes as the build into a final dropout. |
-| 0:36.3 | One bar (2:31.83) slams in on "I'D". It stops dead on "HINT." with a boom and a power-down into the black. |
+| 0:36.3 | One bar (2:31.83) slams in on "I'D". It stops dead on "HINT." with a boom that rings out over a low drone while the end card holds, and a power-down lands on the cut to black. |
 
 - **Ducking:** a compressor keyed by the voiceover lowers the music by about 4 dB while Karp's lines are spoken. It comes back up in the pauses.
 - **Voice space:** a 3 dB dip around 2.6 kHz on the music keeps the consonants clear.
@@ -49,7 +128,7 @@ The music is edited around the story rather than laid underneath it:
 
 ### Effects
 
-There are 62 placed effects, each aligned so its attack or peak lands on the frame of its visual event:
+There are 76 placed effects, each aligned so its attack or peak lands on the frame of its visual event:
 
 - **Transitions:** whooshes on the zoom-through, both whips, both curved push-downs, both push-ups and the pull-back.
 - **Reveals:**
@@ -61,11 +140,13 @@ There are 62 placed effects, each aligned so its attack or peak lands on the fra
   - glitches on both silhouette flashes (0:05 and 0:22) and the Maven laptop;
   - a terminal readout on the IRS TV;
   - a scan line, four pin blips and a slide on the ELITE map;
-  - screens powering on for the Army wall;
+  - the six Army screens powering on one after another, then a double lock beep on "US";
+  - on the drone feed, blips as the tracking boxes draw, a zoom servo and a lock beep;
+  - a thud as the "TAX RETURNS." stamp lands, and a lock beep as the reticle hits the crater;
   - paper on the Bloomberg and Reuters pages;
   - a marker squeak on each highlighter;
   - flashes on both red flashes.
-- **Captions:** a soft keystroke on each caption, using five different keys in turn and alternating slightly left and right. It sounds like a transcript being logged. A keystroke is skipped where a bigger sound already lands.
+- **Captions and titles:** a soft keystroke on each caption and each title word, using five different keys in turn and alternating slightly left and right. Key-line words are slightly firmer. A keystroke is skipped where a bigger sound already lands.
 
 All effects come from your Audio Arcade, Botanica v4 and PRISFX packs. The 29 files used are in `source/audio/sfx/`. At your request, the ID card typing blips (0:06) and the riser into "I'D" (0:35) were removed.
 
@@ -73,7 +154,7 @@ All effects come from your Audio Arcade, Botanica v4 and PRISFX packs. The 29 fi
 
 | File | What it is |
 |---|---|
-| `Previews/Palantir-Reel_preview_720p.mp4` | The preview: 720 × 1280, 30 fps (the picture steps at 20 fps), 37.17 s, voiceover, music and effects |
+| `Previews/Palantir-Reel_preview_720p.mp4` | The preview: 720 × 1280, 30 fps (the picture steps at 20 fps), 38.67 s, voiceover, music and effects |
 | `Previews/Palantir-Reel_contact-sheet.png` | One frame per shot, taken from the MP4 |
 | `Palantir-Reel.tsrct` | The editable Tesseract project, every layer named by shot (S1a … S9d) |
 | `source/` | Everything the project is built from (images, pages, the Maven clip, voiceover, music, sound effects, fonts, reference) |
@@ -90,7 +171,7 @@ Every shot sits on a 3D camera rig. It is as if the picture lies on a table and 
 - **The rig:** a focus point (the spot held at frame centre), zoom, roll and an X/Y tilt for perspective.
 - **Paths:** each shot has 2–4 camera keys and travels between them (for example, Karp's body to his face, the archive floor to the light, the stone to the slit). The camera is already moving on each shot's first frame.
 - **Measured against the reference:** it moves 150–1,270 px and rolls 1–8° per shot, with 3–11 px of shake. The camera moves here are in that range.
-- **Handheld shake:** on every shot, seeded and stepped, 2–7 px and 0.07–0.25° (strongest on the hook and the eye in the stone, calmest on the article pages).
+- **Handheld shake:** seeded and stepped. After your team's notes it's used only on three shots (see "Camera moves, shot by shot" at the top); every other shot has its own move.
 - **Coverage:** a check keeps the picture covering the frame at every zoom, roll and tilt.
 
 ### Frame rate
@@ -149,7 +230,7 @@ No linear moves, no fade-ins on type, no uniform slow pushes, no bounce or overs
   - each word hard-cuts on as it's spoken, and "YOU." and "HINT." are red;
   - "THEY / CHOSE IT." is the same in heavy grunge.
 - **Captions:**
-  - the Space Mono captions on a dark box now run throughout, for every spoken word that isn't shown as designed type;
+  - the Space Mono captions on a dark box run only from 0:30.9 to 0:36.3 now; everywhere else the words are designed titles (see the update at the top);
   - words shorter than 5 frames share a box with the next word ("It's run", "Nobody forced", "And honestly,"), so nothing flickers;
   - the box is darker on the white article pages.
 - **Vox-style texture:** a custom shader on the designed type gives turbulent displace (boiling edges), a displacement map from the A22 grunge texture, and noise inside the letters. The captions stay clean.

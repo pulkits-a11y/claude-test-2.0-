@@ -213,7 +213,23 @@
 "zoom 1.wav",
 13.012,
 0.534,
--21
+-23
+],
+[
+397,
+"rubber stamp 'TAX'",
+"Hit Impact with fx 9.wav",
+13.233,
+0.567,
+-17
+],
+[
+397,
+"stamp lands on the paper",
+"paper 1.wav",
+13.208,
+0.34,
+-24
 ],
 [
 425,
@@ -222,6 +238,46 @@
 14.122,
 1.1,
 -16
+],
+[
+429,
+"drone: track box on VEH-02",
+"UI D.wav",
+14.3,
+0.16,
+-26
+],
+[
+433,
+"drone: track box on VEH-01",
+"UI D.wav",
+14.433,
+0.16,
+-27
+],
+[
+441,
+"drone: digital zoom servo",
+"zoom 1.wav",
+14.345,
+0.534,
+-21
+],
+[
+441,
+"drone: target lock beep 1",
+"UI D.wav",
+14.7,
+0.16,
+-22
+],
+[
+444,
+"drone: target lock beep 2",
+"UI D.wav",
+14.8,
+0.16,
+-22
 ],
 [
 491,
@@ -280,28 +336,68 @@
 -17
 ],
 [
-581,
-"screen 1 comes on",
+578,
+"screen 1 powers on",
 "UI D.wav",
-19.367,
+19.267,
 0.16,
--27
+-29
 ],
 [
-585,
-"screen 2 comes on",
+580,
+"screen 2 powers on",
 "UI D.wav",
-19.5,
+19.333,
 0.16,
--27
+-28
 ],
 [
-589,
-"screen 3 comes on",
+582,
+"screen 3 powers on",
 "UI D.wav",
-19.633,
+19.4,
 0.16,
--27
+-29
+],
+[
+584,
+"screen 4 powers on",
+"UI D.wav",
+19.467,
+0.16,
+-28
+],
+[
+586,
+"screen 5 powers on",
+"UI D.wav",
+19.533,
+0.16,
+-29
+],
+[
+588,
+"screen 6 powers on",
+"UI D.wav",
+19.6,
+0.16,
+-28
+],
+[
+605,
+"wall: target locked beep 1",
+"UI D.wav",
+20.167,
+0.16,
+-22
+],
+[
+608,
+"wall: target locked beep 2",
+"UI D.wav",
+20.267,
+0.16,
+-22
 ],
 [
 622,
@@ -344,18 +440,26 @@
 -22
 ],
 [
-737,
+749,
 "cut to the targeting shot",
 "Glitch Flicker Text 19.wav",
-24.542,
+24.942,
 0.333,
 -24
 ],
 [
-757,
+750,
+"reticle locks on the crater",
+"UI D.wav",
+25.0,
+0.16,
+-23
+],
+[
+760,
 "Maven laptop",
 "Glitch Impact.wav",
-25.233,
+25.333,
 0.8,
 -17
 ],
@@ -484,527 +588,519 @@
 "HINT. (music stops)",
 "Cinematic Hit 1.wav",
 36.722,
-5.497,
+1.945,
 -9
 ],
 [
 1104,
+"low drone under the held end card",
+"45 Drones.mp3",
+36.8,
+1.867,
+-29
+],
+[
+1148,
 "shut-off into the black",
 "PowerDown 1 sec.wav",
-36.8,
-1.201,
--18
+37.887,
+0.78,
+-17
 ],
 [
 19,
-"caption tick 'Bloomberg'",
+"title lead tick f19 ",
 "Typing short v1.wav",
 0.629,
 0.07,
--32.0
+-31.5
 ],
 [
 66,
-"caption tick 'words.'",
+"title key tick f66 ",
 "Typing short v1.wav",
 2.196,
 0.064,
--30.5
+-28.0
 ],
 [
 160,
-"caption tick 'by'",
+"title lead tick f160 ",
 "Typing short v1.wav",
 5.329,
 0.075,
--32.0
+-31.5
 ],
 [
-195,
-"caption tick 'and'",
+266,
+"title key tick f266 ",
 "Typing short v1.wav",
-6.496,
+8.863,
 0.062,
--32.0
+-29.0
 ],
 [
-233,
-"caption tick 'was'",
+272,
+"title key tick f272 ",
 "Typing short v1.wav",
-7.763,
+9.063,
 0.065,
--30.5
+-28.0
 ],
 [
 299,
-"caption tick 'has'",
+"title lead tick f299 ",
 "Typing short v1.wav",
 9.963,
 0.07,
--32.0
+-31.5
 ],
 [
 309,
-"caption tick 'paid'",
+"title lead tick f309 ",
 "Typing short v1.wav",
 10.296,
 0.064,
--32.0
+-31.5
 ],
 [
 316,
-"caption tick 'it'",
+"title lead tick f316 ",
 "Typing short v1.wav",
 10.529,
 0.075,
 -30.5
 ],
 [
+320,
+"title lead tick f320 ",
+"Typing short v1.wav",
+10.663,
+0.062,
+-31.5
+],
+[
 387,
-"caption tick 'analyze'",
+"title lead tick f387 ",
 "Typing short v1.wav",
 12.896,
-0.062,
--32.0
-],
-[
-397,
-"caption tick 'tax'",
-"Typing short v1.wav",
-13.229,
 0.065,
--32.0
-],
-[
-408,
-"caption tick 'returns.'",
-"Typing short v1.wav",
-13.596,
-0.07,
--30.5
-],
-[
-439,
-"caption tick 'uses'",
-"Typing short v1.wav",
-14.629,
-0.064,
--32.0
+-31.5
 ],
 [
 458,
-"caption tick 'a'",
+"title lead tick f458 ",
 "Typing short v1.wav",
 15.263,
-0.075,
--32.0
+0.07,
+-30.5
 ],
 [
 464,
-"caption tick 'Palantir'",
+"title key tick f464 ",
 "Typing short v1.wav",
 15.463,
-0.062,
--30.5
+0.064,
+-29.0
 ],
 [
 479,
-"caption tick 'app'",
+"title key tick f479 ",
 "Typing short v1.wav",
 15.963,
-0.065,
--32.0
+0.075,
+-29.0
 ],
 [
 486,
-"caption tick 'that'",
+"title lead tick f486 ",
 "Typing short v1.wav",
 16.196,
-0.07,
--32.0
+0.062,
+-30.5
 ],
 [
 533,
-"caption tick 'partly'",
+"title lead tick f533 ",
 "Typing short v1.wav",
 17.763,
-0.064,
--30.5
+0.065,
+-31.5
 ],
 [
 542,
-"caption tick 'through'",
+"title lead tick f542 ",
 "Typing short v1.wav",
 18.063,
-0.075,
--32.0
+0.07,
+-31.5
 ],
 [
 550,
-"caption tick 'Medicaid'",
+"title key tick f550 ",
 "Typing short v1.wav",
 18.329,
-0.062,
--32.0
+0.064,
+-28.0
 ],
 [
 561,
-"caption tick 'data.'",
+"title key tick f561 ",
 "Typing short v1.wav",
 18.696,
-0.065,
--30.5
+0.075,
+-29.0
 ],
 [
 596,
-"caption tick 'for'",
+"title lead tick f596 ",
 "Typing short v1.wav",
 19.863,
-0.07,
--32.0
-],
-[
-602,
-"caption tick 'the US'",
-"Typing short v1.wav",
-20.063,
-0.064,
--32.0
+0.062,
+-31.5
 ],
 [
 613,
-"caption tick 'Army'",
+"title key tick f613 ",
 "Typing short v1.wav",
 20.429,
-0.075,
--30.5
+0.065,
+-28.0
 ],
 [
 629,
-"caption tick 'Britain's'",
+"title lead tick f629 ",
 "Typing short v1.wav",
 20.963,
-0.062,
--32.0
+0.07,
+-31.5
 ],
 [
 642,
-"caption tick 'NHS.'",
+"title key tick f642 ",
 "Typing short v1.wav",
 21.396,
-0.065,
--32.0
+0.064,
+-29.0
 ],
 [
 665,
-"caption tick 'And'",
+"title lead tick f665 ",
 "Typing short v1.wav",
 22.163,
-0.07,
+0.075,
 -30.5
 ],
 [
 673,
-"caption tick 'Karp has'",
+"title lead tick f673 ",
 "Typing short v1.wav",
 22.429,
-0.064,
--32.0
+0.062,
+-31.5
+],
+[
+677,
+"title lead tick f677 ",
+"Typing short v1.wav",
+22.563,
+0.065,
+-31.5
 ],
 [
 682,
-"caption tick 'said'",
+"title lead tick f682 ",
 "Typing short v1.wav",
 22.729,
-0.075,
--32.0
+0.07,
+-30.5
 ],
 [
 688,
-"caption tick 'Palantir'",
+"title key tick f688 ",
 "Typing short v1.wav",
 22.929,
-0.062,
--30.5
+0.064,
+-29.0
+],
+[
+710,
+"title lead tick f710 ",
+"Typing short v1.wav",
+23.663,
+0.075,
+-31.5
 ],
 [
 721,
-"caption tick 'for'",
+"title lead tick f721 ",
 "Typing short v1.wav",
 24.029,
-0.065,
--32.0
+0.062,
+-30.5
 ],
 [
 732,
-"caption tick 'most'",
+"title key tick f732 ",
 "Typing short v1.wav",
 24.396,
-0.07,
--32.0
+0.065,
+-29.0
 ],
 [
-746,
-"caption tick 'the targeting'",
+740,
+"title key tick f740 ",
 "Typing short v1.wav",
-24.863,
-0.064,
--30.5
+24.663,
+0.07,
+-29.0
 ],
 [
 769,
-"caption tick 'Ukraine.'",
+"title key tick f769 ",
 "Typing short v1.wav",
 25.629,
-0.075,
--32.0
+0.064,
+-28.0
 ],
 [
 791,
-"caption tick 'named'",
+"title lead tick f791 ",
 "Typing short v1.wav",
 26.363,
-0.062,
--32.0
+0.075,
+-31.5
 ],
 [
 796,
-"caption tick 'after'",
+"title lead tick f796 ",
 "Typing short v1.wav",
 26.529,
-0.065,
--30.5
+0.062,
+-31.5
 ],
 [
 804,
-"caption tick 'the'",
+"title lead tick f804 ",
 "Typing short v1.wav",
 26.796,
-0.07,
--32.0
+0.065,
+-30.5
 ],
 [
 811,
-"caption tick 'seeing'",
+"title key tick f811 ",
 "Typing short v1.wav",
 27.029,
-0.064,
--32.0
+0.07,
+-29.0
 ],
 [
 820,
-"caption tick 'stones'",
+"title key tick f820 ",
 "Typing short v1.wav",
 27.329,
-0.075,
--30.5
+0.064,
+-29.0
 ],
 [
 829,
-"caption tick 'in'",
+"title lead tick f829 ",
 "Typing short v1.wav",
 27.629,
-0.062,
--32.0
+0.075,
+-30.5
 ],
 [
 838,
-"caption tick 'Lord of'",
+"title key tick f838 ",
 "Typing short v1.wav",
 27.929,
+0.062,
+-29.0
+],
+[
+842,
+"title key tick f842 ",
+"Typing short v1.wav",
+28.063,
 0.065,
--32.0
+-29.0
 ],
 [
 847,
-"caption tick 'the Rings'",
+"title key tick f847 ",
 "Typing short v1.wav",
 28.229,
 0.07,
--30.5
+-28.0
+],
+[
+850,
+"title key tick f850 ",
+"Typing short v1.wav",
+28.329,
+0.064,
+-29.0
 ],
 [
 856,
-"caption tick 'that'",
+"title lead tick f856 ",
 "Typing short v1.wav",
 28.529,
-0.064,
--32.0
+0.075,
+-31.5
 ],
 [
 863,
-"caption tick 'the'",
+"title lead tick f863 ",
 "Typing short v1.wav",
 28.763,
-0.075,
--32.0
-],
-[
-868,
-"caption tick 'dark'",
-"Typing short v1.wav",
-28.929,
 0.062,
 -30.5
 ],
 [
+868,
+"title key tick f868 ",
+"Typing short v1.wav",
+28.929,
+0.065,
+-29.0
+],
+[
 875,
-"caption tick 'lord'",
+"title key tick f875 ",
 "Typing short v1.wav",
 29.163,
-0.065,
--32.0
+0.07,
+-29.0
 ],
 [
 882,
-"caption tick 'used'",
+"title lead tick f882 ",
 "Typing short v1.wav",
 29.396,
-0.07,
--32.0
-],
-[
-941,
-"caption tick 'that'",
-"Typing short v1.wav",
-31.363,
 0.064,
 -30.5
 ],
 [
+941,
+"caption tick f941 that",
+"Typing short v1.wav",
+31.363,
+0.075,
+-32.0
+],
+[
 949,
-"caption tick 'name'",
+"caption tick f949 name",
 "Typing short v1.wav",
 31.629,
-0.075,
+0.062,
 -32.0
 ],
 [
 955,
-"caption tick 'on'",
+"caption tick f955 on",
 "Typing short v1.wav",
 31.829,
-0.062,
--32.0
+0.065,
+-31.0
 ],
 [
 960,
-"caption tick 'them.'",
+"caption tick f960 them.",
 "Typing short v1.wav",
 31.996,
-0.065,
--30.5
+0.07,
+-32.0
 ],
 [
 1007,
-"caption tick 'when a'",
+"caption tick f1007 when a",
 "Typing short v1.wav",
 33.563,
-0.07,
+0.064,
 -32.0
 ],
 [
 1015,
-"caption tick 'company'",
+"caption tick f1015 company",
 "Typing short v1.wav",
 33.829,
-0.064,
--32.0
+0.075,
+-31.0
 ],
 [
 1021,
-"caption tick 'that'",
+"caption tick f1021 that",
 "Typing short v1.wav",
 34.029,
-0.075,
--30.5
+0.062,
+-32.0
 ],
 [
 1028,
-"caption tick 'knows'",
+"caption tick f1028 knows",
 "Typing short v1.wav",
 34.263,
-0.062,
+0.065,
 -32.0
 ],
 [
 1034,
-"caption tick 'everything'",
+"caption tick f1034 everything",
 "Typing short v1.wav",
 34.463,
-0.065,
--32.0
+0.07,
+-31.0
 ],
 [
 1047,
-"caption tick 'about'",
+"caption tick f1047 about",
 "Typing short v1.wav",
 34.896,
-0.07,
--30.5
+0.064,
+-32.0
 ],
 [
 1058,
-"caption tick 'you'",
+"caption tick f1058 you",
 "Typing short v1.wav",
 35.263,
-0.064,
+0.075,
 -32.0
 ],
 [
 1064,
-"caption tick 'picks'",
+"caption tick f1064 picks",
 "Typing short v1.wav",
 35.463,
-0.075,
--32.0
+0.062,
+-31.0
 ],
 [
 1069,
-"caption tick 'that'",
+"caption tick f1069 that",
 "Typing short v1.wav",
 35.629,
-0.062,
--30.5
-],
-[
-1076,
-"caption tick 'name,'",
-"Typing short v1.wav",
-35.863,
 0.065,
 -32.0
 ],
 [
-266,
-"type tick f266",
+1076,
+"caption tick f1076 name,",
 "Typing short v1.wav",
-8.863,
+35.863,
 0.07,
--31
-],
-[
-272,
-"type tick f272",
-"Typing short v1.wav",
-9.063,
-0.064,
--31
-],
-[
-320,
-"type tick f320",
-"Typing short v1.wav",
-10.663,
-0.075,
--31
+-32.0
 ],
 [
 351,
 "type tick f351",
 "Typing short v1.wav",
 11.696,
-0.062,
+0.064,
 -31
 ],
 [
@@ -1012,7 +1108,7 @@
 "type tick f353",
 "Typing short v1.wav",
 11.763,
-0.065,
+0.075,
 -31
 ],
 [
@@ -1020,7 +1116,7 @@
 "type tick f355",
 "Typing short v1.wav",
 11.829,
-0.07,
+0.062,
 -31
 ],
 [
@@ -1028,7 +1124,7 @@
 "type tick f357",
 "Typing short v1.wav",
 11.896,
-0.064,
+0.065,
 -31
 ],
 [
@@ -1036,7 +1132,7 @@
 "type tick f359",
 "Typing short v1.wav",
 11.963,
-0.075,
+0.07,
 -31
 ],
 [
@@ -1044,7 +1140,7 @@
 "type tick f361",
 "Typing short v1.wav",
 12.029,
-0.062,
+0.064,
 -31
 ]
 ]

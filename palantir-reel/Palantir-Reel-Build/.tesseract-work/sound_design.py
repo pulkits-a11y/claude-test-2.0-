@@ -233,24 +233,35 @@ sfx('hit_word', "'$1'", 328, -21)
 sfx('hit_word', "'30'", 341, -19)
 sfx('hit_build', "MILLION", 349, -11, align='peak', src=(0, 1.7), fade_out=0.5)
 sfx('wh_up', "push-up to the tax form", 376, -16, align='peak')
-sfx('lock', "red tracking box on the tax form", 401, -21, align='peak')
+sfx('lock', "red tracking box on the tax form", 401, -23, align='peak')
+sfx('hit_word', "rubber stamp 'TAX'", 397, -17)
+sfx('paper', "stamp lands on the paper", 397, -24, src=(0.06, 0.40))
 # ICE
 sfx('hit_low', "cut to ICE (music dims)", 425, -16, src=(0, 1.1), fade_out=0.4)
+# Drone feed (0:14.2): boxes draw on the cars, the digital zoom servos in and the target locks with a double beep
+sfx('ui_blip', "drone: track box on VEH-02", 429, -26, pan=0.15)
+sfx('ui_blip', "drone: track box on VEH-01", 433, -27, pan=0.1)
+sfx('lock', "drone: digital zoom servo", 441, -21, align='peak')
+sfx('ui_blip', "drone: target lock beep 1", 441, -22)
+sfx('ui_blip', "drone: target lock beep 2", 444, -22)
 sfx('scan', "map app scan line", 491, -21)
 for k, f in enumerate([500, 503, 506, 509]):
     sfx('ui_blip', f"map pin {k + 1}", f, -24 + (k % 2), pan=[-0.15, 0.1, -0.05, 0.15][k])
 sfx('ui_slide', "bottom sheet slides up", 515, -21, align='peak')
 # Army / NHS / Ukraine
 sfx('hit_word', "US Army wall (music back)", 577, -17)
-for k, f in enumerate([581, 585, 589]):
-    sfx('ui_blip', f"screen {k + 1} comes on", f, -27, pan=[-0.2, 0.2, 0.0][k])
+for k, f in enumerate([578, 580, 582, 584, 586, 588]):          # the six screens power on, staggered
+    sfx('ui_blip', f"screen {k + 1} powers on", f, -29 + (k % 2), pan=[-0.05, -0.25, 0.25, -0.25, 0.25, 0.0][k])
+sfx('ui_blip', "wall: target locked beep 1", 605, -22)
+sfx('ui_blip', "wall: target locked beep 2", 608, -22)
 sfx('wh_whip', "whip to the NHS", 622, -16, align='peak')
 sfx('gl_tick', "white flash on Karp (0:22)", 669, -24)
 sfx('paper', "cut to the Reuters page", 703, -21, src=(0.06, 0.62))
 sfx('marker', "highlighter, headline line 1", 706, -21, src=(3.25, 3.58), fade_out=0.06)
 sfx('marker', "highlighter, headline line 2", 715, -22, src=(6.40, 6.66), fade_out=0.06)
-sfx('gl_tick', "cut to the targeting shot", 737, -24)
-sfx('gl_hit', "Maven laptop", 757, -17)
+sfx('gl_tick', "cut to the targeting shot", 749, -24)
+sfx('ui_blip', "reticle locks on the crater", 750, -23)
+sfx('gl_hit', "Maven laptop", 760, -17)
 # Lord of the Rings
 sfx('fl_lotr', "red flash into the stone", 784, -16)
 sfx('wh_push', "curved push-down to the hooded figure", 833, -16, align='peak')
@@ -267,23 +278,30 @@ sfx('wh_up', "push-up into the ending (music back)", 993, -16, align='peak')
 sfx('hit_body', "I'D (music slam)", 1089, -11, src=(0, 0.9), fade_out=0.3)
 sfx('hit_word', "TAKE", 1093, -19)
 sfx('hit_word', "THE", 1099, -20)
-sfx('hit_boom', "HINT. (music stops)", 1103, -9)
-sfx('pwr_down', "shut-off into the black", 1104, -18)
+sfx('hit_boom', "HINT. (music stops)", 1103, -9, until=TOTAL_F, fade_out=0.7)
+# The end card now holds ~1.5 s: the boom rings out over a low drone, and a power-down lands on the cut to black.
+sfx('drone', "low drone under the held end card", 1104, -29, src=(2.0, 3.9), until=TOTAL_F, fade_in=0.35, fade_out=0.45)
+sfx('pwr_down', "shut-off into the black", END_CUT, -17, align=0.38, until=TOTAL_F, fade_out=0.18)
 
-# Captions: a soft keystroke on each caption (five different keys in turn, alternating slightly
-# left and right), like a transcript being logged. Skipped where a bigger sound already lands.
+# Words coming on screen: a soft keystroke for each caption and each title word (five different keys in turn,
+# alternating slightly left and right), slightly firmer on a title's key line. Skipped where a bigger sound
+# already lands, and only one tick per frame.
 KEY_SLICES = [(0.045, 0.115), (0.141, 0.205), (0.205, 0.28), (0.283, 0.345), (0.345, 0.41)]
 BIG = sorted({f for f, *_ in SFX_LOG})
+events = sorted({c['f']: ('cap', c['word']) for c in merged}.items())
+events = sorted(set([(f, k[0], k[1]) for f, k in events] + [(f, kind, '') for f, kind in TITLE_WORDS]))
+seen = set()
 ck = 0
-for c in merged:
-    f = c['f']
-    if any(abs(f - b) <= 3 for b in BIG):
+for f, kind, wd in events:
+    if f in seen or any(abs(f - b) <= 3 for b in BIG):
         continue
-    sfx('keys', f"caption tick '{c['word']}'", f, -32 + (ck % 3 == 1) * 1.5, src=KEY_SLICES[ck % 5], align=0.004,
+    seen.add(f)
+    lvl = {'cap': -32, 'lead': -31.5, 'key': -29}[kind] + (ck % 3 == 1) * 1.0
+    sfx('keys', f"{'caption' if kind == 'cap' else 'title ' + kind} tick f{f} {wd}", f, lvl, src=KEY_SLICES[ck % 5], align=0.004,
         fade_in=0.002, fade_out=0.015, pan=(0.08 if ck % 2 else -0.08))
     ck += 1
-# Label words of the CIA line and the $130M letters get the same keystroke
-for f in [266, 272, 320] + [351, 353, 355, 357, 359, 361]:
+# The $130M letters get the same keystroke as they pop in
+for f in [351, 353, 355, 357, 359, 361]:
     sfx('keys', f"type tick f{f}", f, -31, src=KEY_SLICES[ck % 5], align=0.004, fade_in=0.002, fade_out=0.015)
     ck += 1
 
