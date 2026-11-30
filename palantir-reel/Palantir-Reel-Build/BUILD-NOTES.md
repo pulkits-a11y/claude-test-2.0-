@@ -11,13 +11,13 @@ Back on revision 3, with these changes only:
   - 0:07, the investors around the map table (replaces A05);
   - 0:22, Karp in the interview (A16);
   - 0:28, the hooded figure over the orb (A21);
+  - 0:34, the person watched through the rainy window (replaces A27);
   - 0:35, the orb on the boardroom table (replaces A25).
 
   Each has its own camera path and brightness lift. The boardroom uses the dark red stone grade.
 - **0:10:** your IRS logo, made white, replaces the typed "IRS" on the TV.
 - **0:14:** the dashed red box around the tax form has a soft red glow.
 - **0:23:** the Reuters page uses revision 4's framing: the whole page width, held on the headline and photo.
-- Still from before: 0:34 keeps the stone reflected in the phone (A27), since no new image was supplied.
 
 ## What's here
 

@@ -72,7 +72,7 @@ for k, f in FONT_FILES.items():
 DRIVE_FILE = {'A01': 'A04', 'A02': 'A02', 'A03': 'A01', 'A04': 'A03', 'A05': 'A06', 'A06': 'A05'}
 # Replacement stills supplied by the user (revision 3 + new images)
 NEW_PLATES = {'A03': 'new/A03-eye-v2', 'A05': 'new/A05-investors-v2', 'A16': 'new/A16-karp-interview-v2',
-              'A21': 'new/A21-hooded-figure-v2', 'A25': 'new/A25-boardroom-orb-v2'}
+              'A21': 'new/A21-hooded-figure-v2', 'A25': 'new/A25-boardroom-orb-v2', 'A27': 'new/A27-window-watched-v2'}
 for i in range(1, 28):
     pid = f'A{i:02d}'
     run(['project', 'import-asset', '--project', PROJ, '--file', f"{SRC}/A/{NEW_PLATES.get(pid, DRIVE_FILE.get(pid, pid))}.png",
@@ -509,8 +509,8 @@ SHOTS = [
          cam=[(962, 540, 960, 1.07, -0.2, 0, 0, 'DRIFT'), (1002, 545, 950, 1.11, 0.4, 0, 0, 'DRIFT')]),
     dict(k='S9a', a='a24', gs=989, ge=1022, tin='pushup', tout='hard', shake=4, grade='warm',
          cam=[(989, 600, 820, 1.12, 0.6, -2, 3, 'DRIFT'), (1028, 690, 660, 1.30, -0.6, 2, -1, 'DRIFT')]),
-    dict(k='S9b', a='a27', gs=1022, ge=1055, tin='hard', tout='hard', shake=4, grade='stone', lift=45,
-         cam=[(1018, 560, 1150, 1.10, -0.8, 3, 2, 'DRIFT'), (1060, 560, 1060, 1.34, 0.8, -1, -1, 'DRIFT')]),
+    dict(k='S9b', a='a27', gs=1022, ge=1055, tin='hard', tout='hard', shake=4, grade='warm',   # watched through the window
+         cam=[(1018, 620, 1000, 1.10, -0.8, 3, 2, 'DRIFT'), (1060, 660, 990, 1.30, 0.8, -1, -1, 'DRIFT')]),
     dict(k='S9c', a='a25', gs=1055, ge=1086, tin='hard', tout='hard', shake=4, grade='stone', lift=45,  # boardroom orb
          cam=[(1050, 540, 1080, 1.08, -1.0, -2, 3, 'DRIFT'), (1090, 540, 1000, 1.28, 1.0, 2, -1, 'DRIFT')]),
     dict(k='S9d', a='a26', gs=1086, ge=1110, tin='hard', tout='hard', shake=3, grade='cold', dim=0.32, lift=60,
@@ -588,7 +588,7 @@ PLATE_STATS = {'a01': (35.5, 162.5), 'a02': (19.3, 171.5), 'a03': (28.7, 125.2),
                'a13': (19.2, 142.9), 'a14': (41.0, 205.1), 'a15': (19.1, 192.3), 'a16': (16.9, 180.0),
                'a17': (127.8, 149.9), 'a18': (27.2, 197.3), 'a19': (11.9, 113.7), 'a20': (11.2, 157.9),
                'a21': (14.0, 90.1), 'a22': (15.5, 34.2), 'a23': (19.5, 138.3), 'a24': (9.9, 73.9),
-               'a25': (23.6, 192.9), 'a26': (14.1, 98.4), 'a27': (9.4, 56.5)}
+               'a25': (23.6, 192.9), 'a26': (14.1, 98.4), 'a27': (14.9, 111.1)}
 LIFT_SCALE = {"S1a": 0.933, "S1b": 0.876, "S2a": 0.82, "S2c": 0.936, "S3a": 0.938, "S3b": 0.944, "S3c": 0.824,
               "S4a": 0.878, "S4c": 0.956, "S5b": 0.908, "S5c": 0.951, "S6a": 0.906, "S6d": 0.932, "S9a": 0.868,
               "S9c": 0.859}
