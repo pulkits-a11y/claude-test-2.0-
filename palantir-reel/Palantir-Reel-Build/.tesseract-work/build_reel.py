@@ -1478,7 +1478,7 @@ for fn in POSTFX:
     fn()
 POST.append({"type": "addFxMixerEffect", "compositionId": "main",
              "effect": {"id": 7001, "enabled": True,
-                        "effect": {"type": "limiter", "inputDb": 2.0, "ceilingDb": -1.5, "releaseMs": 80,
+                        "effect": {"type": "limiter", "inputDb": 2.7, "ceilingDb": -2.2, "releaseMs": 80,
                                    "lookaheadMs": 5, "stereoLink": 1, "truePeak": True}}})
 
 # Music edit and sound effects (see sound_design.py)
