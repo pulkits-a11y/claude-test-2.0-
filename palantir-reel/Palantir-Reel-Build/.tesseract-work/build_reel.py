@@ -1471,6 +1471,9 @@ POST.append({"type": "addFxMixerEffect", "compositionId": "main",
                         "effect": {"type": "limiter", "inputDb": 2.0, "ceilingDb": -1.5, "releaseMs": 80,
                                    "lookaheadMs": 5, "stereoLink": 1, "truePeak": True}}})
 
+# Music edit and sound effects (see sound_design.py)
+exec(open(f'{WORK}/sound_design.py').read())
+
 actions = A + POST
 json.dump(actions, open(f'{WORK}/build-actions.json', 'w'))
 print('actions', len(actions), 'layers', _ids[0])

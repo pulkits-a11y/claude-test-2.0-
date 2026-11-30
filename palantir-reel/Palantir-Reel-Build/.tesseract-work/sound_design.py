@@ -1,0 +1,289 @@
+# Sound design for the Palantir reel: music edit + SFX.
+# Exec'd by build_reel.py just before the actions are applied, so it uses that script's
+# globals: run, PROJ, SRC, FPS, A, POST, nid, neid, vo (the VO layer id) and merged (the captions).
+#
+# Music: "do i clench my fists" (D minor, 140 BPM, 808 phrases every 6.0 s). Four layers:
+#   M1  f0-f889   pre-roll tease (low-passed), dropout f83-f89, drop on a natural 808 re-entry at
+#                 "PALANTIR" (f89), bass-out dim for the ICE section (f425-f577), filter closing
+#                 through the Lord of the Rings line, dropout f889-f896.
+#   M2  f896-f964 re-enters on the track's big post-breakdown drop at "spy", dims under
+#                 "Nobody forced that name on them.", then cuts out for "They chose it."
+#   M3  f989-f1083 back in on the push-up, dropout before "I'd".
+#   M4  f1089-f1103 one bar slammed in on "I'D", hard stop on "HINT."
+# Every music layer is ducked by the voice through a sidechain compressor and has an EQ with a
+# presence dip (room for the voice) plus automated low-cut / high-cut bands for the dims.
+import subprocess
+import numpy as np
+
+SND_SR = 22050
+SFXD = f'{SRC}/audio/sfx'
+MUSIC_FILE = f'{SRC}/audio/music/do-i-clench-my-fists.mp3'
+SND_INFO = {}
+_snd_k = [0]
+
+
+def _snd_decode(path):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SND_SR), '-f', 'f32le', '-'],
+                         capture_output=True).stdout
+    return np.frombuffer(raw, np.float32)
+
+
+def snd_asset(aid, fname, folder=None):
+    """Import an audio file as an asset and measure it (duration, onset, peak, loudest 50 ms)."""
+    if aid in SND_INFO:
+        return
+    path = f'{folder or SFXD}/{fname}'
+    run(['project', 'import-asset', '--project', PROJ, '--file', path, '--asset-id', aid, '--kind', 'audio'])
+    x = _snd_decode(path)
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
+                               capture_output=True, text=True).stdout.strip())
+    SND_INFO[aid] = dict(x=x, dur=dur, name=fname)
+
+
+def _snd_slice_stats(aid, s0, s1):
+    x = SND_INFO[aid]['x'][int(s0 * SND_SR):int(s1 * SND_SR)]
+    hop = int(SND_SR * 0.005)
+    n = max(1, len(x) // hop)
+    e = np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(1) + 1e-12)
+    w = 10   # 50 ms window
+    rms50 = np.sqrt(np.convolve(e ** 2, np.ones(w) / w, mode='same'))
+    ref = 20 * np.log10(rms50.max() + 1e-9)
+    onset = np.argmax(e > e.max() * 0.1) * 0.005
+    peak = np.argmax(rms50) * 0.005
+    return ref, onset, peak
+
+
+def _kid(tag):
+    _snd_k[0] += 1
+    return f'snd-{tag}-{_snd_k[0]}'
+
+
+def _ease(kind):
+    if kind == 'hold':
+        return {"type": "hold"}
+    if kind == 'linear':
+        return {"type": "linear"}
+    c = {'out': (0.16, 1, 0.3, 1), 'in': (0.7, 0, 0.84, 0), 'inout': (0.65, 0, 0.35, 1)}[kind]
+    return {"type": "cubicBezier", "x1": c[0], "y1": c[1], "x2": c[2], "y2": c[3]}
+
+
+def _auto(layer, control, keys, tag):
+    """keys: (ms on the layer's clock, value, easing-name)."""
+    A.append({"type": "setFxAutomationKeyframes", "compositionId": "main", "layerId": layer, "control": control,
+              "keyframes": [{"id": _kid(tag), "layerTime": int(round(t)), "value": {"type": "float", "value": float(v)},
+                             "easing": _ease(e)} for t, v, e in keys]})
+
+
+SFX_LOG = []
+
+
+def sfx(aid, label, frame, level_db, align='onset', src=None, until=None, fade_in=None, fade_out=None, pan=0.0):
+    """Place a sound so its onset/peak (or `align` seconds into the slice) lands on `frame`.
+    level_db: the loudest 50 ms of the slice, in dBFS, after gain. src: (start, end) seconds of the file.
+    until: frame where the sound is cut (with a short fade)."""
+    info = SND_INFO[aid]
+    s0, s1 = src if src else (0.0, info['dur'])
+    ref, onset, peak = _snd_slice_stats(aid, s0, s1)
+    a = onset if align == 'onset' else peak if align == 'peak' else float(align)
+    start = frame / FPS - a
+    if start < 0:
+        s0 -= start
+        start = 0.0
+    if until is not None:
+        s1 = min(s1, s0 + (until / FPS - start))
+    dur = s1 - s0
+    gain = 10 ** ((level_db - ref) / 20)
+    lid = nid()
+    A.append({"type": "createFxAudioLayer", "compositionId": "main", "layerId": lid,
+              "name": f"SFX f{frame} {label} ({info['name']})",
+              "activeRange": {"start": int(round(start * 1000)), "duration": int(round(dur * 1000))},
+              "sourceRange": {"start": int(round(s0 * 1000)), "duration": int(round(dur * 1000))},
+              "sourceIntrinsicDuration": int(round(info['dur'] * 1000)), "source": {"assetId": aid}, "volume": round(gain, 5),
+              "metadata": {"isAiEdit": False, "modality": "soundEffect", "source": "uploaded", "sourceName": info['name']}})
+    trimmed = src is not None or until is not None
+    fi = fade_in if fade_in is not None else (0.006 if trimmed else 0)
+    fo = fade_out if fade_out is not None else (0.03 if trimmed else 0)
+    if fi or fo:
+        D = dur * 1000
+        keys = [(0, 0 if fi else gain, 'linear'), (fi * 1000 if fi else 1, gain, 'linear'),
+                (D - fo * 1000 if fo else D - 1, gain, 'linear'), (D, 0 if fo else gain, 'linear')]
+        _auto(lid, {"type": "channel", "propertyType": "volume"}, keys, 'fade')
+    if pan:
+        A.append({"type": "updateFxMixerChannel", "compositionId": "main", "layerId": lid, "values": {"pan": pan}})
+    SFX_LOG.append((frame, label, info['name'], round(start, 3), round(dur, 3), level_db))
+    return lid
+
+
+# ---------------------------------------------------------------- assets
+snd_asset('mus', 'do-i-clench-my-fists.mp3', f'{SRC}/audio/music')
+for aid, fn in [('wh_zoom', 'Quick Intense Whoosh.wav'), ('wh_fast', 'Fast Whoosh.wav'), ('wh_whip', '25 Cool Whip A.wav'),
+                ('wh_push', 'simple whoosh 2.wav'), ('wh_up', 'Woosh 03.wav'), ('wh_deep', 'Deep Mini Whoosh 13.wav'),
+                ('hit_boom', 'Cinematic Hit 1.wav'), ('hit_body', 'Impact 02.wav'), ('hit_build', 'Impact 05.wav'),
+                ('hit_word', 'Hit Impact with fx 9.wav'), ('hit_low', 'Hit 1.mp3'), ('gl_hit', 'Glitch Impact.wav'),
+                ('gl_flick', 'Glitch Flicker Text 2.wav'), ('gl_tick', 'Glitch Flicker Text 19.wav'),
+                ('fl_lotr', 'flash 1.wav'), ('fl_cia', 'flash 2.wav'), ('rs_noise', 'Riser Layered.wav'),
+                ('rs_cine', 'Cinematic Riser.wav'), ('rs_tens', 'tension rise 3.wav'), ('lock', 'zoom 1.wav'),
+                ('dig_rows', 'Digital Text 05.wav'), ('dig_term', 'Digital Text 01.wav'), ('ui_blip', 'UI D.wav'),
+                ('ui_click', 'Button Cursor Select 3.wav'), ('ui_slide', 'slide 3.wav'), ('marker', 'marker-lines.mp3'),
+                ('paper', 'paper 1.wav'), ('keys', 'Typing short v1.wav'), ('drone', '45 Drones.mp3'),
+                ('pwr_down', 'PowerDown 1 sec.wav'), ('scan', 'Scan Flicker Text 1.wav')]:
+    snd_asset(aid, fn)
+
+# ---------------------------------------------------------------- music
+MUS_BED = 0.23          # bed gain before the voice duck: music about 10.5 LU under the voice
+MUSIC_LAYERS = []
+
+
+def music_layer(name, f0, f1, src_start, vol_keys, lpf_keys=None, hpf_keys=None):
+    """vol_keys/lpf_keys/hpf_keys: (composition frame, value, easing) converted to the layer's clock."""
+    lid = nid()
+    start_ms = int(round(f0 / FPS * 1000))
+    dur_ms = int(round((f1 - f0) / FPS * 1000))
+    A.append({"type": "createFxAudioLayer", "compositionId": "main", "layerId": lid, "name": name,
+              "activeRange": {"start": start_ms, "duration": dur_ms},
+              "sourceRange": {"start": int(round(src_start * 1000)), "duration": dur_ms},
+              "sourceIntrinsicDuration": int(round(SND_INFO['mus']['dur'] * 1000)), "source": {"assetId": "mus"},
+              "volume": MUS_BED, "metadata": {"isAiEdit": False, "modality": "music", "source": "uploaded",
+                                              "sourceName": "do i clench my fists.mp3"}})
+    eq_id, b_pres, b_lc, b_hc, comp_id = neid(), neid(), neid(), neid(), neid()
+    A.append({"type": "addFxMixerEffect", "compositionId": "main", "layerId": lid,
+              "effect": {"id": eq_id, "enabled": True, "effect": {"type": "eq", "outputDb": 0, "bands": [
+                  {"id": b_pres, "shape": "bell", "frequencyHz": 2600, "gainDb": -3.0, "q": 0.8, "enabled": True},
+                  {"id": b_lc, "shape": "lowCut", "frequencyHz": 20, "gainDb": 0, "q": 0.71, "slopeDbPerOct": 24, "enabled": True},
+                  {"id": b_hc, "shape": "highCut", "frequencyHz": 20000, "gainDb": 0, "q": 0.71, "slopeDbPerOct": 24, "enabled": True}]}}})
+    A.append({"type": "addFxMixerEffect", "compositionId": "main", "layerId": lid,
+              "effect": {"id": comp_id, "enabled": True, "effect": {
+                  "type": "compressor", "thresholdDb": -30, "ratio": 2.2, "attackMs": 35, "releaseMs": 320, "kneeDb": 6,
+                  "makeupDb": 0, "detection": "rms", "sidechain": {"layerId": vo}}}})
+    to_ms = lambda f: (f - f0) / FPS * 1000
+    _auto(lid, {"type": "channel", "propertyType": "volume"}, [(to_ms(f), MUS_BED * v, e) for f, v, e in vol_keys], 'mvol')
+    if lpf_keys:
+        _auto(lid, {"type": "item", "itemId": b_hc, "propertyName": "frequencyHz"}, [(to_ms(f), v, e) for f, v, e in lpf_keys], 'mlpf')
+    if hpf_keys:
+        _auto(lid, {"type": "item", "itemId": b_lc, "propertyName": "frequencyHz"}, [(to_ms(f), v, e) for f, v, e in hpf_keys], 'mhpf')
+    MUSIC_LAYERS.append(lid)
+    return lid
+
+
+# M1: a natural 808 re-entry of the track (13.24 s) lands on "PALANTIR" (f89).
+M1_SRC = 13.24 - 89 / FPS
+music_layer("MUSIC M1 tease -> drop on PALANTIR -> ICE dim -> LOTR filter-down", 0, 889, M1_SRC,
+            vol_keys=[(0, 0.0, 'linear'), (0.5, 0.62, 'linear'),            # tease, muffled
+                      (80, 0.78, 'out'), (83, 0.78, 'linear'), (84, 0.0, 'linear'),   # dropout f84-f89
+                      (88.6, 0.0, 'hold'), (89, 1.0, 'linear'),             # drop
+                      (343, 1.0, 'linear'), (344.5, 0.35, 'linear'),        # breath before "MILLION"
+                      (348.6, 0.35, 'linear'), (349, 1.0, 'linear'),
+                      (424, 1.0, 'linear'), (426, 0.82, 'linear'),          # ICE: quieter, bass out
+                      (576, 0.82, 'linear'), (577, 1.0, 'linear'),          # US Army: full again
+                      (790, 1.0, 'linear'), (884, 1.08, 'inout'),           # lean in under the riser
+                      (888.2, 1.08, 'linear'), (889, 0.0, 'linear')],
+            lpf_keys=[(0, 650, 'linear'), (80, 2400, 'in'), (88.6, 2400, 'hold'), (89, 20000, 'hold'),
+                      (424, 20000, 'linear'), (426, 4200, 'linear'), (576, 4200, 'linear'), (577.5, 20000, 'linear'),
+                      (790, 20000, 'linear'), (886, 520, 'in')],
+            hpf_keys=[(0, 20, 'linear'), (424, 20, 'linear'), (426, 240, 'linear'), (576, 240, 'linear'),
+                      (577.5, 20, 'linear')])
+
+# M2: the track's biggest drop (58.58 s, after its 6 s breakdown) on "spy" (f896).
+music_layer("MUSIC M2 drop on 'spy' -> dim under 'Nobody forced' -> out for 'They chose it.'", 896, 964, 58.58,
+            vol_keys=[(896, 0.0, 'linear'), (896.25, 1.1, 'linear'), (922, 1.0, 'linear'), (930, 0.5, 'out'),
+                      (961, 0.5, 'linear'), (962.5, 0.0, 'linear')],
+            lpf_keys=[(896, 20000, 'linear'), (922, 20000, 'linear'), (932, 600, 'out')])
+
+# M3: re-enters on the push-up into the ending (f989) on another 808 re-entry (69.98 s).
+music_layer("MUSIC M3 back in on the push-up, filter-in before the last dropout", 989, 1084, 69.98,
+            vol_keys=[(989, 0.0, 'linear'), (989.25, 1.0, 'linear'), (1050, 1.0, 'linear'), (1082, 0.85, 'inout'),
+                      (1083, 0.85, 'linear'), (1083.8, 0.0, 'linear')],
+            lpf_keys=[(989, 20000, 'linear'), (1050, 20000, 'linear'), (1083, 1400, 'in')])
+
+# M4: one 808 entrance (75.95 s) slammed in on "I'D", hard stop on "HINT."
+music_layer("MUSIC M4 slam on I'D, hard stop on HINT.", 1089, 1104, 75.95,
+            vol_keys=[(1089, 0.0, 'linear'), (1089.2, 1.15, 'linear'), (1102.6, 1.15, 'linear'), (1103.2, 0.0, 'linear')])
+
+# ---------------------------------------------------------------- SFX (frame = picture event)
+# Hook
+sfx('hit_word', "'There's' red type lands", 0, -15)
+sfx('wh_zoom', "zoom-through into the window", 29, -15, align='peak', until=42, fade_out=0.2)
+sfx('lock', "red tracking box locks on", 45, -21, align='peak')
+sfx('paper', "punch cut to the Bloomberg page", 52, -21, src=(0.06, 0.62))
+sfx('marker', "highlighter sweep", 58, -21, src=(0.50, 0.96), fade_out=0.08)
+sfx('rs_noise', "riser into PALANTIR", 84, -16, align=1.20, src=(0.68, 2.13), until=84, fade_in=0.25)
+sfx('hit_boom', "PALANTIR (music drop)", 89, -9, src=(0, 1.9), fade_out=0.7)
+sfx('hit_word', "KNOWS", 101, -21)
+sfx('hit_word', "EVERYTHING", 110, -20)
+sfx('hit_word', "ABOUT", 128, -21)
+sfx('hit_word', "YOU. (red)", 139, -16)
+# Silhouette flicker -> Karp
+sfx('gl_flick', "silhouette flicker", 141, -20)
+sfx('gl_hit', "silhouette flash", 148, -17)
+sfx('gl_tick', "flicker after the cut", 152, -21)
+sfx('lock', "red brackets lock on Karp", 170, -22, align='peak')
+sfx('ui_click', "ID card frame", 172, -23)
+sfx('dig_rows', "ID card rows typing", 181, -23, src=(0.0, 0.52))
+# Investors / CIA
+sfx('wh_fast', "whip to the investors", 211, -15, align='peak')
+sfx('hit_word', "'investors' title", 219, -23)
+sfx('fl_cia', "red flash", 244, -16, align='peak', src=(0, 1.3), fade_out=0.4)
+sfx('hit_body', "the CIA's", 246, -14, src=(0, 1.4), fade_out=0.5)
+# IRS
+sfx('wh_push', "curved push-down to the TV", 290, -15, align='peak')
+sfx('dig_term', "terminal typing the analysis log", 292, -28, src=(0.0, 0.62))
+sfx('hit_word', "'$1'", 328, -21)
+sfx('hit_word', "'30'", 341, -19)
+sfx('hit_build', "MILLION", 349, -11, align='peak', src=(0, 1.7), fade_out=0.5)
+sfx('wh_up', "push-up to the tax form", 376, -16, align='peak')
+sfx('lock', "red tracking box on the tax form", 401, -21, align='peak')
+# ICE
+sfx('hit_low', "cut to ICE (music dims)", 425, -16, src=(0, 1.1), fade_out=0.4)
+sfx('scan', "map app scan line", 491, -21)
+for k, f in enumerate([500, 503, 506, 509]):
+    sfx('ui_blip', f"map pin {k + 1}", f, -24 + (k % 2), pan=[-0.15, 0.1, -0.05, 0.15][k])
+sfx('ui_slide', "bottom sheet slides up", 515, -21, align='peak')
+# Army / NHS / Ukraine
+sfx('hit_word', "US Army wall (music back)", 577, -17)
+for k, f in enumerate([581, 585, 589]):
+    sfx('ui_blip', f"screen {k + 1} comes on", f, -27, pan=[-0.2, 0.2, 0.0][k])
+sfx('wh_whip', "whip to the NHS", 622, -16, align='peak')
+sfx('paper', "cut to the Reuters page", 703, -21, src=(0.06, 0.62))
+sfx('marker', "highlighter, headline line 1", 706, -21, src=(3.25, 3.58), fade_out=0.06)
+sfx('marker', "highlighter, headline line 2", 715, -22, src=(6.40, 6.66), fade_out=0.06)
+sfx('gl_tick', "cut to the targeting shot", 737, -24)
+sfx('gl_hit', "Maven laptop", 757, -17)
+# Lord of the Rings
+sfx('fl_lotr', "red flash into the stone", 784, -16)
+sfx('wh_push', "curved push-down to the hooded figure", 833, -16, align='peak')
+sfx('rs_cine', "riser into 'spy'", 889, -15, align=2.11, until=889)
+sfx('hit_body', "'spy' (music drop)", 896, -9, src=(0, 1.5), fade_out=0.5)
+sfx('hit_word', "'spy' crack", 896, -15)
+sfx('hit_word', "'on'", 904, -22)
+sfx('hit_word', "'people.'", 910, -19)
+sfx('wh_deep', "pull-back into the lobby stone", 927, -15, align='peak')
+sfx('drone', "dark drone under 'Nobody forced... They chose it.'", 915, -27, src=(2.0, 4.6), fade_in=0.6, fade_out=0.35)
+sfx('hit_boom', "THEY CHOSE", 970, -9, src=(0, 1.9), fade_out=0.6)
+sfx('hit_word', "IT.", 979, -15)
+sfx('wh_up', "push-up into the ending (music back)", 993, -16, align='peak')
+sfx('rs_tens', "riser into I'D", 1083, -18, align=1.25, until=1083)
+sfx('hit_body', "I'D (music slam)", 1089, -11, src=(0, 0.9), fade_out=0.3)
+sfx('hit_word', "TAKE", 1093, -19)
+sfx('hit_word', "THE", 1099, -20)
+sfx('hit_boom', "HINT. (music stops)", 1103, -9)
+sfx('pwr_down', "shut-off into the black", 1104, -18)
+
+# Captions: a soft keystroke on each caption (five different keys in turn, alternating slightly
+# left and right), like a transcript being logged. Skipped where a bigger sound already lands.
+KEY_SLICES = [(0.045, 0.115), (0.141, 0.205), (0.205, 0.28), (0.283, 0.345), (0.345, 0.41)]
+BIG = sorted({f for f, *_ in SFX_LOG})
+ck = 0
+for c in merged:
+    f = c['f']
+    if any(abs(f - b) <= 3 for b in BIG):
+        continue
+    sfx('keys', f"caption tick '{c['word']}'", f, -32 + (ck % 3 == 1) * 1.5, src=KEY_SLICES[ck % 5], align=0.004,
+        fade_in=0.002, fade_out=0.015, pan=(0.08 if ck % 2 else -0.08))
+    ck += 1
+# Label words of the CIA line and the $130M letters get the same keystroke
+for f in [266, 272, 320] + [351, 353, 355, 357, 359, 361]:
+    sfx('keys', f"type tick f{f}", f, -31, src=KEY_SLICES[ck % 5], align=0.004, fade_in=0.002, fade_out=0.015)
+    ck += 1
+
+print('sound: music layers', len(MUSIC_LAYERS), 'sfx layers', len(SFX_LOG), 'caption ticks', ck)
+json.dump(SFX_LOG, open(f'{WORK}/sfx-cue-list.json', 'w'), indent=0)

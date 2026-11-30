@@ -18,14 +18,66 @@ Back on revision 3, with these changes only:
 - **0:23:** the Reuters page uses revision 4's framing: the whole page width, held on the headline and photo.
 - **0:24:** a yellow highlighter draws across the Reuters headline, line by line, as Karp's claim is spoken.
 
+## Sound: music and effects
+
+Everything is native audio layers in the project, built by `.tesseract-work/sound_design.py`. The full cue list (frame, sound, file, level) is in `.tesseract-work/sfx-cue-list.json`.
+
+### Music: "do i clench my fists"
+
+From your SOME TRACKS folder. I compared all the dark candidates there. This one has the darkest tone (D minor, 140 BPM) and steady 808 phrases every 6.0 s, with natural bass gaps that work as drops.
+
+The music is edited around the story rather than laid underneath it:
+
+| Time | What the music does |
+|---|---|
+| 0:00–0:02.8 | Muffled tease: low-passed and quieter, opening up under "Bloomberg described in five words." A riser builds into the next beat. |
+| 0:02.8 | Dropout: 0.2 s of silence before the reveal. |
+| 0:02.97 | Drop on "PALANTIR": a natural 808 entrance in the track lands on the word, with a deep boom. |
+| 0:03–0:14 | Full beat under Karp, the CIA and the IRS. A short dip clears space before "MILLION". |
+| 0:14.2–0:19.2 | ICE section: the bass is filtered out and the top is dulled. This is the most serious stretch, and the beat steps back. |
+| 0:19.2 | US Army: bass back in with a hit. |
+| 0:26–0:29.6 | Lord of the Rings: the music slowly closes down to a muffle while a riser builds. |
+| 0:29.6 | Dropout, then the track's biggest drop (after its own breakdown) lands on "spy". |
+| 0:30.8–0:32.1 | "Nobody forced that name on them.": music sinks to a dark muffle over a low drone. |
+| 0:32.1–0:33.0 | Silence for "They chose it.", carried only by two hits. |
+| 0:33.0 | The beat returns on the push-up into the ending. It closes down before a final dropout. |
+| 0:36.3 | One bar slams in on "I'D". It stops dead on "HINT." with a boom and a power-down into the black. |
+
+- **Ducking:** a compressor keyed by the voiceover lowers the music by about 4 dB while Karp's lines are spoken. It comes back up in the pauses.
+- **Voice space:** a 3 dB dip around 2.6 kHz on the music keeps the consonants clear.
+- **Overall level:** the music sits about 10.5 LU under the voice.
+
+### Effects
+
+There are 63 placed effects, each aligned so its attack or peak lands on the frame of its visual event:
+
+- **Transitions:** whooshes on the zoom-through, both whips, both curved push-downs, both push-ups and the pull-back.
+- **Reveals:**
+  - a deep boom on PALANTIR, THEY CHOSE and HINT. (the same sound each time, as a callback);
+  - heavy impacts on the CIA, "$130 MILLION" (with a build), "spy" and I'D;
+  - lighter punches on each word of the type blocks.
+- **Graphics:**
+  - a lens-lock sound on the red tracking boxes and the brackets;
+  - glitches on the silhouette flicker and the Maven laptop;
+  - data blips as the ID card types;
+  - a terminal readout on the IRS TV;
+  - a scan line, four pin blips and a slide on the ELITE map;
+  - screens powering on for the Army wall;
+  - paper on the Bloomberg and Reuters pages;
+  - a marker squeak on each highlighter;
+  - flashes on both red flashes.
+- **Captions:** a soft keystroke on each caption, using five different keys in turn and alternating slightly left and right. It sounds like a transcript being logged. A keystroke is skipped where a bigger sound already lands.
+
+All effects come from your Audio Arcade, Botanica v4 and PRISFX packs. The 31 files used are in `source/audio/sfx/`.
+
 ## What's here
 
 | File | What it is |
 |---|---|
-| `Previews/Palantir-Reel_preview_720p.mp4` | The preview: 720 × 1280, 30 fps (the picture steps at 20 fps), 37.17 s, voiceover only |
+| `Previews/Palantir-Reel_preview_720p.mp4` | The preview: 720 × 1280, 30 fps (the picture steps at 20 fps), 37.17 s, voiceover, music and effects |
 | `Previews/Palantir-Reel_contact-sheet.png` | One frame per shot, taken from the MP4 |
 | `Palantir-Reel.tsrct` | The editable Tesseract project, every layer named by shot (S1a … S9d) |
-| `source/` | Everything the project is built from (images, pages, the Maven clip, voiceover, fonts, reference) |
+| `source/` | Everything the project is built from (images, pages, the Maven clip, voiceover, music, sound effects, fonts, reference) |
 | `.tesseract-work/build_reel.py` | The script that builds the project. Every camera path, easing curve, timing and position is in it |
 | `.tesseract-work/shaders/` | The custom shaders: text texture (`vox_type.wgsl`) and edge blur (`edge_blur.wgsl`) |
 | `Versions/` | The earlier reviewed versions (round 1 project JSON, round 2 build script) |
