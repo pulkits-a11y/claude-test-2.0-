@@ -4,7 +4,7 @@
 // the same face-space region of a different source/treatment, so the features line up but the pieces don't.
 import assets from "./assets.json";
 
-export type Treat = "ph" | "sk" | "ink" | "ht";
+export type Treat = "ph" | "sk" | "ink" | "ht" | "col";
 export type Reg = "eyes" | "mouth";
 export const REG: Record<Reg, [number, number, number, number]> = { eyes: [120, 380, 760, 300], mouth: [230, 620, 540, 460] };
 export const FACE_W = 1000;
@@ -15,6 +15,12 @@ export const F = (t: number) => Math.round(t * FPS);
 type FaceInfo = { t: Treat[]; eyes: Treat[]; mouth: Treat[] };
 export const FACES = (assets as unknown as { faces: Record<string, FaceInfo> }).faces;
 export const HW = (assets as unknown as { hw: Record<string, Treat[]> }).hw;
+// faces shown in their original colour (Stark version: Tony Stark and Iron Man); everything else is teal
+export let COLOR_IDS: Set<string> = new Set();
+export const setColorIds = (ids: readonly string[]) => {
+  COLOR_IDS = new Set(ids);
+};
+export const baseTreat = (id: string): Treat => (COLOR_IDS.has(id) && FACES[id]?.t.includes("col") ? "col" : "ph");
 // cutouts that work as strips but not as the whole-head base (boxy crops, other people's hair, crop edges)
 const NOBASE = new Set(["y_wired", "y_wired2", "h06", "q07", "s64", "s65", "s69", "s76", "s79", "r02", "h19", "h19f"]);
 export const pickBase = (rng: Rng, set: readonly string[]) => {
@@ -96,6 +102,12 @@ export function pickFace(rng: Rng, set: readonly string[], box: [number, number,
   const pool = set.filter((id) => FACES[id] && id !== o.avoid);
   const id = rng.pick(pool.length ? pool : set.filter((x) => FACES[x]));
   const info = FACES[id];
+  if (COLOR_IDS.has(id) && info.t.includes("col")) {
+    for (const reg of ["eyes", "mouth"] as Reg[]) {
+      if (o.cu && info[reg].includes("col") && inside(...box, REG[reg]) && rng.chance(0.85)) return { k: "face", id, t: "col", reg };
+    }
+    return { k: "face", id, t: "col" };
+  }
   if (o.cu) {
     for (const reg of ["eyes", "mouth"] as Reg[]) {
       if (info[reg].length && inside(...box, REG[reg]) && rng.chance(0.85)) {
@@ -115,7 +127,7 @@ export function tone(rng: Rng, photo: boolean): { b: number; c: number } {
 }
 
 function frag(rng: Rng, x: number, y: number, w: number, h: number, src: Src, extra: Partial<Frag> = {}): Frag {
-  const isPhoto = (src.k === "face" || src.k === "hero") && src.t === "ph";
+  const isPhoto = (src.k === "face" || src.k === "hero") && (src.t === "ph" || src.t === "col");
   return {
     x, y, w, h, src,
     dx: rng.f(-7, 7), dy: rng.f(-6, 6), s: rng.f(0.975, 1.045),
@@ -185,7 +197,7 @@ export function genFull(rng: Rng, set: readonly string[], o: PickOpts & { sparse
   frags.push(...decor(rng, rng.i(1, 3), [120, 950, 760, 300]));
   if (rng.chance(0.5)) frags.push(...decor(rng, 1, [60, 300, 260, 700]));
   if (rng.chance(0.55)) frags.push(darkTri(rng, J(rng, 300), J(rng, 772), 60, 110));
-  return { base: { id: baseId, t: "ph", b: rng.f(0.9, 1.08), c: rng.f(1.0, 1.15) }, frags };
+  return { base: { id: baseId, t: baseTreat(baseId), b: rng.f(0.9, 1.08), c: rng.f(1.0, 1.15) }, frags };
 }
 
 export function genEyes(rng: Rng, set: readonly string[], o: PickOpts = {}): Layout {
@@ -198,7 +210,7 @@ export function genEyes(rng: Rng, set: readonly string[], o: PickOpts = {}): Lay
   ];
   const frags = fill(rng, slots, set, { ...o, cu: true, polyP: 0.1 });
   frags.push(...decor(rng, 1, [640, 300, 320, 120]));
-  return { base: { id: baseId, t: "ph", b: 1, c: 1.05 }, frags };
+  return { base: { id: baseId, t: baseTreat(baseId), b: 1, c: 1.05 }, frags };
 }
 
 export function genMouth(rng: Rng, set: readonly string[], o: PickOpts = {}): Layout {
@@ -211,7 +223,7 @@ export function genMouth(rng: Rng, set: readonly string[], o: PickOpts = {}): La
   const frags = fill(rng, slots, set, { ...o, cu: true, polyP: 0.15 });
   frags.push(darkTri(rng, J(rng, 250), J(rng, 772), 55, 120));
   frags.push(...decor(rng, 1, [200, 980, 600, 240]));
-  return { base: { id: baseId, t: "ph", b: 1, c: 1.05 }, frags };
+  return { base: { id: baseId, t: baseTreat(baseId), b: 1, c: 1.05 }, frags };
 }
 
 export function genHalf(rng: Rng, set: readonly string[], o: PickOpts = {}): Layout {
@@ -223,7 +235,7 @@ export function genHalf(rng: Rng, set: readonly string[], o: PickOpts = {}): Lay
   ];
   const frags = fill(rng, slots, set, { ...o, cu: true, polyP: 0.15 });
   frags.push(...decor(rng, 2, [60, 900, 700, 330]));
-  return { base: { id: baseId, t: "ph", b: 1, c: 1.05 }, frags };
+  return { base: { id: baseId, t: baseTreat(baseId), b: 1, c: 1.05 }, frags };
 }
 
 // ---------------- glitch / morph ----------------
@@ -239,10 +251,13 @@ export function mutate(rng: Rng, L: Layout, set: readonly string[], n: number, o
       continue;
     }
     const src = pickFace(rng, set, [f.x, f.y, f.w, f.h], o);
-    frags[i] = { ...f, src, dx: rng.f(-7, 7), dy: rng.f(-6, 6), s: rng.f(0.975, 1.045), ...tone(rng, src.k === "face" && src.t === "ph") };
+    frags[i] = { ...f, src, dx: rng.f(-7, 7), dy: rng.f(-6, 6), s: rng.f(0.975, 1.045), ...tone(rng, src.k === "face" && (src.t === "ph" || src.t === "col")) };
   }
   let base = L.base;
-  if (base && rng.chance(o.baseP ?? 0)) base = { ...base, id: pickBase(rng, set) };
+  if (base && rng.chance(o.baseP ?? 0)) {
+    const id = pickBase(rng, set);
+    base = { ...base, id, t: baseTreat(id) };
+  }
   // blanks from an earlier glitch revert after one state
   for (let i = 0; i < frags.length; i++) {
     if (!idx.includes(i) && (frags[i].src.k === "blank" || (frags[i].src.k === "solid" && (frags[i].src as { color: string }).color === "#101616")) && rng.chance(0.8)) {

@@ -25,7 +25,7 @@ n = 0
 files = sorted(glob.glob(f"{lib}/faces/*.webp")) + sorted(glob.glob(f"{lib}/hw/*.jpg"))
 for f in files:
     key = os.path.relpath(f, lib)
-    if key in done:
+    if key in done or "_col." in f:
         continue
     photo = "_ph." in f
     if f.endswith(".webp"):

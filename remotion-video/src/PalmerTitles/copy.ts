@@ -10,7 +10,8 @@ export type Copy = {
   header: string[];
   title: { big: string; small: string };
   trans: { id: string; fx: number; fy: number }[]; // fragments the face turns into
-  hero: { id: string; x: number; y: number; w: number; h: number; cx: number; cy: number; z: number; zones: [number, number, number, number, number][] }; // the one image the face breaks into
+  hero: { id: string; x: number; y: number; w: number; h: number; cx: number; cy: number; z: number; zones: [number, number, number, number, number][]; color?: boolean };
+  color: string[]; // faces kept in their original colour // the one image the face breaks into
 };
 
 const PAL_MODERN = ["q01", "q03", "q10", "p09", "p01", "m01", "m08", "m16", "m23", "b11", "b20", "w33", "w13", "m29", "m41", "m47", "m53", "m78", "b04", "b27", "b39", "w21", "w28", "w40", "w51"];
@@ -63,6 +64,7 @@ export const COPY: Record<Version, Copy> = {
     header: ["FILE 1992 · LUCKEY, PALMER F.", "STATUS: ACTIVE"],
     title: { big: "PALMER LUCKEY", small: "THE WAR KING" },
     trans: HW_FOCUS,
+    color: [],
     // Anduril Fury in its hangar, nose on the face centre, wings out past the frame (2000x1000 source, 1.85 units/px)
     hero: { id: "hero_fury", x: -1050, y: -40, w: 3700, h: 1850, cx: 500, cy: 680, z: 0.6, zones: [[500, 745, 1350, 100, 0.42], [490, 520, 430, 320, 0.38], [500, 920, 560, 160, 0.2]] },
   },
@@ -94,7 +96,8 @@ export const COPY: Record<Version, Copy> = {
     header: ["FILE 1992 · LUCKEY, PALMER F.", "SEE ALSO: STARK, A."],
     title: { big: "PALMER LUCKEY", small: "THE REAL-LIFE TONY STARK" },
     trans: [...ARMOR_FOCUS, ...HW_FOCUS.slice(0, 5)],
+    color: [...TONY, ...IRON],
     // the Iron Man suit (2008 poster), its eye slits on Palmer's eyes (1333x2000 source, 0.9155 units/px)
-    hero: { id: "hero_im19", x: -104, y: 167, w: 1220, h: 1831, cx: 500, cy: 860, z: 0.62, zones: [[500, 560, 330, 360, 0.4], [500, 1250, 560, 330, 0.45], [500, 1700, 550, 230, 0.15]] },
+    hero: { id: "hero_im19", x: -104, y: 167, w: 1220, h: 1831, cx: 500, cy: 860, z: 0.62, zones: [[500, 560, 330, 360, 0.4], [500, 1250, 560, 330, 0.45], [500, 1700, 550, 230, 0.15]], color: true },
   },
 };

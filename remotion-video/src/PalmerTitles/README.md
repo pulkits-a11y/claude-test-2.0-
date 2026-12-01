@@ -3,7 +3,7 @@
 Two Remotion compositions, 1920x1080, 30 fps, 1025 frames (34.17 s), no sound:
 
 - `PalmerTitles`: the Palmer-only version.
-- `PalmerStark`: Palmer turns into Tony Stark, then Iron Man, then back ("the real-life Tony Stark").
+- `PalmerStark`: Palmer turns into Tony Stark, then Iron Man, then back ("the real-life Tony Stark"). Palmer stays in the teal look. Every Tony Stark and Iron Man piece, and the Iron Man suit he turns into, stays in the portrait's original colour (`col` images, `copy.ts` → `color`).
 
 Both recreate the reference title sequence beat for beat (`1 sence referece.mp4` in the user's Drive "Palmer Lucky" folder; 23.976 fps, 34.16 s). Each reference time is placed at the same second at 30 fps.
 
@@ -57,7 +57,7 @@ Processing steps:
 - Out-of-frame areas masked.
 - Upscaled with Real-ESRGAN where small (and for the eye and mouth close-up regions at 4 px per unit).
 
-Each face comes in four looks, all graded to the reference's teal (R−G ≈ −18 in the mid-tones):
+Each face comes in four looks, all graded to the reference's teal (R−G ≈ −18 in the mid-tones). The Stark and Iron Man faces also have a fifth, `col`, their original colour (`scripts/palmer/prep_color.py`).
 - `ph`: photo
 - `sk`: pencil sketch
 - `ink`: engraving

@@ -1,7 +1,7 @@
 // The shot list, frame by frame, measured from the reference (23.976 fps) and placed at 30 fps.
 // Camera lives in face space (units of the 1000x1250 canonical face): screen = (p - c) * z + (960, 540).
 import { COPY, Version } from "./copy";
-import { FACES, Layout, Rng, Src, Frag, genEyes, genFull, genHalf, genMouth, mixSet, mutate, easeInOutCubic, easeOutCubic, clamp, lerp } from "./engine";
+import { FACES, Layout, Rng, Src, Frag, setColorIds, baseTreat, genEyes, genFull, genHalf, genMouth, mixSet, mutate, easeInOutCubic, easeOutCubic, clamp, lerp } from "./engine";
 
 export const DURATION = 1025; // 34.16 s at 30 fps
 export type Cam = { cx: number; cy: number; z: number; r: number };
@@ -60,6 +60,7 @@ function build(v: Version): TL {
   const C = COPY[v];
   const S = C.sets;
   const rng = new Rng(v === "palmer" ? 1992 : 2008);
+  setColorIds(C.color);
   const states: { f: number; L: Layout }[] = [];
   const push = (f: number, L: Layout) => states.push({ f, L });
   const hasCU = (ids: string[], reg: "eyes" | "mouth") => ids.filter((id) => FACES[id]?.[reg]?.length);
@@ -193,7 +194,7 @@ function build(v: Version): TL {
     const id = mont[mi++ % mont.length];
     const same = [id, id, id, mont[(mi + 3) % mont.length]];
     const L = genFull(rng, same, { keepBase: true });
-    L.base = { id, t: "ph", b: rng.f(0.92, 1.08), c: rng.f(1, 1.15) };
+    L.base = { id, t: baseTreat(id), b: rng.f(0.92, 1.08), c: rng.f(1, 1.15) };
     push(f, L);
     // one frame of mixing: the previous face's pieces linger for a frame
     if (rng.chance(0.5) && f + 1 <= 741) push(f + 1, mutate(rng, L, same, 2, {}));
@@ -210,7 +211,7 @@ function build(v: Version): TL {
 
   // ---------------- S19 transformation: the face warps, then breaks into one big image (Fury jet / Iron Man suit) ----------------
   const HERO = C.hero;
-  const heroSrc = (t: "ph" | "ink" | "sk"): Src => ({ k: "hero", id: HERO.id, t, x: HERO.x, y: HERO.y, w: HERO.w, h: HERO.h });
+  const heroSrc = (t: "ph" | "ink" | "sk" | "col"): Src => ({ k: "hero", id: HERO.id, t, x: HERO.x, y: HERO.y, w: HERO.w, h: HERO.h });
   const last = genFull(rng, S.LAST);
   push(872, last);
   // windows over the hero image, biased to its main shapes, ordered from the face centre outwards
@@ -226,8 +227,8 @@ function build(v: Version): TL {
   }
   wins.sort((p1, p2) => Math.hypot(p1[0] + p1[2] / 2 - 500, (p1[1] + p1[3] / 2 - 650) * 1.6) - Math.hypot(p2[0] + p2[2] / 2 - 500, (p2[1] + p2[3] / 2 - 650) * 1.6));
   const heroFrag = (x: number, y: number, w: number, h: number): Frag => {
-    const t = rng.chance(0.62) ? "ph" : rng.chance(0.55) ? "ink" : "sk";
-    return { x, y, w, h, src: heroSrc(t), dx: rng.f(-14, 14), dy: rng.f(-10, 10), s: rng.f(0.96, 1.05), ...(t === "ph" ? { b: rng.f(0.9, 1.15), c: rng.f(0.95, 1.15) } : { b: 1, c: 1 }), op: 1, poly: rng.chance(0.1) ? rng.pick(["polygon(12% 0, 100% 0, 100% 100%, 0 100%)", "polygon(0 0, 100% 0, 88% 100%, 0 100%)"]) : undefined };
+    const t = HERO.color ? (rng.chance(0.86) ? "col" : "ink") : rng.chance(0.62) ? "ph" : rng.chance(0.55) ? "ink" : "sk";
+    return { x, y, w, h, src: heroSrc(t), dx: rng.f(-14, 14), dy: rng.f(-10, 10), s: rng.f(0.96, 1.05), ...(t === "ph" || t === "col" ? { b: rng.f(0.92, 1.12), c: rng.f(0.95, 1.12) } : { b: 1, c: 1 }), op: 1, poly: rng.chance(0.1) ? rng.pick(["polygon(12% 0, 100% 0, 100% 100%, 0 100%)", "polygon(0 0, 100% 0, 88% 100%, 0 100%)"]) : undefined };
   };
   const trans = C.trans;
   const side: Frag[] = [];
@@ -240,7 +241,8 @@ function build(v: Version): TL {
       const left = i % 2 === 0;
       const x = C.hero.cx + (left ? -1 : 1) * rng.f(halfW * 0.35, halfW * 0.95) - w / 2;
       const y = C.hero.cy + rng.f(-halfH * 0.85, halfH * 0.85) - h / 2;
-      side.push({ x, y, w, h, src: { k: "hw", id: tsrc.id, t: rng.chance(0.5) ? "ph" : rng.chance(0.5) ? "ink" : "sk", fx: tsrc.fx, fy: tsrc.fy, fw: rng.f(900, 1600) }, dx: 0, dy: 0, s: 1, b: rng.f(0.9, 1.12), c: rng.f(0.95, 1.12), op: 1 });
+      const colour = HERO.color && tsrc.id.startsWith("ar");
+      side.push({ x, y, w, h, src: { k: "hw", id: tsrc.id, t: colour ? (rng.chance(0.85) ? "col" : "ink") : rng.chance(0.5) ? "ph" : rng.chance(0.5) ? "ink" : "sk", fx: tsrc.fx, fy: tsrc.fy, fw: rng.f(900, 1600) }, dx: 0, dy: 0, s: 1, b: rng.f(0.9, 1.12), c: rng.f(0.95, 1.12), op: 1 });
     }
     side.sort((p1, p2) => Math.abs(p1.x + p1.w / 2 - 500) - Math.abs(p2.x + p2.w / 2 - 500));
   }
@@ -276,7 +278,7 @@ function build(v: Version): TL {
   const collapse = 911;
   push(collapse, { frags: heroFr.filter((_, i) => i < 14) });
   push(collapse + 1, { frags: heroFr.filter((_, i) => i < 3) });
-  push(collapse + 2, { frags: [{ x: 500 - 70, y: 650 - 54, w: 140, h: 108, src: heroSrc("ink"), dx: 0, dy: 0, s: 1, b: 0.62, c: 1.35, op: 1 }] });
+  push(collapse + 2, { frags: [{ x: 500 - 70, y: 650 - 54, w: 140, h: 108, src: heroSrc(HERO.color ? "col" : "ink"), dx: 0, dy: 0, s: 1, b: HERO.color ? 0.85 : 0.62, c: 1.25, op: 1 }] });
   push(collapse + 4, { frags: [] });
 
   // ---------------- camera ----------------

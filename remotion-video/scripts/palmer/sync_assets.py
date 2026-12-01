@@ -14,12 +14,12 @@ def sync(src, dst):
 faces = {}
 for f in sorted(glob.glob(f"{lib}/faces/*.webp")):
     b = os.path.basename(f)
-    m = re.match(r"(.+?)_(eyes|mouth)_(ph|sk|ink|ht)\.webp$", b)
+    m = re.match(r"(.+?)_(eyes|mouth)_(ph|sk|ink|ht|col)\.webp$", b)
     if m:
         fid, reg, t = m.groups()
         faces.setdefault(fid, {"t": [], "eyes": [], "mouth": []})[reg].append(t)
     else:
-        m = re.match(r"(.+?)_(ph|sk|ink|ht)\.webp$", b)
+        m = re.match(r"(.+?)_(ph|sk|ink|ht|col)\.webp$", b)
         if not m:
             continue
         fid, t = m.groups()
@@ -30,7 +30,7 @@ faces = {k: v for k, v in faces.items() if v["t"]}
 hw = {}
 for f in sorted(glob.glob(f"{lib}/hw/*.jpg")):
     b = os.path.basename(f)
-    m = re.match(r"(.+?)_(ph|sk|ink)\.jpg$", b)
+    m = re.match(r"(.+?)_(ph|sk|ink|col)\.jpg$", b)
     if m:
         hw.setdefault(m.group(1), []).append(m.group(2))
         sync(f, os.path.join(pub, "hw", b))
