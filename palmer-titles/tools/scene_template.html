@@ -1,0 +1,250 @@
+<template>
+  <style>
+    @font-face { font-family: "DNoto"; font-weight: 700; src: url("assets/palmer/fonts/Noto_Sans_wght-700.ttf") format("truetype"); }
+    @font-face { font-family: "DNotoM"; font-weight: 500; src: url("assets/palmer/fonts/Noto_Sans_wght-500.ttf") format("truetype"); }
+    @font-face { font-family: "DRobotoC"; font-weight: 400; src: url("assets/palmer/fonts/Roboto_Condensed_wght-400.ttf") format("truetype"); }
+    @font-face { font-family: "DHand"; font-weight: 400; src: url("assets/palmer/fonts/Nothing_You_Could_Do.ttf") format("truetype"); }
+    @font-face { font-family: "DType"; font-weight: 400; src: url("assets/palmer/fonts/Special_Elite.ttf") format("truetype"); }
+    @font-face { font-family: "DBodoni"; font-weight: 900; src: url("assets/palmer/fonts/Bodoni_Moda_wght-900.ttf") format("truetype"); }
+    #root { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #a9abab; }
+    #root .stack { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #a9abab; }
+    #root .world { position: absolute; left: 0; top: 0; width: 1000px; height: 1250px; transform-origin: 0 0; }
+    #root .fr { position: absolute; overflow: hidden; transform-origin: 50% 50%; }
+    #root .fr > .in { position: absolute; width: 1000px; height: 1250px; }
+    #root img { max-width: none; display: block; }
+    #root .glow { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(255,255,255,1) 0%, rgba(255,255,255,0.92) 16%, rgba(255,255,255,0.55) 38%, rgba(255,255,255,0.12) 62%, rgba(255,255,255,0) 80%); }
+    #root .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #root .card { position: absolute; transform-origin: 0 0; }
+    #root .card > div { position: absolute; top: 0; white-space: nowrap; color: #151a1b; }
+    #root .l-big { font-family: "DNoto"; font-weight: 700; font-size: 58px; line-height: 64px; letter-spacing: 0.01em; }
+    #root .l-small { font-family: "DRobotoC"; font-size: 26px; line-height: 30px; letter-spacing: 0.07em; margin-top: 2px; }
+    #root .l-tiny { font-family: "DNotoM"; font-weight: 500; font-size: 22px; line-height: 30px; letter-spacing: 0.12em; margin-bottom: 2px; opacity: 0.85; }
+    #root .hand { position: absolute; transform-origin: 0 0; }
+    #root .hand > div { position: absolute; white-space: nowrap; font-family: "DHand"; color: #2a2f30; }
+    #root .hdr { position: absolute; transform-origin: 0 0; font-family: "DType"; font-size: 15px; line-height: 20px; color: #22282a; opacity: 0.55; white-space: nowrap; }
+    #root .title-big { position: absolute; left: 0; right: 0; top: 395px; text-align: center; white-space: nowrap; font-family: "DBodoni"; font-weight: 900; font-size: 164px; line-height: 190px; letter-spacing: 0.03em; color: #0d1112; }
+    #root .title-small { position: absolute; left: 0; right: 0; top: 596px; text-align: center; white-space: nowrap; font-family: "DNoto"; font-weight: 700; font-size: 50px; letter-spacing: 0.3em; color: #0d1112; }
+    #root .ch { position: relative; display: inline-block; }
+    #root .ch > .pc { position: absolute; left: 0; top: 0; }
+  </style>
+  <!-- __COMP__: a fragmented-face title sequence ("Parasyte: The Grey" style). The whole film is data (window.__PALMER_DATA.__COMP__):
+       camera keys in face space, mosaic states (each a list of windows onto aligned face images), cards, handwriting, title.
+       renderAt(t) rebuilds the frame for timeline time t. During whips it averages up to 8 sub-frame copies (motion blur).
+       Edit the words in the data block below (cards / credits / title); the images live in assets/palmer. -->
+  <div id="root" data-composition-id="__COMP__" data-width="1920" data-height="1080" data-start="0" data-duration="__DUR__" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="__COMP__-stacks" class="full"></div>
+    <div id="__COMP__-title" class="full"></div>
+    <div id="__COMP__-vig" class="full"></div>
+    <div id="__COMP__-scratch" class="full" style="opacity:0.5"></div>
+    <div id="__COMP__-grain" class="full" style="mix-blend-mode:overlay;opacity:0.22;background-size:960px 540px"></div>
+  </div>
+  <script>
+    window.__PALMER_DATA = window.__PALMER_DATA || {};
+    window.__PALMER_DATA["__COMP__"] = __DATA__;
+  </script>
+  <script>
+    (() => {
+      const COMP = "__COMP__";
+      const D = window.__PALMER_DATA[COMP];
+      const A = "assets/palmer/";
+      const REG = { eyes: [120, 380, 760, 300], mouth: [230, 620, 540, 460] };
+      const KMAX = 8, SHUTTER = 0.6;
+      // blur samples per frame: [from, to, samples] (whips, montage, transformation pull-back), 1 elsewhere
+      const PLAN = [[45,53,8],[77,85,8],[118,126,8],[185,196,8],[258,269,8],[321,329,8],[359,365,8],[381,389,8],[443,449,8],[505,510,8],[542,546,8],[561,571,8],[606,611,8],[627,633,8],[670,674,8],[694,746,4],[746,753,8],[805,813,8],[869,880,8],[880,899,4],[900,911,2]];
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const eio = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const eo = (t) => 1 - Math.pow(1 - t, 3);
+      const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+      function camAt(t) {
+        const k = D.cams;
+        if (t <= k[0].f) return { cx: k[0].cx, cy: k[0].cy, z: k[0].z, r: k[0].r || 0 };
+        for (let i = 0; i < k.length - 1; i++) {
+          const a = k[i], b = k[i + 1];
+          if (t < b.f) {
+            const u = (t - a.f) / (b.f - a.f);
+            const e = b.ease === "whip" ? eio(u) : b.ease === "out" ? eo(u) : b.ease === "in" ? u * u * u : u;
+            const kick = b.ease === "whip" ? 1 + (b.kick ?? 0.28) * Math.sin(Math.PI * u) : 1;
+            return { cx: lerp(a.cx, b.cx, e), cy: lerp(a.cy, b.cy, e), z: Math.exp(lerp(Math.log(a.z), Math.log(b.z), e)) * kick, r: lerp(a.r || 0, b.r || 0, e) };
+          }
+        }
+        const l = k[k.length - 1];
+        return { cx: l.cx, cy: l.cy, z: l.z, r: l.r || 0 };
+      }
+      function stateIdx(t) {
+        let j = 0;
+        for (let i = 0; i < D.states.length; i++) { if (D.states[i].f - 0.5 <= t) j = i; else break; }
+        return j;
+      }
+      const urls = new Set();
+      const src = D.srcs.map((k) => k.split("|"));
+      function content(si, x, y, w, h) {
+        const s = src[si];
+        if (s[0] === "face") {
+          const [rx, ry, rw, rh] = s[3] ? REG[s[3]] : [0, 0, 1000, 1250];
+          const u = `${A}faces/${s[1]}${s[3] ? "_" + s[3] : ""}_${s[2]}.webp`; urls.add(u);
+          return `<img src="${u}" style="position:absolute;left:${rx}px;top:${ry}px;width:${rw}px;height:${rh}px">`;
+        }
+        if (s[0] === "hero") {
+          const u = `${A}hw/${s[1]}_${s[2]}.jpg`; urls.add(u);
+          return `<img src="${u}" style="position:absolute;left:${s[3]}px;top:${s[4]}px;width:${s[5]}px;height:${s[6]}px">`;
+        }
+        if (s[0] === "hw") {
+          const u = `${A}hw/${s[1]}_${s[2]}.jpg`; urls.add(u);
+          const fx = +s[3], fy = +s[4], fw = +s[5], fh = fw * 0.5625, cx = x + w / 2, cy = y + h / 2;
+          return `<img src="${u}" style="position:absolute;left:${cx - fx * fw}px;top:${cy - fy * fh}px;width:${fw}px;height:${fh}px">`;
+        }
+        const box = `position:absolute;left:${x - 40}px;top:${y - 40}px;width:${w + 80}px;height:${h + 80}px;`;
+        if (s[0] === "tex") {
+          const size = s[1] === "dots" ? 260 : s[1] === "ribbed" ? 340 : 560;
+          const u = `${A}tex/${s[1] === "dots" ? "dots" : s[1] === "ribbed" ? "ribbed" : "crumple"}.jpg`; urls.add(u);
+          return `<div style="${box}background-image:url(${u});background-size:${size}px ${size}px"></div>`;
+        }
+        if (s[0] === "solid") return `<div style="${box}background:${s[1]}"></div>`;
+        const u = `${A}tex/crumple.jpg`; urls.add(u);
+        return `<div style="${box}background:#dde5e3;background-image:url(${u});background-size:560px 560px;filter:brightness(1.12) contrast(0.7)"></div>`;
+      }
+      // HTML for every mosaic state (built once; fragments are windows in face space)
+      const stateHTML = D.states.map((st) => {
+        let h = "";
+        if (st.b) {
+          const [id, t, b, c, op] = st.b; const u = `${A}faces/${id}_${t}.webp`; urls.add(u);
+          h += `<img src="${u}" style="position:absolute;left:0;top:0;width:1000px;height:1250px;opacity:${op};filter:brightness(${b}) contrast(${c})">`;
+        }
+        for (const f of st.fr) {
+          const [x, y, w, hh, si, poly, dx, dy, s, b, c, op, warp] = f;
+          const filt = b !== 1 || c !== 1 ? `filter:brightness(${b}) contrast(${c});` : "";
+          h += `<div class="fr" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;${poly ? "clip-path:" + poly + ";" : ""}${op !== 1 ? "opacity:" + op + ";" : ""}${filt}${warp ? "transform:" + warp + ";" : ""}">`;
+          h += `<div class="in" style="left:${-x + dx}px;top:${-y + dy}px;${s !== 1 ? `transform:scale(${s});transform-origin:${x + w / 2}px ${y + hh / 2}px;` : ""}">${content(si, x, y, w, hh)}</div></div>`;
+        }
+        return h;
+      });
+      const anchor = (fa, sx, sy) => { const c = camAt(fa); return { x: c.cx + (sx - 960) / c.z, y: c.cy + (sy - 540) / c.z, k: 1 / c.z }; };
+      const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      function overlaysHTML() {
+        let h = "";
+        D.sketches.forEach((s, i) => {
+          const a = anchor(s.fa, s.sx, s.sy); const u = `${A}hw/${s.id}_sk.jpg`; urls.add(u);
+          h += `<div data-ov="s${i}" style="position:absolute;left:${a.x}px;top:${a.y}px;transform-origin:0 0;transform:scale(${a.k}) rotate(${s.rot}deg);display:none"><img src="${u}" style="position:absolute;left:${-s.w / 2}px;top:${-s.w * 0.5625 / 2}px;width:${s.w}px;height:${s.w * 0.5625}px;opacity:${s.op};mix-blend-mode:multiply;filter:grayscale(1) contrast(1.4);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 35%, transparent 72%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 35%, transparent 72%)"></div>`;
+        });
+        D.hands.forEach((hd, i) => {
+          const a = anchor(hd.fa, hd.sx, hd.sy);
+          h += `<div class="hand" data-ov="h${i}" style="left:${a.x}px;top:${a.y}px;transform:scale(${a.k}) rotate(${hd.rot}deg);opacity:${hd.op};display:none">` + hd.words.map((w, j) => `<div data-w="${j}" style="left:${j * hd.size * 0.35}px;top:${j * hd.size * 1.05}px;font-size:${hd.size}px;clip-path:inset(-20% 100% -20% -5%)">${esc(w)}</div>`).join("") + `</div>`;
+        });
+        D.header.forEach((hd, i) => {
+          const a = anchor(hd.fa, 70, 70);
+          h += `<div class="hdr" data-ov="t${i}" style="left:${a.x}px;top:${a.y}px;transform:scale(${a.k});display:none">${hd.lines.map((l) => `<div>${esc(l)}</div>`).join("")}<div style="width:150px;height:1px;background:#22282a;margin-top:6px;opacity:0.6"></div></div>`;
+        });
+        D.cards.forEach((c, i) => {
+          const a = anchor(c.fa, c.sx, c.sy);
+          const cls = { big: "l-big", small: "l-small", tiny: "l-tiny" };
+          h += `<div class="card" data-ov="c${i}" style="left:${a.x}px;top:${a.y}px;transform:scale(${a.k});display:none"><div style="${c.align === "left" ? "left:0" : "right:0"};text-align:${c.align}">${c.lines.map((l) => `<div class="${cls[l.style]}">${esc(l.text)}</div>`).join("")}</div></div>`;
+        });
+        return h;
+      }
+      const copies = [];
+      let titleEls = null;
+      function build() {
+        const host = document.getElementById("__COMP__-stacks");
+        const ov = overlaysHTML();
+        let h = "";
+        for (let k = 0; k < KMAX; k++) {
+          h += `<div class="stack" data-k="${k}" style="display:${k ? "none" : "block"}"><img src="${A}tex/paper.jpg" data-paper style="position:absolute;width:2600px;height:1500px"><div class="glow" data-glow></div><div class="world" data-world><div data-ovl>${ov}</div><div data-mosaic></div><div data-cards></div></div></div>`;
+        }
+        host.innerHTML = h;
+        urls.add(`${A}tex/paper.jpg`);
+        for (const st of host.querySelectorAll(".stack")) {
+          const ovl = st.querySelector("[data-ovl]");
+          // cards sit above the mosaic: move them into their own layer
+          const cards = st.querySelector("[data-cards]");
+          for (const c of [...ovl.querySelectorAll(".card")]) cards.appendChild(c);
+          copies.push({ el: st, paper: st.querySelector("[data-paper]"), glow: st.querySelector("[data-glow]"), world: st.querySelector("[data-world]"), mosaic: st.querySelector("[data-mosaic]"), ov: [...st.querySelectorAll("[data-ov]")], idx: -1 });
+        }
+        // title: every letter in three pieces that appear one by one
+        const T = document.getElementById("__COMP__-title");
+        const piece = (ch, cps, i, n, a, b) => `<span class="ch">${ch === " " ? "&nbsp;" : `<span style="visibility:hidden">${esc(ch)}</span>` + cps.map((cp, j) => `<span class="pc" data-t="${D.titleF + a + Math.floor(hash(i * 7.31 + j * 1.77 + n) * (b - a))}" style="clip-path:${cp};display:none">${esc(ch)}</span>`).join("")}</span>`;
+        const PIECES = ["inset(0 0 62% 0)", "inset(38% 0 30% 0)", "inset(70% 0 0 0)"];
+        T.innerHTML = `<div class="full" data-zoom><div class="title-big">${D.title.big.split("").map((ch, i) => piece(ch, PIECES, i, 1, 0, 15)).join("")}</div><div class="title-small">${D.title.small.split("").map((ch, i) => piece(ch, ["inset(0 52% 0 0)", "inset(0 0 0 48%)"], i, 2, 9, 20)).join("")}</div><svg data-cracks width="1920" height="1080" style="position:absolute;left:0;top:0;display:none"><line x1="620" y1="380" x2="760" y2="610" stroke="rgba(235,238,238,0.75)" stroke-width="1.4"/><line x1="1090" y1="400" x2="1180" y2="560" stroke="rgba(235,238,238,0.6)" stroke-width="1.1"/><line x1="1280" y1="470" x2="1400" y2="505" stroke="rgba(235,238,238,0.55)" stroke-width="1"/></svg></div>`;
+        titleEls = { wrap: T.querySelector("[data-zoom]"), pcs: [...T.querySelectorAll(".pc")].map((e) => ({ e, t: +e.dataset.t })), cracks: T.querySelector("[data-cracks]") };
+        document.getElementById("__COMP__-vig").style.background = "";
+        const S = document.getElementById("__COMP__-scratch");
+        S.innerHTML = [0, 1, 2].map((v) => `<img src="${A}tex/scratch${v}.png" style="position:absolute;left:-340px;top:-210px;width:2600px;height:1500px;display:none">`).join("");
+        for (let v = 0; v < 4; v++) urls.add(`${A}tex/grain${v}.png`);
+        for (let v = 0; v < 3; v++) urls.add(`${A}tex/scratch${v}.png`);
+        for (const h2 of stateHTML) void h2;
+      }
+      const inR = (t, a, b) => t >= a - 0.5 && t < b - 0.5;
+      function renderCopy(c, t) {
+        const cam = camAt(t);
+        const px = -((cam.cx - 500) * 0.06 * cam.z) % 300, py = -((cam.cy - 625) * 0.06 * cam.z) % 200;
+        c.paper.style.transform = `translate(${-340 + px}px, ${-210 + py}px)`;
+        c.glow.style.display = D.hot.some(([a, b]) => inR(t, a, b)) ? "block" : "none";
+        c.world.style.transform = `translate(960px, 540px) rotate(${cam.r.toFixed(3)}deg) scale(${cam.z.toFixed(5)}) translate(${(-cam.cx).toFixed(3)}px, ${(-cam.cy).toFixed(3)}px)`;
+        const si = stateIdx(t);
+        if (si !== c.idx) { c.mosaic.innerHTML = stateHTML[si]; c.idx = si; }
+        for (const e of c.ov) {
+          const id = e.dataset.ov, i = +id.slice(1);
+          const item = id[0] === "s" ? D.sketches[i] : id[0] === "h" ? D.hands[i] : id[0] === "t" ? D.header[i] : D.cards[i];
+          const on = inR(t, item.f0, item.f1);
+          e.style.display = on ? "block" : "none";
+          if (on && id[0] === "h") {
+            const hd = D.hands[i];
+            e.querySelectorAll("[data-w]").forEach((w) => { const p = clamp((t - hd.f0 - +w.dataset.w * hd.per) / hd.per); w.style.clipPath = `inset(-20% ${((1 - p) * 100).toFixed(1)}% -20% -5%)`; w.style.display = p > 0 ? "block" : "none"; });
+          }
+        }
+      }
+      function renderAt(time) {
+        if (!copies.length) return;
+        const T = time * 30; // frames
+        const fi = Math.floor(T + 0.5);
+        const p = PLAN.find(([a, b]) => fi >= a && fi < b);
+        const K = p ? Math.min(KMAX, p[2]) : 1;
+        for (let k = 0; k < KMAX; k++) {
+          const c = copies[k];
+          if (k < K) {
+            renderCopy(c, K === 1 ? T : T + ((k + 0.5) / K - 0.5) * SHUTTER);
+            c.el.style.display = "block";
+            c.el.style.opacity = k === 0 ? "1" : (1 / (k + 1)).toFixed(5);
+          } else c.el.style.display = "none";
+        }
+        // title (above the blur stacks)
+        const on = T >= D.titleF - 0.5;
+        titleEls.wrap.style.display = on ? "block" : "none";
+        if (on) {
+          const z = 1 - 0.115 * clamp((T - D.titleF) / (D.dur - D.titleF));
+          titleEls.wrap.style.transform = `scale(${z.toFixed(5)})`;
+          for (const pc of titleEls.pcs) pc.e.style.display = T >= pc.t ? "block" : "none";
+          titleEls.cracks.style.display = T >= D.titleF + 12 ? "block" : "none";
+        }
+        const hot = D.hot.some(([a, b]) => inR(T, a, b));
+        document.getElementById("__COMP__-vig").style.background = hot
+          ? "radial-gradient(ellipse 72% 78% at 50% 50%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.38) 62%, rgba(0,0,0,0.72) 86%, rgba(0,0,0,0.86) 100%)"
+          : "radial-gradient(ellipse 66% 72% at 50% 47%, rgba(0,0,0,0) 22%, rgba(0,0,0,0.2) 44%, rgba(0,0,0,0.56) 70%, rgba(0,0,0,0.9) 100%)";
+        const S = document.getElementById("__COMP__-scratch");
+        const v = Math.floor(fi / 2) % 3;
+        S.querySelectorAll("img").forEach((im, i) => (im.style.display = i === v ? "block" : "none"));
+        S.style.transform = `translate(${(hash(Math.floor(fi / 2)) * 300 - 150).toFixed(1)}px, ${(hash(Math.floor(fi / 2) + 9) * 200 - 100).toFixed(1)}px)`;
+        const G = document.getElementById("__COMP__-grain");
+        G.style.backgroundImage = `url(${A}tex/grain${fi % 4}.png)`;
+        G.style.backgroundPosition = `${Math.round(hash(fi) * 960)}px ${Math.round(hash(fi + 0.5) * 540)}px`;
+      }
+      const keep = [];
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady[COMP] = (async () => {
+        await Promise.all(["700 20px DNoto", "500 20px DNotoM", "20px DRobotoC", "20px DHand", "20px DType", "900 20px DBodoni"].map((f) => document.fonts.load(f)));
+        build();
+        // preload every image once so later states draw synchronously when swapped in
+        await Promise.all([...urls].map((u) => new Promise((res) => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = u; keep.push(im); })));
+        const host = document.querySelector('[data-composition-src="compositions/__COMP__.html"]');
+        const START = host ? +host.dataset.start || 0 : 0;
+        const tl = gsap.timeline({ paused: true, onUpdate: () => renderAt(tl.time()) });
+        tl.to({ p: 0 }, { p: 1, duration: D.dur / 30, ease: "none" }, 0);
+        window.addEventListener("hf-seek", (e) => { const lt = e.detail.time - START; if (lt >= 0 && lt <= D.dur / 30) renderAt(lt); });
+        renderAt(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines[COMP] = tl;
+      })();
+    })();
+  </script>
+</template>

@@ -2,6 +2,7 @@
 **/.hyperframes/cache/
 **/.hyperframes/artifacts/
 **/.hyperframes/*-lock
+**/.hyperframes/render-outputs.json
 
 # Rendered output and snapshots
 renders/

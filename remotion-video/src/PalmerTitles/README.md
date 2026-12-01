@@ -58,6 +58,10 @@ Processing steps:
 - Upscaled with Real-ESRGAN where small (and for the eye and mouth close-up regions at 4 px per unit).
 
 Each face comes in four looks, all graded to the reference's teal (R−G ≈ −18 in the mid-tones). The Stark and Iron Man faces also have a fifth, `col`, their original colour (`scripts/palmer/prep_color.py`).
+For small sources, `scripts/palmer/col_detail.py` makes the `col` face in seconds instead of a new Real-ESRGAN pass:
+- Colour and broad light come from the colour photo.
+- Fine detail comes from the face's upscaled teal version, with its tone curve matched back.
+- Checked against four full Real-ESRGAN colour faces: mean difference 4–6 levels out of 255.
 - `ph`: photo
 - `sk`: pencil sketch
 - `ink`: engraving
