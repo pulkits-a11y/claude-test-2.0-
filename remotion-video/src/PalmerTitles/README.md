@@ -74,6 +74,22 @@ For small sources, `scripts/palmer/col_detail.py` makes the `col` face in second
 
 `tex/` holds procedural paper, scratches, crumple, ribbed and dot textures, and grain.
 
+## 5.5 s single-shot versions (`Short.tsx`)
+
+`PalmerStarkShort` and `PalmerShort` are 165 frames (5.5 s) each. Each is one full-screen face and one camera move.
+- **Camera:** zoom out from the eyes (2.4x) to the whole face (0.96x). It runs in log space on a 33% / 90% easy-ease curve: the speed ramps up for about 1 s, peaks at about 1.3 s, then settles until 5 s.
+- **Pieces:** they start slightly spread apart and settle into place with the camera.
+- **Glitch bursts:** three short bursts with calm holds between them.
+  - `PalmerStarkShort`: Palmer (teal) → Tony Stark → Iron Man (original colour). It ends half Palmer / half Iron Man, with Tony Stark pieces along the seam.
+  - `PalmerShort`: Palmer now → young Palmer → later photos. It ends with young Palmer (left) and Palmer today (right).
+- **Iron Man faces:** only `h16`, `h16f` and `r09`. `h19` is a theatrical-poster crop with the credit under the chin.
+
+```bash
+COMP=PalmerStarkShort N=165 PLAN='[[0,10,2],[10,90,6],[90,125,3]]' WORKERS=3 POST="split[a][b];[b]gblur=sigma=14[g];[a][g]blend=all_mode=screen:all_opacity=0.14,gblur=sigma=1.0" bash scripts/render_palmer.sh out/palmer_stark_5s.mp4
+```
+
+`PLAN` sets the sub-frame samples: 6 per frame through the fast part of the zoom, 3 while it settles, 1 on the hold. A render takes about 8 minutes on 4 cores.
+
 ## Render
 
 ```bash

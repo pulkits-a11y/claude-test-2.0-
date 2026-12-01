@@ -3,6 +3,7 @@ import { HelloWorld } from "./HelloWorld";
 import { AshtonDots } from "./AshtonDots/AshtonDots";
 import { AshtonDistribution } from "./AshtonDistribution";
 import { PalmerTitles, DURATION as PALMER_DURATION } from "./PalmerTitles";
+import { PalmerShort, SHORT_FRAMES } from "./PalmerTitles/Short";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -62,6 +63,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PalmerTitles" component={PalmerTitles} durationInFrames={PALMER_DURATION} fps={30} width={1920} height={1080} defaultProps={{ version: "palmer" as const }} />
       {/* the same sequence where Palmer turns into Tony Stark and Iron Man */}
       <Composition id="PalmerStark" component={PalmerTitles} durationInFrames={PALMER_DURATION} fps={30} width={1920} height={1080} defaultProps={{ version: "stark" as const }} />
+      {/* 5.5 s single-shot versions: one eased zoom-out on a full-screen face, pieces glitching in three bursts */}
+      <Composition id="PalmerStarkShort" component={PalmerShort} durationInFrames={SHORT_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ version: "stark" as const }} />
+      <Composition id="PalmerShort" component={PalmerShort} durationInFrames={SHORT_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ version: "palmer" as const }} />
     </>
   );
 };

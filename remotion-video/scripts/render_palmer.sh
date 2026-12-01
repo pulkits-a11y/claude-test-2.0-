@@ -2,20 +2,21 @@
 # Render PalmerTitles / PalmerStark with clean motion blur: each frame is the 16-bit average of exact sub-frames
 # across a centred 216-degree shutter (16 samples on the whips, 4-8 on the montage and the transformation, 1 on holds).
 # Usage (from remotion-video/): COMP=PalmerTitles bash scripts/render_palmer.sh out.mp4
-# Env: COMP (PalmerTitles|PalmerStark), WORKERS (default 3), KEEP=<dir> keep averaged frames,
+# Env: COMP (PalmerTitles|PalmerStark|PalmerStarkShort|PalmerShort), WORKERS (default 3), KEEP=<dir> keep averaged frames,
+#      N=<frames> (default 1025), PLAN='[[from,to,samples],...]' samples per frame range (default: the long version's plan),
 #      ONLY="a-b,c" render only these frames (others from KEEP/seq), POST="<ffmpeg filter>" extra filter at encode,
 #      AUDIO=<file> optional sound track.
 set -euo pipefail
 OUT="${1:-out/palmer.mp4}"
 COMP="${COMP:-PalmerTitles}"
-N=1025
+N="${N:-1025}"
 WORK="${KEEP:-$(mktemp -d)}"
 mkdir -p "$WORK/sub" "$WORK/seq"
 SERVE="$(node scripts/bundle.mjs | tail -1)"
-JOBS="$(ONLY="${ONLY:-}" N=$N node -e '
+JOBS="$(ONLY="${ONLY:-}" PLAN="${PLAN:-}" N=$N node -e '
 const N=+process.env.N;
 // [from, to, samples]: whips (and a frame either side), the montage zoom, the transformation pull-back
-const plan=[[45,53,16],[77,85,16],[118,126,16],[185,196,16],[258,269,16],[321,329,16],[359,365,16],[381,389,16],
+const plan=process.env.PLAN?JSON.parse(process.env.PLAN):[[45,53,16],[77,85,16],[118,126,16],[185,196,16],[258,269,16],[321,329,16],[359,365,16],[381,389,16],
   [443,449,16],[505,510,16],[542,546,16],[561,571,16],[606,611,16],[627,633,16],[670,674,16],[694,746,4],
   [746,753,16],[805,813,16],[869,880,16],[880,899,8],[900,911,2]];
 const only=(process.env.ONLY||"").split(",").filter(Boolean).map(r=>r.split("-").map(Number)).map(([a,b])=>[a,b===undefined?a:b]);

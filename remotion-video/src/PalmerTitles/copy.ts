@@ -14,13 +14,13 @@ export type Copy = {
   color: string[]; // faces kept in their original colour // the one image the face breaks into
 };
 
-const PAL_MODERN = ["q01", "q03", "q10", "p09", "p01", "m01", "m08", "m16", "m23", "b11", "b20", "w33", "w13", "m29", "m41", "m47", "m53", "m78", "b04", "b27", "b39", "w21", "w28", "w40", "w51"];
-const PAL_YOUNG = ["q02", "q05", "q07", "p02", "p03", "p29", "y_wired", "y_cap", "y_hmd", "y_wired2", "y_cap2", "p45", "p36"];
-const PAL_MID = ["q06", "q08", "q09", "p48", "p49", "p56", "p45", "q05"];
-const PAL_LATE = ["q04", "p16", "t02", "t24", "t30", "t42", "t48", "t59", "c10", "c18", "c25", "c55", "k05", "k12", "j07"];
+export const PAL_MODERN = ["q01", "q03", "q10", "p09", "p01", "m01", "m08", "m16", "m23", "b11", "b20", "w33", "w13", "m29", "m41", "m47", "m53", "m78", "b04", "b27", "b39", "w21", "w28", "w40", "w51"];
+export const PAL_YOUNG = ["q02", "q05", "q07", "p02", "p03", "p29", "y_wired", "y_cap", "y_hmd", "y_wired2", "y_cap2", "p45", "p36"];
+export const PAL_MID = ["q06", "q08", "q09", "p48", "p49", "p56", "p45", "q05"];
+export const PAL_LATE = ["q04", "p16", "t02", "t24", "t30", "t42", "t48", "t59", "c10", "c18", "c25", "c55", "k05", "k12", "j07"];
 const PAL_ANDURIL = ["q01", "p01", "q03", "p09", "p11", "c31", "c43", "m35", "b45", "k26", "q10"];
-const TONY = ["r01", "r02", "r03", "r04", "r05", "r06", "r07", "r08", "r10", "s55", "s56", "s58", "s61", "s64", "s65", "s69", "s73", "s76", "s79", "s83"];
-const IRON = ["h16", "h16f", "h19", "h19f", "r09"];
+export const TONY = ["r01", "r02", "r03", "r04", "r05", "r06", "r07", "r08", "r10", "s55", "s56", "s58", "s61", "s64", "s65", "s69", "s73", "s76", "s79", "s83"];
+export const IRON = ["h16", "h16f", "h19", "h19f", "r09"];
 
 const HW_FOCUS: { id: string; fx: number; fy: number }[] = [
   { id: "hw00", fx: 0.4, fy: 0.4 }, { id: "hw05", fx: 0.5, fy: 0.52 }, { id: "hw13", fx: 0.45, fy: 0.5 },
