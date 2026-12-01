@@ -42,6 +42,14 @@ cd ../remotion-video && node scripts/palmer/export_timeline.mjs ../palmer-titles
 cd ../palmer-titles && python3 tools/build_project.py tools/data
 ```
 
+## Pack
+
+`python3 tools/pack.py palmer-titles-hyperframes.zip` writes a self-contained copy (about 106 MB):
+- the scenes, root, scripts and tools;
+- only the 299 images and fonts the two scenes load, copied in place of the `assets/palmer` link.
+
+Unzip it anywhere and run `npx hyperframes preview`.
+
 ## Commands (from this folder)
 
 ```bash
