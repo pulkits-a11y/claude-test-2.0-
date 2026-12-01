@@ -236,12 +236,11 @@
         build();
         // preload every image once so later states draw synchronously when swapped in
         await Promise.all([...urls].map((u) => new Promise((res) => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = u; keep.push(im); })));
-        const host = document.querySelector('[data-composition-src="compositions/palmer.html"]');
-        const START = host ? +host.dataset.start || 0 : 0;
+        // The scene's own timeline is the only clock: its onUpdate draws local time. No hf-seek listener: that event carries
+        // root time, and a scene cannot see its host's data-start to offset it, so the second scene's first frame drew its last one.
         const tl = gsap.timeline({ paused: true, onUpdate: () => renderAt(tl.time()) });
         tl.to({ p: 0 }, { p: 1, duration: D.dur / 30, ease: "none" }, 0);
-        window.addEventListener("hf-seek", (e) => { const lt = e.detail.time - START; if (lt >= 0 && lt <= D.dur / 30) renderAt(lt); });
-        renderAt(0);
+        renderAt(0); // the state at local 0, so a seek that leaves the timeline at 0 still shows the right frame
         window.__timelines = window.__timelines || {};
         window.__timelines[COMP] = tl;
       })();
