@@ -2,6 +2,7 @@ import { Composition, Folder } from "remotion";
 import { HelloWorld } from "./HelloWorld";
 import { AshtonDots } from "./AshtonDots/AshtonDots";
 import { AshtonDistribution } from "./AshtonDistribution";
+import { PalmerTitles, DURATION as PALMER_DURATION } from "./PalmerTitles";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -57,6 +58,10 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="AshtonDots" component={AshtonDots} durationInFrames={240} fps={30} width={1080} height={1920} />
       {/* "Distribution": kinetic text -> network -> newspaper -> traffic graph. 1920x1080, 30 fps, 11.77 s */}
       <Composition id="AshtonDistribution" component={AshtonDistribution} durationInFrames={353} fps={30} width={1920} height={1080} />
+      {/* Palmer Luckey fragmented-face title sequence ("Parasyte: The Grey" style). 1920x1080, 30 fps, 34.17 s */}
+      <Composition id="PalmerTitles" component={PalmerTitles} durationInFrames={PALMER_DURATION} fps={30} width={1920} height={1080} defaultProps={{ version: "palmer" as const }} />
+      {/* the same sequence where Palmer turns into Tony Stark and Iron Man */}
+      <Composition id="PalmerStark" component={PalmerTitles} durationInFrames={PALMER_DURATION} fps={30} width={1920} height={1080} defaultProps={{ version: "stark" as const }} />
     </>
   );
 };
