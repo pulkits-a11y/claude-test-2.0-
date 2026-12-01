@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "039481b7-3852-44d6-aa53-28e487b0f234",
-  "currentRevision": "c269d9b8-56d5-4c6e-9721-32796db9c7c4",
+  "currentRevision": "da7be340-9280-4d9f-b2cd-17d2040d5891",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -41,8 +41,8 @@
       "content": "/root/.cache/hyperframes/history/039481b7-3852-44d6-aa53-28e487b0f234/blobs/3c/3c016120d18006336cb8e8dc18fb0b852f031fac96b60428f13a7523dcbf356c"
     },
     "README.md": {
-      "hash": "c048a594567b8add86a6d8a5501a8ac238270368efe4d35dbe9b4e1511691eda",
-      "content": "/root/.cache/hyperframes/history/039481b7-3852-44d6-aa53-28e487b0f234/blobs/c0/c048a594567b8add86a6d8a5501a8ac238270368efe4d35dbe9b4e1511691eda"
+      "hash": "e83927c95bd7158692636fdd79fedd5b49e40e4fd41391e277e69e2b2f462301",
+      "content": "/root/.cache/hyperframes/history/039481b7-3852-44d6-aa53-28e487b0f234/blobs/e8/e83927c95bd7158692636fdd79fedd5b49e40e4fd41391e277e69e2b2f462301"
     },
     "scripts/render.sh": {
       "hash": "042ebcccb29f472094985a4328e735f069586d3a09ca3ebff06cfb964c70e8eb",
@@ -59,6 +59,10 @@
     "tools/data/stark.json": {
       "hash": "c6704be19bd0b477b91dd46146823b91024e7c6defb9a43723e43baeb1a8688a",
       "content": "/root/.cache/hyperframes/history/039481b7-3852-44d6-aa53-28e487b0f234/blobs/c6/c6704be19bd0b477b91dd46146823b91024e7c6defb9a43723e43baeb1a8688a"
+    },
+    "tools/pack.py": {
+      "hash": "193f5c69c182a97dab782b263a92667beae683a593d475a60a30f3b7afaa180b",
+      "content": "/root/.cache/hyperframes/history/039481b7-3852-44d6-aa53-28e487b0f234/blobs/19/193f5c69c182a97dab782b263a92667beae683a593d475a60a30f3b7afaa180b"
     }
   },
   "revisions": {
@@ -126,12 +130,31 @@
           "after": "/root/.cache/hyperframes/history/039481b7-3852-44d6-aa53-28e487b0f234/blobs/c6/c6704be19bd0b477b91dd46146823b91024e7c6defb9a43723e43baeb1a8688a"
         }
       }
+    },
+    "da7be340-9280-4d9f-b2cd-17d2040d5891": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796129847015,
+      "endedAt": 1796129847019,
+      "files": {
+        "README.md": {
+          "before": "/root/.cache/hyperframes/history/039481b7-3852-44d6-aa53-28e487b0f234/blobs/c0/c048a594567b8add86a6d8a5501a8ac238270368efe4d35dbe9b4e1511691eda",
+          "after": "/root/.cache/hyperframes/history/039481b7-3852-44d6-aa53-28e487b0f234/blobs/e8/e83927c95bd7158692636fdd79fedd5b49e40e4fd41391e277e69e2b2f462301"
+        },
+        "tools/pack.py": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/039481b7-3852-44d6-aa53-28e487b0f234/blobs/19/193f5c69c182a97dab782b263a92667beae683a593d475a60a30f3b7afaa180b"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": null,
-      "id": "4aca4e94-eba7-40ae-a590-78c2a05564d0"
+      "revision": "da7be340-9280-4d9f-b2cd-17d2040d5891",
+      "id": "635bd525-6497-49f3-b6a0-9e9afe2eb5c0"
     },
     "revisions": {
       "6a5b3f6f-84b4-4a83-af37-0db4260a5aa3": [
@@ -170,6 +193,43 @@
           "attribution": "recorded-revision",
           "status": "cleaned",
           "cleanedAfterRender": "c6229fc0-7542-4d4d-a831-3485297b1585"
+        }
+      ],
+      "da7be340-9280-4d9f-b2cd-17d2040d5891": [
+        {
+          "id": "635bd525-6497-49f3-b6a0-9e9afe2eb5c0",
+          "scope": "project",
+          "report": "/home/user/claude-test-2.0-/palmer-titles/.hyperframes/artifacts/checks/635bd525-6497-49f3-b6a0-9e9afe2eb5c0.json",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796129983387,
+          "contentHash": "d985d4c25c1a24b369b8eb4dd65bba7c70562f76051b6b236554d3151309120c",
+          "revision": "da7be340-9280-4d9f-b2cd-17d2040d5891",
+          "inputFingerprint": "dc0c7c9f0a2a56fb1b34dfdb81570a439413305f8878cc4d019d2bbbafc04a03",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
         }
       ]
     },
@@ -779,11 +839,11 @@
   },
   "renders": {
     "latest": {
-      "id": "c6229fc0-7542-4d4d-a831-3485297b1585",
-      "completedAt": 1796128541221,
-      "output": "/home/user/claude-test-2.0-/palmer-titles/renders/test_whip.mp4",
+      "id": "40af26f8-3484-445d-a297-07e86c2f7455",
+      "completedAt": 1796129627683,
+      "output": "/tmp/tmp.pjzzxbJTBZ/raw.mp4",
       "status": "completed",
-      "revision": "1defec9b-ce0e-4bdf-9eef-cfe9049fcd0b"
+      "revision": null
     },
     "retainedRevisions": [
       "1defec9b-ce0e-4bdf-9eef-cfe9049fcd0b"

@@ -50,11 +50,15 @@ done
 MISSING=0; for ((f = 0; f < N; f++)); do [ -f "$WORK/seq/f$(printf "%04d" "$f").png" ] || MISSING=$((MISSING + 1)); done
 if [ "$MISSING" -gt 0 ] && [ -n "${ONLY:-}" ]; then echo "partial render: $MISSING frames not in $WORK/seq"; [ -n "${KEEP:-}" ] || rm -rf "$WORK"; exit 0; fi
 mkdir -p "$(dirname "$OUT")"
-VF="format=yuv420p"; [ -n "${POST:-}" ] && VF="$POST,format=yuv420p"
+# POST runs on planar RGB: a blend filter run on YUV also blends the chroma planes and tints the frame purple.
+# The RGB -> YUV step is BT.709 and the file is tagged so, as players assume for HD.
+YUV="scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
+VF="$YUV"; [ -n "${POST:-}" ] && VF="format=gbrp,$POST,$YUV"
+TAGS=(-colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv)
 if [ -n "${AUDIO:-}" ]; then
-  ffmpeg -v error -y -framerate 30 -i "$WORK/seq/f%04d.png" -i "$AUDIO" -map 0:v -map 1:a -vf "$VF" -c:v libx264 -preset slow -crf 15 -c:a aac -b:a 320k -movflags +faststart -shortest "$OUT"
+  ffmpeg -v error -y -framerate 30 -i "$WORK/seq/f%04d.png" -i "$AUDIO" -map 0:v -map 1:a -vf "$VF" -c:v libx264 -preset slow -crf 15 "${TAGS[@]}" -c:a aac -b:a 320k -movflags +faststart -shortest "$OUT"
 else
-  ffmpeg -v error -y -framerate 30 -i "$WORK/seq/f%04d.png" -vf "$VF" -c:v libx264 -preset slow -crf 15 -movflags +faststart "$OUT"
+  ffmpeg -v error -y -framerate 30 -i "$WORK/seq/f%04d.png" -vf "$VF" -c:v libx264 -preset slow -crf 15 "${TAGS[@]}" -movflags +faststart "$OUT"
 fi
 [ -n "${KEEP:-}" ] || rm -rf "$WORK"
 echo "wrote $OUT"
