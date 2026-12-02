@@ -2,6 +2,9 @@
 source/broll/
 source/refs/
 source/selects/
+source/selects_v3/
+source/cutouts/hook_tanay/
+source/cutouts/hook_frames/
 *.wav
 *.npy
 *.tsrct

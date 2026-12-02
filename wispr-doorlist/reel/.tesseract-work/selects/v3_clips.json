@@ -1,0 +1,451 @@
+{
+ "party_cheer": {
+  "asset": "v3-party_cheer",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/party_cheer.mp4",
+  "src": "B03",
+  "in": 127.0,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1439,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "party_arms": {
+  "asset": "v3-party_arms",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/party_arms.mp4",
+  "src": "B03",
+  "in": 131.2,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1759,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "party_lights": {
+  "asset": "v3-party_lights",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/party_lights.mp4",
+  "src": "B01",
+  "in": 77.6,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1839,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "rotunda": {
+  "asset": "v3-rotunda",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/rotunda.mp4",
+  "src": "B07",
+  "in": 109.6,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 2079,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "lawn": {
+  "asset": "v3-lawn",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/lawn.mp4",
+  "src": "B09",
+  "in": 603.4,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1519,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "scan_qr": {
+  "asset": "v3-scan_qr",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/scan_qr.mp4",
+  "src": "B11",
+  "in": 15.3,
+  "w": 608,
+  "h": 1080,
+  "dur_ms": 1679,
+  "handle_ms": 400,
+  "mode": "card"
+ },
+ "scan_valid": {
+  "asset": "v3-scan_valid",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/scan_valid.mp4",
+  "src": "B11",
+  "in": 17.9,
+  "w": 608,
+  "h": 1080,
+  "dur_ms": 1519,
+  "handle_ms": 400,
+  "mode": "card"
+ },
+ "aerial1": {
+  "asset": "v3-aerial1",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/aerial1.mp4",
+  "src": "B13",
+  "in": 153.2,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1279,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "aerial2": {
+  "asset": "v3-aerial2",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/aerial2.mp4",
+  "src": "B14",
+  "in": 54.2,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1199,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "aerial3": {
+  "asset": "v3-aerial3",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/aerial3.mp4",
+  "src": "B15",
+  "in": 71.0,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1279,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "crowd_top": {
+  "asset": "v3-crowd_top",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/crowd_top.mp4",
+  "src": "B03",
+  "in": 145.6,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 2559,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "dictate": {
+  "asset": "v3-dictate",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/dictate.mp4",
+  "src": "B04",
+  "in": 8.3,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 2879,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "party_hands": {
+  "asset": "v3-party_hands",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/party_hands.mp4",
+  "src": "B03",
+  "in": 104.6,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1999,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "nova3": {
+  "asset": "v3-nova3",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/nova3.mp4",
+  "src": "B22",
+  "in": 7.6,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1839,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "scribe": {
+  "asset": "v3-scribe",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/scribe.mp4",
+  "src": "B21",
+  "in": 29.4,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1199,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "openai": {
+  "asset": "v3-openai",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/openai.mp4",
+  "src": "B24",
+  "in": 1.0,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1199,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "gpu": {
+  "asset": "v3-gpu",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/gpu.mp4",
+  "src": "B26",
+  "in": 1018.0,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1199,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "wer": {
+  "asset": "v3-wer",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/wer.mp4",
+  "src": "B22",
+  "in": 28.7,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1199,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "acc": {
+  "asset": "v3-acc",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/acc.mp4",
+  "src": "B21",
+  "in": 41.8,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1199,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "summit": {
+  "asset": "v3-summit",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/summit.mp4",
+  "src": "B32",
+  "in": 104.4,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1919,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "wispr_team": {
+  "asset": "v3-wispr_team",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/wispr_team.mp4",
+  "src": "B33",
+  "in": 789.0,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1999,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "tanay_stage": {
+  "asset": "v3-tanay_stage",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/tanay_stage.mp4",
+  "src": "B32",
+  "in": 30.0,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 3039,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "office": {
+  "asset": "v3-office",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/office.mp4",
+  "src": "B33",
+  "in": 449.4,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1799,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "summit2": {
+  "asset": "v3-summit2",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/summit2.mp4",
+  "src": "B32",
+  "in": 455.0,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1479,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "verge": {
+  "asset": "v3-verge",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/verge.mp4",
+  "src": "B48",
+  "in": 42.2,
+  "w": 528,
+  "h": 740,
+  "dur_ms": 1279,
+  "handle_ms": 400,
+  "mode": "card"
+ },
+ "pin": {
+  "asset": "v3-pin",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/pin.mp4",
+  "src": "B48",
+  "in": 49.6,
+  "w": 608,
+  "h": 1080,
+  "dur_ms": 1759,
+  "handle_ms": 400,
+  "mode": "card"
+ },
+ "grads": {
+  "asset": "v3-grads",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/grads.mp4",
+  "src": "B49",
+  "in": 93.45,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1599,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "team2": {
+  "asset": "v3-team2",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/team2.mp4",
+  "src": "B33",
+  "in": 815.0,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 2079,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "drones": {
+  "asset": "v3-drones",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/drones.mp4",
+  "src": "B53",
+  "in": 0.6,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1879,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "lawn_night": {
+  "asset": "v3-lawn_night",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/lawn_night.mp4",
+  "src": "B50",
+  "in": 54.0,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1879,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "st_crowd": {
+  "asset": "v3-st_crowd",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/stills/st_crowd.png",
+  "src": "B03",
+  "t": 100.44,
+  "w": 960,
+  "h": 540
+ },
+ "st_grads": {
+  "asset": "v3-st_grads",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/stills/st_grads.png",
+  "src": "B49",
+  "t": 51.24,
+  "w": 960,
+  "h": 540
+ },
+ "st_aerial": {
+  "asset": "v3-st_aerial",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/stills/st_aerial.png",
+  "src": "B13",
+  "t": 160.0,
+  "w": 960,
+  "h": 540
+ },
+ "st_lights": {
+  "asset": "v3-st_lights",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/stills/st_lights.png",
+  "src": "B50",
+  "t": 40.78,
+  "w": 960,
+  "h": 540
+ },
+ "st_corner": {
+  "asset": "v3-st_corner",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/stills/st_corner.png",
+  "src": "B09",
+  "t": 1013.0,
+  "w": 960,
+  "h": 540
+ },
+ "st_porch": {
+  "asset": "v3-st_porch",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/stills/st_porch.png",
+  "src": "B03",
+  "t": 140.71,
+  "w": 960,
+  "h": 540
+ },
+ "st_dance": {
+  "asset": "v3-st_dance",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/stills/st_dance.png",
+  "src": "B03",
+  "t": 198.88,
+  "w": 960,
+  "h": 540
+ },
+ "st_rotunda": {
+  "asset": "v3-st_rotunda",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/stills/st_rotunda.png",
+  "src": "B49",
+  "t": 128.62,
+  "w": 960,
+  "h": 540
+ },
+ "fanwall": {
+  "asset": "v3-fanwall",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/fanwall.mp4",
+  "src": "B26",
+  "in": 593.86,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 2319,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "cartesia": {
+  "asset": "v3-cartesia",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cartesia.mp4",
+  "src": "B28",
+  "in": 1.25,
+  "w": 608,
+  "h": 342,
+  "dur_ms": 1439,
+  "handle_ms": 400,
+  "mode": "card"
+ },
+ "crowd2": {
+  "asset": "v3-crowd2",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/crowd2.mp4",
+  "src": "B03",
+  "in": 181.0,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1119,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "crowd3": {
+  "asset": "v3-crowd3",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/crowd3.mp4",
+  "src": "B03",
+  "in": 199.0,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1119,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "lights2": {
+  "asset": "v3-lights2",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/lights2.mp4",
+  "src": "B01",
+  "in": 86.0,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1119,
+  "handle_ms": 400,
+  "mode": "full"
+ }
+}
