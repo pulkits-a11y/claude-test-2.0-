@@ -1425,6 +1425,15 @@ def avail(cid):
     return int((c['dur_ms'] - c['handle_ms']) * FPS / 1000) - 1
 
 
+# usable offsets (frames after the in-point) for the two phone-scan screen recordings: scan_valid fades to a blank
+# screen after its green VALID frames and scan_qr opens on an empty card, so tiles only show the readable part
+WIN = {'scan_valid': (3, 19), 'scan_qr': (3, 30)}
+
+
+def win(cid):
+    return WIN.get(cid, (0, avail(cid)))
+
+
 def barrel(w, h, bulge, cx=960, cy=540):
     x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2
     return [M(x0, y0), Cu((x0 + w * 0.3, y0 - bulge), (x1 - w * 0.3, y0 - bulge), (x1, y0)), Ln(x1, y1),
@@ -1456,15 +1465,6 @@ for k, ((i, f, t, em), (x, base, st, w)) in enumerate(zip(toks, slots)):
     else:
         lid = word(MG, f, fo + 4, t, st, (x, base))
     b.keys(lid, 'opacity', [(max(fo, f + 4), 100, 'exit'), (fo + 4, 0, 'exit')], 'mfo')
-# the barrel card: opens (enter curve), holds, then zooms with the bulge flattening (one shape per zoom frame)
-BC = b.group('White barrel card · opens, then zooms to fill the frame (fisheye flattens)', S8, 553, 620)
-bar = b.shape('Barrel card (open + hold)', BC, 553, Z0, barrel(BW0, BH0, BB0), fill=PAGE, pos=(960, 540), anchor=(960, 540))
-b.keys(bar, 'scaleY', fnp(553, 559, lambda t: 3 + 97 * CB_ENTER(t)) + [(Z0, 101.5, 'state')], 'bcy')
-b.motion_blur(bar)
-for f in range(Z0, Z1):
-    w, h, bl = zoom_wh(f + 0.5)
-    b.shape(f'Barrel card · zoom frame {f} (bulge {bl:.0f} px)', BC, f, f + 1, barrel(w, h, bl), fill=PAGE)
-b.rect('Page (card fills the frame)', BC, Z1, 620, (W, H), PAGE, pos=(960, 540))
 # the grid world, revealed through the card (rect mask follows the card's straight edges)
 GM = b.rect('Grid mask · follows the card', S8, Z0, 620, (BW0, BH0), [1, 1, 1, 1], pos=(960, 540))
 b.keys(GM, 'scaleX', fnp(Z0, Z1, lambda t: 100 * zoom_wh(Z0 + t * (Z1 - Z0))[0] / BW0), 'gmx')
@@ -1508,11 +1508,21 @@ for j in range(ncol):
         while f < fe:
             cid = POOL[kk % len(POOL)]
             kk += 1
-            seg = min(fe - f, max(4, avail(cid)))
-            off = rr.randint(0, max(0, avail(cid) - seg))
+            lo, hi = win(cid)
+            seg = min(fe - f, max(4, hi - lo))
+            off = rr.randint(lo, max(lo, hi - seg))
             clip(cid, GRID, f, f + seg, box=(COLS_W, round(TH)), pos=(wx, cy), off=off, zoom=1.0 + 0.2 * rr.random(),
                  look=dict(dim=0.04, grain=0.08), name=f'tile c{j + 1} r{i + 1} · {cid}')
             f += seg
+# the barrel card (created after the grid so it sits under it): opens (enter curve), holds, then zooms with the bulge flattening (one shape per zoom frame)
+BC = b.group('White barrel card · opens, then zooms to fill the frame (fisheye flattens)', S8, 553, 620)
+bar = b.shape('Barrel card (open + hold)', BC, 553, Z0, barrel(BW0, BH0, BB0), fill=PAGE, pos=(960, 540), anchor=(960, 540))
+b.keys(bar, 'scaleY', fnp(553, 559, lambda t: 3 + 97 * CB_ENTER(t)) + [(Z0, 101.5, 'state')], 'bcy')
+b.motion_blur(bar)
+for f in range(Z0, Z1):
+    w, h, bl = zoom_wh(f + 0.5)
+    b.shape(f'Barrel card · zoom frame {f} (bulge {bl:.0f} px)', BC, f, f + 1, barrel(w, h, bl), fill=PAGE)
+b.rect('Page (card fills the frame)', BC, Z1, 620, (W, H), PAGE, pos=(960, 540))
 # the caption above the grid drifts left at 40 % of the camera speed and is nearly out of frame by the cut
 CG, _ = cap('83@583:and 84:doubling 85:down 86:on *87:distribution', 583, 620, dark=True, y=190, size=62, esize=78,
             drift=0, name='Caption · and doubling down on distribution (drifts out left with the camera)')
@@ -1804,7 +1814,8 @@ for k, cx_ in enumerate(CXS):
             still(f'Card {k + 1} · {STILLS10[nm_]} · frames {f0}-{f1 - 1}', ROW, f0, f1, f'img-{nm_}', (960, 540),
                   (CW10, CH10), (cx_, CY10), focus=(480 + rr10.randint(-150, 150), 270))
         else:
-            off = rr10.randint(0, max(0, avail(nm_) - (f1 - f0) - 1))
+            lo, hi = win(nm_)
+            off = rr10.randint(lo, max(lo, hi - (f1 - f0) - 1))
             clip(nm_, ROW, f0, f1, box=(CW10, CH10), pos=(cx_, CY10), off=off, look=dict(dim=0.12),
                  focus=(CL[nm_]['w'] / 2 + rr10.randint(-200, 200) * CL[nm_]['w'] / 1920, CL[nm_]['h'] / 2),
                  name=f'Card {k + 1} · {nm_} · frames {f0}-{f1 - 1}')
