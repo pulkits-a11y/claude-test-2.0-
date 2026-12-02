@@ -1,0 +1,24 @@
+[
+ {"type":"updateFxComposition","compositionId":"main","startTimeMs":0,"durationMs":2000},
+ {"type":"createFxRectLayer","compositionId":"main","layerId":1,"name":"Background",
+  "activeRange":{"start":0,"duration":2000},
+  "transform":{"anchorPoint":[0,0],"position":[0,0],"scale":[100,100],"rotation":0,"opacity":100},
+  "rect":{"size":[1920,1080],"fillColor":[0.04,0.04,0.05,1]}},
+ {"type":"createFxRectLayer","compositionId":"main","layerId":2,"name":"Card","insertIndex":0,
+  "activeRange":{"start":0,"duration":2000},
+  "transform":{"anchorPoint":[360,120],"position":[960,540],"scale":[100,100],"rotation":0,"opacity":100},
+  "rect":{"size":[720,240],"fillColor":[0.93,0.93,0.92,1]}},
+ {"type":"createFxTextLayer","compositionId":"main","layerId":3,"name":"Label","insertIndex":0,
+  "activeRange":{"start":0,"duration":2000},
+  "transform":{"anchorPoint":[0,0],"position":[960,560],"scale":[100,100],"rotation":0,"opacity":100},
+  "sourceText":{"text":"Tesseract OK","fontFamily":"DejaVu Sans","fontStyle":"Bold","fontSize":72,
+    "fillColor":[0.07,0.07,0.07,1],"justification":"center"}},
+ {"type":"setFxPropertyKeyframes","compositionId":"main","property":{"layerId":2,"propertyType":"opacity"},
+  "keyframes":[
+   {"id":"card-op-0","layerTime":0,"value":{"type":"float","value":0},"easing":{"type":"linear"}},
+   {"id":"card-op-1","layerTime":500,"value":{"type":"float","value":100},"easing":{"type":"cubicBezier","x1":0.22,"y1":1,"x2":0.36,"y2":1}}]},
+ {"type":"setFxPropertyKeyframes","compositionId":"main","property":{"layerId":2,"propertyType":"rotation"},
+  "keyframes":[
+   {"id":"card-rot-0","layerTime":0,"value":{"type":"float","value":-6},"easing":{"type":"linear"}},
+   {"id":"card-rot-1","layerTime":800,"value":{"type":"float","value":0},"easing":{"type":"cubicBezier","x1":0.34,"y1":1.32,"x2":0.64,"y2":1}}]}
+]
