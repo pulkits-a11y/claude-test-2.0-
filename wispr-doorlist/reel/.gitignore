@@ -15,3 +15,6 @@ export/.*.mp4
 .tesseract-work/build/apply.log
 .tesseract-work/download.log
 __pycache__/
+# Critic review working files (temporary, deleted after delivery)
+.tesseract-work/critic-input/
+.tesseract-work/critic-frames/

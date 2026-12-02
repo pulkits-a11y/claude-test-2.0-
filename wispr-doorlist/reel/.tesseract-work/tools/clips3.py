@@ -65,6 +65,33 @@ CLIPS = {
     'team2':        ('B33', 815.0, 32, (96, 0, 1728, 972), 'full'),
     'drones':       ('B53', 0.6, 27, None, 'full'),
     'lawn_night':   ('B50', 54.0, 27, None, 'full'),
+    # ---- v4 additions
+    'lights3':      ('B01', 104.0, 12, (0, 0, 1700, 956), 'full'),   # crowd under phone lights
+    'uva_drone':    ('B08', 12.0, 16, None, 'full'),          # drone over the Rotunda
+    # S6 match-cut montage: centred titles, 4 frames each (in-points checked on 0.5 s scans)
+    'mc_nova':      ('B22', 9.0, 4, None, 'full'),            # "NOVA-3" (bright)
+    'mc_scribe':    ('B21', 29.0, 4, None, 'full'),           # "Scribe v3"
+    'mc_speech':    ('B22', 37.5, 4, None, 'full'),           # "Speech to Text" (green)
+    'mc_capture':   ('B22', 10.0, 4, None, 'full'),           # "Accurately capture"
+    'mc_greek':     ('B21', 68.0, 4, None, 'full'),           # "Greek"
+    'mc_industry':  ('B22', 12.0, 5, None, 'full'),           # "across every industry"
+    'mc_global':    ('B21', 66.5, 4, None, 'full'),           # "Built for global teams"
+    'mc_challenge': ('B22', 19.5, 4, None, 'full'),           # "Challenging audio"
+    'mc_2x':        ('B22', 33.5, 4, None, 'full'),           # "2x more affordable"
+    'mc_wave1':     ('B21', 90.0, 4, None, 'full'),           # waveform on black
+    'mc_wave2':     ('B21', 92.0, 4, None, 'full'),           # waveform on white
+    'mc_transcribe': ('B22', 18.5, 4, None, 'full'),          # "Transcribe..." (green)
+    'mc_nwn':       ('B21', 95.0, 4, None, 'full'),           # "Note Word Number"
+    'mc_d':         ('B22', 41.0, 4, None, 'full'),           # Deepgram "D"
+    'rack_nv':      ('B26', 840.0, 9, (96, 0, 1728, 972), 'full'),   # NVIDIA heatsink close-up
+    'acc2':         ('B21', 41.8, 10, None, 'full'),          # transcription accuracy chart
+    'wer2':         ('B22', 28.4, 12, None, 'full'),          # word-error-rate bars
+    'crowd_lawn':   ('B03', 184.0, 16, None, 'full'),         # huge crowd on the lawn
+    'crowd_porch':  ('B03', 148.5, 12, None, 'full'),         # crowd on a house balcony
+    'crowd_night':  ('B03', 216.0, 14, None, 'full'),         # night crowd from above
+    # S8 / S9
+    'meeting':      ('B33', 453.3, 20, (96, 0, 1728, 972), 'full'),  # Wispr team meeting (moving camera)
+    'office_move':  ('B33', 472.4, 24, (96, 0, 1728, 972), 'full'),  # Wispr office, team at laptops (moving camera)
 }
 
 STILLS = {   # photo cards for "doubling down on distribution"

@@ -1,6 +1,6 @@
-# Wispr Flow × Doorlist v3: what changed
+# Wispr Flow × Doorlist v4: what changed
 
-v3 is a rebuild from the Frame.io review of v2 (23 notes). Following note #13, the edit plan was dropped. Every screen is now built from the two references: ref_type for the type, the device reveal, the cards, the node diagram, the editorial page and the logo card; ref_pacing for the hook, the cuts, the mosaic and invert hits, the pinwheel and the counters.
+v4 is a rebuild from the second Frame.io review (15 notes), plus two requests made during the work. First, the HUD pattern from ref_type (dotted orbits with arrowheads, corner brackets, square markers, "x: 0  y: 742" labels) appears across the video. Second, fast pacing everywhere, above all in the hook.
 
 ## What's here
 
@@ -8,53 +8,58 @@ v3 is a rebuild from the Frame.io review of v2 (23 notes). Following note #13, t
 |---|---|
 | Render | `export/WisprDoorlist_720p25.mp4`: 1280×720, 25 fps, 39.52 s (988 frames), H.264 + AAC |
 | Contact sheet | `export/WisprDoorlist_contact_sheet.jpg`: one tile per cut, found by scene detection on the render |
-| Editable project | `WisprDoorlist.tsrct`: every scene, caption word, card and effect is a named layer |
-| Source assets | `source/`: v3 footage selects (`selects_v3/`, 25 fps, 0.4 s handles), hook cutouts, QR image, fonts, VO |
-| Generator | `.tesseract-work/tools/`: `clips3.py` cuts the selects, `hook_cutout.py` makes the hook cutouts and QR image, `build3.py` writes the actions, `make.py` assembles the .tsrct |
+| Editable project | `WisprDoorlist.tsrct`: every scene, caption word, card, HUD mark and camera is a named layer |
+| Source assets | `source/`: footage selects (`selects_v3/`, 25 fps, 0.4 s handles), hook cutouts, QR image, fonts (Inter, Newsreader, Anton, Bebas Neue), VO |
+| Generator | `.tesseract-work/tools/`: `clips3.py` cuts the selects, `build4.py` writes the actions, `make.py` assembles the .tsrct |
 
-v2's 1080p render (`export/WisprDoorlist_1080p25.mp4`) and its generator (`build.py`) are kept for comparison.
+## Motion
+
+Every important move has a baked motion curve: keys every half frame, computed from the curve. The curves are:
+- overshoot twice;
+- anticipation;
+- squash and stretch (the width and height trade so the area stays the same);
+- expo in-out camera whips that pull out mid-move.
+
+Nothing important moves on a linear or stock ease. The camera moves (the wristband shot, the 25.7–31.2 s canvas, the 33 s track) run on one camera group, with motion blur.
 
 ## Every Frame.io note
 
-| Note | Time in v2 | What v3 does |
+| Note | Frames (25 fps) | What v4 does |
 |---|---|---|
-| #1 Captions | all | One caption engine for the whole video, copied from ref_type. The serif is Newsreader at 60 px with a soft white halo. Each word fades in from 45% with a 3-frame blur. Some lines flicker in letter by letter. Key words get the glowing pill flare, then land with a hard glow. "parties", "Virginia", "racing" and "accurate" get ref_type's frame-filling bloom word before they land. Each line drifts slightly left while it's up and leaves on a hard cut, as in ref_type. |
-| #2 Hook | 0:01 | The LinkedIn post is gone. 0:00–0:02 copies ref_pacing's hook: a cutout of Tanay over a giant white Wispr symbol on a violet ground, a scale punch with motion blur, stepped pixel mosaics, a glitch block hopping round a 3×3 grid, the "Wispr Flow" title card with a blue/black card wipe, then two inverted strips. The party footage is next, with a dot-matrix "students" (scramble, outline, solid). |
-| #3 Doorlist reveal | 0:04.28 | Copies ref_type 0:00–0:01 as a phone. Glitch shapes over "It's called", then a line-art outline of a device lying flat. It turns into a glowing blue slab, and the Doorlist phone (real home screen) rises out of a box onto a blue-grey ground. "Doorlist" lands with the pill flare. |
-| #23 Letterbox | 0:04.69 | The UVA footage starts full screen and the bars slide in slowly (frames 117–141). Bars also slide in over the party footage (54–60) and the Wispr team footage (503–509). |
-| #24 Wristbands | 0:07.04 | The car group is gone. "party wristbands" is now a motion graphic: pink, lime and cyan wristbands sweep in over a blurred party. They pixelate in steps and resolve into a Doorlist QR code. |
-| #4 Card rise | 0:07.40 | No tilt. The centre card (QR scan) rises from below the frame to its place. Then the left card (green VALID) and the right card (Doorlist app screen) rise one by one, 3 frames apart. |
-| #7 US map | 0:10.08 | Kept as it was, with 400+ and "campuses". |
-| #9 3M | 0:11.63 | Counts up 0.2M → 3M, then a "+" pops on and the "users" label follows. |
-| #10 B20 card | 0:13.40 | Gone. "So why is a dictation company betting on a party app" is now ref_pacing's sequence: a black beat, then the Wispr Flow ad shrinks to a card on grey. It splits into two tilted cards (dictation left, party right) that drift off the edges. |
-| #11 B03 crowd | 0:14.12 | Replaced with better party clips: a packed crowd cheering with arms up, a dorm party lit by phone lights, and a huge crowd from above. |
-| #12 Still image | 0:15.97 | Every shot is video now. The only stills left are the app screen and the photo cards on the editorial page. |
-| #13 Whole video | 0:17.73 | The voice-AI section is a fast video montage (NOVA-3, Scribe, OpenAI audio models, an NVIDIA GPU, two accuracy charts) with negative frames. It ends on a server fan wall with the "accurate" bloom. |
-| #14, #5 B27 | 0:18.81, 0:19.38 | Gone. "Or raising money" plays over the Voice Summit stage while a glowing "$180,000,000" counts up above it ("ElevenLabs · Series C"). |
-| #6 Shot 28 | 0:20.17 | Gone. "just to keep up with Wispr" is a dot-matrix "Wispr" (scramble, outline, solid with glow) over the Wispr team footage. |
-| #15 Wispr tilt | 0:20.68 | Gone. Tanay on stage, letterboxed, then a mosaic frame and a blue negative frame cut to the next idea. |
-| #16 Card split | 0:22.48 | Replaced with ref_type's white barrel card: it opens vertically over the blurred stage for "making the smarter move", then widens into a white page. |
-| #17 Glass cards | 0:24.21 | Replaced with ref_type's editorial page: six photo cards cascade down the right of a white page while "doubling down on distribution" types on the left. |
-| #19 Diagram and page | 0:29.14 | "$2B valuation" over the Wispr office. The growth line draws on a black card on a white page (ref_type's chart card). Then ref_type's node diagram, with labels that follow the VO: "Wispr Flow · PRODUCT" sends packets to "Doorlist · DISTRIBUTION", whose node grid lights up, and the two dock for "complements your product". |
-| #20 Burning money | 0:33.24 | Gone. "Raising money" is a Cartesia card with its green $100,000,000 counter, rising over a blurred copy of itself. |
-| #21 Fire | 0:34.12 | Gone. "can keep a competitor alive" is The Verge's AI Pin story, then the AI Pin card with a green heartbeat line that blips on "alive". |
-| #22 Pinwheel | 0:35.36 | The pinwheel at the end is gone. "for a year or two" is a clock tunnel: three rings of numerals turn while the hands spin and the camera pushes through. The pinwheel moved to "Because the whole" and is rebuilt frame by frame from ref_pacing's. A small square on grey grows thin petals, then thick blurred petals that turn and grow on a curve with motion blur, not a linear zoom. The centre becomes a checker square, then a negative window that widens onto the NOVA-3 shot. The positive shot cuts in on the next word, as in the reference. |
-| #25 Overall | 0:39.22 | Transitions are hard cuts with 2-frame glitch cuts, white flashes, negative frames, mosaic hits, card rises and push-ins. The type is redone everywhere (note 1). The B-roll was reselected, and the motion graphics were rebuilt from the references. **This export is 720p.** |
+| #3 Hook | 0–45 | **Zoom:** the zoom-out on Tanay is rebuilt as a stretch zoom, non-linear and much faster. It starts at 262 % squashed wide, then stretches tall. It overshoots twice and settles by frame 12, with a hard punch on "just". **No gap:** Tanay's layer is masked to the card, so his video never pulls away from the edge of the background. **Type:** "Wispr" and "Flow" are 230 px and land on their words. The sub-lines are 100 px. The title turns blue on the card and black off it as the card shrinks. **Pace:** the mosaic steps are cut to 2 frames each, the glitch blocks hop every 2 frames, and the party montage cuts every 4–8 frames with flashes. "use to get into parties" is set large at the bottom left. |
+| #4 Doorlist reveal | 90–115 | **Phone:** it's 140 % larger and rises to the centre of the frame. **Captions:** "It's called" comes in word by word from the left as the VO says it. **Logo:** the Doorlist app icon, not typed text, lands on the right with a flare and a halo ring. |
+| #1, #2 Wristbands → QR | 160–211 | One continuous 3D graphic with no cuts. The camera moves over the three wristbands as they sweep in on 3D arcs, then dives into them. They tilt flat and a Doorlist QR code flips up out of them. The QR shrinks into the phone's scan screen, while the green VALID card and the app screen swing in on either side. |
+| #14 Users | 277–306 | The counter shows the full number, 0 → 3,000,000, then a "+" pops on. The note says "3,000,000M+", read here as three million. |
+| #5 "So why is a" | 307–328 | **Font:** Anton, a heavy condensed sans, in near-black. **Background:** the light grey hook ground with its white oval. **Timing:** each word slams in on its VO frame with an overshoot. |
+| #6 Voice-AI B-roll | 390–469 | A match-cut montage. Fourteen centred titles from the voice-AI ads are aligned to the same centre and size, and cut every 3 frames. Subtle flashes alternate on the cuts. Then come a GPU, a server fan wall and two accuracy charts. |
+| #7 Funding | 469–524 | One continuous graphic taken from ref_type's card shots. ElevenLabs' three funding cards rise from below in 3D with frosted glass: Series A $19,000,000 (2023), Series B $80,000,000 (2024), Series C $180,000,000 (2025). The Series C card counts up under a glowing "Raising". The whole stage then swings out left as the Wispr team swings in from the right, and a dot-matrix "Wispr" resolves over them. |
+| #15 Distribution | 579–620 | The polaroids are gone. A grid of fast video tiles doubles on the plain page: 1 → 2 → 4 → 8 → 16 → 32 tiles. The tiles are Doorlist's own world: parties, door scans, VALID screens, campuses, aerials. |
+| #8 $2B | 620–643 | **Background:** a moving shot of the Wispr office with a slow push. **Type:** "$2B" holds from the first frame with no opening animation, and "valuation" is bigger. **Captions:** "At Wispr's size" is deleted. |
+| #9 Canvas | 643–780 | One canvas with no cuts. **Chart:** the camera starts tight on the growth line and rides its head up the chart as it draws, then pulls out to the whole card. **Moves:** it whips to the Wispr Flow node (product), then down the link to the Doorlist node (distribution), where the node grid lights up. Then it pulls out as the two nodes dock together. Each move uses motion blur, an expo curve, a mid-move zoom-out and an overshoot-twice landing. |
+| #10 Doorlist logo | 801–823 | Taken from ref_pacing 0:25. Light streaks trace the Doorlist glyph stroke by stroke. Then the real icon resolves with a light sweep, a halo ring and a HUD orbit. |
+| #11 Competitor B-roll | 823–870 | The B-roll no longer plays one clip after another. It's one tracking shot along a heartbeat line: the camera travels past the Cartesia card, The Verge story and the Humane AI Pin card. The line spikes at the Pin on "alive", then the camera pushes into the clock tunnel. |
+| #12 Team and logos | 908–938 | The Wispr symbol and the Doorlist icon fly in from opposite sides in 3D. They're bigger, with anticipation and motion blur. They lock together with a flash, a "×" and two halo rings, while HUD brackets track the team. The shot opens with two mosaic hits. |
+| #13 Drones | 938–963 | The drone show is replaced with a callback to the US campus map. Dotted arcs fan out from UVA to campuses across the country, and each campus pings as its arc lands, for "will keep paying off". |
 
-## Other changes
+## HUD pattern (request during the work)
 
-- **Ending.** Graduation footage for "The distribution", then the Wispr team with both logos above them (ref_pacing 0:44) for "Wispr is buying today". Then a drone show for "will keep paying off", and the Lawn at night with a large glowing "for years to come."
-- **"That's exactly what Doorlist is."** A fast party montage, then ref_type's logo card: the Doorlist icon on white.
-- **Motion blur** on every move (180° shutter), with a light film grain and a vignette on the light screens.
+Dotted elliptical orbits with arrowheads, dotted links that draw on, corner brackets with a centre dot, square markers, and ticking "x: N  y: N" labels. They appear on:
+- the UVA aerials;
+- the campus aerials and crowds;
+- the GPU shot;
+- Tanay on stage;
+- the $2B office;
+- the growth chart and both canvas nodes;
+- the Doorlist icon;
+- the Humane AI Pin and the track;
+- the graduates;
+- the team (brackets tracking faces).
 
-## Where v3 differs from the references, and why
+## Where v4 differs from the notes or references, and why
 
-1. **Hook colour.** The hook ground is violet, from Wispr's lilac, not ref_pacing's teal. The accent elsewhere is Doorlist blue, not ref_type's colour.
-2. **$2B** is the valuation in the TechCrunch headline (B30).
-3. **Cartesia card.** The clip's own headline is cropped off. It's about a different company story and sat on the card's top edge.
-4. **Dropped clip.** The Doorlist founder interview (B44) is not used. Its subtitles are burned in and would fight the captions.
-5. **Logo.** No logo file was supplied. Every frame still has an empty `LOGO` layer at the top left. Drop the logo PNG into it.
-6. **Runtime** is unchanged: 39.52 s (988 frames), following the processed VO.
+1. **"3,000,000M+"** is shown as "3,000,000+". "M" after the full number would read as three trillion.
+2. **Logo.** No Wispr or Doorlist logo file was supplied. The Wispr symbol is redrawn from the B05 footage, and the Doorlist icon is redrawn from the app (B06). Every frame still has an empty `LOGO` layer at the top left.
+3. **Runtime** is unchanged: 39.52 s (988 frames), following the processed VO.
 
 ## Audio
 

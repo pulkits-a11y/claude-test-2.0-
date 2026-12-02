@@ -12,6 +12,9 @@ CURVES = {  # plan section 10
     "settle": (0.34, 1.32, 0.64, 1.0),
     "breath": (0.45, 0.0, 0.55, 1.0),
     "accel": (0.7, 0.0, 0.84, 0.0),
+    "linear": (0.0, 0.0, 1.0, 1.0),   # baked curves (motion-curves recipes sampled per frame)
+    "snap": (0.05, 0.9, 0.1, 1.0),    # hard ease-out for punches
+    "expo": (0.95, 0.0, 0.05, 1.0),   # long hold, fast middle
 }
 
 

@@ -18,6 +18,8 @@ FONTS = ROOT + '/source/fonts/'
 NEWS = FONTS + 'Newsreader-VariableFont_opsz,wght.ttf'
 INTER = FONTS + 'Inter-VariableFont_opsz,wght.ttf'
 NEWS_FAMILY = 'Newsreader 16pt'
+ANTON_FAMILY = 'Anton'
+STATIC_FONTS = {'Anton': FONTS + 'Anton-Regular.ttf', 'Bebas Neue': FONTS + 'BebasNeue-Regular.ttf'}
 INTER_FAMILY = 'Inter'
 C = 'main'
 W, H = 1920, 1080
@@ -51,6 +53,10 @@ def pil_font(family, size, wght, opsz):
     key = (family, size, wght, opsz)
     if key in _fcache:
         return _fcache[key]
+    if family in STATIC_FONTS:
+        f = ImageFont.truetype(STATIC_FONTS[family], size)
+        _fcache[key] = f
+        return f
     path = NEWS if family == NEWS_FAMILY else INTER
     f = ImageFont.truetype(path, size)
     axes = f.get_variation_axes()
@@ -196,7 +202,10 @@ class Builder:
                           {"transform": xf(pos, anchor, scale, rot, opacity), "rect": r})
 
     def shape(self, name, parent, a, b, commands, fill=None, stroke=None, pos=(0, 0), anchor=(0, 0),
-              scale=(100, 100), rot=0, opacity=100, fill_rule="nonZeroWinding"):
+              scale=(100, 100), rot=0, opacity=100, fill_rule="nonZeroWinding", trim=None, ellipse=None,
+              cap="round"):
+        """trim=(start%, end%, offset_deg[, mode]) adds a TrimPaths modifier (animate trimStart/trimEnd/
+        trimOffset); ellipse=((cx, cy), (w, h)) uses the ellipse generator instead of `commands`."""
         lid = self.nid()
         fills = []
         if fill:
@@ -205,12 +214,19 @@ class Builder:
         strokes = []
         if stroke:
             col, width, dashes = stroke
-            strokes.append({"paint": {"type": "solid", "color": col}, "width": float(width), "cap": "round",
+            strokes.append({"paint": {"type": "solid", "color": col}, "width": float(width), "cap": cap,
                             "join": "round", "miterLimit": 4.0, "blendMode": "normal", "opacity": 1.0,
                             "dashes": dashes, "dashOffset": 0.0})
+        shp = {"path": {"commands": commands or []}, "fills": fills, "strokes": strokes}
+        if ellipse:
+            (ex, ey), (ew, eh) = ellipse
+            shp["ellipse"] = {"position": [float(ex), float(ey)], "size": [float(ew), float(eh)], "reversed": False}
+        if trim:
+            t0, t1, toff = trim[:3]
+            shp["trim"] = {"start": float(t0), "end": float(t1), "offset": float(toff),
+                           "mode": trim[3] if len(trim) > 3 else "simultaneously"}
         return self._base("createFxShapeLayer", lid, name, parent, a, b,
-                          {"transform": xf(pos, anchor, scale, rot, opacity),
-                           "shape": {"path": {"commands": commands}, "fills": fills, "strokes": strokes}})
+                          {"transform": xf(pos, anchor, scale, rot, opacity), "shape": shp})
 
     def image(self, name, parent, a, b, asset, src_rect, pos=(960, 540), anchor=None, size=None, scale=(100, 100),
               rot=0, opacity=100):
@@ -244,7 +260,9 @@ class Builder:
         col = hexc(color or st.color, st.alpha if alpha is None else alpha)
         stx = {"text": txt, "fontFamily": st.family, "fontStyle": st.style, "fontSize": st.size,
                "fillColor": col, "justification": justification, "strokeWidth": 0,
-               "fontVariations": {"id": self.nfv(), "axes": {"opsz": st.opsz, "wght": st.wght}}}
+               }
+        if st.family not in STATIC_FONTS:
+            stx["fontVariations"] = {"id": self.nfv(), "axes": {"opsz": st.opsz, "wght": st.wght}}
         if st.tracking:
             stx["tracking"] = st.tracking
         self._base("createFxTextLayer", lid, name, parent, a, b,
@@ -302,6 +320,11 @@ class Builder:
         """pts: [(comp_frame, value, curve), ...]; value float."""
         s = self.start[lid]
         pts = sorted(pts, key=lambda p: p[0])
+        byt = {}
+        for p in pts:                      # two keys on the same ms: the later one in the list wins
+            byt[ms(p[0])] = p
+        pts = [byt[t] for t in sorted(byt)]
+        assert ms(pts[0][0]) >= ms(s), ('key before layer start', lid, prop, pts[0][0], s)
         kfs = []
         for i, (f, v, cv) in enumerate(pts):
             curve = cv if i > 0 else (pts[1][2] if len(pts) > 1 else cv)
@@ -310,10 +333,18 @@ class Builder:
         self.A.append({"type": "setFxPropertyKeyframes", "compositionId": C,
                        "property": {"layerId": lid, "propertyType": prop}, "keyframes": kfs})
 
+    def bake(self, lid, prop, f0, f1, fn, step=0.5, tag='bk'):
+        """motion-curves bake: sample fn(t) (t = 0..1 over comp frames f0..f1) every `step` frames and
+        write linear keys, so overshoot-twice, anticipation, stretch and decaying shapes survive exactly."""
+        n = max(2, int(round((f1 - f0) / step)) + 1)
+        pts = [(f0 + (f1 - f0) * k / (n - 1), fn(k / (n - 1)), 'linear') for k in range(n)]
+        self.keys(lid, prop, pts, tag)
+
     def keys_xy(self, lid, which, pts, tag='k'):
         """which: 'position' | 'scale' | 'anchorPoint'; pts: [(frame, (x, y), curve)]"""
         names = {'position': ('positionX', 'positionY'), 'scale': ('scaleX', 'scaleY'),
                  'anchorPoint': ('anchorPointX', 'anchorPointY')}[which]
+        pts = [(f, v if isinstance(v, (tuple, list)) else (v, v), c) for f, v, c in pts]
         self.keys(lid, names[0], [(f, v[0], c) for f, v, c in pts], tag)
         self.keys(lid, names[1], [(f, v[1], c) for f, v, c in pts], tag)
 

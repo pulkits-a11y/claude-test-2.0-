@@ -6,7 +6,7 @@
   4. set blendMode "screen" on the glow layers listed in build/blend.json (checkout -> patch -> commit)
   5. project check
 
-Run build.py first. Usage: python3 make.py [--keep]   (--keep reuses an existing project file's assets: no)
+Run build4.py first. Usage: python3 make.py [--keep]   (--keep reuses an existing project file's assets: no)
 """
 import json, os, subprocess, sys
 
@@ -17,7 +17,8 @@ PROJ = ROOT + '/WisprDoorlist.tsrct'
 TSRCT = '/root/.local/share/Tesseract/bin/tsrct'
 ENV = dict(os.environ, VK_ICD_FILENAMES='/usr/share/vulkan/icd.d/lvp_icd.json')
 FONTS = [ROOT + '/source/fonts/Newsreader-VariableFont_opsz,wght.ttf',
-         ROOT + '/source/fonts/Inter-VariableFont_opsz,wght.ttf']
+         ROOT + '/source/fonts/Inter-VariableFont_opsz,wght.ttf',
+         ROOT + '/source/fonts/Anton-Regular.ttf']
 
 
 def run(args, log=None):
