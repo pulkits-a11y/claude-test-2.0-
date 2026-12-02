@@ -1,0 +1,18 @@
+Wispr Flow x Doorlist - VO script (final, locked)
+Target: ~41.5 s after processing (raw read will be longer; it gets gap-cut and sped to ~118%).
+Read it straight through in one take. Leave a short breath between lines.
+
+1. Wispr Flow just acquired a college app that students use to get into parties. It's called Doorlist.
+2. It started at the University of Virginia, swapping party wristbands for QR codes.
+3. Now it's on over four hundred campuses, with nearly three million users.
+4. So why is a dictation company betting on a party app?
+5. Because the whole voice AI industry is racing to build a more accurate model.
+6. Or raising money just to keep up with Wispr.
+7. While, Wispr is making the smarter move and doubling down on distribution.
+8. At Wispr's size, the fastest way to sustain and catalyze your growth is to acquire a company whose distribution compliments your product.
+9. That's exactly what Doorlist is.
+10. Raising money can keep a competitor alive for a year or two.
+11. The distribution Wispr is buying today will keep paying off for years to come.
+
+Pronunciation: Wispr = "whisper". Doorlist = "door-list".
+Record: WAV, 48 kHz, 24-bit, mono, no music, no processing.
