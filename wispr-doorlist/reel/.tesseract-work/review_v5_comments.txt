@@ -1,0 +1,98 @@
+#22 t=0.00s (frame 0) dur=4.472428 annot=no parent=None attach=0
+  The entire first four seconds, which is the most crucial in the entire video is horrible. 
+
+Please refer back to my previous instructions of how I wanted to copy it one-to-one in one of the two reference videos. 
+
+And the phone zoomed in doesn't look good, I change my mind, let's revert on that. And when I asked for the doorlist logo, I didn't mean the icon logo, I wanted the text plain logo. 
+
+I don't like whatever match cut you've fucking made here but replace this clip entirely bro, find better frat parties or something but this is just not it. I'm sure there are better videos you can use. 
+
+And make the text sit in the center of the screen. Not at the bottom left. 
+#17 t=6.58s (frame 164) dur=1.599232 annot=no parent=None attach=0
+  Ditch this entire fucking Motion graphic idea that you have going on here, like whatever the fuck is but instead just listen to my idea for the segment I've mentioned the timestamps of. 
+
+I've attached 3 images in the claude message and in that you have 3 transparent images of real wristbands from parties that you can use. And what I want is that, 
+
+instead of a gaussian blur broll bg -> I want the solid light colored background that we use for our backgrounds. 
+
+instead of a those three bands you have coming with that fucked up motion, what i want is, 
+
+I want the three bands i'm giving you to subtly move up from the bottom, one by one sequentially with motion curves, not linearly, and then the camera moves towards the right, and the three bands leave the screen through the left side as the camera moves to the right with motion blur and with motion curves, not linearly and then I'll also attach a phone cut out image which will also come up the same way up after the camera is done moving off to the right and then over the phone the QR should glitch in. And that's how I want this motion graphic to be like, instead of your entire idea which does not suit the overall style of the video at all, not even by one bit. 
+#1 t=12.16s (frame 304) dur=None annot=no parent=None attach=0
+  use the same font as "300+" in the video
+#18 t=12.98s (frame 325) dur=None annot=no parent=None attach=0
+  Why are we using a different font here? 
+
+I'll tell you what to exactly do for this one as well. 
+copy the 1:02 timestamp text animation from ref_type.mp4 entirely 1-to-1. 
+Copy the movement
+Copy the opening and closing animation 
+Copy the timing
+Copy the font. 
+#2 t=15.66s (frame 392) dur=1.73476 annot=no parent=None attach=0
+  I don't want a zoom in, i said match cut, so it just has to switch really fast. That's what I want.
+#3 t=18.88s (frame 472) dur=1.05712 annot=no parent=None attach=0
+  Make the glass cards come in slower no need for it to be this fast, remove the white border in all three. 
+Remove the big "raising" text behind. 
+And please remove the bounce effect, it's bad. 
+#4 t=19.24s (frame 481) dur=None annot=no parent=None attach=0
+  only one of the counters start from 0$, why can't all three start like that? 
+#5 t=19.80s (frame 495) dur=None annot=no parent=None attach=0
+  And change the name eleven labs, make it XYZ Company. 
+#6 t=19.80s (frame 495) dur=None annot=no parent=None attach=0
+  And instead of the background being gaussian blur of an some broll, make it the typical white that we use. I feel like that'd be good. 
+#19 t=20.68s (frame 517) dur=None annot=no parent=None attach=0
+  I don't want the animation you used on "Wisp" anywhere. And I don't want you to use that font or text either. use the big logo for the comapny, (where it's not just the icon but also has the wording of "Flow" in it).   
+#8 t=22.48s (frame 562) dur=1.192647 annot=no parent=None attach=0
+  Why not make the text "making teh smarter move" fade out word by word
+
+and then zoom this in to cover the screen entirely. And cut down on the fisheye effect while it zooms in so that it looks even more seamless and curated and great. 
+
+and then the animation we planned  occurs. 
+
+Overall the transition between the two should be seamless. 
+#7 t=23.36s (frame 584) dur=1.409492 annot=no parent=None attach=0
+  instead of these popping, flashing and duplicating, make it so that the camera starts with the shot already in the final state where everything has popped up already, and just move the camera to the right to show an endless stream of clips per say. and it should feel like the camera is moving becuase the text on top should also be out of frame (or atleast nearly with the movement) towards the left. 
+#9 t=25.12s (frame 628) dur=None annot=no parent=None attach=0
+  remove the subtle zoom in movement that you have in the text, It's not good. 
+#10 t=25.12s (frame 628) dur=None annot=no parent=None attach=0
+  too much space between "$2B" and "valuation" lines. 
+#16 t=25.32s (frame 633) dur=None annot=no parent=None attach=0
+  I want you to copy the exact typography & animation from ref_type.mp4 at the 0:50 timestamp. for the text. That's perfectly what i want so just replicate that 1-1 here.
+#11 t=25.36s (frame 634) dur=None annot=no parent=None attach=0
+  the (x, y) kind of element animation that you have need not be so fucking fast, it's genuinely bad if it's fast, slow it down and for FUCKS SAKE FOR THE BILLIONTH TIME DONT MAKE IT BE LINEAR.
+
+Never use linear easing for UI animations, transitions, entrances, exits, or interactive movements. Only use linear timing for continuous infinite loops like spinners or marquees. For everything else, use natural physics-based motion or custom cubic-bezier easing curves: use an exponential ease-out curve like cubic-bezier(0.22, 1, 0.36, 1) for elements entering the screen, a fast ease-in curve like cubic-bezier(0.32, 0, 0.67, 0) for elements exiting, a smooth cubic-bezier(0.4, 0, 0.2, 1) for on-screen state changes, and spring physics or a slight overshoot curve for buttons, modals, and interactive elements. Keep micro-interactions snappy between 150ms and 250ms, keep larger transitions under 400ms, and animate transform and opacity instead of layout properties.
+#12 t=25.74s (frame 643) dur=2.981619 annot=no parent=None attach=0
+  With the graph design, Remove the dotted pattern in the background. 
+
+write "Growth" text in the captions font. but make it a muted text just like how it currently is and don't make it pop out too much. 
+
+there's too much gap in the sides of the card. 
+
+Only keep the dot in the starting of the graph line. 
+Fizzle out / make it more pointy and extra thin on both ends to give it a natural look. 
+Make the overall line thinner. 
+
+remove the dotted lines from the background as well. 
+#13 t=27.86s (frame 697) dur=None annot=no parent=None attach=0
+  right here, there's a weird glitch that's happening where it zooms in and out over and over for a cycle and it looks so damn weird and jittery. Fix that. 
+#14 t=30.76s (frame 769) dur=None annot=no parent=None attach=0
+  This entire animation is ass. I feel like we can definitely do something better. Come up with something alot more simpler and more minimal. This is just a chaotic mess. 
+#20 t=32.60s (frame 815) dur=None annot=no parent=None attach=0
+  For this, I'll tell you what to exactly replace the motion graphics with for this one. in the ref_type.mp4 video, 
+
+copy the 4 column card match cut image switching animation exactly one to one. And in those 4 cards have alot of images that has to do with doorlist and then above those cards, have the "exactly what doorlist blah blah" captions. And instead of the doorlist icon logo being big, let's just replace the "doorlist" text in the caption to the text logo for doorlist. 
+#15 t=33.01s (frame 825) dur=1.626338 annot=no parent=None attach=0
+  I really love this idea, but the only problem with this for me is the camera movement, I don't like how it jumps like that, make it move to the right every time with motion blur, I want something like that. and fix all the weird jitters and jump cuts too. Don't like those very much as well. 
+
+Never use linear easing for UI animations, transitions, entrances, exits, or interactive movements. Only use linear timing for continuous infinite loops like spinners or marquees. For everything else, use natural physics-based motion or custom cubic-bezier easing curves: use an exponential ease-out curve like cubic-bezier(0.22, 1, 0.36, 1) for elements entering the screen, a fast ease-in curve like cubic-bezier(0.32, 0, 0.67, 0) for elements exiting, a smooth cubic-bezier(0.4, 0, 0.2, 1) for on-screen state changes, and spring physics or a slight overshoot curve for buttons, modals, and interactive elements. Keep micro-interactions snappy between 150ms and 250ms, keep larger transitions under 400ms, and animate transform and opacity instead of layout properties.
+
+#21 t=36.46s (frame 911) dur=0.948697 annot=no parent=None attach=0
+  Here, over the BROLL is okay, but remove the "Wispr Logo x Doorlist" logo animation entirely and it's impact animation. 
+
+And for the (x, y) kind of dotted line animation, make it slower and more curated instead of it jumping and it looking like it's exploding, it has to be slow, subtle, curated, and intentional. make it go point by point, get what I mean? 
+
+and make the captions in the center and copy the exact captions style, fonts, effects, opening and closing animation, etc - from the ref_type.mp4 video from 1:24 timestamp. (!! IMPORTANT)
+
+And add a question mark at the end too, "That wispr is buying today?" like that

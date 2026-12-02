@@ -722,5 +722,27 @@
   "dur_ms": 1359,
   "handle_ms": 400,
   "mode": "full"
+ },
+ "pa_varsity": {
+  "asset": "v3-pa_varsity",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/pa_varsity.mp4",
+  "src": "../stock_mixkit/46884",
+  "in": 9.0,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1959,
+  "handle_ms": 400,
+  "mode": "full"
+ },
+ "pb_selfie": {
+  "asset": "v3-pb_selfie",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/pb_selfie.mp4",
+  "src": "../stock_mixkit/42292",
+  "in": 4.4,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 1839,
+  "handle_ms": 400,
+  "mode": "full"
  }
 }

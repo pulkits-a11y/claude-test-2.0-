@@ -92,6 +92,9 @@ CLIPS = {
     # S8 / S9
     'meeting':      ('B33', 453.3, 20, (96, 0, 1728, 972), 'full'),  # Wispr team meeting (moving camera)
     'office_move':  ('B33', 472.4, 24, (96, 0, 1728, 972), 'full'),  # Wispr office, team at laptops (moving camera)
+    # ---- v5 additions: free stock (Mixkit licence), source/stock_mixkit
+    'pa_varsity':   ('../stock_mixkit/46884', 9.0, 30, None, 'full'),    # house party, varsity jacket dancing
+    'pb_selfie':    ('../stock_mixkit/42292', 4.4, 26, None, 'full'),    # two friends, phone selfie in a club
 }
 
 STILLS = {   # photo cards for "doubling down on distribution"

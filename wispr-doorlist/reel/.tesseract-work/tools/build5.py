@@ -1,0 +1,2037 @@
+"""v4 of the Wispr Flow x Doorlist reel: the second Frame.io review (15 notes) plus the HUD request.
+
+Built on v3's caption engine and helpers. New in v4: baked motion-curves keys (stretch zoom, overshoot-
+twice settles, whip moves with anticipation), one-shot 3D motion graphics in place of cut chains
+(wristbands -> QR -> phone, funding cards -> Wispr, the single-canvas camera move, the ECG track), the
+match-cut voice-AI montage, the doubling video grid, the light-traced Doorlist logo, full-number counters
+and ref_type's HUD tracking overlay sprinkled over footage.
+
+Inputs: .tesseract-work/timeline.json (VO word frames), selects/v3_clips.json (clips3.py),
+build/map.json (US campus map). Output: build/actions.json, assets.json, blend.json (run make.py next).
+All times are composition frames at 25 fps.
+"""
+import json, math, os, random, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from blib import *
+from tl import TL, END, WF
+
+WORK = ROOT + '/.tesseract-work'
+OUT = WORK + '/build'
+os.makedirs(OUT, exist_ok=True)
+CL = json.load(open(WORK + '/selects/v3_clips.json'))
+MAP = json.load(open(OUT + '/map.json'))
+
+b = Builder()
+A = b.A
+rnd = random.Random(20261202)
+ASSETS = []
+P = lambda n, d, lo, hi, v: {"name": n, "description": d, "min": lo, "max": hi, "default": v}
+DARK = '#111111'
+BLUE = '#0148FF'          # Doorlist blue (B06)
+LILAC = '#E0ACFF'         # Wispr lilac (B04)
+
+
+def asset(aid, kind, path):
+    if aid not in [x[0] for x in ASSETS]:
+        ASSETS.append((aid, kind, path))
+    return aid
+
+
+# =================================================================== media
+_seed = [11]
+
+
+def fit_custom(src_w, src_h, box_w, box_h, focus=None, zoom=1.0):
+    s = max(box_w / src_w, box_h / src_h) * zoom
+    fx, fy = focus if focus else (src_w / 2, src_h / 2)
+    cx = box_w / 2 + (src_w / 2 - fx) * s
+    cy = box_h / 2 + (src_h / 2 - fy) * s
+    hw, hh = src_w * s / 2, src_h * s / 2
+    cx = min(max(cx, box_w - hw), hw)
+    cy = min(max(cy, box_h - hh), hh)
+    return {"custom": {"scale": [s, s], "contentCenter": [cx, cy]}}
+
+
+def clip(cid, parent, a, e, box=(W, H), pos=(960, 540), off=0, focus=None, zoom=1.0, look=None, name=None,
+         scale=(100, 100), rot=0, opacity=100):
+    """Video layer of a v3 clip. `off` = frames after the clip's in-point shown on frame a."""
+    c = CL[cid]
+    asset(c['asset'], 'video', c['path'])
+    src_in = c['handle_ms'] + ms(off)
+    dur = ms(e) - ms(a)
+    assert src_in >= 0 and src_in + dur <= c['dur_ms'], (cid, src_in, dur, c['dur_ms'])
+    bw, bh = box
+    lid = b.nid()
+    b._base("createFxVideoLayer", lid, name or f"{cid} · {c['src']} {c['in']:.2f}s", parent, a, e,
+            {"transform": xf(pos, (bw / 2, bh / 2), scale, rot, opacity),
+             "sourceRange": {"start": int(src_in), "duration": dur},
+             "sourceIntrinsicDuration": int(c['dur_ms']), "volume": 0.0,
+             "source": {"assetId": c['asset'], "fit": fit_custom(c['w'], c['h'], bw, bh, focus, zoom),
+                        "sourceRect": {"x": 0.0, "y": 0.0, "width": float(bw), "height": float(bh)}}})
+    _seed[0] += 7
+    L = dict(seed=_seed[0] % 997, dim=0.3, grain=0.15)
+    L.update(look or {})
+    b.footage_look(lid, **L)
+    return lid
+
+
+def still(name, parent, a, e, aid, src_wh, box, pos, focus=None, zoom=1.0, rot=0, scale=(100, 100), opacity=100):
+    bw, bh = box
+    lid = b.nid()
+    return b._base("createFxImageLayer", lid, name, parent, a, e,
+                   {"transform": xf(pos, (bw / 2, bh / 2), scale, rot, opacity),
+                    "source": {"assetId": aid, "fit": fit_custom(src_wh[0], src_wh[1], bw, bh, focus, zoom),
+                               "sourceRect": {"x": 0.0, "y": 0.0, "width": float(bw), "height": float(bh)}}})
+
+
+def push(lid, a, e, s0=100, s1=104, curve='glide'):
+    b.keys_xy(lid, 'scale', [(a, (s0, s0), curve), (e, (s1, s1), curve)], 'push')
+
+
+def ground(parent, a, e, color, name):
+    return b.rect(name, parent, a, e, (W, H), color, pos=(960, 540))
+
+
+def grad_radial(size, inner, outer, mid=None):
+    w, h = size
+    stops = [{"offset": 0.0, "color": inner}]
+    if mid:
+        stops.append({"offset": 0.5, "color": mid})
+    stops.append({"offset": 1.0, "color": outer})
+    return {"type": "gradient", "gradientType": "radial", "start": [w / 2, h / 2], "end": [w, h / 2],
+            "stops": stops}
+
+
+def vignette_ground(parent, a, e, centre, edge, name):
+    """Brand-colour or grey ground with the refs' oval vignette (light centre, darker corners)."""
+    return b.rect(name, parent, a, e, (2400, 2400), centre, pos=(960, 540), scale=(100, 56),
+                  gradient=grad_radial((2400, 2400), centre, edge))
+
+
+def grey_ground(parent, a, e, name='Light grey vignette ground (ref_pacing card shrink)'):
+    g = b.group(name, parent, a, e)
+    w = b.rect('White oval centre', g, a, e, (1700, 1700), [1, 1, 1, 1], pos=(960, 540), scale=(100, 58), opacity=95)
+    b.blur(w, 70)
+    ground(g, a, e, hexc('#C9C7C9'), 'Grey #C9C7C9')
+    return g
+
+
+def mosaic(parent, a, e, px, name, mask=None):
+    lid = b.adjust(name, parent, a, e)
+    b.effect(lid, {"type": "mosaic", "horizontalBlocks": max(1, round(W / px)), "verticalBlocks": max(1, round(H / px)),
+                   "sharpColors": True})
+    if mask is not None:
+        b.mask(lid, mask)
+    return lid
+
+
+def invert(parent, a, e, x0=0.0, x1=1.0, y0=0.0, y1=1.0, name=None):
+    lid = b.adjust(name or f'Negative · frames {a}-{e - 1}', parent, a, e)
+    b.shader(lid, 'invertRegion', 'Negative inside a rectangle (uv units): ref_pacing strip wipes and '
+                                  'ref_type negative flash frames.', 'invert_region.wgsl',
+             [P('animationTime', 'Engine clock in seconds.', 0, 3600, 0), P('amount', 'Negative mix.', 0, 1, 1.0),
+              P('x0', 'Left (uv).', 0, 1, x0), P('x1', 'Right (uv).', 0, 1, x1), P('y0', 'Top (uv).', 0, 1, y0),
+              P('y1', 'Bottom (uv).', 0, 1, y1), P('_pad0', 'Unused.', 0, 1, 0), P('_pad1', 'Unused.', 0, 1, 0)])
+    return lid
+
+
+def glitch(parent, a, e, seed, slices=5, smin=40, smax=150, rgb=8, name=None):
+    lid = b.adjust(name or f'Glitch slices · frames {a}-{e - 1}', parent, a, e)
+    b.shader(lid, 'glitchSlices', 'Horizontal slices shifted sideways with an RGB split (ref_type line exits).',
+             'glitch_slices.wgsl',
+             [P('animationTime', 'Engine clock in seconds.', 0, 3600, 0), P('seed', 'Per-cut seed.', 0, 1000, seed),
+              P('slices', 'Number of slices.', 0, 8, slices), P('shiftMin', 'Smallest shift (px).', 0, 400, smin),
+              P('shiftMax', 'Largest shift (px).', 0, 400, smax), P('rgbSplit', 'RGB split (px).', 0, 40, rgb),
+              P('_pad0', 'Unused.', 0, 1, 0), P('_pad1', 'Unused.', 0, 1, 0)])
+    return lid
+
+
+def dots_fx(G, cell, radius, outline, seed, scatter, drop, rgb=(1.0, 0.42, 0.1), ring=0):
+    """Dot-matrix shader on a group (ref_pacing orange dot word). scatter/drop: float or [(f, v, curve)]."""
+    eid = b.shader(G, 'dotMatrix', 'Redraws the group as round dots; scatter and drop re-seed every frame.',
+                   'dot_matrix.wgsl',
+                   [P('animationTime', 'Engine clock in seconds.', 0, 3600, 0), P('cell', 'Grid pitch (px).', 1, 64, cell),
+                    P('radius', 'Dot radius (px).', 0, 32, radius),
+                    P('scatter', 'Dot jitter (cells).', 0, 3, scatter if not isinstance(scatter, list) else scatter[0][1]),
+                    P('drop', 'Share of dots hidden.', 0, 1, drop if not isinstance(drop, list) else drop[0][1]),
+                    P('outline', '1 = only edge dots.', 0, 1, outline), P('seed', 'Seed.', 0, 1000, seed),
+                    P('ring', '1 = ring dots.', 0, 1, ring), P('r', 'Red.', 0, 1, rgb[0]), P('g', 'Green.', 0, 1, rgb[1]),
+                    P('b', 'Blue.', 0, 1, rgb[2]), P('_pad0', 'Unused.', 0, 1, 0)])
+    if isinstance(scatter, list):
+        b.effect_keys(G, eid, 'scatter', scatter)
+    if isinstance(drop, list):
+        b.effect_keys(G, eid, 'drop', drop)
+    return eid
+
+
+def letterbox(parent, a, e, h=110, slide=None, curve='glide', name='Letterbox bars'):
+    """Cinematic bars. slide=(f0, f1): bars travel in from off-frame between f0 and f1."""
+    G = b.group(f'{name} · {h} px', parent, a, e)
+    top = b.rect('Bar top', G, a, e, (W, h), [0, 0, 0, 1], pos=(960, h / 2))
+    bot = b.rect('Bar bottom', G, a, e, (W, h), [0, 0, 0, 1], pos=(960, H - h / 2))
+    if slide:
+        f0, f1 = slide
+        b.keys(top, 'positionY', [(f0, -h / 2, curve), (f1, h / 2, curve)], 'lb')
+        b.keys(bot, 'positionY', [(f0, H + h / 2, curve), (f1, H - h / 2, curve)], 'lb')
+    return G
+
+
+def card(parent, a, e, size, pos, content, radius=22, border=0.35, shadow=0.45, name='Card'):
+    """Rounded card: content(G, box, pos) draws the media; mask, 2 px border and soft shadow."""
+    G = b.group(name, parent, a, e, pos=pos, anchor=pos)
+    if border:
+        b.rect('Card border 2 px', G, a, e, size, [1, 1, 1, 0], pos=pos, radius=radius, fill=False,
+               stroke=([1, 1, 1, border], 2))
+    m = b.rect('Card mask', G, a, e, size, [1, 1, 1, 1], pos=pos, radius=radius)
+    lid = content(G, size, pos)
+    b.mask(lid, m)
+    if shadow:
+        s = b.rect('Card shadow', G, a, e, size, [0, 0, 0, shadow], pos=(pos[0], pos[1] + 30), radius=radius)
+        b.blur(s, 30)
+    return G
+
+
+def rise(G, a, pos, dist=900, dur=7):
+    """Card rises from below the frame to its place (note 4): position on settle, motion blur."""
+    b.keys(G, 'positionY', [(a, pos[1] + dist, 'snapOut'), (a + dur, pos[1], 'settle')], 'rise')
+    b.motion_blur(G)
+
+
+# =================================================================== type
+CAP = Style(NEWS_FAMILY, 'Regular', 60, 400, 24, 0, '#FFFFFF')
+SANS_BEAT = Style(INTER_FAMILY, 'Bold', 64, 700, 32, 10, '#FFFFFF')
+LINES = []
+
+
+def halo(lid, st, strength=1.0, shadow=False):
+    """ref_type: soft white halo round every caption word; `shadow` adds a soft dark shadow so white
+    words stay readable over light grey grounds."""
+    if st.color == '#FFFFFF':
+        b.effect(lid, {"type": "dropShadow", "enabled": True, "blendMode": "normal", "blurRadius": 14,
+                       "color": [1, 1, 1, 0.5 * strength], "offset": [0, 0], "spreadRadius": 0})
+        if shadow:
+            b.effect(lid, {"type": "dropShadow", "enabled": True, "blendMode": "normal", "blurRadius": 18,
+                           "color": [0, 0, 0, 0.55], "offset": [0, 2], "spreadRadius": 0})
+
+
+def word(parent, f, e, txt, st, pos, entry=True, shadow=False, opacity=100, name=None):
+    """One caption word from frame f: appears grey (45%) and blurred (sigma 3), sharpens and brightens
+    to white over 3 frames (ref_type)."""
+    lid = b.text(name or txt, parent, f, e, txt, st, pos, opacity=opacity)
+    halo(lid, st, shadow=shadow)
+    if entry and e - f > 1:
+        b.keys(lid, 'opacity', [(f, 45 * opacity / 100, 'glide'), (min(f + 3, e), opacity, 'glide')], 'w')
+        eid = b.blur(lid, 3)
+        b.effect_keys(lid, eid, 'blurriness', [(f, blur_b(3), 'glide'), (min(f + 3, e), 0.0, 'glide')])
+    return lid
+
+
+def pill(parent, f, x, base, st, w, e, name=None):
+    """Emphasis flare (ref_type 'companies'): a solid glowing rounded pill covers the word's slot for
+    2 frames, then dissolves over 2 frames to reveal the word."""
+    ch = st.cap()
+    h = 1.3 * ch
+    pw = w + 0.45 * ch
+    cx, cy = x + w / 2, base - ch / 2
+    a0 = max(f - 1, b.start[parent])
+    e0 = min(f + 3, e)
+    G = b.group(name or 'Pill flare', parent, a0, e0)
+    fill = hexc(st.color)
+    for sig, op in ([(None, 100), (GLOW_TIGHT, 90), (GLOW_WIDE * 0.6, 60)] if st.color == '#FFFFFF' else [(None, 100)]):
+        lid = b.rect('pill' + (f' · glow {sig:g}px' if sig else ''), G, a0, e0, (pw, h), fill, pos=(cx, cy),
+                     radius=h / 2, opacity=op)
+        if sig:
+            b.blur(lid, sig)
+            b.screen(lid)
+    if e0 - (f + 1) >= 1:
+        b.keys(G, 'opacity', [(f + 1, 100, 'glide'), (e0, 0, 'glide')], 'pf')
+    return G
+
+
+def flicker(parent, f, e, txt, st, x, base, shadow=False, n=5):
+    """ref_type line start: single letters of the word flash in random order ('u', 'o', 'y u', 'yo')
+    for n frames, then the whole word holds."""
+    lock = min(f + n, e)
+    G = b.group(f'Letter flicker · {txt}', parent, f, lock)
+    idx = [k for k, c in enumerate(txt) if c != ' ']
+    shown = {k: [] for k in idx}
+    for fr in range(f, lock):
+        for k in rnd.sample(idx, min(len(idx), rnd.choice([1, 1, 2]))):
+            shown[k].append(fr)
+    for k, frs in shown.items():
+        runs = []
+        for fr in frs:
+            if runs and runs[-1][1] == fr:
+                runs[-1][1] = fr + 1
+            else:
+                runs.append([fr, fr + 1])
+        for r0, r1 in runs:
+            lid = b.text(f'"{txt[k]}" frames {r0}-{r1 - 1}', G, r0, r1, txt[k], st, (x + st.advance(txt[:k]), base))
+            halo(lid, st, shadow=shadow)
+    if lock < e:
+        word(parent, lock, e, txt, st, (x, base), entry=False, shadow=shadow)
+
+
+def bloom(parent, f, e, txt, st, x, base, w, shadow=False):
+    """ref_type 'servers': the word fills the frame in heavy white bloom for 3 frames, the frame clears
+    for 1, the word lands in its slot glowing hard for 2 frames, then settles as a caption word."""
+    probe = st.with_(size=100)
+    size = min(560, 1700 / probe.advance(txt) * 100)
+    big = st.with_(size=size, color='#FFFFFF')
+    l, t, r, bt = big.ink(txt)
+    ch = big.cap()
+    cy = base - st.cap() / 2
+    bx, bb = 960 - (l + r) / 2, cy + ch / 2
+    e1 = min(f + 3, e)
+    G = b.group(f'Bloom · {txt} (frame-filling)', parent, f, e1, pos=(960, cy), anchor=(960, cy))
+    b.text(f'{txt} · sharp', G, f, e1, txt, big, (bx, bb))
+    for sig, op in [(18, 100), (70, 90)]:
+        g = b.text(f'{txt} · bloom {sig}px', G, f, e1, txt, big, (bx, bb), opacity=op)
+        b.blur(g, sig)
+        b.screen(g)
+    band = b.rect('Bloom light band', G, f, e1, (2200, ch * 1.6), [1, 1, 1, 0.35], pos=(960, cy))
+    b.blur(band, 60)
+    b.screen(band)
+    if e1 - f > 1:
+        b.keys(G, 'positionX', [(f, 940, 'glide'), (e1, 990, 'glide')], 'bl')
+        b.keys_xy(G, 'scale', [(f, (100, 100), 'glide'), (e1, (104, 104), 'glide')], 'bls')
+    if f + 4 < e:
+        e2 = min(f + 6, e)
+        G2 = b.group(f'Bloom · {txt} (lands in slot, hard glow)', parent, f + 4, e2)
+        b.text(f'{txt} · sharp', G2, f + 4, e2, txt, st, (x, base))
+        for sig, op in [(10, 100), (28, 90)]:
+            g = b.text(f'{txt} · glow {sig}px', G2, f + 4, e2, txt, st, (x, base), opacity=op)
+            b.blur(g, sig)
+            b.screen(g)
+        if e2 < e:
+            word(parent, e2, e, txt, st, (x, base), entry=False, shadow=shadow)
+
+
+def layout(toks, y, regular, emph, x_left=None, cx=960):
+    """Word slots of one line: [(x_pen, baseline, style, width)], centred on cx (or left-aligned at
+    x_left), cap-height centre on y, emphasis words on the same baseline."""
+    sp = regular.advance(' ')
+    sts = [emph if e else regular for _, _, e in toks]
+    widths = [st.advance(t) for (_, t, _), st in zip(toks, sts)]
+    total = sum(widths) + sp * (len(toks) - 1)
+    x = cx - total / 2 if x_left is None else x_left
+    base = y + regular.cap() / 2
+    out = []
+    for st, w in zip(sts, widths):
+        out.append((x, base, st, w))
+        x += w + sp
+    return out
+
+
+def parse3(spec):
+    """'idx:word *idx:emph !idx:bloom idx@frame:word' -> [(idx, frame, text, emph, bloom)]"""
+    out = []
+    for tok in spec.split():
+        head, txt = tok.split(':', 1)
+        mark = ''
+        if head[0] in '*!':
+            mark, head = head[0], head[1:]
+        if '@' in head:
+            i, fr = head.split('@')
+            i, fr = int(i), int(fr)
+        else:
+            i = int(head)
+            fr = WF[i]
+        out.append((i, fr, txt.replace('_', ' '), mark == '*', mark == '!'))
+    return out
+
+
+def cap(spec, a, e, y=540, x_left=None, dark=False, flick=False, shadow=False, size=60, esize=76, parent=None,
+        name=None, drift=-12, cx=960):
+    """One caption line, ref_type: the line is laid out in its final position; words appear in place
+    on their VO frames; the whole line drifts ~12 px left over its life; it ends on a hard cut at e."""
+    toks = parse3(spec)
+    reg = CAP.with_(size=size, color=DARK if dark else '#FFFFFF')
+    em = reg.with_(size=esize)
+    slots = layout([(i, t, emph) for i, fr, t, emph, bl in toks], y, reg, em, x_left, cx)
+    nm = name or ('Caption · ' + ' '.join(t for _, _, t, _, _ in toks))
+    G = b.group(nm, parent or TYPE, a, e)
+    LINES.append((parent or TYPE, y, a, e, nm))
+    if drift and e - a > 2:
+        b.keys(G, 'positionX', [(a, 0, 'glide'), (e, drift, 'glide')], 'drift')
+    for k, ((i, fr, t, emph, bl), (x, base, st, w)) in enumerate(zip(toks, slots)):
+        f = max(fr, a)
+        if f >= e:
+            continue
+        if bl:
+            bloom(G, f, e, t, st, x, base, w, shadow)
+        elif flick and k == 0:
+            flicker(G, f, e, t, st, x, base, shadow)
+        elif emph:
+            pill(G, f, x, base, st, w, e, f'Pill flare · {t}')
+            word(G, f, e, t, st, (x, base), entry=False, shadow=shadow)
+        else:
+            word(G, f, e, t, st, (x, base), shadow=shadow)
+    return G, slots
+
+
+def beat(spec, a, e, y=540, parent=None):
+    """Bold sans beat line on black (ref_type 'and the bill is coming due'): hard on, word by word."""
+    toks = parse3(spec)
+    slots = layout([(i, t, False) for i, fr, t, _, _ in toks], y, SANS_BEAT, SANS_BEAT)
+    G = b.group('Beat · ' + ' '.join(t for _, _, t, _, _ in toks), parent or TYPE, a, e)
+    for (i, fr, t, _, _), (x, base, st, w) in zip(toks, slots):
+        f = max(fr, a)
+        if f < e:
+            lid = b.text(t, G, f, e, t, st, (x, base))
+            halo(lid, st, 0.7)
+    return G
+
+
+def centred(st, txt, cx, cy):
+    l, t, r, bt = st.ink(txt)
+    return cx - (l + r) / 2, cy + st.cap() / 2
+
+
+def glow_copies(parent, a, e, make, tight, wide, name, tight_op=85, wide_op=55):
+    G = b.group(name, parent, a, e)
+    sharp = make(G, name + ' · sharp', 100)
+    t = make(G, name + f' · tight glow {tight}px', tight_op)
+    et = b.blur(t, tight)
+    b.screen(t)
+    w = ew = None
+    if wide:
+        w = make(G, name + f' · wide glow {wide}px', wide_op)
+        ew = b.blur(w, wide)
+        b.screen(w)
+    return G, (sharp, t, w), (et, ew)
+
+
+def text_maker(a, e, txt, st, pos):
+    return lambda parent, name, op: b.text(name, parent, a, e, txt, st, pos, opacity=op)
+
+
+def big_word(parent, txt, st, centre, pop, e, tight=GLOW_TIGHT_BIG, wide=GLOW_WIDE_BIG, drift=(-30, 0), breath=2.5,
+             collapse=None, name=None):
+    """Big glowing stat word (kept from v2's 400+): glow pop, micro-life, optional collapse."""
+    l, t, r, bt = st.ink(txt)
+    ch = st.cap()
+    x_pen = centre[0] - (l + r) / 2
+    base = centre[1] + ch / 2
+    icx, icy = x_pen + (l + r) / 2, base - ch / 2
+    G = b.group(name or f'Big word · {txt}', parent, pop, e, pos=(icx, icy), anchor=(icx, icy))
+    _, lids, effs = glow_copies(G, pop, e, text_maker(pop, e, txt, st, (x_pen, base)), tight, wide, txt)
+    hold = collapse if collapse else e
+    sc = [(pop, 112, 'settle'), (pop + 5, 100, 'settle'), (hold, 100 + breath, 'breath')]
+    if collapse:
+        sc.append((collapse + 4, 96, 'accel'))
+        b.keys(G, 'opacity', [(collapse, 100, 'accel'), (collapse + 4, 0, 'accel')], 'col')
+    b.keys_xy(G, 'scale', [(f, (v, v), c) for f, v, c in sc], 'pop')
+    b.keys_xy(G, 'position', [(pop + 1, (icx, icy), 'glide'), (hold, (icx + drift[0], icy + drift[1]), 'glide')], 'dr')
+    b.effect_keys(lids[1], effs[0], 'blurriness', [(pop, blur_b(2 * tight), 'snapOut'), (pop + 6, blur_b(tight), 'snapOut')])
+    if effs[1]:
+        b.effect_keys(lids[2], effs[1], 'blurriness', [(pop, blur_b(2 * wide), 'snapOut'), (pop + 6, blur_b(wide), 'snapOut')])
+    return G, (x_pen, base), (l, t, r, bt)
+
+
+STAT_LABEL = Style(NEWS_FAMILY, 'Regular', 54, 400, 48, 0)
+
+
+def stat_label(parent, txt, f, y, end, cx=960):
+    x, base = centred(STAT_LABEL, txt, cx, y)
+    G, lids, effs = glow_copies(parent, f, end, text_maker(f, end, txt, STAT_LABEL, (x, base)), GLOW_TIGHT, None,
+                                f'Stat label · {txt}')
+    b.keys(G, 'opacity', [(f, 35, 'glide'), (f + 3, 100, 'glide')], 'lab')
+    return G
+
+
+def counter(parent, frames_vals, st, cx, cy, e, name, glow=(20, 70), last_hold=True):
+    """Counting number: one text layer per frame (values eased by the caller), centred on (cx, cy),
+    with the big-word glow; the final value holds to e."""
+    G = b.group(name, parent, frames_vals[0][0], e)
+    groups = [b.group(name + ' · sharp', G, frames_vals[0][0], e)]
+    for sig, op in zip(glow, (85, 55)):
+        g = b.group(name + f' · glow {sig}px', G, frames_vals[0][0], e, opacity=op)
+        b.blur(g, sig)
+        b.screen(g)
+        groups.append(g)
+    for k, (f, txt) in enumerate(frames_vals):
+        f1 = frames_vals[k + 1][0] if k + 1 < len(frames_vals) else e
+        x, base = centred(st, txt, cx, cy)
+        for g in groups:
+            b.text(txt, g, f, f1, txt, st, (x, base))
+    return G
+
+
+def ease_out(t, p=3):
+    return 1 - (1 - t) ** p
+
+
+# =================================================================== logos
+def wispr_bars(parent, a, e, height, centre, color=(1, 1, 1, 1), name='Wispr symbol (5 bars, B05)', glow=None):
+    """The Wispr symbol drawn as vectors from B05's measured bars (icon px, 400 px icon)."""
+    bars = [(80, 113, 82, 317), (132, 164, 190, 293), (183, 216, 121, 276), (235, 267, 190, 293), (286, 319, 82, 316)]
+    s = height / 236.0
+    G = b.group(name, parent, a, e, pos=centre, anchor=centre)
+    for sig, op in ([(glow, 70)] if glow else []) + [(None, 100)]:
+        Gs = b.group('glow' if sig else 'bars', G, a, e, opacity=op)
+        for k, (x0, x1, y0, y1) in enumerate(bars):
+            w, h = (x1 - x0 + 1) * s, (y1 - y0 + 1) * s
+            cx = centre[0] + ((x0 + x1) / 2 - 200) * s
+            cy = centre[1] + ((y0 + y1) / 2 - 199.5) * s
+            b.rect(f'bar {k + 1}', Gs, a, e, (w, h), list(color), pos=(cx, cy), radius=w / 2)
+        if sig:
+            b.blur(Gs, sig)
+            b.screen(Gs)
+    return G
+
+
+def doorlist_icon(parent, a, e, size, pos, name='Doorlist icon (B06)', glow=True):
+    asset('img-b06', 'image', ROOT + '/source/broll/B06.png')
+    G = b.group(name, parent, a, e, pos=pos, anchor=pos)
+    s = size / 428.0
+    fitc = {"custom": {"scale": [s, s], "contentCenter": [size / 2, size / 2]}}
+    for nm, sig, op in [('sharp', None, 100)] + ([('glow', GLOW_TIGHT, 70)] if glow else []):
+        m = b.rect(f'mask ({nm})', G, a, e, (size, size), [1, 1, 1, 1], pos=pos, radius=0.22 * size)
+        lid = b._base("createFxImageLayer", b.nid(), f'Doorlist icon ({nm})', G, a, e,
+                      {"transform": xf(pos, (size / 2, size / 2), (100, 100), 0, op),
+                       "source": {"assetId": "img-b06", "fit": fitc,
+                                  "sourceRect": {"x": 0.0, "y": 0.0, "width": float(size), "height": float(size)}}})
+        b.mask(lid, m)
+        if sig:
+            b.blur(lid, sig)
+            b.screen(lid)
+    return G
+
+
+LOGOS = ROOT + '/source/logos/'
+LOGO_WH = {'doorlist_wordmark': (2400, 532), 'wispr_flow_logo': (2400, 673)}
+
+
+def logo_img(parent, a, e, key, variant, width, centre, name=None, glow=None, glow_op=60):
+    """Official logo PNG (rendered from the company's own SVG, source/logos/) as a group centred on
+    `centre`, `width` px wide; optional soft glow copy (screen)."""
+    sw, sh = LOGO_WH[key]
+    aid = asset(f'img-{key}-{variant}', 'image', LOGOS + f'{key}_{variant}.png')
+    box = (width, width * sh / sw)
+    G = b.group(name or f'{key} ({variant})', parent, a, e, pos=centre, anchor=centre)
+    still(f'{key} · sharp', G, a, e, aid, (sw, sh), box, centre)
+    if glow:
+        g = still(f'{key} · glow {glow}px', G, a, e, aid, (sw, sh), box, centre, opacity=glow_op)
+        b.blur(g, glow)
+        b.screen(g)
+    return G
+
+
+def pop_in(G, f, s0=80, dur=6):
+    b.keys_xy(G, 'scale', [(f, (s0, s0), 'settle'), (f + dur, (100, 100), 'settle')], 'pop')
+    b.keys(G, 'opacity', [(f, 0, 'glide'), (f + 2, 100, 'glide')], 'popo')
+
+
+
+
+# =================================================================== v4 motion helpers (motion-curves)
+def catmull(vals, t):
+    """Catmull-Rom through evenly spaced samples `vals`, t = 0..1."""
+    n = len(vals) - 1
+    x = min(max(t, 0.0), 1.0) * n
+    i = min(int(x), n - 1)
+    u = x - i
+    p0, p1, p2, p3 = vals[max(i - 1, 0)], vals[i], vals[i + 1], vals[min(i + 2, n)]
+    return 0.5 * (2 * p1 + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3)
+
+
+def tbl(f0, vals, step=0.5):
+    """Per-frame samples from f0 -> linear keys every `step` frames (Catmull-Rom in between)."""
+    f1 = f0 + len(vals) - 1
+    n = int(round((f1 - f0) / step)) + 1
+    return [(f0 + (f1 - f0) * k / (n - 1), catmull(vals, k / (n - 1)), 'linear') for k in range(n)]
+
+
+def fnp(f0, f1, fn, step=0.5):
+    """fn(t), t = 0..1 over f0..f1 -> linear keys every `step` frames."""
+    n = max(2, int(round((f1 - f0) / step)) + 1)
+    return [(f0 + (f1 - f0) * k / (n - 1), fn(k / (n - 1)), 'linear') for k in range(n)]
+
+
+def io_expo(t):
+    if t <= 0:
+        return 0.0
+    if t >= 1:
+        return 1.0
+    return 2 ** (20 * t - 10) / 2 if t < 0.5 else (2 - 2 ** (-20 * t + 10)) / 2
+
+
+def io_back(t, c1=1.70158):
+    """easeInOutBack: anticipation before the move and an overshoot after it."""
+    c2 = c1 * 1.525
+    if t < 0.5:
+        return ((2 * t) ** 2 * ((c2 + 1) * 2 * t - c2)) / 2
+    return ((2 * t - 2) ** 2 * ((c2 + 1) * (t * 2 - 2) + c2) + 2) / 2
+
+
+def out_twice(t):
+    """motion-curves 'overshoot and settle': two overshoots, the second smaller."""
+    pts = [(0, 0.0), (0.42, 1.09), (0.66, 0.97), (0.84, 1.015), (1.0, 1.0)]
+    for (t0, v0), (t1, v1) in zip(pts[:-1], pts[1:]):
+        if t <= t1:
+            u = (t - t0) / (t1 - t0)
+            u = u * u * (3 - 2 * u) if t0 > 0 else 1 - (1 - u) ** 3
+            return v0 + (v1 - v0) * u
+    return 1.0
+
+
+def cubic_bezier(x1, y1, x2, y2):
+    """CSS cubic-bezier(x1, y1, x2, y2) as a function t -> progress (Newton + bisection on x)."""
+    def bx(u):
+        return 3 * x1 * u * (1 - u) ** 2 + 3 * x2 * u * u * (1 - u) + u ** 3
+
+    def by(u):
+        return 3 * y1 * u * (1 - u) ** 2 + 3 * y2 * u * u * (1 - u) + u ** 3
+
+    def f(t):
+        if t <= 0:
+            return 0.0
+        if t >= 1:
+            return 1.0
+        lo, hi = 0.0, 1.0
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            if bx(mid) < t:
+                lo = mid
+            else:
+                hi = mid
+        return by((lo + hi) / 2)
+    return f
+
+
+# the user's easing rules (Frame.io v5 notes #11/#15): never linear except loops
+CB_ENTER = cubic_bezier(0.22, 1, 0.36, 1)     # entering the screen (exponential ease-out)
+CB_EXIT = cubic_bezier(0.32, 0, 0.67, 0)      # exiting (fast ease-in)
+CB_STATE = cubic_bezier(0.4, 0, 0.2, 1)       # on-screen state changes
+CB_SPRING = cubic_bezier(0.34, 1.56, 0.64, 1)  # slight overshoot
+
+
+def move(lid, prop, f0, f1, v0, v1, fn=CB_STATE, tag='mv', step=0.5):
+    """Baked move of one property from v0 to v1 over f0..f1 on the curve fn (keys every half frame)."""
+    return b.keys(lid, prop, fnp(f0, f1, lambda t: v0 + (v1 - v0) * fn(t), step), tag)
+
+
+def lerp(a, b_, t):
+    return a + (b_ - a) * t
+
+
+def stretch_xy(lid, frames, u, r, step=0.5, tag='sxy'):
+    """Uniform scale samples u and X/Y stretch ratios r (one per frame from frames[0]):
+    scaleX = u*sqrt(r), scaleY = u/sqrt(r) (squash and stretch, volume kept)."""
+    f0 = frames
+    sx = [a * math.sqrt(c) for a, c in zip(u, r)]
+    sy = [a / math.sqrt(c) for a, c in zip(u, r)]
+    return tbl(f0, sx, step), tbl(f0, sy, step)
+
+
+def flash(f, op=30, name=None, parent=None):
+    """Subtle 1-frame white flash over everything (cut accent)."""
+    b.rect(name or f'White flash {op}% · frame {f}', parent or FLASH, f, f + 1, (W, H), [1, 1, 1, op / 100], pos=(960, 540))
+
+
+def M(x, y):
+    return {"type": "moveTo", "x": float(x), "y": float(y)}
+
+
+def Ln(x, y):
+    return {"type": "lineTo", "x": float(x), "y": float(y)}
+
+
+def Cu(c1, c2, p):
+    return {"type": "cubicTo", "c1x": float(c1[0]), "c1y": float(c1[1]), "c2x": float(c2[0]), "c2y": float(c2[1]),
+            "x": float(p[0]), "y": float(p[1])}
+
+
+# =================================================================== HUD (ref_type 0:04.8-0:06.3)
+HUD_ST = Style(INTER_FAMILY, 'Medium', 17, 500, 14, 30, '#FFFFFF')
+
+
+def bracket_cmds(cx, cy, w, h, l=None):
+    l = l or min(w, h) * 0.3
+    x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2
+    c = []
+    for (x, y, dx, dy) in [(x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)]:
+        c += [M(x + dx * l, y), Ln(x, y), Ln(x, y + dy * l)]
+    return c
+
+
+def chevron(parent, f, e, x, y, dx, dy, size=9, name='chevron', op=90):
+    n = math.hypot(dx, dy) or 1
+    ux, uy = dx / n, dy / n
+    px, py = -uy, ux
+    tip = (x + ux * size * 0.5, y + uy * size * 0.5)
+    a_ = (x - ux * size * 0.5 + px * size * 0.6, y - uy * size * 0.5 + py * size * 0.6)
+    c_ = (x - ux * size * 0.5 - px * size * 0.6, y - uy * size * 0.5 - py * size * 0.6)
+    return b.shape(name, parent, f, e, [M(*a_), Ln(*tip), Ln(*c_)], stroke=([1, 1, 1, 1], 2.4, []), opacity=op)
+
+
+def bez(p0, c1, c2, p1, t):
+    mt = 1 - t
+    x = mt ** 3 * p0[0] + 3 * mt * mt * t * c1[0] + 3 * mt * t * t * c2[0] + t ** 3 * p1[0]
+    y = mt ** 3 * p0[1] + 3 * mt * mt * t * c1[1] + 3 * mt * t * t * c2[1] + t ** 3 * p1[1]
+    return x, y
+
+
+def hud(parent, a, e, marks, links=(), orbits=(), seed=1, drift=(0, 0), op=92, name=None, label=True, tick=6,
+        gap=8):
+    """ref_type HUD tracking overlay, v5 (notes #11, #21): slow, curated, point by point. Marks appear one
+    after another every `gap` frames (320 ms): each fades in and settles from 88 % on the enter curve over
+    6 frames, no burst. A dotted link draws on (state curve, 10 frames) only once both of its points are
+    there, then its chevrons fade in. Labels change slowly by a few units every `tick` frames. The dash
+    march is the only linear motion (a continuous loop) and is slow. Marks that do not fit the window at
+    that pace are left out rather than sped up.
+    marks: [(x, y, kind)] kind 'box' (corner brackets + centre dot) or 'pin' (small square + centre dot);
+    links: [(i, j, bend)]; orbits: [(cx, cy, w, h, rot)]."""
+    rr = random.Random(seed)
+    n_fit = max(1, min(len(marks), int((e - a - 7) // gap) + 1))
+    marks = list(marks)[:n_fit]
+    links = [l for l in links if l[0] < n_fit and l[1] < n_fit]
+    G = b.group(name or f'HUD tracking overlay (ref_type 0:05) · frames {a}-{e - 1}', parent, a, e, opacity=op)
+    if drift != (0, 0) and e - a > 2:
+        b.keys(G, 'positionX', [(a, 0, 'state'), (e, drift[0], 'state')], 'hd')
+        b.keys(G, 'positionY', [(a, 0, 'state'), (e, drift[1], 'state')], 'hd')
+    born = []
+    for k, (x, y, kind) in enumerate(marks):
+        f = min(a + 1 + gap * k, e - 1)
+        born.append(f)
+        Gm = b.group(f'{kind} marker {k + 1}', G, f, e, pos=(x, y), anchor=(x, y))
+        if e - f > 6:
+            b.keys_xy(Gm, 'scale', [(f, (88, 88), 'enter'), (f + 6, (100, 100), 'enter')], 'hm')
+            b.keys(Gm, 'opacity', [(f, 0, 'enter'), (f + 6, 100, 'enter')], 'hmo')
+        if kind == 'box':
+            w, h = 116, 66
+            b.shape('corner brackets', Gm, f, e, bracket_cmds(x, y, w, h), stroke=([1, 1, 1, 1], 2.4, []))
+        else:
+            w, h = 16, 16
+            b.rect('square', Gm, f, e, (w, h), [1, 1, 1, 0], pos=(x, y), fill=False, stroke=([1, 1, 1, 1], 2.2))
+        b.rect('centre dot', Gm, f, e, (6, 6), [1, 1, 1, 1], pos=(x, y), radius=3)
+        if label:
+            lx, ly = x - w / 2, y - h / 2 - 9
+            vx, vy = int(x * 1.0 + rr.randint(-40, 40)), int(y + rr.randint(-30, 30))
+            dx, dy = rr.choice([-1, 1]), rr.choice([-1, 1])
+            for t0 in range(f, e, tick):
+                t1 = min(t0 + tick, e)
+                b.text(f'label x {vx} y {vy}', Gm, t0, t1, f'x: {vx}  y: {vy}', HUD_ST, (lx, ly), opacity=95)
+                vx += dx * rr.randint(1, 3)
+                vy += dy * rr.randint(0, 2)
+    for k, (i, j, bend) in enumerate(links):
+        p0, p1 = marks[i][:2], marks[j][:2]
+        dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+        n = math.hypot(dx, dy) or 1
+        nx, ny = -dy / n * bend, dx / n * bend
+        c1 = (p0[0] + dx / 3 + nx, p0[1] + dy / 3 + ny)
+        c2 = (p0[0] + 2 * dx / 3 + nx, p0[1] + 2 * dy / 3 + ny)
+        f = min(max(born[i], born[j]) + 3, e - 1)
+        ln = b.shape(f'dotted link {i + 1}->{j + 1}', G, f, e, [M(*p0), Cu(c1, c2, p1)],
+                     stroke=([1, 1, 1, 0.9], 2.6, [0.01, 9]), trim=(0, 0, 0))
+        if e - f > 2:
+            b.keys(ln, 'trimEnd', fnp(f, min(f + 10, e), lambda t: 100 * CB_STATE(t)), 'ht')
+            b.keys(ln, 'strokeDashOffset', [(f, 0, 'linear'), (e, -1.2 * (e - f), 'linear')], 'hdo')
+        if e - (f + 10) > 3:
+            for tt in (0.42, 0.78):
+                q0, q1 = bez(p0, c1, c2, p1, tt - 0.02), bez(p0, c1, c2, p1, tt + 0.02)
+                px_, py_ = bez(p0, c1, c2, p1, tt)
+                ch = chevron(G, f + 10, e, px_, py_, q1[0] - q0[0], q1[1] - q0[1])
+                b.keys(ch, 'opacity', [(f + 10, 0, 'enter'), (f + 14, 90, 'enter')], 'hco')
+    for k, (cx, cy, w, h, rot) in enumerate(orbits):
+        f = min(a + 2 + gap * k, e - 1)
+        Go = b.group(f'dotted orbit {k + 1}', G, f, e, pos=(cx, cy), anchor=(cx, cy), rot=rot)
+        el = b.shape('orbit', Go, f, e, None, stroke=([1, 1, 1, 0.85], 2.4, [0.01, 9]), ellipse=((cx, cy), (w, h)),
+                     trim=(0, 0, 0))
+        if e - f > 2:
+            b.keys(el, 'trimEnd', fnp(f, min(f + 14, e), lambda t: 100 * CB_STATE(t)), 'ot')
+            b.keys(el, 'strokeDashOffset', [(f, 0, 'linear'), (e, -1.0 * (e - f), 'linear')], 'odo')
+        if e - (f + 14) > 3:
+            for th in (0.6, 2.4, 4.2):
+                px_, py_ = cx + w / 2 * math.cos(th), cy + h / 2 * math.sin(th)
+                ch = chevron(Go, f + 14, e, px_, py_, -w / 2 * math.sin(th), h / 2 * math.cos(th))
+                b.keys(ch, 'opacity', [(f + 14, 0, 'enter'), (f + 18, 90, 'enter')], 'oco')
+    return G
+
+
+def cam_group(name, parent, a, e, look_pts, zoom_pts, mb=True):
+    """Camera over a world group: the screen centre looks at world point look(t) at zoom(t)%.
+    look_pts / zoom_pts: lists of (frame, value(s), curve) for anchorPoint (x, y) and uniform scale."""
+    G = b.group(name, parent, a, e, pos=(960, 540), anchor=look_pts[0][1])
+    b.keys(G, 'anchorPointX', [(f, v[0], c) for f, v, c in look_pts], 'camx')
+    b.keys(G, 'anchorPointY', [(f, v[1], c) for f, v, c in look_pts], 'camy')
+    b.keys(G, 'scaleX', zoom_pts, 'camz')
+    b.keys(G, 'scaleY', zoom_pts, 'camz')
+    if mb:
+        b.motion_blur(G)
+    return G
+
+
+def cam_path(stops, step=0.5):
+    """stops: [(frame, (x, y), zoom)] holds and whips. Between consecutive stops the look point moves
+    on io_expo (fast middle, long tails) and the zoom pulls out mid-move (dip) then lands with
+    out_twice. Returns (look_pts, zoom_pts) as baked linear keys."""
+    look, zoom = [], []
+    for (f0, p0, z0), (f1, p1, z1) in zip(stops[:-1], stops[1:]):
+        dist = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+        dip = min(0.55, dist / 5200)
+        for k, (f, v, c) in enumerate(fnp(f0, f1, lambda t: t, step)):
+            if look and k == 0:
+                continue
+            t = (f - f0) / (f1 - f0)
+            m = io_expo(t) if dist > 1 else t
+            look.append((f, (lerp(p0[0], p1[0], m), lerp(p0[1], p1[1], m)), 'linear'))
+            zb = lerp(z0, z1, out_twice(t) if dist > 1 else t * t * (3 - 2 * t))
+            zoom.append((f, zb * (1 - dip * math.sin(math.pi * t) ** 2), 'linear'))
+    return look, zoom
+
+
+# =================================================================== root layers
+A.append({"type": "updateFxComposition", "compositionId": C, "startTimeMs": 0, "durationMs": ms(END)})
+A.append({"type": "setFxCompositionMotionBlur", "compositionId": C,
+          "settings": {"enabled": True, "shutterAngle": 180.0, "shutterPhase": -90.0, "samplesPerFrame": 16.0,
+                       "adaptiveSampleLimit": 128.0}})
+
+LOGO = b.group('LOGO · no logo file was supplied: drop it in here (top-left x 56, y 48, 60 px tall)', None, 0, END)
+b.rect('Logo slot (transparent placeholder)', LOGO, 0, END, (120, 88), [1, 1, 1, 0], pos=(100, 80))
+
+FLASH = b.group('White flash frames and hook glitch blocks', None, 0, END)
+# ref_pacing 0:00-0:01: white glitch blocks stepping round a 3 x 3 grid, 2 frames each (faster in v4)
+for (f0, x0, x1, y0, y1) in [(2, 420, 1440, 0, 330), (4, 1340, 1920, 0, 330), (6, 0, 590, 330, 700),
+                             (8, 600, 1270, 330, 720), (10, 1270, 1920, 345, 725), (12, 0, 710, 700, 1080),
+                             (14, 640, 1270, 710, 1080), (16, 1270, 1920, 710, 1080), (19, 1200, 1920, 0, 300),
+                             (21, 0, 640, 360, 700), (24, 700, 1500, 760, 1080)]:
+    r = b.rect(f'Hook glitch block · frames {f0}-{f0 + 1}', FLASH, f0, f0 + 2, (x1 - x0, y1 - y0), [1, 1, 1, 0.93],
+               pos=((x0 + x1) / 2, (y0 + y1) / 2))
+    b.blur(r, 2)
+
+# film finish: grain + vignette; vignette eases to 40% on light grounds
+LIGHT = [(27, 39), (102, 115), (160, 211), (307, 390), (469, 524), (553, 620)]
+FLAT = [(307, 374)]                     # ref_type 1:02 is flat white: almost no vignette
+cuts = sorted({0, END} | {x for r in LIGHT + FLAT for x in r})
+for a, e in zip(cuts[:-1], cuts[1:]):
+    light = any(r[0] <= a < r[1] for r in LIGHT)
+    flat = any(r[0] <= a < r[1] for r in FLAT)
+    lid = b.adjust(f'Film finish · grain + vignette{" 40%" if light else ""} · frames {a}-{e - 1}', None, a, e)
+    b.shader(lid, 'filmFinish', 'Film-wide grain (new seeded pattern each frame) and oval vignette.',
+             'film_finish.wgsl',
+             [P('animationTime', 'Engine clock in seconds.', 0, 3600, 0), P('seed', 'Grain seed.', 0, 1000, 5),
+              P('grain', 'Grain overlay opacity.', 0, 1, 0.12),
+              P('vignette', 'Vignette strength.', 0, 1, 0.08 if flat else 0.4 if light else 1.0)])
+
+# transitions over type and picture: glitch-slice exits and negative frames (ref_type)
+# v5: the $2B (ref_type 0:50), the 4-card switch and the 1:24 caption cut hard in and out, as in the reference, so
+# their glitch exits and negative frames are gone (778-780, 936-938, frames 642 and 800)
+for k, (a, e) in enumerate([(209, 211), (305, 307), (467, 469), (522, 524), (961, 963)]):
+    glitch(None, a, e, 37 * k + 11, slices=4 + k % 4)
+
+TYPE = b.group('Type (captions)', None, 0, END)
+HUDL = b.group('HUD tracking overlays (ref_type 0:05, sprinkled over footage)', None, 0, END)
+VIS = b.group('Scenes', None, 0, END)
+
+
+def scene(name, a, e):
+    return b.group(name, VIS, a, e)
+
+
+# ================================================================== S1 · HOOK 0-89
+# "Wispr Flow just acquired a college app that students use to get into parties."
+# Note #3: stretch zoom-out on a non-linear curve, no gap under Tanay, bigger type, faster.
+S1 = scene('S1 · Hook: stretch zoom-out, card shrink, party montage (ref_pacing 0:00-0:02)', 0, 90)
+TITLE = Style(INTER_FAMILY, 'Bold', 230, 700, 32, -45, '#FFFFFF')
+SUB = Style(INTER_FAMILY, 'Bold', 100, 700, 32, -30, '#FFFFFF')
+TX = 96
+TITLE_W = [('Wispr', 0, (TX, 470)), ('Flow', 9, (TX + 8, 690))]
+SUBL = [[('just', 17), ('acquired', 22)], [('a', 31), ('college', 33), ('app', 44)]]
+SUB_Y = [812, 926]
+
+# card shrink 27-34 (baked): fast first frames, overshoot below 56 % and back, a short stretch
+CARD_U = [100, 82, 66, 59, 56.6, 55.6, 56.1, 56.0]
+CARD_R = [1.0, 1.08, 1.035, 0.985, 1.0, 1.0, 1.0, 1.0]
+CSX, CSY = stretch_xy(None, 27, CARD_U, CARD_R)
+CSX += [(39, 54.5, 'breath')]
+CSY += [(39, 54.5, 'breath')]
+
+
+def title_set(a, e, color='#FFFFFF', opacity=100, sub=True, that=False, name=None, masked=None, flow=True):
+    G = b.group(name or f'Hook title · {color} {opacity}% · frames {a}-{e - 1}', TYPE, a, e, opacity=opacity)
+    if masked is not None:
+        m = b.rect('Card-shaped mask (follows the shrinking card)', G, a, e, (W, H), [1, 1, 1, 1], pos=(960, 540))
+        b.keys(m, 'scaleX', [p for p in CSX if a <= p[0] <= e + 2] or [(a, 100, 'glide')], 'tm')
+        b.keys(m, 'scaleY', [p for p in CSY if a <= p[0] <= e + 2] or [(a, 100, 'glide')], 'tm')
+        b.mask(G, m, inverted=masked)
+    st, ss = TITLE.with_(color=color), SUB.with_(color=color)
+    for txt, f, pos in TITLE_W:
+        if (flow or txt == 'Wispr') and max(f, a) < e:
+            lid = b.text(txt, G, max(f, a), e, txt, st, pos)
+            if color == '#FFFFFF':
+                b.effect(lid, {"type": "dropShadow", "enabled": True, "blendMode": "normal", "blurRadius": 22,
+                               "color": [0, 0, 0, 0.28], "offset": [0, 3], "spreadRadius": 0})
+            if f == max(f, a) and f >= a and e - f > 3 and masked is None and opacity == 100:
+                # each word slams in: 1-frame overscale + blur, settle (motion-curves overshoot)
+                b.keys_xy(lid, 'scale', [(f, (112, 112), 'snap'), (f + 3, (100, 100), 'snap')], 'tw')
+    if sub:
+        for line, y in zip(SUBL, SUB_Y):
+            x = TX + 10
+            for t, f in line:
+                if max(f, a) < e:
+                    lid = b.text(t, G, max(f, a), e, t, ss, (x, y))
+                    if color == '#FFFFFF':
+                        b.effect(lid, {"type": "dropShadow", "enabled": True, "blendMode": "normal", "blurRadius": 14,
+                                       "color": [0, 0, 0, 0.3], "offset": [0, 2], "spreadRadius": 0})
+                x += ss.advance(t + ' ')
+    if that:
+        b.text('that', G, a, e, 'that', ss, (TX + 10, SUB_Y[0]))
+    return G
+
+
+title_set(0, 27)
+title_set(27, 28, opacity=30, name='Hook title · ghost in the flash')
+title_set(28, 37, color=BLUE, masked=False, name='Hook title · Doorlist blue where it sits on the card')
+title_set(28, 37, color='#000000', masked=True, name='Hook title · black off the card')
+title_set(37, 38, name='Hook title · white on the black panel')
+title_set(38, 39, opacity=40, name='Hook title · ghost on the negative frame')
+title_set(39, 49)
+title_set(49, 55, sub=False, that=True, name='Hook title · "that"')
+
+# ---- v5 note #22: frames 39-89 copy ref_pacing 0:01.6-0:03.8 one to one. ONE party shot under the title
+# (no montage), a dot-matrix word that builds under it, the shot whips out, a second shot rises in while the
+# word glides to the centre with a small sub-line under it, then a negative frame and a white frame.
+ST_DOT = Style(INTER_FAMILY, 'Bold', 220, 700, 32, -35, '#FFFFFF')
+SW = 'students'
+ST_BASE = 760                                   # left-aligned at TX under the title, like ref "OpenAI"
+ST_X = TX + 4
+d1 = b.group('Dot-matrix "students" · orange dots scatter in under the title (ref 0:01.9)', TYPE, 51, 56)
+dots_fx(d1, 12, 4.0, 0, 7, [(51, 2.8, 'enter'), (56, 1.0, 'enter')], [(51, 0.78, 'enter'), (56, 0.4, 'enter')])
+b.text('students (dot source)', d1, 51, 56, SW, ST_DOT, (ST_X, ST_BASE))
+d2 = b.group('Dot-matrix "students" · dotted outline forms', TYPE, 56, 60)
+dots_fx(d2, 9, 3.1, 1, 9, [(56, 0.5, 'enter'), (60, 0.0, 'enter')], [(56, 0.25, 'enter'), (60, 0.0, 'enter')])
+b.text('students (dot source)', d2, 56, 60, SW, ST_DOT, (ST_X, ST_BASE))
+# letters turn solid white left to right, two per frame (ref 0:02.56-0:02.72)
+for k, f in enumerate(range(60, 64)):
+    pre = SW[:2 * (k + 1)]
+    wpre = ST_DOT.advance(pre)
+    if len(pre) < len(SW):
+        dg = b.group(f'Dot-matrix "students" · dotted remainder (frame {f})', TYPE, f, f + 1)
+        dots_fx(dg, 9, 3.1, 1, 9 + k, 0.0, 0.0)
+        b.text('students (dot source)', dg, f, f + 1, SW, ST_DOT, (ST_X, ST_BASE))
+        mk = b.rect(f'mask · letters already solid ({pre})', TYPE, f, f + 1, (wpre + 10, 400), [1, 1, 1, 1],
+                    pos=(ST_X + (wpre + 10) / 2 - 5, ST_BASE - 140))
+        b.mask(dg, mk, inverted=True)
+        sl = b.text(f'"{pre}" solid (frame {f})', TYPE, f, f + 1, pre, ST_DOT, (ST_X, ST_BASE))
+        b.effect(sl, {"type": "dropShadow", "enabled": True, "blendMode": "normal", "blurRadius": 18,
+                      "color": [0, 0, 0, 0.35], "offset": [0, 2], "spreadRadius": 0})
+# the solid word holds at the left, then glides to the centre as shot B rises (ref 0:02.84-0:03.04)
+ST_CX, ST_CY = 960, 560
+x_c, base_c = centred(ST_DOT, SW, ST_CX, ST_CY)
+SG = b.group('"students" · solid white, glides from the left to the centre (motion blur)', TYPE, 63, 89)
+sl = b.text('students', SG, 63, 89, SW, ST_DOT, (ST_X, ST_BASE))
+b.effect(sl, {"type": "dropShadow", "enabled": True, "blendMode": "normal", "blurRadius": 18,
+              "color": [0, 0, 0, 0.35], "offset": [0, 2], "spreadRadius": 0})
+move(SG, 'positionX', 66, 72, 0, x_c - ST_X, CB_ENTER, 'sgx')
+move(SG, 'positionY', 66, 72, 0, base_c - ST_BASE, CB_ENTER, 'sgy')
+b.motion_blur(SG)
+# small sub-line under the word, re-centred as each word arrives (ref "this", "this man", "this man is")
+SUBS = Style(INTER_FAMILY, 'SemiBold', 58, 600, 32, -10, '#FFFFFF')
+steps = [(67, 'use to'), (69, 'use to get'), (72, 'use to get into'), (78, 'use to get into parties')]
+for k, (f, txt) in enumerate(steps):
+    f1 = steps[k + 1][0] if k + 1 < len(steps) else 89
+    x, base = centred(SUBS, txt, 960, 716)
+    lid = b.text(f'Sub-line · {txt}', TYPE, f, f1, txt, SUBS, (x, base))
+    b.effect(lid, {"type": "dropShadow", "enabled": True, "blendMode": "normal", "blurRadius": 14,
+                   "color": [0, 0, 0, 0.45], "offset": [0, 2], "spreadRadius": 0})
+
+# visuals, top to bottom
+invert(S1, 88, 89, name='Negative frame (ref_pacing 0:03.76)')
+b.rect('White frame (ref_pacing 0:03.80)', FLASH, 89, 90, (W, H), [1, 1, 1, 1], pos=(960, 540))
+letterbox(S1, 56, 89, 118, slide=(56, 60), curve='enter', name='Letterbox bars (ref_pacing 0:02.24)')
+invert(S1, 39, 40, 0.667, 1.0, name='Negative strip x 0.67-1 (frame 39, the cut lands)')
+invert(S1, 38, 39, 0.333, 0.667, name='Negative strip x 0.33-0.67 (frame 38)')
+invert(S1, 22, 23, 0.0, 1.0, 0.36, 0.64, name='Negative band on "acquired" (frame 22)')
+glitch(S1, 22, 24, 501, slices=5, smin=60, smax=220, rgb=14, name='Glitch slices on "acquired" (frames 22-23)')
+G = b.group('Frame 37 · black panel + Doorlist-blue bar', S1, 37, 38)
+b.rect('Blue bar', G, 37, 38, (193, 595), hexc(BLUE), pos=(537, 527))
+b.rect('Black panel x 0-614', G, 37, 38, (614, H), [0, 0, 0, 1], pos=(307, 540))
+G = b.group('Frame 27 · flash (light oval)', S1, 27, 28)
+grey_ground(G, 27, 28, 'Flash ground')
+mk1 = b.rect('mosaic mask · person', S1, 2, 4, (1100, 900), [1, 1, 1, 1], pos=(1068, 600))
+mk2 = b.rect('mosaic mask · face and body', S1, 4, 6, (760, 700), [1, 1, 1, 1], pos=(1068, 700))
+mk3 = b.rect('mosaic mask · lower body', S1, 6, 8, (700, 360), [1, 1, 1, 1], pos=(1000, 900))
+mosaic(S1, 0, 2, 48, 'Mosaic 48 px · whole frame (frames 0-1)')
+mosaic(S1, 2, 4, 30, 'Mosaic 30 px · person (frames 2-3)', mk1)
+mosaic(S1, 4, 6, 20, 'Mosaic 20 px · face and body (frames 4-5)', mk2)
+mosaic(S1, 6, 8, 12, 'Mosaic 12 px · lower body (frames 6-7)', mk3)
+
+# the card: masked to exactly the frame so Tanay's body always reaches its bottom edge (no gap)
+CARD = b.group('Hook card · masked to the frame (shrinks to a card on grey, baked squash and stretch)', S1, 0, 37,
+               pos=(960, 540), anchor=(960, 540))
+b.keys(CARD, 'scaleX', [(0, 100, 'glide'), (27, 100, 'glide')] + CSX[1:], 'card')
+b.keys(CARD, 'scaleY', [(0, 100, 'glide'), (27, 100, 'glide')] + CSY[1:], 'card')
+b.motion_blur(CARD)
+cm = b.rect('Card mask (frame-sized)', CARD, 0, 37, (W, H), [1, 1, 1, 1], pos=(960, 540))
+ZOOM = b.group('Stretch zoom-out on Tanay (baked: squash wide, stretch tall, overshoot twice)', CARD, 0, 37,
+               pos=(1068, 430), anchor=(1068, 430))
+b.mask(ZOOM, cm)
+ZU = [262, 178, 134, 114, 104.5, 99.2, 97.4, 98.0, 99.3, 100.4, 100.6, 100.2, 100.0]
+ZR = [1.34, 1.12, 0.84, 0.88, 0.95, 1.015, 1.03, 1.01, 0.995, 1.0, 1.0, 1.0, 1.0]
+zx, zy = stretch_xy(None, 0, ZU, ZR)
+PUNCH = tbl(17, [100, 107.5, 103.2, 100.4, 99.6, 100.0])   # "just": hard punch, two-step settle
+zx += PUNCH + [(26, 101.4, 'breath')]
+zy += PUNCH + [(26, 101.4, 'breath')]
+b.keys(ZOOM, 'scaleX', zx, 'zm')
+b.keys(ZOOM, 'scaleY', zy, 'zm')
+b.motion_blur(ZOOM)
+for k in range(37):
+    aid = asset(f'img-h{k + 1:03d}', 'image', ROOT + f'/source/cutouts/hook_frames/h{k + 1:03d}.png')
+    b.image(f'Tanay cutout · B34 354.6s + {k} f', ZOOM, k, k + 1, aid, (0, 0, W, H))
+wispr_bars(ZOOM, 0, 37, 760, (1130, 380), name='Wispr symbol, giant, white (behind Tanay)')
+vignette_ground(ZOOM, 0, 37, hexc('#B98DF2'), hexc('#5A3494'), 'Wispr lilac ground with oval vignette')
+grey_ground(S1, 28, 37)
+
+# shot B rises in from below (ref 0:02.84-0:03.04) and pushes in slowly; shot A whips out to the right
+SB = b.group('Party shot B · friends in a club (Mixkit 42292) · rises in from below', S1, 66, 89,
+             pos=(960, 540), anchor=(960, 540))
+clip('pb_selfie', SB, 66, 89, look=dict(dim=0.42))
+move(SB, 'positionY', 66, 72, 540 + 900, 540, CB_ENTER, 'sby')
+b.keys_xy(SB, 'scale', [(72, (100, 100), 'state'), (89, (104, 104), 'state')], 'sbs')
+b.motion_blur(SB)
+SA = b.group('Party shot A · house party (Mixkit 46884) · whips out to the right', S1, 39, 67,
+             pos=(960, 540), anchor=(960, 540))
+clip('pa_varsity', SA, 39, 67, look=dict(dim=0.36))
+b.keys_xy(SA, 'scale', [(39, (100, 100), 'state'), (62, (104, 104), 'state')], 'sas')
+move(SA, 'positionX', 62, 67, 960, 960 + 2100, CB_EXIT, 'sax')
+b.motion_blur(SA)
+ground(S1, 39, 89, [0, 0, 0, 1], 'Black (under the shots)')
+
+# ================================================================== S2 · "It's called Doorlist." 90-114
+# v5 #22: phone back to its v3 size; the Doorlist wordmark (not the icon) lands on the right.
+S2 = scene('S2 · Doorlist reveal (ref_type laptop reveal, as a phone)', 90, 115)
+cap("14:It's 15:called", 90, 115, x_left=110, y=540, flick=True, shadow=True, size=74, drift=-8,
+    name="Caption · It's called (left, word by word)")
+# v5 note #22: the Doorlist TEXT logo (official wordmark, doorlist.app), not the icon. It lands on the right on
+# "Doorlist" with the caption pill flare (ref_type), settles on the user's enter curve and breathes slightly.
+WM_C = (1528, 540)
+WM_W = 520
+LG2 = b.group('Doorlist wordmark (official) lands right on "Doorlist"', TYPE, 99, 115, pos=WM_C, anchor=WM_C)
+FL = b.group('Wordmark flare (glowing pill, 2 frames)', LG2, 99, 102)
+for sig, op in [(None, 100), (12, 90), (40, 70)]:
+    r = b.rect('flare' + (f' · glow {sig}px' if sig else ''), FL, 99, 102, (WM_W + 60, 150), [1, 1, 1, 1], pos=WM_C,
+               radius=75, opacity=op)
+    if sig:
+        b.blur(r, sig)
+        b.screen(r)
+b.keys(FL, 'opacity', [(100, 100, 'exit'), (102, 0, 'exit')], 'fl')
+wm = logo_img(LG2, 100, 115, 'doorlist_wordmark', 'white', WM_W, WM_C, 'Doorlist wordmark · white', glow=10, glow_op=45)
+b.keys_xy(wm, 'scale', fnp(100, 106, lambda t: 92 + 8 * CB_ENTER(t)) + [(115, (101.5, 101.5), 'state')], 'wm')
+wsh = logo_img(LG2, 101, 115, 'doorlist_wordmark', 'dark', WM_W, (WM_C[0], WM_C[1] + 10), 'Wordmark soft shadow')
+b.keys(wsh, 'opacity', [(101, 0, 'enter'), (104, 22, 'enter')], 'wsh')
+b.blur(wsh, 14)
+
+BIG = b.group('Device reveal (v5 note #22: back to 100 %, the v3 size)', S2, 90, 115, pos=(960, 600), anchor=(960, 600))
+G = b.group('Glitch shapes (frames 90-91)', S2, 90, 92)
+b.rect('white pill', G, 90, 92, (330, 46), [1, 1, 1, 1], pos=(925, 455), radius=23)
+for x in (760, 1160):
+    b.rect('ring', G, 90, 92, (34, 14), [1, 1, 1, 0], pos=(x, 500), radius=7, fill=False, stroke=([1, 1, 1, 1], 4))
+
+
+def trap(wt, wb, h, cy=735, parts=('top', 'left', 'right', 'bottom')):
+    tl, tr = (960 - wt / 2, cy - h / 2), (960 + wt / 2, cy - h / 2)
+    bl, br = (960 - wb / 2, cy + h / 2), (960 + wb / 2, cy + h / 2)
+    segs = {'top': (tl, tr), 'left': (tl, bl), 'right': (tr, br), 'bottom': (bl, br),
+            'top_l': (tl, (tl[0] + wt * 0.3, tl[1])), 'top_r': ((tr[0] - wt * 0.3, tr[1]), tr),
+            'left2': ((tl[0] + 26, tl[1]), (bl[0] + 40, bl[1])), 'right2': ((tr[0] - 26, tr[1]), (br[0] - 40, br[1]))}
+    cmds = []
+    for p in parts:
+        (x0, y0), (x1, y1) = segs[p]
+        cmds += [M(x0, y0), Ln(x1, y1)]
+    return cmds
+
+
+LA = b.group('Line-art phone (flickers, widens, sides spread)', BIG, 92, 97)
+for f, (wt, wb, h, parts) in zip(range(92, 97), [
+        (60, 74, 42, ('top', 'left', 'right')), (120, 140, 46, ('top', 'left', 'right')),
+        (150, 180, 50, ('top_l', 'top_r', 'left', 'right')), (190, 250, 52, ('top_l', 'left', 'right', 'right2')),
+        (250, 340, 56, ('left', 'left2', 'right', 'right2'))]):
+    for sig, op in [(None, 100), (8, 80)]:
+        s = b.shape(f'frame {f}' + (' · glow' if sig else ''), LA, f, f + 1, trap(wt, wb, h, parts=parts),
+                    stroke=([1, 1, 1, 1], 6, []), opacity=op)
+        if sig:
+            b.blur(s, sig)
+            b.screen(s)
+SL = b.group('Glowing slab: the phone tilts up from flat (frames 97-100)', BIG, 97, 101)
+for sig, op in [(None, 100), (10, 100), (36, 90)]:
+    r = b.rect('slab' + (f' · glow {sig}px' if sig else ''), SL, 97, 101, (360, 150), hexc('#3D86FF'),
+               pos=(960, 742), anchor=(180, 150), radius=18, opacity=op)
+    b.keys(r, 'scaleY', [(97, 10, 'snapOut'), (100, 52, 'snapOut')], 'slab')
+    if sig:
+        b.blur(r, sig)
+        b.screen(r)
+fl = b.rect('slab floor glow', SL, 97, 101, (620, 40), hexc('#1E5BFF', 0.8), pos=(960, 752))
+b.blur(fl, 16)
+b.screen(fl)
+
+asset('img-c05', 'image', ROOT + '/source/cutouts/C05_screen_B43.png')
+PH = b.group('Doorlist phone (B43 home screen) · rises out of the box', BIG, 101, 115, pos=(960, 560), anchor=(960, 560))
+b.keys(PH, 'positionY', tbl(101, [700, 600, 548, 528, 534, 540, 538]) + [(115, 532, 'breath')], 'ph')
+b.keys(PH, 'rotationY', [(101, -22, 'snapOut'), (108, -8, 'snapOut'), (115, -5, 'breath')], 'phr')
+b.keys(PH, 'rotationX', [(101, 24, 'snapOut'), (108, 4, 'snapOut'), (115, 2, 'breath')], 'phx')
+b.motion_blur(PH)
+sm = b.rect('screen mask', PH, 101, 115, (318, 680), [1, 1, 1, 1], pos=(960, 560), radius=40)
+sc = still('B43 screen', PH, 101, 115, 'img-c05', (420, 914), (318, 692), (960, 560))
+b.mask(sc, sm)
+b.rect('phone rim', PH, 101, 115, (340, 702), [0, 0, 0, 0], pos=(960, 560), radius=50, fill=False,
+       stroke=(hexc('#3A3F4C'), 3))
+b.rect('phone body', PH, 101, 115, (340, 702), hexc('#07080B'), pos=(960, 560), radius=50)
+glowp = b.rect('screen glow (blue)', PH, 101, 106, (340, 702), hexc('#2E6BFF'), pos=(960, 560), radius=50)
+b.blur(glowp, 40)
+b.screen(glowp)
+b.keys(glowp, 'opacity', [(101, 100, 'glide'), (106, 0, 'glide')], 'pg')
+shd = b.rect('floor shadow', BIG, 102, 115, (520, 60), [0, 0, 0, 0.45], pos=(960, 900))
+b.blur(shd, 22)
+b.keys_xy(shd, 'scale', [(102, (40, 40), 'glide'), (108, (100, 100), 'glide')], 'shd')
+b.keys(shd, 'opacity', [(102, 0, 'glide'), (107, 100, 'glide')], 'shdo')
+box = b.rect('Box behind the phone (dark, then Doorlist blue, fades)', BIG, 101, 108, (760, 640), hexc('#0B1230'),
+             pos=(960, 600))
+b.keys(box, 'opacity', [(103, 100, 'glide'), (108, 0, 'glide')], 'box')
+box2 = b.rect('Box tint · Doorlist blue', BIG, 102, 108, (760, 640), hexc(BLUE, 0.85), pos=(960, 600))
+b.keys(box2, 'opacity', [(102, 0, 'glide'), (104, 100, 'glide'), (108, 0, 'glide')], 'box2')
+lt = b.rect('Light blue-grey ground', S2, 102, 115, (2400, 2400), hexc('#C4CEE6'), pos=(960, 540),
+            scale=(100, 56), gradient=grad_radial((2400, 2400), hexc('#A9B6D8'), hexc('#6F7FAE')))
+b.keys(lt, 'opacity', [(102, 0, 'glide'), (105, 100, 'glide')], 'lt')
+vignette_ground(S2, 101, 105, hexc('#0D3BB8'), hexc('#020615'), 'Deep blue glow ground')
+ground(S2, 90, 101, [0, 0, 0, 1], 'Black')
+
+# ================================================================== S3 · 115-210
+# "It started at the University of Virginia, swapping party wristbands for QR codes."
+# v5 note #17: the user's own design for 160-210 on the light ground (supplied wristband and phone cut-outs).
+S3 = scene('S3 · UVA, then the supplied wristbands rise, the camera moves right, the phone rises, the QR glitches in', 115, 211)
+cap('17:It 18:started 19:at 20:the 21:University', 115, 144, flick=True)
+cap('22:of !23:Virginia,', 144, 160)
+cap('24:swapping 25:party *26:wristbands', 160, 189, y=180, dark=True)
+cap('27:for 28:QR 29:codes.', 189, 211, y=150, dark=True)
+hud(HUDL, 130, 144, [(960, 400, 'box'), (520, 760, 'pin'), (1420, 720, 'pin'), (1560, 300, 'pin')],
+    [(1, 0, -70), (0, 2, -60), (2, 3, 40)], orbits=[(960, 400, 560, 190, -3)], seed=3, drift=(-14, 6))
+hud(HUDL, 148, 160, [(700, 520, 'pin'), (1250, 610, 'box')], [(0, 1, -80)], seed=5, drift=(10, 0))
+
+WB = ROOT + '/source/wristbands/prepared/'
+OS = b.group('Wristbands -> phone -> QR (v5 note #17): one camera move on the light ground', S3, 160, 211)
+# world: the three bands at world x 960, the phone one screen to the right (world x 2880)
+WORLD = b.group('World (the camera moves right 182-191: everything slides left, motion blur)', OS, 160, 211)
+move(WORLD, 'positionX', 182, 191, 0, -1920, CB_STATE, 'cam')
+b.motion_blur(WORLD)
+PHX, PHY, PHH = 2880, 618, 760
+PHW = PHH * 887 / 1774
+# phone: rises from below once the camera has stopped (191-201), then the QR glitches in (199-204)
+PHG = b.group('Phone cut-out (supplied) · rises from the bottom', WORLD, 189, 211, pos=(PHX, PHY), anchor=(PHX, PHY))
+move(PHG, 'positionY', 189, 199, PHY + 900, PHY, CB_ENTER, 'phy')
+b.keys_xy(PHG, 'scale', [(199, (100, 100), 'state'), (211, (102.5, 102.5), 'state')], 'phs')
+b.motion_blur(PHG)
+qs = PHH / 1774                                   # source px -> screen px
+QW, QH = 496 * qs, 490 * qs
+QX, QY = PHX + (196 + 248 - 443.5) * qs, PHY + (619 + 245 - 887) * qs
+asset('img-qr-only', 'image', WB + 'qr_only.png')
+asset('img-phone-noqr', 'image', WB + 'phone_no_qr.png')
+QG = b.group('QR code · glitches in over the phone (slices + RGB split, a dropped frame, a coarse frame)', PHG, 199, 211)
+qf = b.rect('QR flash (screen light, 2 frames)', QG, 203, 205, (QW * 1.1, QH * 1.1), [1, 1, 1, 0.6], pos=(QX, QY))
+b.blur(qf, 22)
+b.screen(qf)
+b.keys(qf, 'opacity', [(203, 100, 'exit'), (205, 0, 'exit')], 'qf')
+QSEG = [(199, 200, 'slices'), (201, 202, 'mosaic'), (202, 203, 'slices'), (203, 211, 'clean')]
+for f0, f1, kind in QSEG:                         # adjustments first: they sit above the QR frames they treat
+    if kind == 'slices':
+        glitch(QG, f0, f1, 300 + f0, slices=6, smin=20, smax=70, rgb=10, name=f'QR glitch slices · frame {f0}')
+    elif kind == 'mosaic':
+        mosaic(QG, f0, f1, 22, f'QR coarse pixels · frame {f0}')
+for f0, f1, kind in QSEG:
+    still(f'QR · {kind} (frames {f0}-{f1 - 1})', QG, f0, f1, 'img-qr-only', (496, 490), (QW, QH), (QX, QY))
+still('Phone cut-out without the QR (supplied image, QR area blacked)', PHG, 189, 211, 'img-phone-noqr', (887, 1774),
+      (PHW, PHH), (PHX, PHY))
+psh = b.rect('Phone soft shadow', PHG, 189, 211, (PHW * 0.92, PHH * 0.96), [0, 0, 0, 0.32], pos=(PHX + 14, PHY + 26),
+             radius=60)
+b.blur(psh, 30)
+# the three supplied wristbands rise from below one by one (enter curve, 10 frames each, 6 apart)
+BW = 1250
+BH = BW * 226 / 1945
+BANDS = [('band_all_access', 468, -2.0, 160, 'ALL ACCESS (black)'), ('band_vip_purple', 628, 1.4, 166, 'VIP (purple)'),
+         ('band_vip_red', 788, -1.2, 172, 'VIP (red)')]
+for fname, y, rot, f0, label in BANDS[::-1]:
+    aid = asset(f'img-{fname}', 'image', WB + fname + '.png')
+    Gb = b.group(f'Wristband · {label} · rises from the bottom (frames {f0}-{f0 + 9})', WORLD, f0, 191,
+                 pos=(960, y), anchor=(960, y), rot=rot)
+    move(Gb, 'positionY', f0, f0 + 10, y + 760, y, CB_ENTER, 'wby')
+    b.keys(Gb, 'rotation', [(f0, rot * 2.2, 'enter'), (f0 + 10, rot, 'enter')], 'wbr')
+    b.motion_blur(Gb)
+    im = still(f'{label} band', Gb, f0, 191, aid, (1945, 226), (BW, BH), (960, y))
+    b.effect(im, {"type": "dropShadow", "enabled": True, "blendMode": "normal", "blurRadius": 26,
+                  "color": [0, 0, 0, 0.28], "offset": [0, 14], "spreadRadius": 0})
+grey_ground(OS, 160, 211, 'Light ground (grey #C9C7C9 with the white oval, as on the other light shots)')
+# 115-159: Rotunda full-screen, the drone over it, the lawn; bars slowly enter (v3 note 23)
+letterbox(S3, 117, 160, 120, slide=(117, 141), curve='breath', name='Letterbox bars (slowly enter over full-screen footage)')
+s = clip('lawn', S3, 144, 160)
+push(s, 144, 160, 100, 104)
+s = clip('uva_drone', S3, 130, 144)
+push(s, 130, 144, 104, 110)
+s = clip('rotunda', S3, 115, 130)
+b.keys_xy(s, 'scale', [(115, (110, 110), 'snap'), (117, (103, 103), 'snap'), (130, (107, 107), 'breath')], 'rt')
+b.motion_blur(s)
+flash(130, 22)
+
+# ================================================================== S4 · 211-306
+# "Now it's on over four hundred campuses, with nearly three million users."
+S4 = scene('S4 · Scale: aerials, US map 400+, 3,000,000+ counter', 211, 307)
+cap("30:Now 31:it's 32:on 33:over", 211, 234, flick=True)
+cap('37:with 38:nearly', 265, 277)
+hud(HUDL, 211, 234, [(640, 420, 'box'), (1180, 560, 'pin'), (1500, 380, 'pin'), (860, 780, 'pin')],
+    [(0, 1, 60), (1, 2, -50), (0, 3, -70)], orbits=[(1000, 560, 900, 300, 4)], seed=11, drift=(-20, 0))
+STG = b.group('Big stat · 400+ campuses', TYPE, 234, 264)
+big_word(STG, '400+', STAT_NUM, (960, 500), 234, 264, collapse=260, drift=(-24, 0))
+lab = stat_label(STG, 'campuses', 249, 690, 264)
+b.keys(lab, 'opacity', [(260, 100, 'accel'), (264, 0, 'accel')], 'labc')
+# v5 note #1: the counter uses the same face and glow as "400+" (Newsreader serif, big-word glow); full number
+NUMC = STAT_NUM.with_(size=290)
+vals = []
+for f in range(277, 291):
+    t = (f - 277) / 13
+    v = 3_000_000 * ease_out(t, 4)
+    vals.append((f, '{:,}'.format(int(round(v, -3 if f < 290 else 0)))))
+CT = counter(TYPE, vals, NUMC, 960, 470, 307, 'Counter · 0 -> 3,000,000 (users), "400+" serif with glow',
+             glow=(GLOW_TIGHT_BIG, GLOW_WIDE_BIG))
+x3, b3 = centred(NUMC, '3,000,000', 960, 470)
+plus_x = x3 + NUMC.advance('3,000,000') + 6
+PG = b.group('Counter · "+" arrives', TYPE, 291, 307, pos=(plus_x + 60, 470), anchor=(plus_x + 60, 470))
+glow_copies(PG, 291, 307, text_maker(291, 307, '+', NUMC, (plus_x, b3)), GLOW_TIGHT_BIG, GLOW_WIDE_BIG, '+')
+b.keys_xy(PG, 'scale', fnp(291, 297, lambda t: 70 + 30 * CB_ENTER(t)), 'pp')
+b.keys(PG, 'opacity', [(291, 0, 'enter'), (294, 100, 'enter')], 'ppo')
+stat_label(TYPE, 'users', 296, 690, 307)
+hud(HUDL, 266, 306, [(420, 330, 'pin'), (760, 860, 'box'), (1260, 300, 'pin'), (1560, 820, 'pin'), (1680, 520, 'pin')],
+    [(0, 1, 50), (1, 3, -60), (2, 4, 40)], seed=13, drift=(16, -6), op=70)
+s = clip('crowd_top', S4, 290, 307, off=26, look=dict(dim=0.55))
+push(s, 290, 307, 102, 108)
+s = clip('crowd_lawn', S4, 277, 290, look=dict(dim=0.55))
+push(s, 277, 290, 100, 106)
+s = clip('crowd_top', S4, 264, 277, look=dict(dim=0.55))
+push(s, 264, 277, 100, 105)
+flash(277, 24)
+flash(290, 20)
+# US map (kept from v2/v3)
+a, e = 234, 264
+G13 = b.group('US dot map · 400 campus dots', S4, a, e, pos=(960, 540), anchor=(960, 540))
+push(G13, a, e, 100, 103)
+pitch = MAP['pitch']
+
+
+def us_map(Gp, a, e, start, per=1, col=(1, 1, 1, 1), grid_op=0.18):
+    for sig, op, nm in [(None, 100, 'dots'), (14, 85, 'glow 14 px')]:
+        Gd = b.group(f'Campus {nm}', Gp, a, e)
+        if sig:
+            b.blur(Gd, sig)
+            b.screen(Gd)
+        for k, pts in enumerate(MAP['campus_batches']):
+            f = start + k * per
+            if f >= e:
+                f = e - 1
+            cmds = []
+            for (x, y) in pts:
+                cmds += [M(x, y), Ln(x + 0.01, y)]
+            d = b.shape(f'campus batch {k + 1} (frame {f})', Gd, f, e, cmds, stroke=(list(col), 6, []), opacity=op)
+            if e - f > 3:
+                b.keys(d, 'strokeWidth', [(f, 0, 'snapOut'), (f + 3, 6, 'snapOut')], 'dot')
+    cmds = []
+    for (y, x0, x1) in MAP['rows']:
+        for k in range(int(round((x1 - x0) / pitch)) + 1):
+            x = x0 + k * pitch
+            cmds += [M(x, y), Ln(x + 0.01, y)]
+    b.shape(f'US dot grid ({len(cmds) // 2} dots, white {int(grid_op * 100)}%)', Gp, a, e, cmds,
+            stroke=([1, 1, 1, grid_op], 6, []))
+
+
+us_map(G13, a, e, a + 2)
+ground(G13, a, e, [0, 0, 0, 1], 'Black')
+clip('aerial3', S4, 227, 234)
+clip('aerial2', S4, 219, 227)
+s = clip('aerial1', S4, 211, 219)
+push(s, 211, 219, 100, 103)
+flash(219, 20)
+flash(227, 20)
+
+# ================================================================== S5 · 307-389
+# "So why is a dictation company betting on a party app?"
+# v5 note #18: ref_type 1:02 copied one to one. A hard cut to flat white; one line of small near-black serif,
+# laid out in its final place; each word arrives on its VO frame pale and soft and darkens/sharpens over
+# 8 frames (enter curve); the whole line drifts slowly left; it ends on a hard cut.
+S5 = scene('S5 · The question: ref_type 1:02 sentence on white, then the pinwheel', 307, 390)
+Q_ST = Style(NEWS_FAMILY, 'Regular', 71, 400, 36, 0, '#1A1A1A')     # measured on ref_type 1:02 (1143 px line)
+Q_TOK = [(42, 'So'), (43, 'why'), (44, 'is'), (45, 'a'), (46, 'dictation'), (47, 'company'), (48, 'betting'),
+         (49, 'on'), (50, 'a'), (51, 'party'), (52, 'app?')]
+Q_E = 374
+QL = b.group('Sentence · So why is a dictation company betting on a party app? (ref_type 1:02)', TYPE, 307, Q_E)
+move(QL, 'positionX', 307, Q_E, 0, -24, CB_STATE, 'qd')
+q_sp = Q_ST.advance(' ')
+q_tot = sum(Q_ST.advance(t) for _, t in Q_TOK) + q_sp * (len(Q_TOK) - 1)
+qx = 960 - q_tot / 2
+q_base = 540 + Q_ST.cap() / 2
+for i, t in Q_TOK:
+    f = max(WF[i], 307)
+    lid = b.text(t, QL, f, Q_E, t, Q_ST, (qx, q_base))
+    if Q_E - f > 8:
+        b.keys(lid, 'opacity', fnp(f, f + 8, lambda u: 28 + 72 * CB_ENTER(u)), 'qo')
+        eid = b.blur(lid, 2.6)
+        b.effect_keys(lid, eid, 'blurriness', [(f, blur_b(2.6), 'enter'), (f + 8, 0.0, 'enter')])
+    qx += Q_ST.advance(t) + q_sp
+ground(S5, 307, Q_E, [1, 1, 1, 1], 'Flat white (ref_type 1:02)')
+# pinwheel (ref_pacing 5.56-7.0 s): star -> wavy petals spin out -> checker -> negative window widens
+PW = b.group('Pinwheel transition (ref_pacing 0:05.6-0:07), 374-389', S5, 374, 390)
+
+
+def petals(R, w, r0):
+    cmds = []
+    for k in range(6):
+        th = math.radians(k * 60)
+        c, s_ = math.cos(th), math.sin(th)
+        rot = lambda x, y: (960 + x * c - y * s_, 540 + x * s_ + y * c)
+        pts = [(r0, 0), (0.35 * R, -w), (0.7 * R, 0.25 * w), (R, -0.1 * w), (R * 1.02, 0.2 * w), (0.7 * R, 1.15 * w),
+               (0.35 * R, 0.25 * w), (r0, 0.3 * w)]
+        q = [rot(*p) for p in pts]
+        cmds += [{"type": "moveTo", "x": q[0][0], "y": q[0][1]},
+                 {"type": "cubicTo", "c1x": q[1][0], "c1y": q[1][1], "c2x": q[2][0], "c2y": q[2][1], "x": q[3][0], "y": q[3][1]},
+                 {"type": "lineTo", "x": q[4][0], "y": q[4][1]},
+                 {"type": "cubicTo", "c1x": q[5][0], "c1y": q[5][1], "c2x": q[6][0], "c2y": q[6][1], "x": q[7][0], "y": q[7][1]},
+                 {"type": "close"}]
+    return cmds
+
+
+pthin = b.shape('Petals · thin, wavy (frames 376-380)', PW, 376, 381, petals(300, 26, 0), fill=[0, 0, 0, 1],
+                pos=(960, 540), anchor=(960, 540))
+b.keys_xy(pthin, 'scale', [(376, (12, 12), 'enter'), (380, (100, 100), 'enter')], 'pt')
+b.keys(pthin, 'rotation', [(376, 0, 'state'), (381, 55, 'state')], 'ptr')
+b.motion_blur(pthin)
+pthick = b.shape('Petals · thick, past the frame (frames 381-389)', PW, 381, 390, petals(700, 120, 150), fill=[0, 0, 0, 1],
+                 pos=(960, 540), anchor=(960, 540))
+b.keys_xy(pthick, 'scale', fnp(381, 390, lambda t: 62 + 168 * CB_STATE(t)), 'pk')
+b.keys(pthick, 'rotation', [(381, 55, 'state'), (390, 170, 'state')], 'pkr')
+b.motion_blur(pthick)
+WIN_KEYS = fnp(383, 389, lambda t: 35 + 65 * CB_ENTER(t))
+WN = b.group('Negative window onto the next shot (widens, then full width)', PW, 383, 390)
+wm = b.rect('window mask', WN, 383, 390, (1920, 640), [1, 1, 1, 1], pos=(960, 540))
+b.keys(wm, 'scaleX', WIN_KEYS, 'wm')
+b.mask(WN, wm)
+cells = []
+for (cx_, cy_) in [(240, 380), (1200, 380), (720, 700), (1680, 700)]:
+    cells += rrect_path(cx_ - 240, cy_ - 160, 480, 320, 0)
+cm = b.shape('checker cells (positive)', WN, 383, 388, cells, fill=[1, 1, 1, 1], pos=(960, 540), anchor=(960, 540))
+b.keys(cm, 'scaleX', [p for p in WIN_KEYS if p[0] <= 388], 'cm')
+pos_v = clip('nova3', WN, 383, 388, focus=(960, 640), zoom=1.25, name='nova3 · positive cells')
+b.mask(pos_v, cm)
+clip('nova3', WN, 383, 390, focus=(960, 640), zoom=1.25, look=dict(invert=1.0, dim=0.0), name='nova3 · negative (B22 7.6 s)')
+CK = b.group('Checker square (4 x 4)', PW, 379, 384, pos=(960, 540), anchor=(960, 540))
+b.keys_xy(CK, 'scale', fnp(379, 383, lambda t: 30 + 70 * CB_ENTER(t)), 'ck')
+for i in range(4):
+    for j in range(4):
+        if (i + j) % 2 == 0:
+            b.rect(f'cell {i},{j}', CK, 379, 384, (85, 85), [0, 0, 0, 1], pos=(960 - 127.5 + i * 85, 540 - 127.5 + j * 85))
+b.rect('checker white', CK, 379, 384, (340, 340), [1, 1, 1, 1], pos=(960, 540))
+b.rect('small black square', PW, 374, 377, (64, 64), [0, 0, 0, 1], pos=(960, 545))
+grey_ground(S5, 374, 390)
+
+# ================================================================== S6 · 390-468
+# "Because the whole voice AI industry is racing to build a more accurate model."
+# Note #6: a faster switch that reads as a match cut (every source is a centred title on the same spot),
+# more B-roll (14 sources in 43 frames), a subtle white flash on the switches.
+S6 = scene('S6 · Voice-AI race: match-cut title montage, GPUs, accuracy charts', 390, 469)
+cap('56:voice *57:AI 58:industry', 393, 418, y=860, shadow=True)
+cap('59:is !60:racing 61:to 62:build', 418, 441, y=860, shadow=True)
+cap('63:a 64:more !65:accurate 66:model.', 441, 469, y=860, shadow=True)
+# (clip, a, e, title centre in the source, zoom so every title sits on the same spot at a similar size)
+MC = [('mc_nova', 390, 393, (960, 520), 1.0), ('mc_scribe', 393, 396, (960, 540), 1.9),
+      ('mc_speech', 396, 399, (960, 528), 1.25), ('mc_capture', 399, 402, (960, 516), 1.3),
+      ('mc_greek', 402, 405, (960, 540), 1.35), ('mc_industry', 405, 409, (960, 530), 1.3),
+      ('mc_global', 409, 412, (960, 538), 1.9), ('mc_challenge', 412, 415, (960, 535), 1.05),
+      ('mc_2x', 415, 418, (960, 520), 1.0), ('mc_wave1', 418, 421, (960, 540), 1.0),
+      ('mc_wave2', 421, 424, (960, 540), 1.05), ('mc_transcribe', 424, 427, (960, 540), 1.1),
+      ('mc_nwn', 427, 430, (960, 540), 1.0), ('mc_d', 430, 433, (960, 520), 1.25)]
+for k, (cid, a, e, foc, z) in enumerate(MC):
+    clip(cid, S6, a, e, focus=foc, zoom=z, look=dict(dim=0.12))   # v5 #2: a hard switch, no zoom, no flash
+s = clip('wer2', S6, 458, 469, look=dict(dim=0.12))
+push(s, 458, 469, 100, 106)
+s = clip('acc2', S6, 449, 458, look=dict(dim=0.12))
+push(s, 449, 458, 104, 100)
+s = clip('fanwall', S6, 441, 449, look=dict(dim=0.45))
+push(s, 441, 449, 100, 110)
+s = clip('rack_nv', S6, 433, 441, look=dict(dim=0.3))
+b.keys_xy(s, 'scale', [(433, (118, 118), 'snap'), (436, (104, 104), 'snap'), (441, (100, 100), 'glide')], 'rk')
+b.motion_blur(s)
+for f, op in [(433, 30), (441, 22), (449, 26), (458, 22)]:
+    flash(f, op)
+hud(HUDL, 434, 441, [(820, 470, 'box'), (1300, 640, 'pin')], [(0, 1, -50)], seed=17)
+
+# ================================================================== S7 · 469-523
+# "Or raising money just to keep up with Wispr."
+# v5 notes #3-#6, #19: on the white ground, three frosted glass cards rise slowly one after another (enter curve, no
+# bounce, no border, no giant word); every amount counts up from $0; the company is "XYZ Company". Then the camera
+# moves right: the cards leave left and the full Wispr Flow logo (official, with "Flow") lands on "Wispr".
+S7 = scene('S7 · Raising: three glass funding cards on white, the camera moves right to the Wispr Flow logo', 469, 524)
+cap('67:Or *68:raising 69:money', 469, 495, y=965, dark=True, size=56, esize=70)
+cap('70:just 71:to 72:keep 73:up 74:with', 495, 524, y=290, dark=True)
+W7 = b.group('World (camera moves right 503-513: cards exit left, the logo arrives)', S7, 469, 524)
+move(W7, 'positionX', 503, 513, 0, -1920, CB_STATE, 'w7')
+b.motion_blur(W7)
+LGW = logo_img(W7, 503, 524, 'wispr_flow_logo', 'dark', 900, (960 + 1920, 590), 'Wispr Flow logo (official, full: symbol + "Flow")')
+b.keys_xy(LGW, 'scale', [(513, (100, 100), 'state'), (524, (103, 103), 'state')], 'lgw')
+FUND = [('Series A', 19_000_000, '2023', (520, 640), (360, 440), 469),
+        ('Series C', 180_000_000, '2025', (960, 610), (430, 520), 473),
+        ('Series B', 80_000_000, '2024', (1400, 640), (360, 440), 477)]
+INK = '#141418'
+CO = Style(INTER_FAMILY, 'SemiBold', 26, 600, 32, 14, INK)
+RND = Style(NEWS_FAMILY, 'Regular', 46, 400, 36, 0, INK)
+AMT = Style(INTER_FAMILY, 'Bold', 50, 700, 32, -20, INK)
+YR = Style(INTER_FAMILY, 'Medium', 24, 500, 32, 30, INK)
+for rnd_, amt, yr, (cx, cy), (cw, ch), f0 in FUND:
+    Gc = b.group(f'Glass card · XYZ Company {rnd_} ${amt:,} ({yr})', W7, f0, 513, pos=(cx, cy), anchor=(cx, cy))
+    move(Gc, 'positionY', f0, f0 + 10, cy + 320, cy, CB_ENTER, 'gcy')
+    b.keys(Gc, 'opacity', [(f0, 0, 'enter'), (f0 + 6, 100, 'enter')], 'gco')
+    b.keys(Gc, 'rotationX', [(f0, 22, 'enter'), (f0 + 10, 0, 'enter')], 'gcx')
+    b.keys(Gc, 'positionX', [(f0 + 10, cx, 'state'), (503, cx + (cx - 960) * 0.03, 'state')], 'gcd')
+    b.motion_blur(Gc)
+    top, lx = cy - ch / 2, cx - cw / 2 + 34
+    b.text('company', Gc, f0, 513, 'XYZ COMPANY', CO, (lx, top + 64), opacity=60)
+    b.text('round', Gc, f0, 513, rnd_, RND, (lx, top + 134))
+    c0 = f0 + 11                                          # every amount counts up from $0 once its card has landed
+    vals = [(c0 + k, '${:,}'.format(int(round(amt * ease_out(k / 12, 4), -4 if k < 12 else 0)))) for k in range(13)]
+    Gn = b.group(f'amount · counts $0 -> ${amt:,}', Gc, f0, 513)
+    b.text('amount $0', Gn, f0, c0, '$0', AMT, (lx, top + 300))
+    for k, (f, v) in enumerate(vals):
+        b.text(f'amount {v}', Gn, f, vals[k + 1][0] if k + 1 < len(vals) else 513, v, AMT, (lx, top + 300))
+    b.text('year', Gc, f0, 513, yr, YR, (lx, top + ch - 40), opacity=55)
+    b.rect('divider', Gc, f0, 513, (cw - 68, 2), hexc(INK, 0.1), pos=(cx, top + 190))
+    b.rect('frosted glass', Gc, f0, 513, (cw, ch), [1, 1, 1, 0.8], pos=(cx, cy), radius=28,
+           gradient={"type": "gradient", "gradientType": "linear", "start": [0, 0], "end": [cw * 0.7, ch],
+                     "stops": [{"offset": 0.0, "color": [1, 1, 1, 0.94]},
+                               {"offset": 1.0, "color": hexc('#ECEEF4', 0.82)}]})
+    sh_ = b.rect('card shadow (soft)', Gc, f0, 513, (cw, ch), [0.08, 0.08, 0.14, 0.2], pos=(cx, cy + 34), radius=28)
+    b.blur(sh_, 40)
+# the typical white ground: white with a very soft grey edge
+b.rect('White ground (soft grey edge)', S7, 469, 524, (2400, 2400), [1, 1, 1, 1], pos=(960, 540), scale=(100, 56),
+       gradient=grad_radial((2400, 2400), [1, 1, 1, 1], hexc('#E4E4E8')))
+
+# ================================================================== S8 · 524-619
+# "While Wispr is making the smarter move and doubling down on distribution."
+S8 = scene('S8 · Smarter move: stage, team, barrel card, doubling video grid', 524, 620)
+cap('76:While *77:Wispr 78:is', 524, 551, flick=True)
+hud(HUDL, 525, 534, [(930, 430, 'box'), (1320, 700, 'pin')], [(0, 1, 60)], orbits=[(930, 470, 420, 150, -6)], seed=19)
+# v5 notes #8 + #7, one seamless move: the barrel card opens; "making the smarter move" arrives word by word and
+# fades out word by word; the card zooms to fill the frame while its barrel bulge (fisheye) flattens to zero; inside
+# it the video grid is already in its final state, and the camera travels right along an endless stream of clips
+# while the caption above drifts out to the left.
+
+
+def avail(cid):
+    c = CL[cid]
+    return int((c['dur_ms'] - c['handle_ms']) * FPS / 1000) - 1
+
+
+def barrel(w, h, bulge, cx=960, cy=540):
+    x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2
+    return [M(x0, y0), Cu((x0 + w * 0.3, y0 - bulge), (x1 - w * 0.3, y0 - bulge), (x1, y0)), Ln(x1, y1),
+            Cu((x1 - w * 0.3, y1 + bulge), (x0 + w * 0.3, y1 + bulge), (x0, y1)), {"type": "close"}]
+
+
+PAGE = hexc('#F4F3F1')
+BW0, BH0, BB0 = 1300, 620, 44
+Z0, Z1 = 580, 588                                   # zoom to full frame (8 frames, state curve)
+
+
+def zoom_wh(f):
+    t = CB_STATE(min(max((f - Z0) / (Z1 - Z0), 0), 1))
+    return lerp(BW0, 2010, t), lerp(BH0, 1170, t), BB0 * (1 - t) ** 1.6
+
+
+# the caption in the card: words in on the VO, out one by one (exit curve)
+MS = CAP.with_(size=92, color=DARK)
+MSE = MS.with_(size=120)
+toks = [(79, 553, 'making', False), (80, WF[80], 'the', False), (81, WF[81], 'smarter', True), (82, WF[82], 'move', False)]
+slots = layout([(i, t, em) for i, f, t, em in toks], 540, MS, MSE)
+MG = b.group('Caption in the card · making the smarter move (in word by word, out word by word)', TYPE, 553, 582)
+move(MG, 'positionX', 553, 582, 0, -16, CB_STATE, 'mgd')
+for k, ((i, f, t, em), (x, base, st, w)) in enumerate(zip(toks, slots)):
+    fo = 571 + 2 * k                                 # fade-outs: making 571, the 573, smarter 575, move 577
+    if em:
+        pill(MG, f, x, base, st, w, fo + 4, f'Pill flare · {t}')
+        lid = word(MG, f, fo + 4, t, st, (x, base), entry=False)
+    else:
+        lid = word(MG, f, fo + 4, t, st, (x, base))
+    b.keys(lid, 'opacity', [(max(fo, f + 4), 100, 'exit'), (fo + 4, 0, 'exit')], 'mfo')
+# the barrel card: opens (enter curve), holds, then zooms with the bulge flattening (one shape per zoom frame)
+BC = b.group('White barrel card · opens, then zooms to fill the frame (fisheye flattens)', S8, 553, 620)
+bar = b.shape('Barrel card (open + hold)', BC, 553, Z0, barrel(BW0, BH0, BB0), fill=PAGE, pos=(960, 540), anchor=(960, 540))
+b.keys(bar, 'scaleY', fnp(553, 559, lambda t: 3 + 97 * CB_ENTER(t)) + [(Z0, 101.5, 'state')], 'bcy')
+b.motion_blur(bar)
+for f in range(Z0, Z1):
+    w, h, bl = zoom_wh(f + 0.5)
+    b.shape(f'Barrel card · zoom frame {f} (bulge {bl:.0f} px)', BC, f, f + 1, barrel(w, h, bl), fill=PAGE)
+b.rect('Page (card fills the frame)', BC, Z1, 620, (W, H), PAGE, pos=(960, 540))
+# the grid world, revealed through the card (rect mask follows the card's straight edges)
+GM = b.rect('Grid mask · follows the card', S8, Z0, 620, (BW0, BH0), [1, 1, 1, 1], pos=(960, 540))
+b.keys(GM, 'scaleX', fnp(Z0, Z1, lambda t: 100 * zoom_wh(Z0 + t * (Z1 - Z0))[0] / BW0), 'gmx')
+b.keys(GM, 'scaleY', fnp(Z0, Z1, lambda t: 100 * zoom_wh(Z0 + t * (Z1 - Z0))[1] / BH0), 'gmy')
+CAM0, ACC, VMAX = 582, 8, 52.0                       # camera: accelerates over 8 frames, then cruises right
+
+
+def cam_x(f):
+    t = f - CAM0
+    if t <= 0:
+        return 0.0
+    if t <= ACC:
+        return VMAX * t * t / (2 * ACC)
+    return VMAX * ACC / 2 + VMAX * (t - ACC)
+
+
+GRID = b.group('Video grid (final state) · the camera travels right along an endless stream of clips', S8, Z0, 620)
+b.keys(GRID, 'positionX', fnp(CAM0, 620, lambda t: -cam_x(CAM0 + t * (620 - CAM0))), 'gx')
+b.keys(GRID, 'opacity', [(Z0, 0, 'enter'), (Z0 + 3, 100, 'enter')], 'go')
+b.motion_blur(GRID)
+b.mask(GRID, GM)
+POOL = ['party_cheer', 'scan_valid', 'aerial1', 'crowd_lawn', 'party_lights', 'pa_varsity', 'aerial2', 'crowd_porch',
+        'rotunda', 'crowd_night', 'scan_qr', 'aerial3', 'party_arms', 'pb_selfie', 'lawn', 'crowd_top', 'party_hands',
+        'lawn_night', 'grads', 'uva_drone', 'lights3', 'crowd2', 'crowd3', 'lights2']
+COLS_W, ROWS, GX0, GY0, GY1, GG = 227, 4, 24, 330, 880, 8
+TH = (GY1 - GY0 - GG * (ROWS - 1)) / ROWS
+travel = cam_x(620)
+ncol = int((W + travel - GX0) // (COLS_W + GG)) + 2
+rr = random.Random(77)
+kk = 0
+for j in range(ncol):
+    wx = GX0 + COLS_W / 2 + j * (COLS_W + GG)
+    # on-screen window of this column
+    vis = [f for f in range(Z0, 620) if -COLS_W < wx - cam_x(f) < W + COLS_W]
+    if not vis:
+        continue
+    fa, fe = vis[0], vis[-1] + 1
+    for i in range(ROWS):
+        cy = GY0 + TH / 2 + i * (TH + GG)
+        f = fa
+        while f < fe:
+            cid = POOL[kk % len(POOL)]
+            kk += 1
+            seg = min(fe - f, max(4, avail(cid)))
+            off = rr.randint(0, max(0, avail(cid) - seg))
+            clip(cid, GRID, f, f + seg, box=(COLS_W, round(TH)), pos=(wx, cy), off=off, zoom=1.0 + 0.2 * rr.random(),
+                 look=dict(dim=0.04, grain=0.08), name=f'tile c{j + 1} r{i + 1} · {cid}')
+            f += seg
+# the caption above the grid drifts left at 40 % of the camera speed and is nearly out of frame by the cut
+CG, _ = cap('83@583:and 84:doubling 85:down 86:on *87:distribution', 583, 620, dark=True, y=190, size=62, esize=78,
+            drift=0, name='Caption · and doubling down on distribution (drifts out left with the camera)')
+b.keys(CG, 'positionX', fnp(583, 620, lambda t: -0.4 * cam_x(583 + t * 37)), 'cgx')
+b.motion_blur(CG)
+mosaic(S8, 551, 552, 40, 'Mosaic 40 px · frame 551')
+invert(S8, 552, 553, name='Negative (blue) · frame 552')
+b.rect('Orange tint (turns blue in the negative)', S8, 552, 553, (W, H), hexc('#FF9A3D', 0.5), pos=(960, 540))
+letterbox(S8, 524, 553, 110)
+s = clip('meeting', S8, 534, 553, look=dict(dim=0.35))
+push(s, 534, 553, 100, 106)
+s2 = clip('tanay_stage', S8, 553, Z1, off=29, look=dict(dim=0.35), name='tanay_stage · blurred, behind the card')
+b.blur(s2, 18)
+b.keys_xy(s2, 'scale', [(553, (100, 100), 'state'), (Z1, (110, 110), 'state')], 'bgz')
+s = clip('tanay_stage', S8, 524, 534, look=dict(dim=0.35))
+b.keys_xy(s, 'scale', [(524, (108, 108), 'snap'), (526, (102, 102), 'snap'), (534, (105, 105), 'breath')], 'ts')
+b.motion_blur(s)
+flash(534, 24)
+
+# ================================================================== S9 · 620-779
+S9 = scene('S9 · $2B over the Wispr office (ref_type 0:50), then one canvas: growth chart -> Wispr Flow + Doorlist',
+           620, 780)
+# v5 notes #9 #10 #16: ref_type 0:50 one to one (measured on the reference). The number scrambles through glyphs that
+# step down into "$2B" (decelerating, like the ref's 5S 3Q 1O 0N 9M) under a heavy bloom, rising ~90 px into place on
+# the enter curve; the bloom eases off once it lands; "valuation" blurs in just under it (baseline 92 px below the
+# number's, as in the ref); the block keeps drifting up slowly; hard cut out. No zoom on the text.
+NUM2 = Style(NEWS_FAMILY, 'Regular', 375, 400, 72, -10, '#FFFFFF')       # cap height ~268 px, as the ref's "9M"
+VAL = Style(NEWS_FAMILY, 'Regular', 77, 400, 36, 0, '#FFFFFF')           # ref subline ~77 px
+N_CY = 474
+N_BASE = N_CY + NUM2.cap() / 2
+G2B = b.group('$2B valuation (TechCrunch, B30) · ref_type 0:50 glyph scramble', TYPE, 620, 643)
+b.keys(G2B, 'positionY', fnp(620, 643, lambda t: 90 - 108 * CB_ENTER(t)), 'g2b')
+SCR = [(620, 'S0J'), (621, '58H'), (622, '$7G'), (623, '$6F'), (624, '$5E'), (625, '$4D'), (626, '$3C'), (627, '$2B')]
+NG = b.group('$2B · glyphs step down into the number', G2B, 620, 643)
+for nm, sig, op0, op1 in [('sharp', None, 100, 100), ('tight bloom 14 px', 14, 100, 50),
+                          ('wide bloom 52 px', 52, 95, 26)]:
+    g = b.group(f'$2B · {nm}', NG, 620, 643)
+    if sig:
+        b.blur(g, sig)
+        b.screen(g)
+        b.keys(g, 'opacity', [(620, op0, 'linear')] + fnp(627, 632, lambda t, a_=op0, c_=op1: a_ + (c_ - a_) * CB_STATE(t)),
+               'bl')
+    else:
+        eid = b.blur(g, 5)
+        b.effect_keys(g, eid, 'blurriness', [(f, blur_b(5 * (1 - v)), c) for f, v, c in fnp(620, 627, CB_ENTER)])
+    for k, (f, txt) in enumerate(SCR):
+        f1 = SCR[k + 1][0] if k + 1 < len(SCR) else 643
+        x, base = centred(NUM2, txt, 960, N_CY)
+        b.text(txt, g, f, f1, txt, NUM2, (x, base))
+xv = centred(VAL, 'valuation', 960, 0)[0]
+GV = b.group('valuation · blurs in under the number', G2B, 623, 643)
+glow_copies(GV, 623, 643, text_maker(623, 643, 'valuation', VAL, (xv, N_BASE + 92)), 8, None, 'valuation', 40)
+b.keys(GV, 'opacity', fnp(623, 630, lambda t: 100 * CB_ENTER(t)), 'vo')
+eid = b.blur(GV, 6)
+b.effect_keys(GV, eid, 'blurriness', [(f, blur_b(6 * (1 - v)), c) for f, v, c in fnp(623, 630, CB_ENTER)])
+hud(HUDL, 620, 643, [(420, 840, 'box'), (1500, 830, 'box'), (1660, 280, 'pin')], [(0, 1, 70), (1, 2, -60)], seed=23,
+    drift=(-12, 0), op=75)
+clip('office_move', S9, 620, 643, look=dict(dim=0.5))
+
+# 643-779: one canvas. v5 #12: no dot pattern or dotted lines, "Growth" in the caption serif (muted), a wider card with
+# tight side margins, one dot at the start of the line only, a thin line that tapers to a point at both ends.
+# #13: one smooth camera: it rides the head of the line, then pulls out to the whole card on the state curve (no
+# overshoot, no repeated zoom). #14: then a single glide right (motion blur) to a minimal pairing: the Wispr Flow logo,
+# the Doorlist wordmark joining it, a hairline between them, muted labels on their VO words.
+cap('91:the *92:fastest 93:way 94:to', 643, 665, y=130)
+cap('95:sustain 96:and 97:catalyze', 665, 692, y=130)
+cap('98:your *99:growth', 692, 704, y=130)
+cap('100:is 101:to *102:acquire 103:a 104:company', 704, 731, y=130)
+cap('105:whose *106:distribution', 731, 753, y=130)
+cap('*107:complements 108:your 109:product', 753, 780, y=130)
+CA, CE = 643, 780
+LX0, LX1, LY0, LY1 = 200, 1720, 820, 300            # line foot and head (card 100-1820 x 180-900)
+_gp = [(LX0 + (LX1 - LX0) * (k / 600), LY0 - (LY0 - LY1) * ((k / 600) ** 2.4)) for k in range(601)]
+_cum = [0.0]
+for (x0_, y0_), (x1_, y1_) in zip(_gp[:-1], _gp[1:]):
+    _cum.append(_cum[-1] + math.hypot(x1_ - x0_, y1_ - y0_))
+LTOT = _cum[-1]
+
+
+def at_len(L):
+    """Point and unit tangent at arc length L along the growth line."""
+    L = min(max(L, 0.0), LTOT)
+    lo, hi = 1, len(_cum) - 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if _cum[mid] >= L:
+            hi = mid
+        else:
+            lo = mid + 1
+    k = lo
+    seg = max(1e-6, _cum[k] - _cum[k - 1])
+    u = (L - _cum[k - 1]) / seg
+    (xa, ya), (xb, yb) = _gp[k - 1], _gp[k]
+    return lerp(xa, xb, u), lerp(ya, yb, u), (xb - xa) / seg, (yb - ya) / seg
+
+
+def draw_r(f):
+    return CB_STATE(min(1.0, max(0.0, (f - 645) / 52)))
+
+
+def taper_cmds(Lv, W=3.2, Lt=300.0, Lh=240.0, n=150):
+    """Closed outline of the drawn part of the line: full width W in the middle, smoothly thinning to a point
+    over Lt px at the foot and Lh px at the head (so it reads like a pen stroke, not a uniform stroke)."""
+    def sm(v):
+        v = min(1.0, max(0.0, v))
+        return v * v * (3 - 2 * v)
+    side_a, side_b = [], []
+    for k in range(n + 1):
+        s = Lv * k / n
+        x, y, tx, ty = at_len(s)
+        h = max(0.06, W * (sm(s / Lt) ** 0.8) * (sm((Lv - s) / Lh) ** 0.8) / 2)
+        side_a.append((x - ty * h, y + tx * h))
+        side_b.append((x + ty * h, y - tx * h))
+    poly = side_a + side_b[::-1]
+    return [M(*poly[0])] + [Ln(*p) for p in poly[1:]] + [{"type": "close"}]
+
+
+def ride(f):
+    x, y, _, _ = at_len(draw_r(f) * LTOT)
+    return x + 120, y - 40                        # lead the head slightly (room to travel into)
+
+
+lk, zm = [], []
+for f, _, _ in fnp(643, 698, lambda t: t):
+    z_ride = 250 - 35 * CB_STATE(min(1.0, (f - 643) / 41))
+    w = CB_STATE(min(1.0, max(0.0, (f - 684) / 14)))
+    rx, ry = ride(f)
+    lk.append((f, (lerp(rx, 960, w), lerp(ry, 520, w)), 'linear'))
+    zm.append((f, lerp(z_ride, 100, w), 'linear'))
+lk.append((704, (960, 520), 'linear'))
+lk += [(f, (lerp(960, 3025, v), 520), 'linear') for f, v, _ in fnp(704, 714, CB_STATE)][1:]
+lk += [(f, (lerp(3025, 3065, v), 520), 'linear') for f, v, _ in fnp(714, 780, CB_STATE)][1:]
+zm.append((780, 100, 'linear'))
+CANV = cam_group('Canvas camera (rides the line, pulls out, glides right; motion blur)', S9, CA, CE, lk, zm)
+
+# --- the pairing (world x ~3040): Wispr Flow is waiting there; Doorlist joins it on "distribution"
+PY = 520
+WX0, WX1, DX1 = 3040, 2771, 3333                 # Wispr alone, then the lockup positions
+WX2, DX2 = WX1 + 16, DX1 - 16                    # "complements": the two close in a touch
+PLAB = Style(NEWS_FAMILY, 'Regular', 40, 400, 36, 0, '#FFFFFF')
+
+
+def muted_label(parent, f, e, txt, cx):
+    Gl = b.group(f'label {txt} (caption serif, muted)', parent, f, e)
+    x_, b_ = centred(PLAB, txt, cx, PY + 118)
+    b.text(txt, Gl, f, e, txt, PLAB, (x_, b_), opacity=50)
+    b.keys(Gl, 'opacity', fnp(f, f + 6, lambda t: 100 * CB_ENTER(t)), 'lo')
+    b.keys(Gl, 'positionY', fnp(f, f + 6, lambda t: 14 * (1 - CB_ENTER(t))), 'ly')
+    return Gl
+
+
+DIV = b.rect('Hairline between the logos ("complements")', CANV, 753, CE, (2, 116), [1, 1, 1, 0.45],
+             pos=((WX2 + 220 + DX2 - 205) / 2, PY))
+b.keys(DIV, 'scaleY', fnp(753, 760, lambda t: 100 * CB_ENTER(t)), 'dv')
+GW = b.group('Wispr Flow (product) · official logo, waiting where the camera lands', CANV, 700, CE, pos=(WX0, PY),
+             anchor=(WX0, PY))
+b.keys(GW, 'positionX', fnp(731, 740, lambda t: lerp(WX0, WX1, CB_STATE(t))) +
+       fnp(753, 762, lambda t: lerp(WX1, WX2, CB_STATE(t))), 'gwx')
+logo_img(GW, 700, CE, 'wispr_flow_logo', 'white', 440, (WX0, PY), name='Wispr Flow logo (white)')
+muted_label(GW, 769, CE, 'Product', WX0)
+GD = b.group('Doorlist (distribution) · official wordmark joins on "distribution"', CANV, 733, CE, pos=(DX1, PY),
+             anchor=(DX1, PY))
+b.keys(GD, 'opacity', fnp(733, 742, lambda t: 100 * CB_ENTER(t)), 'gdo')
+b.keys(GD, 'positionY', fnp(733, 742, lambda t: PY + 40 * (1 - CB_ENTER(t))), 'gdy')
+b.keys(GD, 'positionX', fnp(753, 762, lambda t: lerp(DX1, DX2, CB_STATE(t))), 'gdx')
+eid = b.blur(GD, 8)
+b.effect_keys(GD, eid, 'blurriness', [(f, blur_b(8 * (1 - v)), c) for f, v, c in fnp(733, 742, CB_ENTER)])
+logo_img(GD, 733, CE, 'doorlist_wordmark', 'white', 410, (DX1, PY), name='Doorlist wordmark (white)')
+muted_label(GD, 738, CE, 'Distribution', DX1)
+
+# --- growth chart card (ref_type 1:09-1:12)
+GC = b.group('Growth chart card: one thin tapered line draws up from a single start dot', CANV, CA, 716)
+SD = b.group('Start dot (the only dot on the line)', GC, 644, 716, pos=(LX0, LY0), anchor=(LX0, LY0))
+b.keys_xy(SD, 'scale', [(f, (v, v), c) for f, v, c in fnp(644, 650, lambda t: 50 + 50 * CB_ENTER(t))], 'sd')
+b.keys(SD, 'opacity', fnp(644, 649, lambda t: 100 * CB_ENTER(t)), 'sdo')
+for sig, op in [(None, 100), (8, 70)]:
+    d = b.rect('dot' + (' glow' if sig else ''), SD, 644, 716, (14, 14), [1, 1, 1, 1], pos=(LX0, LY0), radius=7,
+               opacity=op)
+    if sig:
+        b.blur(d, sig)
+        b.screen(d)
+for nm, sig, op in [('Line (tapered, 3.2 px at its widest)', None, 100), ('Line glow 6 px', 6, 60)]:
+    CV = b.group(nm, GC, 646, 716, opacity=op)
+    if sig:
+        b.blur(CV, sig)
+        b.screen(CV)
+    for f in range(646, 698):
+        e_ = f + 1 if f < 697 else 716
+        b.shape(f'line · frame {f}', CV, f, e_, taper_cmds(draw_r(f) * LTOT), fill=[1, 1, 1, 1])
+GLAB = Style(NEWS_FAMILY, 'Regular', 46, 400, 36, 0, '#FFFFFF')
+b.text('label Growth (caption serif, muted)', GC, CA, 716, 'Growth', GLAB, (LX0, 262), opacity=50)
+b.rect('card border', GC, CA, 716, (1720, 720), [1, 1, 1, 0], pos=(960, 540), radius=36, fill=False,
+       stroke=([1, 1, 1, 0.14], 1.5))
+b.rect('Black rounded card', GC, CA, 716, (1720, 720), hexc('#0B0B0D'), pos=(960, 540), radius=36)
+b.rect('Canvas ground', CANV, CA, CE, (7000, 5000), hexc('#060608'), pos=(2000, 1100))
+
+
+# ================================================================== S10 · 780-822
+# v5 #20: ref_type 0:51 card switch one to one, with four columns. A row of portrait cards on #111 rises into place on a
+# long exponential ease-out; inside each card the picture switches on a fast 2-3 frame grid (100 ms), every card on its
+# own beats, one card holding still (as in the ref); a small white six-point star at the centre of each card; black and
+# white like the ref; hard cut in and out, no HUD. The pictures are Doorlist's world: its App Store screens (B38-B43),
+# door scans, VALID screens, parties and campus crowds. Caption above the cards, with the Doorlist wordmark in place of
+# the word "Doorlist"; no big icon.
+S10 = scene('S10 · "That\'s exactly what [doorlist] is": four-card picture switch (ref_type 0:51)', 780, 823)
+CW10, CH10, CG10, CY10 = 286, 405, 15, 612
+CXS = [960 + (k - 1.5) * (CW10 + CG10) for k in range(4)]
+CAP10 = CAP.with_(size=60)
+Y10 = 300
+LW10 = 214
+LH10 = LW10 * 532 / 2400
+toks10 = [("That's", WF[110]), ('exactly', WF[111]), ('what', WF[112]), (None, WF[113]), ('is.', WF[114])]
+sp10 = CAP10.advance(' ')
+w10 = [CAP10.advance(t) if t else LW10 for t, _ in toks10]
+x10 = 960 - (sum(w10) + sp10 * (len(w10) - 1)) / 2
+base10 = Y10 + CAP10.cap() / 2
+nm10 = "Caption · That's exactly what [doorlist wordmark] is."
+G10 = b.group(nm10, TYPE, 780, 823)
+LINES.append((TYPE, Y10, 780, 823, nm10))
+b.keys(G10, 'positionX', [(780, 0, 'glide'), (823, -12, 'glide')], 'drift')
+for (t, f), w_ in zip(toks10, w10):
+    if t:
+        word(G10, f, 823, t, CAP10, (x10, base10))
+    else:
+        cy_ = base10 - LH10 * 0.98 + LH10 / 2
+        GL = logo_img(G10, f, 823, 'doorlist_wordmark', 'white', LW10, (x10 + LW10 / 2, cy_),
+                      name='Doorlist wordmark in place of the word "Doorlist"')
+        b.effect(GL, {"type": "dropShadow", "enabled": True, "blendMode": "normal", "blurRadius": 14,
+                      "color": [1, 1, 1, 0.5], "offset": [0, 0], "spreadRadius": 0})
+        b.keys(GL, 'opacity', [(f, 45, 'glide'), (f + 3, 100, 'glide')], 'w')
+        eid = b.blur(GL, 3)
+        b.effect_keys(GL, eid, 'blurriness', [(f, blur_b(3), 'glide'), (f + 3, 0.0, 'glide')])
+    x10 += w_ + sp10
+
+ROW = b.group('Card row (rises into place on a long ease-out), black and white', S10, 780, 823)
+b.keys(ROW, 'positionY', fnp(780, 823, lambda t: 150 * (1 - CB_ENTER(t))), 'row')
+b.effect(ROW, {"type": "hueSaturation", "hue": 0.0, "saturation": -100.0, "lightness": 0.0})
+
+
+def star6(cx, cy, r0=11.0, r1=2.3):
+    pts = []
+    for k in range(12):
+        a_ = math.radians(-90 + 30 * k)
+        r_ = r0 if k % 2 == 0 else r1
+        pts.append((cx + r_ * math.cos(a_), cy + r_ * math.sin(a_)))
+    return [M(*pts[0])] + [Ln(*p) for p in pts[1:]] + [{"type": "close"}]
+
+
+for k, cx_ in enumerate(CXS):
+    b.shape(f'Star · card {k + 1}', ROW, 780, 823, star6(cx_, CY10), fill=[1, 1, 1, 0.95])
+APP = {'B38': 'Invite via iMessage', 'B39': 'Notify guests', 'B40': 'Replace wristbands, run the door',
+       'B41': 'Host free or paid events', 'B42': 'Track RSVPs', 'B43': 'See what your friends are up to'}
+for n_ in APP:
+    asset(f'img-{n_}', 'image', ROOT + f'/source/broll/{n_}.jpg')
+STILLS10 = {'st_crowd': 'Party crowd', 'st_dance': 'Party, hands up', 'st_lights': 'Glow party', 'st_porch': 'Porch party'}
+for n_ in STILLS10:
+    asset(f'img-{n_}', 'image', ROOT + f'/source/selects_v3/stills/{n_}.png')
+CLIPS10 = ['party_cheer', 'scan_qr', 'party_hands', 'scan_valid', 'party_arms', 'crowd_night', 'party_lights',
+           'pa_varsity', 'crowd_top', 'pb_selfie', 'crowd_lawn', 'crowd_porch', 'crowd2', 'crowd3']
+SRC10 = ([('app', n_) for n_ in APP if n_ != 'B40'] + [('still', n_) for n_ in STILLS10] +
+         [('clip', c_) for c_ in CLIPS10])
+beats10 = [780]
+while beats10[-1] < 823:
+    beats10.append(beats10[-1] + (2 if len(beats10) % 2 else 3))
+beats10 = [f for f in beats10 if f < 823] + [823]
+rr10 = random.Random(2026)
+showing = {}
+for k, cx_ in enumerate(CXS):
+    if k == 1:          # the ref keeps one card still the whole shot: Doorlist's door-scan screen
+        still(f'Card {k + 1} · B40 Doorlist app: replace wristbands, run the door (holds)', ROW, 780, 823, 'img-B40',
+              (600, 1298), (CW10, CH10), (cx_, CY10), focus=(300, 760))
+        continue
+    segs = []
+    for f0, f1 in zip(beats10[:-1], beats10[1:]):
+        if segs and rr10.random() < 0.25 and f1 - segs[-1][0] <= 5:
+            segs[-1][1] = f1                    # this card skips a beat (each card switches on its own)
+        else:
+            segs.append([f0, f1])
+    for f0, f1 in segs:
+        busy = {showing.get((j, f0)) for j in range(4)}
+        pick = rr10.choice([s_ for s_ in SRC10 if s_ not in busy])
+        for f_ in range(f0, f1):
+            showing[(k, f_)] = pick
+        kind, nm_ = pick
+        if kind == 'app':
+            still(f'Card {k + 1} · {nm_} Doorlist app: {APP[nm_]} · frames {f0}-{f1 - 1}', ROW, f0, f1, f'img-{nm_}',
+                  (600, 1298), (CW10, CH10), (cx_, CY10), focus=(300, 760))
+        elif kind == 'still':
+            still(f'Card {k + 1} · {STILLS10[nm_]} · frames {f0}-{f1 - 1}', ROW, f0, f1, f'img-{nm_}', (960, 540),
+                  (CW10, CH10), (cx_, CY10), focus=(480 + rr10.randint(-150, 150), 270))
+        else:
+            off = rr10.randint(0, max(0, avail(nm_) - (f1 - f0) - 1))
+            clip(nm_, ROW, f0, f1, box=(CW10, CH10), pos=(cx_, CY10), off=off, look=dict(dim=0.12),
+                 focus=(CL[nm_]['w'] / 2 + rr10.randint(-200, 200) * CL[nm_]['w'] / 1920, CL[nm_]['h'] / 2),
+                 name=f'Card {k + 1} · {nm_} · frames {f0}-{f1 - 1}')
+ground(S10, 780, 823, hexc('#111111'), 'Ground #111 (ref_type)')
+
+# ================================================================== S11 · 823-889
+# v5 #15: the same idea (one track along a green ECG line: Cartesia -> The Verge -> the AI Pin -> the clock), but the
+# camera now only ever moves right: each move is a state-curve glide (cubic-bezier .4,0,.2,1) with motion blur, laid
+# over a slow constant drift so it never stops dead or jumps back; no zoom bumps, no card flips, no cut into the clock
+# (the clock sits further along the same line and the camera glides onto it before its tunnel push).
+S11 = scene('S11 · Competitors: one camera track right along an ECG line into the clock tunnel', 823, 890)
+cap('115:Raising 116:money', 823, 838, y=112, flick=True, shadow=True)
+cap('117:can 118:keep 119:a', 838, 848, y=112, shadow=True)
+cap('120:competitor *121:alive', 848, 870, y=112, shadow=True)
+cap('122:for 123:a *124:year 125:or 126:two', 870, 890)
+TA, TE = 823, 890
+KX, VX, PX, CLX = 960, 2900, 4800, 6700
+DRIFT = 2.5
+MOVES = [(835, 842), (846, 852), (864, 871)]
+HOLDS = [(829, KX), (844, VX), (858.5, PX), (880, CLX)]
+x0_ = KX - DRIFT * (HOLDS[0][0] - TA)
+DIST = []
+for (fh, xh), (m0, m1) in zip(HOLDS[1:], MOVES):
+    DIST.append(xh - (x0_ + DRIFT * (fh - TA) + sum(DIST)))
+
+
+def track_x(f):
+    return x0_ + DRIFT * (f - TA) + sum(d * CB_STATE(min(1.0, max(0.0, (f - m0) / (m1 - m0))))
+                                       for d, (m0, m1) in zip(DIST, MOVES))
+
+
+lk = [(f, (track_x(f), 520), 'linear') for f, _, _ in fnp(TA, TE, lambda t: t)]
+zm = [(TA, 100, 'linear'), (TE, 100, 'linear')]
+TRK = cam_group('Track camera (always moving right: state-curve glides on a slow drift, motion blur)', S11, TA, TE,
+                lk, zm)
+
+
+def seen(xw, half):
+    fs_ = [f for f in range(TA, TE) if abs(track_x(f) - xw) < 960 + half + 40 or abs(track_x(f + 1) - xw) < 960 + half + 40]
+    return fs_[0], fs_[-1] + 1
+
+
+ECG_Y = 905
+ecg = [(-600, 0), (1500, 0), (1560, -26), (1600, 0), (2000, 0), (2050, 40), (2090, -120), (2130, 60), (2170, 0),
+       (3500, 0), (3560, -26), (3600, 0), (PX - 150, 0), (PX - 110, 34), (PX - 70, -300), (PX - 20, 170), (PX + 30, 0),
+       (PX + 140, 0), (PX + 190, -50), (PX + 250, 0), (CLX - 520, 0)]
+ecmd = [M(ecg[0][0], ECG_Y)] + [Ln(x_, ECG_Y + y_) for x_, y_ in ecg[1:]]
+x_total = ecg[-1][0] - ecg[0][0]
+
+
+def head_pct(xw):
+    return max(0.0, min(100.0, 100 * (xw - ecg[0][0]) / x_total))
+
+
+EL = b.group('ECG line (green, glowing): its head runs just ahead of the camera', TRK, TA, TE)
+for sig, op in [(None, 100), (8, 100), (26, 70)]:
+    s_ = b.shape('ecg' + (f' glow {sig}px' if sig else ''), EL, TA, TE, ecmd, stroke=(hexc('#46FF8C'), 5, []), opacity=op,
+                 trim=(0, 0, 0))
+    b.keys(s_, 'trimEnd', [(f, head_pct(v[0] + 700), 'linear') for f, v, c in lk], 'ecg')
+    if sig:
+        b.blur(s_, sig)
+        b.screen(s_)
+CARDLBL = Style(INTER_FAMILY, 'Medium', 26, 500, 32, 30, '#FFFFFF')
+
+
+def track_card(cid, size, x_, label, rad=22):
+    a, e = seen(x_, size[0] / 2)
+    off = max(-10, min(0, avail(cid) - (e - a)))
+    g_ = card(TRK, a, e, size, (x_, 520), lambda G, box, pos: clip(cid, G, a, e, box=box, pos=pos, off=off, look=dict(dim=0.1)),
+              radius=rad, name=f'Track card · {label}')
+    b.text('label ' + label, TRK, a, e, label, CARDLBL, (x_ - size[0] / 2, 520 + size[1] / 2 + 46), opacity=70)
+    return g_
+
+
+track_card('pin', (400, 711), PX, 'HUMANE AI PIN', 18)
+track_card('verge', (470, 659), VX, 'THE VERGE', 18)
+track_card('cartesia', (1080, 608), KX, 'CARTESIA · $100,000,000')
+hud(TRK, 852, 866, [(PX - 240, 300, 'box'), (PX + 260, 700, 'pin')], [(0, 1, 160)], orbits=[(PX, 520, 900, 300, -6)],
+    seed=47, op=75)
+hud(TRK, 824, 836, [(KX - 520, 230, 'pin'), (KX + 520, 800, 'box')], [(0, 1, -120)], seed=53, op=70)
+# the clock (ref_pacing 0:57) further along the same line: its ring draws on as the camera arrives, then the tunnel push
+CA11, CE11 = seen(CLX, 760)
+CLK = b.group('Clock tunnel: ring draws on, Roman numeral rings push in, hands spin', TRK, CA11, TE, pos=(CLX, 520),
+              anchor=(CLX, 520))
+b.keys_xy(CLK, 'scale', [(CA11, (70, 70), 'linear')] + [(f, (v, v), c) for f, v, c in
+                                                         fnp(871, 889, lambda t: 70 + 140 * CB_EXIT(t))], 'clk')
+b.keys(CLK, 'rotation', fnp(871, 889, lambda t: -8 + 30 * CB_STATE(t)), 'clr')
+for sig, op in [(None, 100), (10, 90)]:
+    c_ = b.shape('ring' + (' glow' if sig else ''), CLK, CA11, TE, None, stroke=(hexc('#46FF8C'), 7, []), opacity=op,
+                 ellipse=((CLX, 520), (1030, 1030)), trim=(0, 0, 0))
+    b.keys(c_, 'trimEnd', fnp(CA11, 871, lambda t: 100 * CB_STATE(t)), 'wr')
+    if sig:
+        b.blur(c_, sig)
+        b.screen(c_)
+ROMAN = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI']
+for hand, ln, wdt, turns in [('hour', 170, 10, 0.6), ('minute', 250, 6, 2.2)]:
+    hg = b.group(f'{hand} hand', CLK, CA11, TE, pos=(CLX, 520), anchor=(CLX, 520))
+    b.rect(hand, hg, CA11, TE, (wdt, ln), [1, 1, 1, 0.9], pos=(CLX, 520 - ln / 2), radius=wdt / 2)
+    b.keys(hg, 'rotation', fnp(CA11, 889, lambda t, n_=turns: 360 * n_ * CB_STATE(t)), 'hand')
+b.rect('hub', CLK, CA11, TE, (22, 22), [1, 1, 1, 1], pos=(CLX, 520), radius=11)
+for ring, (rad, size, op) in enumerate([(300, 44, 80), (520, 64, 55), (820, 96, 35)]):
+    st = Style(NEWS_FAMILY, 'Regular', size, 400, 36, 0, '#FFFFFF')
+    for k, rn in enumerate(ROMAN):
+        th = math.radians(k * 30 - 90 + ring * 15)
+        x, y = CLX + rad * math.cos(th), 520 + rad * math.sin(th)
+        tx, tb = centred(st, rn, x, y)
+        b.text(f'ring {ring + 1} · {rn}', CLK, CA11, TE, rn, st, (tx, tb), opacity=op)
+    b.rect(f'ring {ring + 1} circle', CLK, CA11, TE, (2 * rad + 120, 2 * rad + 120), [1, 1, 1, 0], pos=(CLX, 520),
+           radius=rad + 60, fill=False, stroke=([1, 1, 1, op / 400], 2))
+b.rect('Warm glow', TRK, CA11, TE, (1600, 1600), [1, 0.55, 0.2, 0], pos=(CLX, 520),
+       gradient=grad_radial((1600, 1600), [1, 0.55, 0.2, 0.22], [1, 0.55, 0.2, 0.0]))
+tg = []
+for y_ in range(-400, 1500, 90):
+    for x_ in range(-800, 6000, 90):
+        tg += [M(x_, y_), Ln(x_ + 0.01, y_)]
+b.shape('Track dot grid (world)', TRK, TA, TE, tg, stroke=([1, 1, 1, 0.08], 4, []))
+b.rect('Track ground', TRK, TA, TE, (10400, 3000), hexc('#050806'), pos=(3400, 520))
+
+# ================================================================== S12 · 890-987
+S12 = scene('S12 · Payoff: grads, the Wispr team under a ref_type 1:24 caption, the campus map keeps lighting, Lawn at night',
+            890, END)
+cap('127:The *128:distribution', 890, 908, flick=True)
+cap('133:will 134:keep 135:paying 136:off', 938, 963, y=930, shadow=True)
+LS = Style(NEWS_FAMILY, 'Regular', 120, 400, 72, -10, '#FFFFFF')
+toks = parse3('137:for 138:years 139:to 140:come.')
+sl = layout([(i, t, False) for i, fr, t, _, _ in toks], 540, LS, LS)
+LGS = b.group('Large serif · for years to come.', TYPE, 963, END)
+for (i, fr, t, _, _), (x_, bs_, st_, w_) in zip(toks, sl):
+    Gw, lids, effs = glow_copies(LGS, fr, END, text_maker(fr, END, t, LS, (x_, bs_)), GLOW_TIGHT, 40, t, 85, 40)
+    b.keys(Gw, 'opacity', [(fr, 45, 'glide'), (fr + 3, 100, 'glide')], 'ls')
+    eid = b.blur(Gw, 3)
+    b.effect_keys(Gw, eid, 'blurriness', [(fr, blur_b(3), 'glide'), (fr + 3, 0.0, 'glide')])
+hud(HUDL, 891, 907, [(640, 420, 'box'), (1180, 470, 'box'), (1520, 760, 'pin')], [(0, 1, -50), (1, 2, 60)], seed=59,
+    drift=(-14, 0), op=80)
+# v5 #21: no logo lock-up or its impact (flash, halo rings, mosaic hits) over the team; the B-roll stays. The caption is
+# ref_type 1:24 one to one, centred: serif ~92 px, each word rises ~36 px out of a blur into place on the enter curve as
+# it is spoken, the two halves ("That Wispr" | "is buying today?") drift apart, accelerating, until a hard cut. White
+# with a soft shadow because it sits on footage (the ref's is near-black on flat white). The HUD tracks the team slowly,
+# point by point.
+Q24 = Style(NEWS_FAMILY, 'Regular', 92, 400, 36, 0, '#FFFFFF')
+H1 = [('That', 908), ('Wispr', 910)]
+H2 = [('is', WF[130]), ('buying', WF[131]), ('today?', WF[132])]
+sp24 = Q24.advance(' ')
+w1 = sum(Q24.advance(t) for t, _ in H1) + sp24 * (len(H1) - 1)
+w2 = sum(Q24.advance(t) for t, _ in H2) + sp24 * (len(H2) - 1)
+gap24 = 1.6 * sp24
+xs24 = 960 - (w1 + gap24 + w2) / 2
+base24 = 540 + Q24.cap() / 2
+nm24 = 'Caption (ref_type 1:24) · That Wispr is buying today?'
+G24 = b.group(nm24, TYPE, 908, 938)
+LINES.append((TYPE, 540, 908, 938, nm24))
+for half, words, x_start, a_, dx in [(1, H1, xs24, 908, -95), (2, H2, xs24 + w1 + gap24, WF[130], 70)]:
+    Gh = b.group(f'half {half} · ' + ' '.join(t for t, _ in words), G24, a_, 938)
+    b.keys(Gh, 'positionX', fnp(a_, 938, lambda t, d_=dx: d_ * CB_EXIT(t)), 'h24')
+    x_ = x_start
+    for t, f in words:
+        Gw = b.group(t, Gh, f, 938)
+        lid = b.text(t, Gw, f, 938, t, Q24, (x_, base24))
+        b.effect(lid, {"type": "dropShadow", "enabled": True, "blendMode": "normal", "blurRadius": 22,
+                       "color": [0, 0, 0, 0.55], "offset": [0, 3], "spreadRadius": 0})
+        b.keys(Gw, 'opacity', fnp(f, f + 9, lambda t_: 100 * CB_ENTER(t_)), 'q24o')
+        b.keys(Gw, 'positionY', fnp(f, f + 9, lambda t_: 36 * (1 - CB_ENTER(t_))), 'q24y')
+        eid = b.blur(Gw, 8)
+        b.effect_keys(Gw, eid, 'blurriness', [(f_, blur_b(8 * (1 - v)), c) for f_, v, c in fnp(f, f + 9, CB_ENTER)])
+        x_ += Q24.advance(t) + sp24
+hud(HUDL, 909, 938, [(905, 400, 'box'), (1448, 420, 'box'), (1632, 470, 'pin')], [(0, 1, -40), (1, 2, 40)], seed=61,
+    op=80, drift=(10, -6))
+# note #13 (v4): drones replaced by the US campus map callback: campuses keep lighting, arcs fan out from UVA
+MP = b.group('US campus map callback: campuses keep lighting, arcs fan out from UVA', S12, 938, 963, pos=(960, 540),
+             anchor=(1100, 520))
+b.keys_xy(MP, 'scale', [(938, (100, 100), 'glide'), (963, (112, 112), 'glide')], 'mpz')
+b.keys(MP, 'positionX', [(938, 1100, 'glide'), (963, 1060, 'glide')], 'mpx')
+b.keys(MP, 'rotation', [(938, -1.5, 'glide'), (963, 1.0, 'glide')], 'mpr')
+UVA = (1407, 502)
+camp = [p for batch in MAP['campus_batches'] for p in batch]
+rr2 = random.Random(5)
+targets = rr2.sample(camp, 14)
+for k, (tx, ty) in enumerate(targets):
+    f = 939 + k
+    mx, my = (UVA[0] + tx) / 2, (UVA[1] + ty) / 2 - 0.35 * math.hypot(tx - UVA[0], ty - UVA[1])
+    arc = b.shape(f'arc {k + 1} UVA -> campus', MP, f, 963, [M(*UVA), Cu((lerp(UVA[0], mx, 0.7), lerp(UVA[1], my, 0.7)),
+                                                                         (lerp(tx, mx, 0.7), lerp(ty, my, 0.7)), (tx, ty))],
+                  stroke=(hexc(LILAC, 0.85), 3, [0.01, 10]), trim=(0, 0, 0))
+    b.keys(arc, 'trimEnd', [(f, 0, 'glide'), (min(f + 6, 962), 100, 'glide')], 'arc')
+    b.keys(arc, 'strokeDashOffset', [(f, 0, 'linear'), (963, -60, 'linear')], 'arcd')
+    Gp = b.group(f'campus ping {k + 1}', MP, min(f + 5, 961), 963, pos=(tx, ty), anchor=(tx, ty))
+    pr = b.shape('ping ring', Gp, min(f + 5, 961), 963, None, stroke=([1, 1, 1, 1], 2, []), ellipse=((tx, ty), (30, 30)),
+                 pos=(tx, ty), anchor=(tx, ty))
+    b.keys_xy(pr, 'scale', [(min(f + 5, 961), (30, 30), 'snapOut'), (963, (160, 160), 'snapOut')], 'pr')
+    b.keys(pr, 'opacity', [(min(f + 5, 961), 100, 'glide'), (963, 0, 'glide')], 'pro')
+UG = b.group('UVA source node', MP, 938, 963, pos=UVA, anchor=UVA)
+for sig, op in [(None, 100), (14, 100), (40, 80)]:
+    r = b.rect('uva' + (f' glow {sig}px' if sig else ''), UG, 938, 963, (22, 22), [1, 1, 1, 1], pos=UVA, radius=11, opacity=op)
+    if sig:
+        b.blur(r, sig)
+        b.screen(r)
+pop_in(UG, 938, 300, 5)
+us_map(MP, 938, 963, 938, per=1, col=(1, 1, 1, 1), grid_op=0.16)
+b.rect('Lilac glow', MP, 938, 963, (1800, 1200), hexc(LILAC, 0.0), pos=(1100, 540),
+       gradient=grad_radial((1800, 1200), hexc(LILAC, 0.16), hexc(LILAC, 0.0)))
+ground(S12, 938, 963, [0, 0, 0, 1], 'Black')
+s = clip('lawn_night', S12, 963, END, look=dict(dim=0.35))
+push(s, 963, END, 100, 107)
+s = clip('team2', S12, 908, 938, look=dict(dim=0.55))
+b.keys_xy(s, 'scale', [(f, (v, v), c) for f, v, c in fnp(908, 938, lambda t: 100 + 6 * CB_STATE(t))], 'tm2')
+s = clip('grads', S12, 890, 908, look=dict(dim=0.35))
+push(s, 890, 908, 100, 105)
+
+
+# ================================================================== audio: VO + master chain
+A.append({"type": "createFxAudioLayer", "compositionId": C, "layerId": 5, "name": "VO · VO_processed.wav",
+          "activeRange": {"start": 0, "duration": 39492}, "sourceRange": {"start": 0, "duration": 39492},
+          "sourceIntrinsicDuration": 39492, "volume": 1.0, "source": {"assetId": "vo"}})
+asset('vo', 'audio', ROOT + '/source/vo/VO_processed.wav')
+A.append({"type": "addFxMixerEffect", "compositionId": C, "effect": {"id": 1, "enabled": True, "effect": {
+    "type": "compressor", "thresholdDb": -26.0, "ratio": 2.5, "attackMs": 8.0, "releaseMs": 120.0, "kneeDb": 6.0,
+    "makeupDb": 0.0, "detection": "rms"}}})
+A.append({"type": "addFxMixerEffect", "compositionId": C, "effect": {"id": 2, "enabled": True, "effect": {
+    "type": "limiter", "ceilingDb": -1.5, "inputDb": 9.5, "lookaheadMs": 5.0, "releaseMs": 80.0, "truePeak": True,
+    "stereoLink": 1.0}}})
+
+bad = [(n1, n2) for i, (p1, y1, s1, c1, n1) in enumerate(LINES) for (p2, y2, s2, c2, n2) in LINES[i + 1:]
+       if p1 == p2 and abs(y1 - y2) < 60 and max(s1, s2) < min(c1, c2)]
+for x in bad:
+    print('CAPTION OVERLAP', x)
+assert not bad
+json.dump(A, open(OUT + '/actions.json', 'w'))
+json.dump(ASSETS, open(OUT + '/assets.json', 'w'), indent=1)
+json.dump({str(k): v for k, v in b.blend_patch.items()}, open(OUT + '/blend.json', 'w'))
+print('actions', len(A), 'layers', b._id - 100, 'assets', len(ASSETS), 'screen layers', len(b.blend_patch))

@@ -15,6 +15,11 @@ CURVES = {  # plan section 10
     "linear": (0.0, 0.0, 1.0, 1.0),   # baked curves (motion-curves recipes sampled per frame)
     "snap": (0.05, 0.9, 0.1, 1.0),    # hard ease-out for punches
     "expo": (0.95, 0.0, 0.05, 1.0),   # long hold, fast middle
+    # v5: the user's easing rules (Frame.io notes #11 and #15)
+    "enter": (0.22, 1.0, 0.36, 1.0),  # exponential ease-out: elements entering the screen
+    "exit": (0.32, 0.0, 0.67, 0.0),   # fast ease-in: elements exiting
+    "state": (0.4, 0.0, 0.2, 1.0),    # smooth: on-screen state changes
+    "spring": (0.34, 1.56, 0.64, 1.0),  # slight overshoot: interactive pops
 }
 
 
