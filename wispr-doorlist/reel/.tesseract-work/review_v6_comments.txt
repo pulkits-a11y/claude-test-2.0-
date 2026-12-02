@@ -1,0 +1,57 @@
+#4 t=0.00s (frame 0) dur=3.629388 annot=no parent=None attach=0
+  this is bad.
+the footage used for tanay could be much better. plus the hook text is not good
+#2 t=3.20s (frame 80) dur=None annot=no parent=None attach=0
+  instead of moving text around like this, the aspects I want motion in the video is with the overal camera movement. I want it to be like there's camera movement.
+#20 t=4.52s (frame 113) dur=None annot=no parent=None attach=0
+  the "it's called" text is too further away, bring it more closer to the phone, doorlist is fine ig. since it's bigger. 
+#21 t=7.20s (frame 180) dur=None annot=no parent=None attach=0
+  Find a way to incorporate the same (x, y) lines here, it feels a tad bit blank, that's why. But don't force it, add it very subtly and animate it properly as well just like the other shots.
+
+#16 t=7.46s (frame 187) dur=None annot=no parent=None attach=0
+  I don't want them to exit together at the same time, I want them to exit sequentially as well. The same way they entered. One by one.  
+#17 t=8.24s (frame 206) dur=None annot=no parent=None attach=0
+  Find a way to incorporate the same (x, y) lines here, it feels a tad bit blank, that's why. But don't force it, add it very subtly and animate it properly as well just like the other shots. 
+#5 t=10.28s (frame 257) dur=None annot=no parent=None attach=0
+  This number "400+" could very well be a counter, don't change anything about the animation except for the fact that it becomes a counter 
+#18 t=12.16s (frame 304) dur=None annot=no parent=None attach=0
+  Make it (as in the "3,000,000" text be vertically centered. And make the users text size bigger too. and reduce the akward gap further between the two texts in terms of line spacing. 
+#3 t=14.80s (frame 370) dur=None annot=no parent=None attach=0
+  the frame feels flat, add some bg texture or some text animation
+#6 t=16.44s (frame 411) dur=None annot=no parent=None attach=0
+  remove the caption of "voice AI industry" alone. 
+#1 t=19.44s (frame 486) dur=None annot=no parent=None attach=0
+  revert the design back to how it was, I take back my changes in terms of the style and the plain background.
+#7 t=20.64s (frame 516) dur=None annot=no parent=None attach=0
+  don't treat captions and the broll as two seperate things, it's kind of weird to have captions popping up when the whole camera shift to the right. 
+
+So make the "just to keep up" move along with the wispr flow logo. 
+#22 t=26.13s (frame 653) dur=1.914351 annot=no parent=None attach=0
+  Instead of having this graph animation sit inside a card. Why don't we add X axis and Y axis lines? and keep the dot of the graph where the point starts to be the x,y origin of the graph. 
+
+this should also help with the next instruction which is:
+Find a way to incorporate the same (x, y) lines here, it feels a tad bit blank, that's why. But don't force it, add it very subtly and animate it properly as well just like the other shots.
+#8 t=27.96s (frame 699) dur=None annot=no parent=None attach=0
+  Make the text "Growth" to be inter and make it tightly tracked and make it a bit more dimmer. 
+#9 t=30.04s (frame 751) dur=1.719672 annot=no parent=None attach=0
+  I feel like here, instead of switching, I feel like we can have vertical camera movement, where both share the same background and make it so that the "Flow | Doorlist" logos move upward (as in, make the camera move down) 
+
+and then the 4 colmun layout and the captions arrive from the bottom. Make sure to use the skills mentioned in the prompt and also make sure none of the animations are linear and the camera movement is also not linear and is very smooth and curated
+#23 t=30.12s (frame 753) dur=None annot=no parent=None attach=0
+  Find a way to incorporate the same (x, y) lines here, it feels a tad bit blank, that's why. But don't force it, add it very subtly and animate it properly as well just like the other shots.
+#10 t=32.32s (frame 808) dur=None annot=no parent=None attach=0
+  when the VO says doorlist and the caption (as the logo) for doorlist comes up. I want a super quick white flash / flicker where it jumps to where it becomes a bit more zoomed in.  
+#11 t=32.63s (frame 816) dur=0.908506 annot=no parent=None attach=0
+  Need a transition here. between these two. 
+#12 t=33.32s (frame 833) dur=1.297865 annot=no parent=None attach=0
+  The motion is good but it's still a bit too fast for my liking, I'm not asking you to make it slow, but make it a bit less faster. And like drag out the "becoming slow" ish part a bit more, get what I mean? 
+#13 t=34.36s (frame 859) dur=None annot=no parent=None attach=0
+  I want the line to just stop here, don't make the idea of like connecting it with the time animation. Remove the circle from the time animation too. 
+#19 t=35.16s (frame 879) dur=None annot=no parent=None attach=0
+  Make the clock's hands better, it's too weird and basic right now, it looks like it was made on paint. Make it like actual arrow and thinner etc. 
+
+And as we zoom in, I want the different circles that make up the circle / the different cirumferences to zoom out at a different speed each sequentially, so it looks more engaging and feels like we're going into a tunnel and doesn't just look like we're statically zooming in. And obviously those movements of the circles should not be under any cost be linear. (and make it subtle, not too much, what we have is good, but I want perfect.)  
+#14 t=35.36s (frame 884) dur=None annot=no parent=None attach=0
+  the type positioning is a bit basic here, could be creative with where it's placed. I'm thinking like it being in 4 spots where they form a square if you connect the space between them together, get the kind of positioning I mean? and with this layout, I want it to go from top left to top right -> and then bottom left to bottom. Like the text appearing flow I mean. 
+#15 t=37.05s (frame 926) dur=None annot=no parent=None attach=0
+  I want like a transition here where the white silhouette of the US continent from our next slide flickers for just a millisecond (figuratively) and then it switches and then it flickers again, like that kind of transition, get what I'm talking about clearly so you can get me what I want?

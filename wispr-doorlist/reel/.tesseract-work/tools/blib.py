@@ -30,6 +30,8 @@ def ms(f):
 
 
 def ease(name):
+    if name == "hold":
+        return {"type": "hold"}
     x1, y1, x2, y2 = CURVES[name]
     return {"type": "cubicBezier", "x1": x1, "y1": y1, "x2": x2, "y2": y2}
 
