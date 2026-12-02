@@ -1,4 +1,4 @@
-"""v6 hook cutouts: Tanay on the Voice Summit stage (B32, 89.0 s, 37 frames at 25 fps), background removed.
+"""v6 hook cutouts: Tanay on the Voice Summit stage (B32, 89.0 s, 42 frames at 25 fps; v7 holds the card to frame 41), background removed.
 
 The v5 review (note #4) asked for better Tanay footage than the B34 interview frames. B32 is the summit's own
 stage camera: sharp, evenly lit, a flat backdrop, no burned-in subtitles. Tanay looks off to the side with a slight
@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = '/home/user/claude-test-2.0-/wispr-doorlist/reel'
 OUT = ROOT + '/source/cutouts/hook6_frames/'
-T0, N = 89.0, 37
+T0, N = 89.0, 42
 S = 1.3                        # source px -> frame px (head in the top half, jacket to the bottom edge)
 SRC_FACE = (898, 236)          # anchor in the B32 source frame (his body centre x, his face y)
 FACE = (960, 209)              # where it lands on the 1920x1080 frame: body centred, face in the upper third
@@ -40,6 +40,8 @@ def main(test=False):
     os.makedirs(OUT, exist_ok=True)
     s = new_session('u2net_human_seg')
     for k, p in enumerate(sorted(glob.glob(raw + '/*.png'))):
+        if os.path.exists(OUT + f'h{k + 1:03d}.png'):      # keep frames already cut
+            continue
         im = Image.open(p).convert('RGB')
         m = remove(im, session=s, only_mask=True, post_process_mask=True)
         rgba = im.copy()

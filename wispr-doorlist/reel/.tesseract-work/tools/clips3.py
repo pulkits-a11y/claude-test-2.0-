@@ -23,6 +23,7 @@ CLIPS = {
     'party_cheer':  ('B03', 127.0, 16, None, 'full'),        # packed UVA crowd cheering, arms up
     'party_arms':   ('B03', 131.2, 24, None, 'full'),        # crowd, arms up
     'party_lights': ('B01', 77.6, 26, (0, 0, 1700, 956), 'full'),   # dorm party, phone lights (Barstool bug cropped)
+    'tanay_talk':   ('B35', 1305.0, 40, None, 'full'),        # v7 hook: Tanay interview close-up, Wispr lilac wall
     # S3 UVA
     'rotunda':      ('B07', 109.6, 32, None, 'full'),
     'lawn':         ('B09', 603.4, 18, None, 'full'),

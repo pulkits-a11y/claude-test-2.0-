@@ -1,0 +1,34 @@
+#14 t=0.00s (frame 0) dur=2.238818 annot=no parent=None attach=0 completed=False
+  replace the first two seconds of this video entirely with your 100% attempt at copying the ref_pacing.mp4's first 2 seconds with our founders. And make sure to not use inter but the serif font in our version. 
+#15 t=3.58s (frame 90) dur=1.005845 annot=no parent=None attach=0 completed=False
+  I change my mind on this motion graphic, copy the animation from 0:53 from ref_type.mp4 one to one and replace the content with suitable BROLL that we have. And if you think it's a good idea, add the phone preview on the left side as well, instead of it just being text like the ref_type.mp4 
+#6 t=7.20s (frame 180) dur=None annot=no parent=None attach=0 completed=False
+  I want some subtle but noticable background texture of sorts / even elements which would fit the style of our videos or something which is present in the references. which would stay stuck to it's position so when the camera moves, it looks like the camera is moving, and not the elements on the screen itself. 
+
+Make them leave at the same time here. My bad, revert the change. 
+#7 t=14.05s (frame 351) dur=None annot=no parent=None attach=0 completed=False
+  start this screen with Zoomed in on the words showing up, and then move towards the right following the words (don't zoom too much obviously). 
+#8 t=14.54s (frame 363) dur=1.265418 annot=no parent=None attach=0 completed=False
+  You are almost there with this transistion, but this doesn't look like a transistion right now and looks too bad. So if you just perfect this, it'll be perfect. Make whichever change you may need. 
+#1 t=14.86s (frame 372) dur=None annot=no parent=None attach=0 completed=False
+  remove the underlines, and add a bubble / pill which is glassmorphic as the word dictation comes along, an animated waveform inside the pill (rounded corners) also comes along. 
+#2 t=15.74s (frame 393) dur=2.88775 annot=no parent=None attach=0 completed=False
+  For this entire match cut, add a fisheye effect to create some umph / depth to it. 
+#12 t=19.36s (frame 484) dur=None annot=no parent=None attach=0 completed=False
+  in here, I don't want a hard cut, instead I want an animation where it zooms out smoothly out of the frame like at 0:36 in ref_type.mp4 
+
+it should zoom out and then go below to show the 3 companies raising cards. Maybe ditch the background that it has and keep the cards
+#5 t=22.64s (frame 566) dur=None annot=no parent=None attach=0 completed=False
+  don't zoom in on the background BROLL
+#3 t=22.92s (frame 573) dur=None annot=no parent=None attach=0 completed=False
+  and I want a quick white flicker / flash and then cut and then zoom a bit into the shot to kinda focus on "smarter move". 
+#4 t=26.90s (frame 672) dur=None annot=no parent=None attach=0 completed=False
+  Make the captions on this whole graph screen be bold (not the font weight) and bigger in size. taking up a big chunk of the top part of the screen like display text.  
+#9 t=28.08s (frame 702) dur=None annot=no parent=None attach=0 completed=False
+  have a super subtle dottedbackgroud here. 
+#10 t=30.43s (frame 761) dur=None annot=no parent=None attach=0 completed=False
+  have a super subtle dottedbackgroud here. 
+#11 t=32.00s (frame 800) dur=None annot=no parent=None attach=0 completed=False
+  have a super subtle dottedbackgroud here as well
+#13 t=35.12s (frame 878) dur=None annot=no parent=None attach=0 completed=False
+  Instead of the clock being golden color ish, make it be the same shade of greenish like the green line which comes before this clock shot.  

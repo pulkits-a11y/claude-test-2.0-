@@ -744,5 +744,16 @@
   "dur_ms": 1839,
   "handle_ms": 400,
   "mode": "full"
+ },
+ "tanay_talk": {
+  "asset": "v3-tanay_talk",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/tanay_talk.mp4",
+  "src": "B35",
+  "in": 1305.0,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 2399,
+  "handle_ms": 400,
+  "mode": "full"
  }
 }
