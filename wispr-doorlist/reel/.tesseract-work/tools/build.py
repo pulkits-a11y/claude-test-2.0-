@@ -249,15 +249,30 @@ def split_light(segs):
     return merged
 
 
+LINES = []          # (parent, y, start, clear, name): checked for same-row overlaps at the end
+
+
+def handoff(j):
+    """Frame where the caption line ending on word j-1 hands over to the line starting on word j:
+    the incoming line's 4-frame pre-roll, shortened so the outgoing last word stays lit for at
+    least 3 frames. The outgoing line clears on this frame, so two lines never share the row."""
+    return min(WF[j], max(WF[j - 1] + 3, WF[j] - 4))
+
+
 def caption_line(parent, spec, y, clear, t0, line_pill=True, dark=False, dark_from=None, ghost_only=(),
-                 x_left=None, regular=None, emph=None, name=None, light_at=None):
+                 x_left=None, regular=None, emph=None, name=None, light_at=None, handover=True):
     """Caption line (plan section 9): words sit in their final slots; each word ghosts 4 frames
     ahead and lights on its frame, or gets a light pill (line start, emphasis words); the line
     clears at `clear`. ghost_only: word indices a scene section gives ghost-then-light instead
     of a pill. dark_from: frame where the line switches to #111111 without shadow (cut to grey).
-    light_at: {word index: frame} where a scene section moves a word's light frame."""
+    light_at: {word index: frame} where a scene section moves a word's light frame.
+    handover: when the line clears on the next word's frame, clear at handoff() instead (the next
+    caption line takes the row there); False when a big word or beat line follows on that frame."""
     toks = parse(spec)
     light_at = light_at or {}
+    first_i, last_i = toks[0][0], toks[-1][0]
+    if handover and last_i + 1 < len(WF) and clear == WF[last_i + 1] and clear < b.end[parent]:
+        clear = handoff(last_i + 1)
 
     def style(e, dk):
         if regular is not None:
@@ -267,9 +282,10 @@ def caption_line(parent, spec, y, clear, t0, line_pill=True, dark=False, dark_fr
         return EMPH if e else CAPTION
 
     slots = layout(toks, y, style(False, dark), style(True, dark), x_left)
-    first = light_at.get(toks[0][0], WF[toks[0][0]])
-    gstart = max(first - 4, t0)
+    first = light_at.get(first_i, WF[first_i])
+    gstart = max(first - 4 if (first_i in light_at or first_i == 0) else handoff(first_i), t0)
     G = b.group(name or ('Caption · ' + ' '.join(t for _, t, _ in toks)), parent, gstart, clear)
+    LINES.append((parent, y, gstart, clear, ' '.join(t for _, t, _ in toks)))
     for k, ((i, t, e), (x, base, _, w)) in enumerate(zip(toks, slots)):
         f = light_at.get(i, WF[i])
         use_pill = (e or (k == 0 and line_pill)) and i not in ghost_only
@@ -372,7 +388,8 @@ def beat_line(parent, spec, y, end, color='#FFFFFF', name=None, a=None, starts=N
     G = b.group(name or ('Black beat · ' + ' '.join(t for _, t, _ in toks)), parent, a, end)
     for (i, t, e), (x, base, s, w) in zip(toks, slots):
         f = max((starts or {}).get(i, WF[i]), a)
-        b.text(t, G, f, end, t, st, (x, base))
+        if f < end:                      # words spoken after the line ends appear in the next one
+            b.text(t, G, f, end, t, st, (x, base))
     return G
 
 
@@ -410,13 +427,19 @@ def prep_cutouts():
 
 
 def flat_b25():
-    """B25.png has a transparent background: flatten it onto white (the chart's own page colour)."""
-    out = ROOT + '/source/cutouts/B25_chart_on_white.png'
+    """B25.png has a transparent background: flatten it onto white (the chart's own page colour) and
+    place the whole chart on a 1920 x 1080 page at 118% with a 53 px side margin (the 103% push stays
+    inside the frame), 40 px down, so the centred caption falls between the 30% and 25% grid lines
+    (B25 y 396 / 452 -> frame y 507 / 573)."""
+    out = ROOT + '/source/cutouts/B25_chart_frame.png'
     if not os.path.exists(out):
         from PIL import Image
         im = Image.open(ROOT + '/source/broll/B25.png').convert('RGBA')
         bg = Image.new('RGBA', im.size, (255, 255, 255, 255))
-        Image.alpha_composite(bg, im).convert('RGB').save(out)
+        flat = Image.alpha_composite(bg, im).convert('RGB').resize((1813, 944), Image.LANCZOS)
+        page = Image.new('RGB', (1920, 1080), (255, 255, 255))
+        page.paste(flat, (53, 40))
+        page.save(out)
     return out
 
 asset('vo', 'audio', ROOT + '/source/vo/VO_processed.wav')
@@ -451,13 +474,15 @@ for fl in TL['flashes']:
     f = fl['frame']
     b.rect(f'White flash · frame {f} (into shot {fl["shot"]})', FLASH, f, f + 1, (W, H), [1, 1, 1, 1], pos=(960, 540))
 
-# film finish: the vignette drops to 40% on grey / white scenes (plan section 6)
+# Film finish and glitch micro-cuts are adjustment layers at the root: an adjustment layer only
+# affects the layers below it inside its own parent, so they can't live in a folder of their own.
+# Film finish: the vignette drops to 40% on grey / white scenes (plan section 6).
 LIGHT = [win(9), (win(31)[0], win(32)[1]), (756, win(40)[1]), win(41)]
-FIN = b.group('Film finish · grain 0.12 + vignette', None, 0, END)
 cuts = sorted({0, END} | {x for r in LIGHT for x in r})
 for a, e in zip(cuts[:-1], cuts[1:]):
     light = any(r[0] <= a < r[1] for r in LIGHT)
-    lid = b.adjust(f'Film finish {a}-{e - 1}' + (' · vignette 40% (light ground)' if light else ''), FIN, a, e)
+    lid = b.adjust(f'Film finish · grain 0.12 + vignette{" 40% (light ground)" if light else ""} · frames {a}-{e - 1}',
+                   None, a, e)
     b.shader(lid, 'filmFinish', 'Film-wide overlay grain 0.12 (seeded, new pattern every frame) and the '
                                 'plan section 6 vignette.', 'film_finish.wgsl',
              [P('animationTime', 'Engine clock in seconds.', 0, 3600, 0), P('seed', 'Grain seed.', 0, 1000, 5),
@@ -465,10 +490,9 @@ for a, e in zip(cuts[:-1], cuts[1:]):
               P('vignette', 'Vignette strength (1 = plan values).', 0, 1, 0.4 if light else 1.0)])
 
 TYPE = b.group('Type', None, 0, END)
-GL = b.group('Glitch micro-cuts', None, 0, END)
 for g in TL['glitches']:
     f0 = g['frames'][0]
-    lid = b.adjust(f"Glitch into shot {g['into_shot']} · frames {f0}-{f0 + 1}", GL, f0, f0 + 2)
+    lid = b.adjust(f"Glitch micro-cut into shot {g['into_shot']} · frames {f0}-{f0 + 1}", None, f0, f0 + 2)
     b.shader(lid, 'glitchSlices', '4-7 horizontal slices shifted 40-120 px sideways with a 6 px RGB split '
                                   '(ref_pacing).', 'glitch_slices.wgsl',
              [P('animationTime', 'Engine clock in seconds.', 0, 3600, 0),
@@ -529,7 +553,7 @@ for (i, t, e), (x, bs, st, w) in zip(toks, sl):
         b.text(t, L1, 8, WF[5], t, st, (x, bs))
     else:
         word_layer(L1, WF[i], WF[i] - 4, WF[5], t, st, (x, bs))
-caption_line(T, '5:college 6:app 7:that', 540, WF[8], ta)          # plan: light pill 33-36
+caption_line(T, '5:college 6:app 7:that', 540, WF[8], win(2)[0])   # plan: light pill 33-36; not over the card
 caption_line(T, '8:students 9:use 10:to', 540, WF[11], ta)
 caption_line(T, '11:get 12:into 13:*parties.', 540, te, ta)
 pixel_resolve(V, 0, 'Pixel resolve 0-5')
@@ -574,7 +598,7 @@ T, V, ta, te, va, ve = scene(3, '"It started at the University of Virginia, swap
 caption_line(T, '17:It 18:started 19:at 20:the 21:University 22:of', 540, WF[23], ta, line_pill=False)
 caption_line(T, '23:*Virginia,', 540, WF[24], ta, ghost_only=(23,))      # scene 3: ghost, then lights
 caption_line(T, '24:swapping 25:party 26:wristbands', 540, WF[27], ta)
-caption_line(T, '27:for', 300, WF[28], ta)
+caption_line(T, '27:for', 300, WF[28], ta, handover=False)
 # shot 10 · A01 Glow Centerpiece: phone in front of "QR codes"
 a, e = win(10)
 G10 = b.group('Shot 10 · A01 Glow Centerpiece ("QR codes" behind the phone)', V, a, e, pos=(960, 600), anchor=(960, 600))
@@ -635,14 +659,14 @@ black(G6, a, e)
 # ================================================================== SCENE 4 · frames 211-306
 T, V, ta, te, va, ve = scene(4, '"Now it\'s on over four hundred campuses, with nearly three million users."')
 caption_line(T, "30:Now 31:it's", 540, WF[32], ta, line_pill=False)
-caption_line(T, '32:on 33:over', 540, WF[34], ta)
+caption_line(T, '32:on 33:over', 540, WF[34], ta, handover=False)
 pop = WF[34]
 coll = SHOT[14]['start'] - 4         # plan: collapse out 268-271, i.e. into the cut to shot 14
 ST = b.group('Big stat · 400+ campuses', T, pop, coll + 4)
 big_word(ST, '400+', STAT_NUM, (960, 500), pop, coll + 4, collapse=coll, drift=(-24, 0))
 lab = stat_label(ST, '36:campuses', 690, coll + 4, t0=pop)
 b.keys(lab, 'opacity', [(coll, 100, 'accel'), (coll + 4, 0, 'accel')], 'labc')
-caption_line(T, '37:with 38:nearly', 540, WF[39], ta, line_pill=False)   # follows a big stat: no pill
+caption_line(T, '37:with 38:nearly', 540, WF[39], coll + 4, line_pill=False, handover=False)   # after 400+ collapses
 pop = WF[39]
 ST = b.group('Big stat · 3M users', T, pop, te)
 big_word(ST, '3M', STAT_NUM, (960, 500), pop, te, drift=(-24, 0))
@@ -669,8 +693,11 @@ for sig, op, nm in [(None, 100, 'dots'), (14, 85, 'glow 14 px')]:
         b.keys(d, 'strokeWidth', [(f, 0, 'snapOut'), (f + 3, 6, 'snapOut')], 'dot')
 cmds = []
 for (y, x0, x1) in MAP['rows']:
-    cmds += [{"type": "moveTo", "x": x0, "y": y}, {"type": "lineTo", "x": x1 + 0.02, "y": y}]
-b.shape('US dot grid (6 px dots, #FFFFFF 18%)', G13, a, e, cmds, stroke=([1, 1, 1, 0.18], 6, [0.01, pitch - 0.01]))
+    for k in range(int(round((x1 - x0) / pitch)) + 1):
+        x = x0 + k * pitch
+        cmds += [{"type": "moveTo", "x": x, "y": y}, {"type": "lineTo", "x": x + 0.01, "y": y}]
+b.shape(f'US dot grid ({len(cmds) // 2} dots, 6 px on a {pitch:g} px lattice, #FFFFFF 18%)', G13, a, e, cmds,
+        stroke=([1, 1, 1, 0.18], 6, []))
 black(G13, a, e)
 footage(12, V)
 footage(11, V)
@@ -679,7 +706,7 @@ footage(11, V)
 T, V, ta, te, va, ve = scene(5, '"So why is a dictation company betting on a party app?"')
 caption_line(T, '42:So 43:why 44:is', 540, WF[45], ta, line_pill=False)
 caption_line(T, '45:a 46:*dictation 47:company', 860, WF[48], ta)        # under the card
-caption_line(T, '48:betting 49:on', 540, WF[50], ta)
+caption_line(T, '48:betting 49:on', 540, WF[50], ta, handover=False)
 beat_line(T, '50:a 51:party 52:app?', 540, te)
 a, e = win(19)
 G19 = b.group('Shot 19 · Black beat', V, a, e)
@@ -691,7 +718,7 @@ G17 = b.group('Shot 17 · B20 card on black', V, a, e, pos=(960, 500), anchor=(9
 b.keys(G17, 'positionY', [(a + 7, 500, 'glide'), (e, 476, 'glide')], 'c17')       # drifts 24 px up
 c17, h17, _ = card_footage(17, G17, a, e, 560, (960, 500), radius=6, border=[1, 1, 1, 0.10], glow=30, max_h=640,
                           focus=(292, 402), zoom=1.22)     # the phone body fills the card's width
-b.keys(c17, 'opacity', [(a, 0, 'glide'), (a + 2, 100, 'glide')], 'c17o')
+b.keys(c17, 'opacity', [(a, 60, 'glide'), (a + 2, 100, 'glide')], 'c17o')
 land(c17, a + 1, (960, 560), (960, 500), rot_over=1.2)
 black(G17, a, e)
 s = footage(16, V)
@@ -703,7 +730,7 @@ caption_line(T, '53:Because 54:the 55:whole', 540, WF[56], ta, line_pill=False)
 caption_line(T, '56:voice 57:AI 58:industry', 540, WF[59], ta)
 caption_line(T, '59:is 60:*racing', 540, WF[61], ta)
 caption_line(T, '61:to 62:build 63:a', 540, WF[64], ta)
-caption_line(T, '64:more 65:accurate', 540, WF[66], ta)
+caption_line(T, '64:more 65:accurate', 540, WF[66], ta, handover=False)
 a, e = win(25)
 G25 = b.group('Shot 25 · A02 Glow Centerpiece ("model" behind the rack)', V, a, e, pos=(960, 540), anchor=(960, 540))
 push(G25, a, e, 100, 105)
@@ -718,8 +745,8 @@ big_word(G25, 'model', BIG_SERIF.with_(size=320), (960, 540), WF[66], e, drift=(
 still('A02 floor, mist and light', G25, a, e, 'img-a02', (1672, 941), (W, H), (960, 540))
 # shot 24 · plan backup B25.png (B23 has no bars on screen): detail crop on the bars
 a, e = win(24)
-s = still('Shot 24 · B25 error-rate bars (detail crop)', V, a, e, 'img-b25', (1536, 800), (W, H), (960, 540),
-          focus=(810, 533), zoom=1.5)      # both bars and their Before / After labels; caption between grid lines
+s = still('Shot 24 · B25 error-rate chart (whole chart, Before / After cards and bars)', V, a, e, 'img-b25',
+          (1920, 1080), (W, H), (960, 540))      # caption sits between the 30% and 25% grid lines, between the bars
 b.footage_look(s, seed=24 * 7 + 3, dim=0.15, grain=0.18)
 push(s, a, e, 100, 103)
 a, e = win(23)
@@ -727,7 +754,7 @@ s = footage(23, V, box=(W + 80, H + 45), pos=(980, 540))
 b.keys(s, 'positionX', [(a, 980, 'glide'), (e, 940, 'glide')], 'drift')    # slow lateral drift 40 px
 footage(22, V)
 footage(21, V)
-s = footage(20, V)
+s = footage(20, V, focus=(1147, 540), zoom=1.3)   # caption lands on clear panel, right of the transcript bubbles
 push(s, *win(20), 100, 104)
 
 # ================================================================== SCENE 7 · frames 469-523
@@ -755,7 +782,7 @@ T, V, ta, te, va, ve = scene(8, '"While Wispr is making the smarter move and dou
 caption_line(T, '76:While 77:Wispr 78:is', 540, WF[79], ta, line_pill=False)
 caption_line(T, '79:making 80:the 81:*smarter', 860, WF[82], ta, dark=True)
 caption_line(T, '82:move 83:and 84:doubling 85:down', 900, WF[86], ta, dark=True)
-caption_line(T, '86:on', 160, WF[87], ta, line_pill=False)
+caption_line(T, '86:on', 160, WF[87], ta, line_pill=False, handover=False)
 # shot 33 · three glass cards in front of the big glowing "distribution"
 a, e = win(33)
 G33 = b.group('Shot 33 · Glass UI cards + "distribution"', V, a, e)
@@ -829,10 +856,11 @@ push(s, *win(30), 100, 104)
 # ================================================================== SCENE 9 · frames 620-779
 T, V, ta, te, va, ve = scene(9, '"At Wispr\'s size, the fastest way to sustain and catalyze your growth is to acquire '
                                 'a company whose distribution complements your product."')
-ST = b.group("Big stat · $2B / At Wispr's size", T, ta, WF[91])
-big_word(ST, '$2B', STAT_NUM, (0, 480), ta, WF[91], x_left=160, drift=(24, 0))
-stat_label(ST, "88:At 89:Wispr's 90:size", 660, WF[91], x_left=160, t0=ta)
-caption_line(T, '91:the 92:*fastest 93:way', 540, WF[94], ta, line_pill=False)
+e34 = win(34)[1]                     # $2B leaves with shot 34 (one frame before the glitch into 35 shows it)
+ST = b.group("Big stat · $2B / At Wispr's size", T, ta, e34)
+big_word(ST, '$2B', STAT_NUM, (0, 480), ta, e34, x_left=160, drift=(24, 0))
+stat_label(ST, "88:At 89:Wispr's 90:size", 660, e34, x_left=160, t0=ta)
+caption_line(T, '91:the 92:*fastest 93:way', 540, WF[94], e34, line_pill=False)
 caption_line(T, '94:to 95:sustain 96:and', 540, WF[97], ta)
 caption_line(T, '97:catalyze 98:your 99:*growth', 540, WF[100], ta)
 caption_line(T, '100:is 101:to 102:*acquire', 540, WF[103], ta)
@@ -986,18 +1014,19 @@ grey(G41, a, e)
 T, V, ta, te, va, ve = scene(11, '"Raising money can keep a competitor alive for a year or two."')
 caption_line(T, '115:Raising 116:money', 540, WF[117], ta, line_pill=False)
 caption_line(T, '117:can 118:keep 119:a', 540, WF[120], ta)
-caption_line(T, '120:competitor 121:*alive', 540, WF[122], ta)
-PW_A, PW_E = WF[122], 883            # pinwheel wipe (plan 897-910)
+caption_line(T, '120:competitor 121:*alive', 540, WF[122], ta, handover=False)
+PW_A = WF[122]                       # pinwheel wipe: plan 897-910 is 14 of the shot's 37 frames -> 8 here
+PW_E = PW_A + 8                      # (keep in step with cut_selects.need(45))
 BEATS = '122:for 123:a 124:year 125:or 126:two.'
-SQ0, SQ1 = 420, 480                  # centre square: 420 px, grows to 480% (2016 px)
+SQ0, SQ1 = 420, 300                  # centre square: 420 px, grows to 300% (1260 px, full height): it never
+                                     # fills the frame width, so the cut to the positive beat comes first
 NEG = b.group('Black beat · negative, inside the pinwheel square', T, PW_A, PW_E)
 sqm = b.rect('Square window (matte)', NEG, PW_A, PW_E, (SQ0, SQ0), [1, 1, 1, 1], pos=(960, 540))
 b.keys_xy(sqm, 'scale', [(PW_A, (100, 100), 'swing'), (PW_E - 1, (SQ1, SQ1), 'swing')], 'sq')
 NB = beat_line(NEG, BEATS, 540, PW_E, color='#000000', name='Beat words (black on white)', a=PW_A)
 b.matte(NB, sqm)
-beat_line(T, BEATS, 540, te, a=PW_E, name='Black beat · for a year or two. (positive, full frame)',
-          starts={i: PW_E for i in range(122, 127)})
 e46 = win(46)[1]                     # one frame early: glitch micro-cut into shot 47
+beat_line(T, BEATS, 540, e46, a=PW_E, name='Black beat · for a year or two. (positive, full frame)')
 G46 = b.group('Shot 46 · Black beat', V, PW_E, e46)
 radial_glow(G46, PW_E, e46)
 black(G46, PW_E, e46)
@@ -1038,9 +1067,9 @@ def petals(R=600.0, n=6):
 
 
 pw = b.shape('Pinwheel · 6 black petals (grows, rotates 70 deg)', PWG, PW_A, PW_E, petals(), fill=[0, 0, 0, 1],
-             pos=(960, 540), anchor=(960, 540), scale=(55, 55))
+             pos=(960, 540), anchor=(960, 540), scale=(80, 80))
 b.motion_blur(pw)
-b.keys_xy(pw, 'scale', [(PW_A, (55, 55), 'swing'), (PW_E - 1, (300, 300), 'swing')], 'pws')
+b.keys_xy(pw, 'scale', [(PW_A, (80, 80), 'swing'), (PW_E - 1, (330, 330), 'swing')], 'pws')
 b.keys(pw, 'rotation', [(PW_A, 0, 'swing'), (PW_E - 1, 70, 'swing')], 'pwr')
 a, e = win(45)[0], PW_E
 s = footage(45, V, e=e, look=dict(grade=0, sepia=1.0, grain=0.35))
@@ -1057,10 +1086,12 @@ caption_line(T, '132:today 133:will', 540, WF[134], ta)
 caption_line(T, '134:keep 135:paying 136:off', 540, WF[137], ta)
 toks = parse('137:for 138:years 139:to 140:come.')
 sl = layout(toks, 540, LARGE_SERIF, LARGE_SERIF)
-LS = b.group('Large serif · for years to come. (tight glow)', T, WF[137] - 4, te)
+ls0 = handoff(137)
+LS = b.group('Large serif · for years to come. (tight glow)', T, ls0, te)
+LINES.append((T, 540, ls0, te, 'for years to come.'))
 for (i, t, e_), (x, bs, st, w) in zip(toks, sl):
     f = WF[i]
-    g0 = max(f - 4, WF[137] - 4)
+    g0 = max(f - 4, ls0)
     Gw, lids, effs = glow_copies(LS, g0, te, text_maker(g0, te, t, LARGE_SERIF, (x, bs)), GLOW_TIGHT, None, t)
     b.keys(Gw, 'opacity', [(f, 35, 'glide'), (f + 3, 100, 'glide')], 'ls')
 s = footage(51, V)
@@ -1081,6 +1112,12 @@ A.append({"type": "addFxMixerEffect", "compositionId": C, "effect": {"id": 2, "e
     "type": "limiter", "ceilingDb": -1.5, "inputDb": 9.5, "lookaheadMs": 5.0, "releaseMs": 80.0, "truePeak": True,
     "stereoLink": 1.0}}})
 
+# caption rows: two lines in the same scene whose rows are closer than 60 px must not overlap in time
+bad = [(n1, n2, max(s1, s2), min(c1, c2)) for i, (p1, y1, s1, c1, n1) in enumerate(LINES)
+       for (p2, y2, s2, c2, n2) in LINES[i + 1:] if p1 == p2 and abs(y1 - y2) < 60 and max(s1, s2) < min(c1, c2)]
+for x in bad:
+    print('CAPTION OVERLAP', x)
+assert not bad
 json.dump(A, open(OUT + '/actions.json', 'w'))
 json.dump(ASSETS, open(OUT + '/assets.json', 'w'), indent=1)
 json.dump({str(k): v for k, v in b.blend_patch.items()}, open(OUT + '/blend.json', 'w'))

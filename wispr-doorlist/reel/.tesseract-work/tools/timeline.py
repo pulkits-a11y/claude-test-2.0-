@@ -6,11 +6,10 @@ Rules from the plan:
   * hook shots (frames 0-124 in the plan, scenes 1-2) may run 10-38 frames;
   * body footage shots run 12-20 frames; hero/graphic holds up to 44; nothing >= 64.
 
-Shots whose start is tied to particular words (a big word, a black beat, a
-caption placed relative to a card, ...) are hard anchors. The remaining cut
-points are chosen by dynamic programming over word onsets, minimising the
-squared deviation from each shot's share plus a penalty for leaving the
-plan's length range.
+Every shot starts on the word the plan's scene tables start it on (the plan's
+shot frames line up with its word frames: mostly the first word of a caption
+line), so each shot carries its own line. Lengths then follow the processed VO;
+footage shots that fall outside 12-20 frames are listed in CHANGES.md.
 
 Writes timeline.json next to this script's parent (.tesseract-work/).
 """
@@ -37,32 +36,32 @@ SCENES = [
    dict(n=5, plan=22, kind="hook", start=14)]),
  dict(n=3, words=(17, 29), shots=[
    dict(n=6, plan=36, kind="footage", start=17, maxlen=38),
-   dict(n=7, plan=15, kind="footage", start=None),
+   dict(n=7, plan=15, kind="footage", start=22),
    dict(n=8, plan=15, kind="footage", start=24),  # swapping
-   dict(n=9, plan=8, kind="graphic", start=None),
+   dict(n=9, plan=8, kind="graphic", start=26),
    dict(n=10, plan=22, kind="graphic", start=27)]),  # for
  dict(n=4, words=(30, 41), shots=[
    dict(n=11, plan=15, kind="footage", start=30),
-   dict(n=12, plan=14, kind="footage", start=None),
+   dict(n=12, plan=14, kind="footage", start=32),
    dict(n=13, plan=22, kind="graphic", start=34),  # four
-   dict(n=14, plan=15, kind="footage", start=None),
+   dict(n=14, plan=15, kind="footage", start=37),
    dict(n=15, plan=22, kind="graphic", start=39)]),  # three
  dict(n=5, words=(42, 52), shots=[
    dict(n=16, plan=22, kind="footage", start=42),
-   dict(n=17, plan=22, kind="graphic", start=None),
-   dict(n=18, plan=14, kind="footage", start=None),
+   dict(n=17, plan=22, kind="graphic", start=45),
+   dict(n=18, plan=14, kind="footage", start=48),
    dict(n=19, plan=23, kind="graphic", start=50)]),  # a (party app?)
  dict(n=6, words=(53, 66), shots=[
    dict(n=20, plan=22, kind="footage", start=53),
-   dict(n=21, plan=22, kind="footage", start=None),
-   dict(n=22, plan=14, kind="footage", start=None),
-   dict(n=23, plan=15, kind="footage", start=None),
-   dict(n=24, plan=15, kind="footage", start=None),
+   dict(n=21, plan=22, kind="footage", start=56),
+   dict(n=22, plan=14, kind="footage", start=59),
+   dict(n=23, plan=15, kind="footage", start=61),
+   dict(n=24, plan=15, kind="footage", start=63),
    dict(n=25, plan=15, kind="graphic", start=65)]),
  dict(n=7, words=(67, 75), shots=[
    dict(n=26, plan=22, kind="footage", start=67),
-   dict(n=27, plan=14, kind="footage", start=None),
-   dict(n=28, plan=15, kind="footage", start=None),
+   dict(n=27, plan=14, kind="footage", start=70),
+   dict(n=28, plan=15, kind="footage", start=72),
    dict(n=29, plan=15, kind="graphic", start=74)]),  # with (Wispr.)
  dict(n=8, words=(76, 87), shots=[
    dict(n=30, plan=22, kind="footage", start=76),
@@ -72,9 +71,9 @@ SCENES = [
  dict(n=9, words=(88, 109), shots=[
    dict(n=34, plan=22, kind="graphic", start=88),
    dict(n=35, plan=22, kind="footage", start=91),   # the (fastest way)
-   dict(n=36, plan=22, kind="footage", start=None),
-   dict(n=37, plan=22, kind="footage", start=None),
-   dict(n=38, plan=22, kind="footage", start=None),
+   dict(n=36, plan=22, kind="footage", start=94),
+   dict(n=37, plan=22, kind="footage", start=97),
+   dict(n=38, plan=22, kind="footage", start=100),
    dict(n=39, plan=29, kind="graphic", start=103),  # a (company whose distribution)
    dict(n=40, plan=23, kind="graphic", start=107)]),  # complements
  dict(n=10, words=(110, 114), shots=[
@@ -82,14 +81,14 @@ SCENES = [
    dict(n=42, plan=22, kind="graphic", start=112)]),  # what
  dict(n=11, words=(115, 126), shots=[
    dict(n=43, plan=15, kind="footage", start=115),
-   dict(n=44, plan=22, kind="footage", start=None),
-   dict(n=45, plan=14, kind="footage", start=None),
+   dict(n=44, plan=22, kind="footage", start=117),
+   dict(n=45, plan=14, kind="footage", start=120),
    dict(n=46, plan=37, kind="graphic", start=122)]),  # for (a year or two)
  dict(n=12, words=(127, 140), shots=[
    dict(n=47, plan=15, kind="footage", start=127),
-   dict(n=48, plan=22, kind="footage", start=None),
-   dict(n=49, plan=14, kind="footage", start=None),
-   dict(n=50, plan=22, kind="footage", start=None),
+   dict(n=48, plan=22, kind="footage", start=129),
+   dict(n=49, plan=14, kind="footage", start=132),
+   dict(n=50, plan=22, kind="footage", start=134),
    dict(n=51, plan=30, kind="graphic", start=137)]),  # for (years to come)
 ]
 

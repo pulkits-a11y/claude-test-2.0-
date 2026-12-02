@@ -48,16 +48,16 @@
  {
   "shot": 22,
   "file": "B24.mp4",
-  "in": 69.0,
+  "in": 1.0,
   "dur": 0.76,
   "crop": [
-   470,
-   295,
-   960,
-   540
+   185,
+   108,
+   1540,
+   866
   ],
-  "desc": "OpenAI \"New speech-to-text models\" page (gpt-4o-transcribe), tight on the text",
-  "notes": "B24 has no on-screen transcription output; the STT announcement text is the closest moment (the 219 s pick was the text-to-speech demo)"
+  "desc": "OpenAI launch page 'Introducing next-generation audio models in the API', tight on the heading; 'Try on openai.fm' button below. The caption sits in the clear row between the heading and the subtitle.",
+  "notes": "round 2: replaces the 'New speech-to-text models' text (69.0 s) so the company reads (scene 6 Do: logos readable)"
  },
  {
   "shot": 23,

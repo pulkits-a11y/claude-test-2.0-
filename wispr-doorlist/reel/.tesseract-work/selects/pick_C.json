@@ -97,13 +97,13 @@
   "in": 42.2,
   "dur": 0.8,
   "crop": [
-   0,
-   293,
-   608,
-   342
+   36,
+   113,
+   535,
+   301
   ],
   "desc": "",
-  "notes": "agent C draft pick (agent stopped before writing JSON) | framed so the caption sits in the clear row between the date and the share icons"
+  "notes": "agent C draft pick (agent stopped before writing JSON) | framed so the caption sits in the clear row between the date and the share icons | round 2: crop inside the page (x 36-571) so no sweater bars; The Verge logo, clear row, then the headline"
  },
  {
   "shot": 45,

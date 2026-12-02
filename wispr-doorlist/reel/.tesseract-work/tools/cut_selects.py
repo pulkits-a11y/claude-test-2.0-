@@ -43,8 +43,8 @@ def need(n):
     """Frames of the timeline this select must cover."""
     if n == 31:                    # B34 runs through the card shrink and the card split (one take)
         return win(31)[0], win(32)[1]
-    if n == 45:                    # B31 stays visible under the pinwheel until it covers the frame
-        return win(45)[0], 883
+    if n == 45:                    # B31 stays visible under the pinwheel (8 frames into shot 46)
+        return win(45)[0], win(46)[0] + 8
     return win(n)
 
 

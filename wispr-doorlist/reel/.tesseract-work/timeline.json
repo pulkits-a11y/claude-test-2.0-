@@ -1162,9 +1162,9 @@
    "shot": 6,
    "kind": "footage",
    "start": 115,
-   "end": 146,
-   "length": 31,
-   "target": 31.8,
+   "end": 144,
+   "length": 29,
+   "target": 29.0,
    "plan": 36,
    "first_word": "It"
   },
@@ -1172,12 +1172,12 @@
    "scene": 3,
    "shot": 7,
    "kind": "footage",
-   "start": 146,
+   "start": 144,
    "end": 160,
-   "length": 14,
-   "target": 13.2,
+   "length": 16,
+   "target": 16.0,
    "plan": 15,
-   "first_word": "Virginia"
+   "first_word": "of"
   },
   {
    "scene": 3,
@@ -1186,7 +1186,7 @@
    "start": 160,
    "end": 178,
    "length": 18,
-   "target": 18.9,
+   "target": 18.0,
    "plan": 15,
    "first_word": "swapping"
   },
@@ -1197,7 +1197,7 @@
    "start": 178,
    "end": 189,
    "length": 11,
-   "target": 10.1,
+   "target": 11.0,
    "plan": 8,
    "first_word": "wristbands"
   },
@@ -1219,7 +1219,7 @@
    "start": 211,
    "end": 224,
    "length": 13,
-   "target": 11.9,
+   "target": 13.0,
    "plan": 15,
    "first_word": "Now"
   },
@@ -1230,7 +1230,7 @@
    "start": 224,
    "end": 234,
    "length": 10,
-   "target": 11.1,
+   "target": 10.0,
    "plan": 14,
    "first_word": "on"
   },
@@ -1241,7 +1241,7 @@
    "start": 234,
    "end": 265,
    "length": 31,
-   "target": 25.6,
+   "target": 31.0,
    "plan": 22,
    "first_word": "four"
   },
@@ -1252,7 +1252,7 @@
    "start": 265,
    "end": 277,
    "length": 12,
-   "target": 17.4,
+   "target": 12.0,
    "plan": 15,
    "first_word": "with"
   },
@@ -1274,7 +1274,7 @@
    "start": 307,
    "end": 324,
    "length": 17,
-   "target": 19.3,
+   "target": 17.0,
    "plan": 22,
    "first_word": "So"
   },
@@ -1283,9 +1283,9 @@
    "shot": 17,
    "kind": "graphic",
    "start": 324,
-   "end": 340,
-   "length": 16,
-   "target": 19.3,
+   "end": 349,
+   "length": 25,
+   "target": 25.0,
    "plan": 22,
    "first_word": "a"
   },
@@ -1293,12 +1293,12 @@
    "scene": 5,
    "shot": 18,
    "kind": "footage",
-   "start": 340,
+   "start": 349,
    "end": 358,
-   "length": 18,
-   "target": 12.3,
+   "length": 9,
+   "target": 9.0,
    "plan": 14,
-   "first_word": "company"
+   "first_word": "betting"
   },
   {
    "scene": 5,
@@ -1318,7 +1318,7 @@
    "start": 375,
    "end": 393,
    "length": 18,
-   "target": 18.5,
+   "target": 18.0,
    "plan": 22,
    "first_word": "Because"
   },
@@ -1327,9 +1327,9 @@
    "shot": 21,
    "kind": "footage",
    "start": 393,
-   "end": 407,
-   "length": 14,
-   "target": 18.5,
+   "end": 418,
+   "length": 25,
+   "target": 25.0,
    "plan": 22,
    "first_word": "voice"
   },
@@ -1337,34 +1337,34 @@
    "scene": 6,
    "shot": 22,
    "kind": "footage",
-   "start": 407,
-   "end": 424,
-   "length": 17,
-   "target": 11.8,
+   "start": 418,
+   "end": 433,
+   "length": 15,
+   "target": 15.0,
    "plan": 14,
-   "first_word": "industry"
+   "first_word": "is"
   },
   {
    "scene": 6,
    "shot": 23,
    "kind": "footage",
-   "start": 424,
-   "end": 436,
-   "length": 12,
-   "target": 12.6,
+   "start": 433,
+   "end": 441,
+   "length": 8,
+   "target": 8.0,
    "plan": 15,
-   "first_word": "racing"
+   "first_word": "to"
   },
   {
    "scene": 6,
    "shot": 24,
    "kind": "footage",
-   "start": 436,
+   "start": 441,
    "end": 449,
-   "length": 13,
-   "target": 12.6,
+   "length": 8,
+   "target": 8.0,
    "plan": 15,
-   "first_word": "build"
+   "first_word": "a"
   },
   {
    "scene": 6,
@@ -1382,9 +1382,9 @@
    "shot": 26,
    "kind": "footage",
    "start": 469,
-   "end": 480,
-   "length": 11,
-   "target": 17.3,
+   "end": 495,
+   "length": 26,
+   "target": 26.0,
    "plan": 22,
    "first_word": "Or"
   },
@@ -1392,23 +1392,23 @@
    "scene": 7,
    "shot": 27,
    "kind": "footage",
-   "start": 480,
-   "end": 495,
-   "length": 15,
-   "target": 11.0,
+   "start": 495,
+   "end": 502,
+   "length": 7,
+   "target": 7.0,
    "plan": 14,
-   "first_word": "raising"
+   "first_word": "just"
   },
   {
    "scene": 7,
    "shot": 28,
    "kind": "footage",
-   "start": 495,
+   "start": 502,
    "end": 509,
-   "length": 14,
-   "target": 11.8,
+   "length": 7,
+   "target": 7.0,
    "plan": 15,
-   "first_word": "just"
+   "first_word": "keep"
   },
   {
    "scene": 7,
@@ -1483,7 +1483,7 @@
    "start": 643,
    "end": 662,
    "length": 19,
-   "target": 19.2,
+   "target": 19.0,
    "plan": 22,
    "first_word": "the"
   },
@@ -1494,7 +1494,7 @@
    "start": 662,
    "end": 679,
    "length": 17,
-   "target": 19.2,
+   "target": 17.0,
    "plan": 22,
    "first_word": "to"
   },
@@ -1503,9 +1503,9 @@
    "shot": 37,
    "kind": "footage",
    "start": 679,
-   "end": 696,
-   "length": 17,
-   "target": 19.2,
+   "end": 704,
+   "length": 25,
+   "target": 25.0,
    "plan": 22,
    "first_word": "catalyze"
   },
@@ -1513,12 +1513,12 @@
    "scene": 9,
    "shot": 38,
    "kind": "footage",
-   "start": 696,
+   "start": 704,
    "end": 720,
-   "length": 24,
-   "target": 19.2,
+   "length": 16,
+   "target": 16.0,
    "plan": 22,
-   "first_word": "growth"
+   "first_word": "is"
   },
   {
    "scene": 9,
@@ -1569,9 +1569,9 @@
    "shot": 43,
    "kind": "footage",
    "start": 823,
-   "end": 843,
-   "length": 20,
-   "target": 13.8,
+   "end": 838,
+   "length": 15,
+   "target": 15.0,
    "plan": 15,
    "first_word": "Raising"
   },
@@ -1579,23 +1579,23 @@
    "scene": 11,
    "shot": 44,
    "kind": "footage",
-   "start": 843,
-   "end": 861,
-   "length": 18,
-   "target": 20.3,
+   "start": 838,
+   "end": 848,
+   "length": 10,
+   "target": 10.0,
    "plan": 22,
-   "first_word": "keep"
+   "first_word": "can"
   },
   {
    "scene": 11,
    "shot": 45,
    "kind": "footage",
-   "start": 861,
+   "start": 848,
    "end": 870,
-   "length": 9,
-   "target": 12.9,
+   "length": 22,
+   "target": 22.0,
    "plan": 14,
-   "first_word": "alive"
+   "first_word": "competitor"
   },
   {
    "scene": 11,
@@ -1615,7 +1615,7 @@
    "start": 890,
    "end": 908,
    "length": 18,
-   "target": 15.0,
+   "target": 18.0,
    "plan": 15,
    "first_word": "The"
   },
@@ -1626,7 +1626,7 @@
    "start": 908,
    "end": 927,
    "length": 19,
-   "target": 22.0,
+   "target": 19.0,
    "plan": 22,
    "first_word": "Wispr"
   },
@@ -1637,7 +1637,7 @@
    "start": 927,
    "end": 942,
    "length": 15,
-   "target": 14.0,
+   "target": 15.0,
    "plan": 14,
    "first_word": "today"
   },
@@ -1648,7 +1648,7 @@
    "start": 942,
    "end": 963,
    "length": 21,
-   "target": 22.0,
+   "target": 21.0,
    "plan": 22,
    "first_word": "keep"
   },
@@ -1682,8 +1682,8 @@
   {
    "into_shot": 7,
    "frames": [
-    144,
-    145
+    142,
+    143
    ]
   },
   {
@@ -1717,8 +1717,8 @@
   {
    "into_shot": 18,
    "frames": [
-    338,
-    339
+    347,
+    348
    ]
   },
   {
@@ -1731,36 +1731,36 @@
   {
    "into_shot": 22,
    "frames": [
-    405,
-    406
+    416,
+    417
    ]
   },
   {
    "into_shot": 23,
    "frames": [
-    422,
-    423
+    431,
+    432
    ]
   },
   {
    "into_shot": 24,
    "frames": [
-    434,
-    435
+    439,
+    440
    ]
   },
   {
    "into_shot": 27,
    "frames": [
-    478,
-    479
+    493,
+    494
    ]
   },
   {
    "into_shot": 28,
    "frames": [
-    493,
-    494
+    500,
+    501
    ]
   },
   {
@@ -1794,15 +1794,15 @@
   {
    "into_shot": 44,
    "frames": [
-    841,
-    842
+    836,
+    837
    ]
   },
   {
    "into_shot": 45,
    "frames": [
-    859,
-    860
+    846,
+    847
    ]
   },
   {
