@@ -1,2 +1,0 @@
-{"encodedAudio":{"integratedLufs":-14.48,"truePeakDbtp":-1.42},"outputPath":"export/WisprDoorlist_720p25.mp4","renderSecondsPerFrame":0.57099408}
-{"attempt":1,"command":"export","completed":988,"elapsedSeconds":634.655215993,"etaSeconds":null,"frameCache":{"keptImages":0,"path":"/root/.cache/tesseract/frame-cache","reusedFrames":0},"phase":"complete","ratePerSecond":null,"reusedFrames":0,"schemaVersion":1,"total":988,"type":"complete","unit":"frames"}

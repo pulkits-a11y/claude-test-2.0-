@@ -1,8 +1,8 @@
 """Choose the RawCanvas logo colour per screen from a render WITHOUT the logo.
 
 usage: python3 logo_schedule.py RENDER.mp4   -> writes build/logo_schedule.json [[a, e, 'white'|'black'], ...]
-Mean luminance of the area behind the wordmark (padded); black logo when the ground is light. A median filter (7
-frames) removes one- and two-frame flashes and negatives; segments shorter than 8 frames merge into their neighbour.
+Mean luminance of the area behind the wordmark (padded); black logo when the ground is light. A lone frame (a flash
+or a negative) takes its neighbours' colour; segments shorter than 4 frames merge into their neighbour.
 """
 import json, subprocess, sys
 import numpy as np
@@ -19,7 +19,10 @@ m = lum.mean(axis=(1, 2))
 p90 = np.percentile(lum.reshape(len(lum), -1), 90, axis=1)
 light = (0.65 * m + 0.35 * p90) > 0.5
 n = len(light)
-med = np.array([np.median(light[max(0, i - 3):i + 4]) >= 0.5 for i in range(n)])
+med = light.copy()
+for i in range(1, n - 1):                      # a lone frame (flash, negative) takes its neighbours' colour
+    if med[i - 1] == light[i + 1] != light[i]:
+        med[i] = med[i - 1]
 segs = []
 for i, v in enumerate(med):
     if segs and segs[-1][2] == v:
@@ -30,7 +33,7 @@ changed = True
 while changed and len(segs) > 1:
     changed = False
     for j, (a, e, v) in enumerate(segs):
-        if e - a < 8:
+        if e - a < 4:
             if j == 0:
                 segs[1][0] = a
             else:

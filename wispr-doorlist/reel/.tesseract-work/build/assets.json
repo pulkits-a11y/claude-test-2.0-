@@ -1,5 +1,15 @@
 [
  [
+  "img-rawcanvas-white",
+  "image",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/logos/rawcanvas_wordmark_white.png"
+ ],
+ [
+  "img-rawcanvas-black",
+  "image",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/logos/rawcanvas_wordmark_black.png"
+ ],
+ [
   "img-t6001",
   "image",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/cutouts/hook6_frames/h001.png"
