@@ -1,0 +1,160 @@
+[
+ {
+  "shot": 16,
+  "file": "B17.mp4",
+  "in": 15.24,
+  "dur": 0.72,
+  "crop": null,
+  "desc": "ChatGPT-style page 'Ready when you are.' with Tanay (Wispr CEO) talking in a webcam PIP top-right. First 4 frames: empty 'Ask anything' box with the black 'Dictating with Wispr Flow' pill at the bottom; from the 5th frame (15.40) the dictated line 'With Wispr Flow, I can just speak long prompts.' sits in the box and the pill fades out.",
+  "notes": "One take: hard cut at 16.100 (0.14 s after the window); the burned-in subtitle 'I can just speak long prompts' clears at 15.200, before the in-point. Source 1668x1080 @60 fps: cover-fill keeps source y ~71-1009, trimming ~17 px off the top of the PIP (face fine). Text box lands at output y ~240, PIP top-right; the middle of the frame is plain white, so the caption (dark on white) covers nothing. Push 100->104% is safe. Alternative: Slack dictation from 41.43."
+ },
+ {
+  "shot": 17,
+  "file": "B20.mp4",
+  "in": 179.4,
+  "dur": 0.72,
+  "crop": [
+   668,
+   268,
+   584,
+   762
+  ],
+  "desc": "iPhone on a white studio shelf, dark-mode New Message with 'Hey, just got out of the meeting. Can we push our call to 4:00? I have a few things I want to run by you first.' above the Flow keyboard in dictation mode: big white live waveform, 'Listening / iPhone Microphone', cancel and confirm buttons.",
+  "notes": "One take (cuts at 176.33 and 183.57); only the waveform moves (largest 179.40-180.07). Source is 1918x1080 with the phone small in the centre (x 718-1202, y 38-1042): as a full 16:9 frame in a 560 px card the phone is only ~140 px wide. If the card can be portrait, crop [668,20,584,1040] makes the phone fill it (560 x 997 card). Alternative: light-mode dictated note, in 140.56 (text lands 140.87). | crop: phone column, portrait card (560 px wide)"
+ },
+ {
+  "shot": 20,
+  "file": "B21.mp4",
+  "in": 59.0,
+  "dur": 0.76,
+  "crop": null,
+  "desc": "ElevenLabs Scribe live-transcription demo: chat-style transcript on a pink panel (Agent 'Thanks for calling Harbor Mutual, Dana speaking. How can I help?' / Client 'Hi, I'm calling to file a claim. I was rear-ended on Route 9.' / Agent 'Sorry to hear that. Are you okay?') while the bottom Client bubble fills word by word: 'Yes, just shaken up.' Animated orb on the right.",
+  "notes": "Layout is still (the scroll ends at 58.6); new words land at y ~0.67-0.80, below the caption. The caption line falls on the lower padding of the 'Hi, I'm calling...' bubble (its text ends at y ~510), so keep the caption shadow. No ElevenLabs logo in this UI; the logo is only on the title cards at ~1.5-3.5 s and ~28.5-32.5 s. Push 100->104% is fine."
+ },
+ {
+  "shot": 21,
+  "file": "B22.mp4",
+  "in": 41.0,
+  "dur": 0.64,
+  "crop": [
+   135,
+   124,
+   1700,
+   956
+  ],
+  "desc": "Deepgram end card: white Deepgram 'D' logo above 'deepgram.com/nova3' (nova3 in green) on dark blue.",
+  "notes": "Static card 40.4-44.7 (29.97 fps). Crop is an optional 1.13x reframe: it centres the card and puts the logo at output y ~216-495 and the URL at ~586-660, so the caption sits between them; with crop null the caption touches the bottom of the D logo (logo ends at source y 562). Alternatives: chrome 'NOVA-3' title 8.40-9.04 (on the middle line, no Deepgram name); the 'no matter the environment' waveform-texture card ~20-21 has no logo."
+ },
+ {
+  "shot": 22,
+  "file": "B24.mp4",
+  "in": 69.0,
+  "dur": 0.76,
+  "crop": [
+   470,
+   295,
+   960,
+   540
+  ],
+  "desc": "OpenAI \"New speech-to-text models\" page (gpt-4o-transcribe), tight on the text",
+  "notes": "B24 has no on-screen transcription output; the STT announcement text is the closest moment (the 219 s pick was the text-to-speech demo)"
+ },
+ {
+  "shot": 23,
+  "file": "B26.mp4",
+  "in": 935.0,
+  "dur": 0.56,
+  "crop": [
+   96,
+   0,
+   1728,
+   972
+  ],
+  "desc": "Straight-on close-up of an NVIDIA HGX B200 module: big white NVIDIA logo on the gold heatsink, label 'HGX B200 SXM6 AC MODULE' with barcodes below, copper heat-pipe ends at the bottom.",
+  "notes": "Locked-off and sharp, no camera move (take runs 931.36-936.80). Crop (1.11x) keeps the logo at output y ~264-418, puts the caption in the dark gap and the HGX label below it (~610-670), and leaves 96 px each side for the 40 px drift. With crop null the caption sits on the 'HGX B200' label line. Alternative: angled logo view 837.80-842.77."
+ },
+ {
+  "shot": 26,
+  "file": "B27.mp4",
+  "in": 2.1,
+  "dur": 0.48,
+  "crop": [
+   0,
+   398,
+   480,
+   270
+  ],
+  "desc": "ElevenLabs news short: 'IIElevenLabs' wordmark on a white band, below it the subtitle 'has raised $180 million in' on red (its second line 'a Series C funding round' is below the crop).",
+  "notes": "Subtitle on from 2.033; the white band starts changing at 2.733. The logo shrinks slightly from ~2.4. Caption lands on the empty white band between logo and subtitle (dark caption). Source 480x854, so this is a 4x upscale and soft; push 100->105% on top."
+ },
+ {
+  "shot": 27,
+  "file": "B28.mp4",
+  "in": 1.3,
+  "dur": 0.68,
+  "crop": [
+   0,
+   174,
+   608,
+   342
+  ],
+  "desc": "Cartesia news short: grey headline box '$100M to Build Elon Musk's AI Voice' ('$100M' and 'Elon Musk's' in red), below it the CARTESIA wordmark and a big green '100,000,000' behind a speaker's head.",
+  "notes": "Headline and figure stable 0.5-3.0 s; the tail of a light glint on the headline box's right end shows in the first 2 frames. Caption falls between the headline box and CARTESIA. Investor strip (Kleiner Perkins, Index Ventures, NVIDIA, Lightspeed) is below the crop. 3.16x upscale."
+ },
+ {
+  "shot": 28,
+  "file": "B27.mp4",
+  "in": 8.5,
+  "dur": 0.64,
+  "crop": [
+   5,
+   590,
+   470,
+   264
+  ],
+  "desc": "SUBSTITUTE for B29 (Gradium, not supplied): black subtitle box 'tripling its valuation to $3.3 billion.' on the plain red animated background of the ElevenLabs short.",
+  "notes": "No other voice-AI company's funding headline exists in the supplied clips (B28 is all Cartesia; B21, B22, B24 are product demos; B26 is GPU footage; B23 is Wispr's own model news), so this is a different figure moment from B27. It names no company and looks clearly different from shot 26 (white logo band) and shot 27 (grey headline + green figure). Subtitle holds 6.47-9.70; the voice cards animating above are outside the crop. 4x upscale, soft."
+ },
+ {
+  "shot": 36,
+  "file": "B19.mp4",
+  "in": 30.89,
+  "dur": 0.72,
+  "crop": [
+   478,
+   440,
+   1129,
+   635
+  ],
+  "desc": "Cursor desktop app composer (~/aria-flow, staging, Local, Composer 2.5 Fast): first one dictated line 'we recently had an outage', then the full dictated paragraph pops in: '...we had a feature that was writing to Redis and it was using one key per user ID, but we didn't put a TTL or expire on the keys...' plus a three-item list.",
+  "notes": "Paragraph lands between source frames 31.133 and 31.167, i.e. on the 8th output frame (31.17). The box grows upward when the text lands; this 1.7x crop holds both states: the one-liner at output y ~235-265, the paragraph at y ~60-497, with the caption below the text over the 'Composer 2.5 Fast' row. The presenter's webcam PIP (top-left) is outside the crop. One take, 30 fps."
+ },
+ {
+  "shot": "still-B20",
+  "file": "B20.mp4",
+  "in": 106.0,
+  "dur": 0.04,
+  "crop": [
+   474,
+   420,
+   958,
+   630
+  ],
+  "desc": "iPhone, dark-mode New Message: 'Hey, just got out of the meeting. Can we push our call to 4:00? I have a few things I want to run by you first.' above the dark Flow keyboard (number keys, 'Flow' space bar, undo and mic buttons).",
+  "notes": "Single frame (dur = one frame). Static and sharp. The crop has the 380:250 card aspect (not 16:9) and frames message + keyboard so it reads at 380x250 (phone ~190 px wide); crop null = whole studio frame cover-filled, phone only ~110 px wide."
+ },
+ {
+  "shot": "backup-B18",
+  "file": "B18.mp4",
+  "in": 30.6,
+  "dur": 0.72,
+  "crop": [
+   0,
+   0,
+   1600,
+   900
+  ],
+  "desc": "Man in the back of an auto-rickshaw dictating into his phone while traffic (a white car) passes behind; the Flow text bubble grows 'Hey team, two things we need to do today: We need to get the updated presentation.' above the Flow waveform pill.",
+  "notes": "Handheld single take 28.44-33.88 (25 fps); the text keeps growing through it, so any 0.72 s inside works. Source has burned-in Hindi subtitles at y ~954-987 ('sir traffic rules ki'); the 1.2x crop removes them and puts the caption between the bubble (output y ~286-527) and the pill (~580-643). crop null keeps the subtitles."
+ }
+]

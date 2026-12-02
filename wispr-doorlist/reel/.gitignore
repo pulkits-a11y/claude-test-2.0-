@@ -1,0 +1,14 @@
+# Large media stays out of git (kept on disk next to the render; re-download with .tesseract-work/drive_get.sh)
+source/broll/
+source/refs/
+source/selects/
+*.wav
+*.npy
+*.tsrct
+*.tsrct.tmp
+export/.*.mp4
+.tesseract-work/schema/
+.tesseract-work/build/doc.json
+.tesseract-work/build/apply.log
+.tesseract-work/download.log
+__pycache__/

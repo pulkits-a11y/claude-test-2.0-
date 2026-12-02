@@ -1,0 +1,29 @@
+{
+ "still-B03": {
+  "asset": "img-still-B03",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects/stills/still_B03.png",
+  "src": "B03.mp4",
+  "t": 201.04,
+  "w": 1920,
+  "h": 1080,
+  "provisional": false
+ },
+ "still-hallway": {
+  "asset": "img-still-hallway",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects/stills/still_hallway.png",
+  "src": "B09.mp4",
+  "t": 1013.0,
+  "w": 1920,
+  "h": 1080,
+  "provisional": false
+ },
+ "still-B20": {
+  "asset": "img-still-B20",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects/stills/still_B20.png",
+  "src": "B20.mp4",
+  "t": 106.0,
+  "w": 958,
+  "h": 630,
+  "provisional": false
+ }
+}

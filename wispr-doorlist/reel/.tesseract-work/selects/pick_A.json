@@ -1,0 +1,150 @@
+[
+ {
+  "shot": 1,
+  "file": "B04.mp4",
+  "in": 69.3,
+  "dur": 1.4,
+  "crop": null,
+  "desc": "Wispr Flow product moment (blurred behind the post card)",
+  "notes": "agent A notes: window settles after 68.9 s; subtitles burned in at the bottom (hidden by 40 px blur + 60% black)"
+ },
+ {
+  "shot": 2,
+  "file": "B02.mp4",
+  "in": 78.32,
+  "dur": 0.92,
+  "crop": null,
+  "desc": "columned Rugby Road houses",
+  "notes": "agent A: no students on porches anywhere in B02; overlay fades in at 79.44"
+ },
+ {
+  "shot": 3,
+  "file": "B03.mp4",
+  "in": 206.8,
+  "dur": 0.68,
+  "crop": null,
+  "desc": "UVA party foyer, handheld phone footage",
+  "notes": "agent A: one take 204.77-208.74, faces below the middle line ~207 s"
+ },
+ {
+  "shot": 4,
+  "file": "B01.mp4",
+  "in": 103.84,
+  "dur": 0.88,
+  "crop": [
+   40,
+   0,
+   1680,
+   945
+  ],
+  "desc": "packed indoor party crowd",
+  "notes": "agent A: no doorway shot exists in B01; packed crowd clean from 103.84 | crop removes the Barstool watermark (bottom right)"
+ },
+ {
+  "shot": 6,
+  "file": "B07.mp4",
+  "in": 109.6,
+  "dur": 1.28,
+  "crop": null,
+  "desc": "drone over the Rotunda, whole Rotunda inside the 270-810 band",
+  "notes": "agent A: 0:01 has the Rotunda too high for the band + a statue in front"
+ },
+ {
+  "shot": 7,
+  "file": "B09.mp4",
+  "in": 603.4,
+  "dur": 0.64,
+  "crop": null,
+  "desc": "Lawn colonnade walk, Rotunda in view",
+  "notes": "agent A"
+ },
+ {
+  "shot": 8,
+  "file": "B10.mp4",
+  "in": 74.6,
+  "dur": 0.8,
+  "crop": [
+   0,
+   24,
+   352,
+   198
+  ],
+  "desc": "striped party tent behind the chain-link fence",
+  "notes": "agent A: no legible wristbands in B10 (512x288 news clip); closest moment | tight crop on the tent and fence, removes the WNEP bug"
+ },
+ {
+  "shot": 9,
+  "file": "B11.mp4",
+  "in": 3.8,
+  "dur": 0.48,
+  "crop": null,
+  "desc": "hands holding a phone up to scan, phone in the upper half of the frame",
+  "notes": "moved from 33.64 (phone screen filled the card centre, under the centred caption; plan Don't). Before the \"SCAN WITH YOUR PHONE\" overlay at 4.6 s"
+ },
+ {
+  "shot": 11,
+  "file": "B13.mp4",
+  "in": 153.2,
+  "dur": 0.56,
+  "crop": null,
+  "desc": "stadium aerial rising toward the rotunda",
+  "notes": "agent A: one take 152.55-174.64"
+ },
+ {
+  "shot": 12,
+  "file": "B14.mp4",
+  "in": 54.2,
+  "dur": 0.48,
+  "crop": null,
+  "desc": "steep top-down over a quad following a walker",
+  "notes": "agent A: 44.5-62.9 top-down segment"
+ },
+ {
+  "shot": 14,
+  "file": "B15.mp4",
+  "in": 71.0,
+  "dur": 0.56,
+  "crop": [
+   336,
+   64,
+   1584,
+   891
+  ],
+  "desc": "campus aerial, third angle",
+  "notes": "agent A: crop removes the burned-in @f1y.girl watermark and letterbox bars"
+ },
+ {
+  "shot": 15,
+  "file": "B09.mp4",
+  "in": 1020.56,
+  "dur": 1.24,
+  "crop": null,
+  "desc": "SUBSTITUTE for B16: busy student walkway and packed patio on the Corner (B09)",
+  "notes": "agent A"
+ },
+ {
+  "shot": 18,
+  "file": "B03.mp4",
+  "in": 125.84,
+  "dur": 0.8,
+  "crop": null,
+  "desc": "girls dancing arms-up, faces mostly below the middle line",
+  "notes": "agent A"
+ },
+ {
+  "shot": "still-B03",
+  "file": "B03.mp4",
+  "in": 201.04,
+  "dur": 0.04,
+  "crop": null,
+  "desc": "party crowd in front of white columns"
+ },
+ {
+  "shot": "still-hallway",
+  "file": "B09.mp4",
+  "in": 1013.0,
+  "dur": 0.04,
+  "crop": null,
+  "desc": "students on the Corner (hallway substitute)"
+ }
+]

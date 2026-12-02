@@ -1,0 +1,162 @@
+[
+ {
+  "shot": 30,
+  "file": "B32.mp4",
+  "in": 225.3,
+  "dur": 1.12,
+  "crop": null,
+  "desc": "",
+  "notes": "agent C draft pick (agent stopped before writing JSON)"
+ },
+ {
+  "shot": "31+32",
+  "file": "B34.mp4",
+  "in": 227.6,
+  "dur": 1.96,
+  "crop": [
+   115,
+   0,
+   1690,
+   950
+  ],
+  "desc": "",
+  "notes": "agent C draft pick (agent stopped before writing JSON) | crop removes the burned-in subtitles"
+ },
+ {
+  "shot": 32,
+  "file": "B33.mp4",
+  "in": 743.45,
+  "dur": 1.16,
+  "crop": null,
+  "desc": "",
+  "notes": "agent C draft pick (agent stopped before writing JSON)"
+ },
+ {
+  "shot": 34,
+  "file": "B35.mp4",
+  "in": 217.0,
+  "dur": 0.96,
+  "crop": [
+   0,
+   205,
+   1360,
+   765
+  ],
+  "desc": "",
+  "notes": "agent C draft pick (agent stopped before writing JSON)"
+ },
+ {
+  "shot": 37,
+  "file": "B37.mp4",
+  "in": 73.7,
+  "dur": 0.72,
+  "crop": null,
+  "desc": "",
+  "notes": "agent C draft pick (agent stopped before writing JSON)"
+ },
+ {
+  "shot": 38,
+  "file": "B44.mp4",
+  "in": 91.3,
+  "dur": 1.0,
+  "crop": [
+   0,
+   289,
+   432,
+   243
+  ],
+  "desc": "",
+  "notes": "agent C draft pick (agent stopped before writing JSON)"
+ },
+ {
+  "shot": 41,
+  "file": "B45.mp4",
+  "in": 3.45,
+  "dur": 0.88,
+  "crop": null,
+  "desc": "",
+  "notes": "agent C draft pick (agent stopped before writing JSON)"
+ },
+ {
+  "shot": 43,
+  "file": "B46.mp4",
+  "in": 5.6,
+  "dur": 0.84,
+  "crop": [
+   0,
+   340,
+   900,
+   506
+  ],
+  "desc": "",
+  "notes": "agent C draft pick (agent stopped before writing JSON)"
+ },
+ {
+  "shot": 44,
+  "file": "B48.mp4",
+  "in": 42.2,
+  "dur": 0.8,
+  "crop": [
+   0,
+   293,
+   608,
+   342
+  ],
+  "desc": "",
+  "notes": "agent C draft pick (agent stopped before writing JSON) | framed so the caption sits in the clear row between the date and the share icons"
+ },
+ {
+  "shot": 45,
+  "file": "B31.mp4",
+  "in": 1.0,
+  "dur": 1.0,
+  "crop": null,
+  "desc": "",
+  "notes": "agent C draft pick (agent stopped before writing JSON)"
+ },
+ {
+  "shot": 47,
+  "file": "B50.mp4",
+  "in": 55.62,
+  "dur": 0.8,
+  "crop": null,
+  "desc": "",
+  "notes": "agent C draft pick (agent stopped before writing JSON)"
+ },
+ {
+  "shot": 48,
+  "file": "B49.mp4",
+  "in": 79.4,
+  "dur": 0.84,
+  "crop": null,
+  "desc": "",
+  "notes": "agent C draft pick (agent stopped before writing JSON)"
+ },
+ {
+  "shot": 49,
+  "file": "B53.mp4",
+  "in": 0.72,
+  "dur": 0.68,
+  "crop": null,
+  "desc": "",
+  "notes": "agent C draft pick (agent stopped before writing JSON)"
+ },
+ {
+  "shot": 50,
+  "file": "B08.mp4",
+  "in": 70.3,
+  "dur": 0.92,
+  "crop": null,
+  "desc": "",
+  "notes": "agent C draft pick (agent stopped before writing JSON)"
+ },
+ {
+  "shot": 51,
+  "file": "B49.mp4",
+  "in": 130.7,
+  "dur": 1.04,
+  "crop": null,
+  "desc": "",
+  "notes": "agent C draft pick (agent stopped before writing JSON)"
+ }
+]
