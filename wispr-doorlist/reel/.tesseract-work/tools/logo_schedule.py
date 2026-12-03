@@ -53,7 +53,7 @@ segs[-1][1] = END
 out = [[int(a), int(e), 'black' if v else 'white'] for a, e, v in segs]
 # v10: hand overrides for steady motion-graphics grounds the 0.5 luminance threshold gets wrong
 # (distribution.png under the S8 grid sits at 0.46, mid-grey with blind shadows: black has ~5x the contrast of white)
-OVERRIDES = [(584, 620, 'black')]
+OVERRIDES = []                 # v11: S8's page is dark now (was [(584, 620, 'black')])
 for oa, oe, ov in OVERRIDES:
     res = []
     for a, e, v in out:

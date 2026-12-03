@@ -1,0 +1,33 @@
+#6 t=0.00s (frame 0) dur=2.741478 annot=no replies=0 attach=0
+  Change this segment of the hook in the following ways, 
+  
+  I want a super fast paced montage style match cut, and I don't want it to zoom in, I want it the camera to move to the right to transition onto the next broll. 
+  
+  and no mosaic zoom outs etc. Should catch the attention of the viewer immediately. 
+  
+  text should be on the left and also the right. word by word. 
+  
+  Find a way to incorporate the same (x, y) lines here, so the style remains consistent throughout, that's why. But don't force it, add it very subtly and animate it properly as well just like the other shots.
+  
+  This is the most important part of the video, so make sure it's absolutely top notch and perfect.
+#4 t=2.40s (frame 60) dur=None annot=no replies=0 attach=0
+  remove the beige background image and make it dark colored in the entire motion graphic like the other motion graphics have dark backgrounds.
+#7 t=2.50s (frame 62) dur=0.0 annot=no replies=0 attach=0
+  don't use this kind of text animation for "students".
+#5 t=4.12s (frame 103) dur=None annot=no replies=0 attach=0
+  change the BROLL inside to an actual party video, the video inside the door isn't great. It's bad, it's ruining the video.
+#3 t=7.33s (frame 183) dur=None annot=no replies=0 attach=0
+  remove the beige background image and make it dark colored in the entire motion graphic like the other motion graphics have dark backgrounds.
+#2 t=14.02s (frame 350) dur=None annot=no replies=0 attach=0
+  remove the beige background image and make it dark colored in the entire motion graphic like the other motion graphics have dark backgrounds.
+#8 t=19.64s (frame 491) dur=None annot=no replies=0 attach=0
+  I asked you to swap these three videos in this motion graphic with actual footage of people raising money, these three videos don't visualize that properly. And find them from youtube Download it yourself or  if you can't send it over to me.
+#1 t=23.60s (frame 590) dur=0.0 annot=no replies=0 attach=0
+  remove the beige background image and make it dark colored in the entire motion graphic like the other motion graphics have dark backgrounds.
+#10 t=24.68s (frame 617) dur=None annot=no replies=0 attach=0
+  Find a way to incorporate the same (x, y) lines here, it feels a tad bit blank, that's why. But don't force it, add it very subtly and animate it properly as well just like the other shots.
+  very minimal on this one.
+#9 t=29.80s (frame 745) dur=0.0 annot=no replies=0 attach=0
+  remove the (x, y) from this line and only keep the borders. And make it green just like the heartrate style line that we have underneath this.
+#11 t=35.56s (frame 889) dur=None annot=no replies=0 attach=0
+  the arrow in the clock and the cent dot don't look good, could be better. The circular lines could be a tiny bit thicker.
