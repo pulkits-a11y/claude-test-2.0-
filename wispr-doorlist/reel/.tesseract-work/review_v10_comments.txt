@@ -1,0 +1,74 @@
+#23 t=1.62s (frame 41) dur=None annot=no replies=0 attach=0
+  change hte background to "hookbg.png"
+#1 t=2.76s (frame 69) dur=None annot=no replies=0 attach=0
+  I don't want this slide effect here. I want the same white flicker sillouhette glitch transition here that we have all the way at the end   
+#2 t=4.24s (frame 106) dur=None annot=no replies=0 attach=0
+  zoom into doorlist right here. With motion blur and non-linear duration / speed of course. 
+#5 t=6.36s (frame 159) dur=None annot=no replies=0 attach=0
+  instead of hard cutting to the motion graphic here, here i want the slide transition I previously asked you to remove, exactly like that I want it here
+#24 t=6.88s (frame 172) dur=None annot=no replies=0 attach=0
+  change the background to "QRcode.png"
+#16 t=7.17s (frame 179) dur=None annot=no replies=0 attach=0
+  - Replace the plain white background with the provided warm beige textured background.
+- Add solid black cinematic letterbox bars at the top and bottom.
+- Preserve all three wristbands exactly as they are.
+- Keep the wristbands horizontally aligned and evenly spaced.
+- Add subtle, realistic shadows underneath each wristband to make them feel physically grounded.
+- Apply a very subtle fisheye distortion to the entire composition.
+- Add fine film grain to match the footage.
+- Slightly desaturate the overall colours for a vintage cinematic feel.
+
+- Keep the title black and centrally aligned.
+- Reduce the title size slightly if necessary to give the composition breathing room.
+- Add subtle edge darkening (vignette).
+- Keep lighting warm, soft and directional.
+- Preserve the original wristband colours, textures, typography, icons and serial numbers.
+- Do not introduce additional decorative elements, gradients, borders or illustrations.
+- Overall goal: Make the graphic feel like a cinematic insert from the same film, not a standalone presentation slide.
+#15 t=7.44s (frame 186) dur=None annot=no replies=0 attach=0
+  I want black bars on the top and bottom for this entire motion graphics animation as well. And add a subtle fisheye effect as well.
+#3 t=7.52s (frame 188) dur=None annot=no replies=0 attach=0
+  No I don't want the entire screen to glitch here, that looks really low effort, I only want the bands to glitch and then become the phone. The text should animate as is without the glitch 
+#25 t=7.72s (frame 193) dur=None annot=no replies=0 attach=0
+  THIS COMMENT THAT I AM GOING TO MAKE APPLIES FOR THROUGHOUT THE VIDEO:
+
+FOR THIS, DON'T MAKE IT ROUNDED, MAKE IT A BOX. NO ROUNDED CORNERS / BORDER RADIUS. 
+
+AND MAKE THIS FLICKER FASTER. SHOULDN'T EVEN BE ABLE TO NOTICE THAT IT'S THERE.  
+#4 t=8.12s (frame 203) dur=None annot=no replies=0 attach=0
+  remove the line that animates over the QR, looks bad 
+#19 t=11.48s (frame 287) dur=None annot=no replies=0 attach=0
+  to the broll behind, make it a bit more warmer maybe, like the color grading
+#14 t=12.30s (frame 307) dur=None annot=no replies=0 attach=0
+  I want the same opening animation which is on 0:22
+#20 t=12.68s (frame 317) dur=None annot=no replies=0 attach=0
+  replace the plain white background to "dictation.png"
+#7 t=15.16s (frame 379) dur=None annot=no replies=0 attach=0
+  after zooming in really close to the wavebars, it sort of stops and then the bars expand which doesn't feel seamless, 
+
+right when it's about to stop, start expanding the bars so that the camera doesn't have to akwardly stop for a millisecond and then the bars starting to expand 
+#6 t=15.51s (frame 388) dur=None annot=no replies=0 attach=0
+  These lines needs to move faster so the transiton is seamless and should not be linear, they feel linear at the moment, and the individual wave bars should have glow in them. 
+#21 t=19.01s (frame 475) dur=None annot=no replies=0 attach=0
+  change the background of this motion graphic to "dictation.png"
+#22 t=23.20s (frame 580) dur=None annot=no replies=0 attach=0
+  replace the "to be bg" or the white part / background of this motion graphic to "distribution.png"
+#10 t=27.92s (frame 698) dur=None annot=no replies=0 attach=0
+  remove the dotted lines from the background. 
+#11 t=28.68s (frame 717) dur=None annot=no replies=0 attach=0
+  remove the dotted pattern here as well
+#17 t=29.24s (frame 731) dur=None annot=no replies=0 attach=0
+  add little bit of color grading for both of the brolls here where they are a bit warmer.  
+#12 t=29.76s (frame 744) dur=None annot=yes replies=0 attach=0
+  remove the arrow and the dots at each of it's ends. Onyl keep the x, y values text and then the corners only borders. 
+  ANNOT: "[{\"tool\":\"pen\",\"color\":\"#F27637\",\"size\":3,\"xs\":[0.4546191247974068,0.41085899513776336,0.41247974068071314,0.41572123176661263,0.4181523500810373,0.42625607779578606,0.44165316045380876,0.46110210696920584,0.4837925445705024,0.506482982171799,0.5291734197730956,0.539708265802269,0.5494327390599676,0.5615883306320908,0.5745542949756888,0.5842787682333873,0.5907617504051864,0.5940032414910859,0.5964343598055105,0.5972447325769854,0.5980551053484603,0.5980551053484603,0.5980551053484603,0.5948136142625607,0.5891410048622366,0.5818476499189628,0.5729335494327391,0.5648298217179902,0.5551053484602917,0.5478119935170178,0.539708265802269,0.5324149108589952,0.5251215559157212,0.5153970826580226,0.5089141004862237,0.5024311183144247,0.4959481361426256,0.49108589951377635,0.4854132901134522,0.4813614262560778,0.47649918962722854,0.473257698541329,0.4675850891410049,0.4627228525121556,0.4586709886547812,0.4554294975688817,0.4538087520259319,0.4529983792544571,0.4521880064829822,0.4505672609400324,0.4481361426256078,0.44489465153970825,0.44165316045380876,0.44084278768233387,0.44084278768233387],\"ys\":[0.21763010985053127,0.3069511975508734,0.30983252296056185,0.3141545110750945,0.31559517377993873,0.31559517377993873,0.31559517377993873,0.31559517377993873,0.3213578245993157,0.3285611381235368,0.3372051143526022,0.34008643976229064,0.34008643976229064,0.34008643976229064,0.34008643976229064,0.34008643976229064,0.34008643976229064,0.34008643976229064,0.34008643976229064,0.34008643976229064,0.34008643976229064,0.3328831262380695,0.33144246353322526,0.31559517377993873,0.30262920943634075,0.2882225823878984,0.2766972807491446,0.26517197911039075,0.2594093282910139,0.25220601476679266,0.24644336394741578,0.2435620385377274,0.24212137583288312,0.24212137583288312,0.24212137583288312,0.2406807131280389,0.2377993877183504,0.2363587250135062,0.23491806230866202,0.23347739960381775,0.23203673689897353,0.2305960741941293,0.2277147487844408,0.2277147487844408,0.2277147487844408,0.2277147487844408,0.2277147487844408,0.2277147487844408,0.2277147487844408,0.2277147487844408,0.2277147487844408,0.22483342337475237,0.22339276066990815,0.22195209796506393,0.22195209796506393]}]"
+#18 t=32.28s (frame 807) dur=None annot=no replies=0 attach=0
+  why are they black and white? Remove that filter from all 4. 
+#8 t=35.28s (frame 882) dur=None annot=no replies=0 attach=0
+  This is not exactly what I asked. The text should fill the distance between the clock and the line. Adjust the size of the text accordingly. 
+
+Not be weirdly around the clock's circumference like how it is right now. 
+#9 t=37.31s (frame 933) dur=None annot=no replies=0 attach=0
+  instead of the white flashing here, why don't we have an animation where the dots start forming before the shot comes and then the us continents forms as the shot arrives. I'm not exactly telling you the nuance of how it is supposed to be executed here but make it happen. 
+#13 t=39.48s (frame 987) dur=None annot=no replies=0 attach=0
+  This entire broll at this line makes no fucking sense. Pick something which is alot more relevant. 

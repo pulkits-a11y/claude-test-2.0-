@@ -66,6 +66,8 @@ CLIPS = {
     'team2':        ('B33', 815.0, 32, (96, 0, 1728, 972), 'full'),
     'drones':       ('B53', 0.6, 27, None, 'full'),
     'lawn_night':   ('B50', 54.0, 27, None, 'full'),
+    # v10 note #13: "for years to come" -- the UVA class walking down the Lawn toward camera (Final Exercises)
+    'grads_lawn':   ('B49', 79.2, 34, None, 'full'),
     # ---- v4 additions
     'lights3':      ('B01', 104.0, 12, (0, 0, 1700, 956), 'full'),   # crowd under phone lights
     'uva_drone':    ('B08', 12.0, 16, None, 'full'),          # drone over the Rotunda

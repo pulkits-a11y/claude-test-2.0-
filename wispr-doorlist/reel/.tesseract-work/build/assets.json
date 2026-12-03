@@ -10,6 +10,11 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/logos/rawcanvas_wordmark_black.png"
  ],
  [
+  "v3-pb_selfie",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/pb_selfie.mp4"
+ ],
+ [
   "img-t6001",
   "image",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/cutouts/hook6_frames/h001.png"
@@ -345,9 +350,9 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/cutouts/hook6_frames/h067.png"
  ],
  [
-  "v3-pb_selfie",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/pb_selfie.mp4"
+  "img-hookbg",
+  "image",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/backgrounds/hookbg.png"
  ],
  [
   "img-doorlist_wordmark-white",
@@ -423,6 +428,11 @@
   "img-band_all_access",
   "image",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/wristbands/prepared/band_all_access.png"
+ ],
+ [
+  "img-qrcode-bg",
+  "image",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/backgrounds/QRcode.png"
  ],
  [
   "v3-lawn",
@@ -505,9 +515,9 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/aerial1.mp4"
  ],
  [
-  "img-paper",
+  "img-dictation",
   "image",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/textures/paper.png"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/backgrounds/dictation.png"
  ],
  [
   "v3-mc_nova",
@@ -665,6 +675,11 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/lights2.mp4"
  ],
  [
+  "img-distribution",
+  "image",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/backgrounds/distribution.png"
+ ],
+ [
   "v3-meeting",
   "video",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/meeting.mp4"
@@ -683,11 +698,6 @@
   "v3-wf_dict",
   "video",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/wf_dict.mp4"
- ],
- [
-  "img-dots-canvas",
-  "image",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/textures/dotgrid_white_canvas_4640x1380.png"
  ],
  [
   "img-B38",
@@ -740,11 +750,6 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/stills/st_porch.png"
  ],
  [
-  "img-dots-s10",
-  "image",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/textures/dotgrid_white_s10_2320x1200.png"
- ],
- [
   "v3-pin",
   "video",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/pin.mp4"
@@ -758,6 +763,11 @@
   "v3-cartesia",
   "video",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cartesia.mp4"
+ ],
+ [
+  "v3-grads_lawn",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/grads_lawn.mp4"
  ],
  [
   "v3-team2",

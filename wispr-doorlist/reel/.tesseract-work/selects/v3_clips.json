@@ -909,5 +909,16 @@
   "dur_ms": 4799,
   "handle_ms": 400,
   "mode": "full"
+ },
+ "grads_lawn": {
+  "asset": "v3-grads_lawn",
+  "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/grads_lawn.mp4",
+  "src": "B49",
+  "in": 79.2,
+  "w": 1920,
+  "h": 1080,
+  "dur_ms": 2159,
+  "handle_ms": 400,
+  "mode": "full"
  }
 }

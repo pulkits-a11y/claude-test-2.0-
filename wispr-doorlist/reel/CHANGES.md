@@ -1,13 +1,17 @@
-# Wispr Flow × Doorlist v9: what changed
+# Wispr Flow × Doorlist v10: what changed
 
-v9 works through all 17 notes from the seventh Frame.io review (f.io/1f42MgFc). The reviewed file was the v8 render (`WisprDoorlist_720p25 6.mp4`).
+v10 works through all 25 notes from the eighth Frame.io review (f.io/QKsmxITw). The reviewed file was the v9 render.
 
 The easing rules are the same as before:
 - Things entering use cubic-bezier(0.22, 1, 0.36, 1).
 - Things leaving use cubic-bezier(0.32, 0, 0.67, 0).
 - On-screen moves and camera moves use cubic-bezier(0.4, 0, 0.2, 1).
 
-Every curve is baked into keys every half frame. Linear timing is left only on continuous loops: the pill's waveform bars, the colour orbs behind it, the HUD dash march and the map arcs.
+Two v10 moves have their own curves, as the notes asked for non-linear speed:
+- The zoom into the Doorlist wordmark uses (0.7, 0, 0.2, 1): it builds, rushes, then lands.
+- The dive into the pill uses (0.6, 0, 0.12, 1): a long tail with no dead stop.
+
+Every curve is baked into keys every half frame. Linear timing is left only on continuous loops: the pill's live waveform, the colour orbs, the HUD dash march and the map arcs.
 
 This version was not reviewed by critics.
 
@@ -17,42 +21,79 @@ This version was not reviewed by critics.
 |---|---|
 | Render | `export/WisprDoorlist_720p25.mp4`: 1280×720, 25 fps, 39.52 s (988 frames), H.264 + AAC |
 | Editable project | `WisprDoorlist.tsrct`: every scene, caption word, window, camera and logo segment is a named layer |
-| Generator | `.tesseract-work/tools/build9.py` writes the actions and `make.py` assembles the .tsrct. `clips3.py` cuts the footage selects; in v9 the three funding clips are 52 frames long, so they play to 524. `hook_cutout6.py` now cuts 67 frames of Tanay (it was 41) |
-| Notes | `.tesseract-work/review_v9_comments.txt`: the 17 notes as they appear on Frame.io |
+| Generator | `.tesseract-work/tools/build10.py` writes the actions and `make.py` assembles the .tsrct. `clips3.py` cuts the footage selects; v10 adds `grads_lawn` (B49 at 79.2 s) |
+| Backgrounds | `source/backgrounds/`: `hookbg.png`, `QRcode.png`, `dictation.png` and `distribution.png`, the four images supplied with this review, at 1920×1080 |
+| Notes | `.tesseract-work/review_v10_comments.txt`: the 25 notes as they appear on Frame.io |
+
+## The four backgrounds
+
+They arrived as four images without names. I matched them to the notes in the order the notes name them:
+
+| Image | Used as | Where |
+|---|---|---|
+| Window-frame shadows on a warm wall | `hookbg.png` | Hook, behind the card (30–66) |
+| Dappled leaf shadows on warm beige | `QRcode.png` | Wristband/phone insert (157–210) |
+| Soft diagonal light on a warm wall | `dictation.png` | The question (307–389) and the three-video page (469–523) |
+| Blind-slat shadows | `distribution.png` | The barrel card and the page under the grid (553–619) |
+
+If any of them is in the wrong place, swapping it is one file rename in `source/backgrounds/`.
 
 ## Every Frame.io note
 
 Frames are at 25 fps. Notes on the same moment are grouped together.
 
-| Note | Frames | What v9 does |
+| Note | Frames | What v10 does |
 |---|---|---|
-| #10 Keep the previous part going, remove the Tanay footage | 30–71 | The card on the light page no longer cuts to the interview at 41. It runs on to the whip at 67, and Tanay's cut-out keeps playing on it until his shot ends. The card keeps shrinking a touch (55 → 52.5 %, state curve), so the shot never freezes. The interview footage, the dust and the push-in on it are gone, along with the negative strip that cut into it. "students" now forms on the page: orange dots, the target ring, then letters that turn solid left to right. The letters are white where they cross the card and black on the page. The page, the card and the word whip out together onto the party. The letterbox bars now arrive with the party. |
-| #17 Stay in the door shot, move the camera right, the logo pops on "Doorlist" | 90–114 | The door opening is unchanged up to "Doorlist". There is no burst and no B-roll behind the logo any more. The camera trucks right by 230 px (96–110, state curve), so the whole room, the door and "It's called" slide left and open space beside the door. On "Doorlist" (101) the official wordmark (the word only, no icon) pops up there: it fades in, scales 84 → 100 % and rises 28 px on the enter curve, with a soft glow from the door light. It is part of the room, so it settles with the camera. Through the gap the party cuts every 2 frames until "Doorlist", then every 4 frames as the camera settles. The glitch out to the Rotunda is unchanged. |
-| #1 Amateur / basic | 88–114 | Covered by #17: the B-roll-and-logo shot it marked is gone. |
-| #16 Font of "Swapping party wristbands" | 160–189 | The line is now set exactly like "making the smarter move": Newsreader Regular, 92 px, with the emphasis word ("wristbands") at 120 px and the same pill flare. It is one centred line above the bands, word by word on the VO. |
-| #15 The bands glitch into a landscape phone with the QR glitch inside | 188–210 | On "for" the bands twitch (188), slice apart with an RGB split (189), and flicker-swap frame by frame with the phone: phone 190, bands in coarse pixels 191, phone 192. From 192 the phone stays. It lies in landscape where the bands were (1000 × 500 px; the bands spanned 1100 × ~450), lands a touch big and settles on the enter curve. The caption swaps with it to "for **QR codes**" in the same style. **Inside the phone:** on "QR" the screen wakes to Doorlist blue and the QR card glitches in (slices, a dropped frame, coarse pixels, slices), then lands with a flash of screen light. A quiet (x, y) box locks onto it. **Added beyond the note:** the Doorlist wordmark sits on the left of the screen, and on "codes" a blue scan beam sweeps down the QR. Then a white check badge pops on the right and its tick draws on. |
-| #14 Remove the camera move | 189–210 | The camera move to the "for QR / codes" screen is gone, and so is that screen. Nothing in the scene moves the camera. |
-| #4 Amateur | 160–209 | The scene is rebuilt as in #16, #15 and #14. |
-| #11 The question's previous weight | 307–389 | The question is back to Newsreader Regular (400) from SemiBold (600). Nothing else about the type changed: same size, the same two lines, the same pill. |
-| #8 Replace the transition | 372–389 | The pinwheel is gone. The new transition comes from the product. The camera dives into the glass Wispr pill beside "dictation" (372–382, zoom in log space so the dive is even), and the sentence flies out of the frame. From 382 the camera is still and the pill's own live waveform bars break out of the glass into a waveform as tall as the frame. They appear on "Because", staggered outward from the centre, and more bars join outside the pill. Then the bars widen until the gaps close while the frame darkens (386–389), and the cut lands on the dark NOVA-3 shot (390). |
-| #5 Amateur | 311–380 | Covered by #11 and #8. |
-| #6 Caption locked under the 3 videos | 469–523 | The caption is part of the page now. It sits under the three videos (screen y 905 once the page has scrolled), locked to the page with no drift. It rides the scroll in with the videos and never moves on its own. It pops up word by word on the VO: "Or **raising** money", then "just to keep up with [Wispr Flow logo]" in the same place. "Or" and "raising" pop while the page is still scrolling, as the note allows. |
-| #9 Remove the big type; hold the 3-video screen | 495–523 | The full-screen "Just to / Keep up with / Wispr Flow" shot is gone. The three-video screen holds still to the cut at 524 (its slow push-in was removed too). The clips play through: each is now 52 frames long. |
-| #3 Amateur | 497–520 | Covered by #9. |
-| #2 Different funding videos | 477–523 | **See "YouTube" below.** The ElevenLabs panel now starts at 5.0 s of its source, so it shows the "$180 million Series C" and "tripling its valuation" captions instead of a title card. |
-| #12 Stop the camera at 868; no clock zoom | 862–889 | The last glide of the track now comes to rest where the camera was on frame 868: the end of the green line on the left, the clock on the right. It lands on the long-tail curve by 872, the slow drift stops with it, and the camera stays still until the cut, so there is no motion blur. There is no push into the clock, no spin and no ring tunnel: the clock stays at 70 %, and only its hands keep turning slowly. |
-| #13 "a year or two" in the drawn box | 874–889 | "a **year** or two" sits in the box drawn on the note (bottom centre, x ≈ 1080, y 945), word by word on the VO, once the camera has stopped. The four-corner layout is gone. "for" (870) is not captioned, as the note asks for "a year or two". |
-| #7 Remove the map tilt | 932–962 | The map's rotation (−1.5° → 1°) is gone, and so is the matching tilt on its two flicker frames. The slow push-in stays. |
+| #23 Hook background → hookbg.png | 30–66 | The light page behind the card is now `hookbg.png`, full frame. The card, Tanay's cut-out and "students" sit on it unchanged. |
+| #1 No slide; the white silhouette flicker from the end | 64–70 | The whip from the card to the party is gone. It is now the same idea as the end flicker: one frame (64) of the party's people as a pure white silhouette on black, then the card for two more frames, a hard cut to the party on 67, and one more frame (69) where the club's people flash white over their own shot. The silhouettes are real person mattes of the next shot (native Person Matte), not drawn shapes. The letterbox bars now cut in with the party instead of sliding. |
+| #2 Zoom into Doorlist, motion blur, non-linear | 104–114 | After the wordmark pops, the camera zooms into it: 100 → 300 % over 104–115 on cubic-bezier(0.7, 0, 0.2, 1). The wordmark slides to the centre as the camera closes in, with motion blur all the way. The room and the type ride the same camera, so the door shot and the wordmark move as one. |
+| #5 The old slide transition into the graphic | 157–161 | The lawn shot and "of Virginia," whip out left while the wristband insert whips in from the right: the same 4-frame expo whip as before, with motion blur. |
+| #24 Background → QRcode.png | 157–210 | The insert's ground is now `QRcode.png`. |
+| #16 Cinematic insert | 157–210 | The insert is now graded as a shot from the same film. Black letterbox bars at the top and bottom. The three bands are unchanged in colour, texture, type, icons and serials, level and evenly spaced. Each band casts two real shadows onto the ground: a tight contact shadow and a soft long one, falling down-right from warm light at the top left. A subtle fisheye, fine film grain, a slight desaturation, a warm grade and a soft vignette. The title stays black and centred, one step smaller (92 → 80 px, emphasis 120 → 104 px). No new decorative elements. |
+| #15 Black bars + subtle fisheye through the whole graphic | 157–210 | The bars and the fisheye run from the whip-in to the cut at 211, phone included. |
+| #3 Only the bands glitch | 188–192 | The glitch is now on the bands and the phone only. The caption is outside the glitch and swaps to "for **QR codes**" word by word with its normal animation. |
+| #25 Box flare, no rounded corners, much faster (whole video) | all captions | Every emphasis flare is now a square-cornered box and lasts one frame, on the word's first frame. |
+| #4 Remove the line over the QR | 200–210 | The scan beam is gone. |
+| #19 Warmer B-roll behind the counter | 264–306 | The crowd shots behind the 3M counter have a warmer grade: Primary Grade temperature +0.4, tint −0.06. |
+| #14 The opening animation from 0:22 | 305–322 | The cut into the question now uses the 0:22 opening. A mosaic frame (305), a blue-negative frame with an orange tint (306), then over the blurred, warm last crowd shot the barrel card opens from a thin band (307–313, enter curve). It then grows past the edges of the frame (315–322, state curve), so the question's page fills the screen. |
+| #20 Background → dictation.png | 307–389 | The question's page is now `dictation.png`, locked to the camera so it moves with it. |
+| #7 Bars start before the camera stops | 372–389 | The dive into the pill no longer stops. It is one long move to the cut (372–390, zoom in log space on cubic-bezier(0.6, 0, 0.12, 1)). The bars start growing at 380.5, while the camera is still rushing in, so there is no pause between the camera and the bars. |
+| #6 Faster, non-linear bars with glow | 380–389 | The bars grow on a fast pop curve (0.16, 1, 0.3, 1) in 3.5 frames, staggered out from the centre. Then they close the gaps on a snap curve (0.65, 0, 0.35, 1) in 3.5 frames. Each bar has its own glow: a tight white core and a wider lilac glow. The frame darkens into the cut on the exit curve. |
+| #21 Background → dictation.png | 469–523 | The three-video page is now `dictation.png`. It scrolls up with the page at 30 % of the page's speed (parallax), with motion blur. |
+| #22 The white part → distribution.png | 553–619 | The barrel card's white is now `distribution.png`, masked to the barrel shape, and it stays on as the card zooms to fill the frame, so the grid sits on it. The image grows with the card, so the texture never jumps. |
+| #10 Remove the dotted lines | 643–716 | The dotted background and the two dotted tracking lines (the drop and reach lines to the axes) are gone. The pin and its x, y readout still ride the head of the line. |
+| #11 Remove the dotted pattern | 716–829 | The dotted pattern is gone from the pairing and from the four columns below it. **Added beyond the note:** the same faint dot grid on the clock track (823–889) is gone too, so the canvas, the columns and the track are one plain ground. |
+| #17 Warm grade on both B-rolls | 700–779 | The Wispr Flow window and every clip in the Doorlist window have the same warm grade as #19. |
+| #12 Remove the arrow and its end dots | 716–753 | The HUD link between the two windows is gone: the dotted arrow, its chevrons and the pins with dots at both ends. What stays is the x, y readout and the corner-only brackets of the target lock. |
+| #18 Not black and white | 780–828 | The black-and-white filter is gone from all four columns. They play in colour. |
+| #8 "a year or two" fills the gap between the line and the clock | 881–889 | The caption is one line from the end of the green line (x 245) to just short of the clock's outer ring (x 1108). It is 150 px, with "year" at 190 px, and sits on the line's level (baseline y 1000). The line runs into the words and the words run into the clock. Nothing sits around the clock any more. |
+| #9 Dots form before the shot; the US forms as it arrives | 924–948 | Both white flashes are gone. Over the team shot, white dots start to appear one by one across the frame from 924. From 929 they fly in on the state curve, each drawn as a short streak of its last half frame (motion blur). They land 937–944, so the US takes shape as the map shot arrives at 938. The rest of the grid then fills in under them as they dim into it. The campuses light up from 942, the UVA node pops at 943 and the arcs fan out from 944. |
+| #13 A relevant last B-roll | 963–987 | "for years to come" is now UVA's graduating class walking down the Lawn toward the camera (B49 at 79.2 s, Final Exercises). The night shot of the Lawn is gone. |
 
-## YouTube (note #2)
+## Where v10 had to choose
+
+1. **The four images.** They came without file names, so I matched them to the notes in the order the notes name them (see the table above).
+2. **#1, which flicker.** "The same white flicker silhouette glitch transition … at the end" is the v9 map flicker: a one-frame white silhouette, a cut, then one more white frame. #9 removes that flicker from the end. The hook keeps the same rhythm, but its silhouettes are the party's people, since the next shot there is the party.
+3. **#14, "the opening animation which is on 0:22".** At 0:22 (frames 551–559) the cut has a mosaic frame, a blue-negative frame with an orange tint, and then the barrel card opening over the blurred last shot. I used all three. Because the question needs the full screen, the card then keeps growing until it fills the frame.
+4. **#10, which dotted lines.** At frame 698 there were two kinds: the dotted background and the two dotted tracking lines. Both are gone.
+5. **#8, the caption's height.** "Fill the distance between the clock and the line" is read as filling it horizontally, on the line's own level, so the line, the words and the clock read left to right as one row.
+6. **#13, the B-roll.** The graduating class on the Lawn fits "for years to come": the next students, on the campus the story is about. The other options were the Rotunda drone shot (already used earlier) and more party crowds (off-message for the line).
+
+## The RawCanvas logo
+
+It stays top left (x 56, y 48, 30 px tall). Its colour was re-measured on a v10 render without the logo, because several grounds changed: the hook is on `hookbg.png`, S3 is darker with bars, S5 opens on footage, and S8's card is `distribution.png`.
+
+LOGO_SCHEDULE_PLACEHOLDER
+
+## YouTube (v9 note #2, still open)
 
 YouTube's bot check still blocks downloads from this cloud container ("Sign in to confirm you're not a bot"). I did not try to get around it.
 
-The note allows links instead, so here are funding videos to download. To use them, attach the files or drop them into `source/broll/`. Swapping each one in is one line in `clips3.py`.
+To use the funding videos below, attach the files or drop them into `source/broll/`. Swapping each one in is one line in `clips3.py`.
 
 These three would fit best:
 - **Deepgram:** "Deepgram Raises $130M Series C" — https://www.youtube.com/watch?v=iminWJmFiEU (79 s, a voice company)
-- **ElevenLabs:** "We raised $500M at an $11B valuation" (Series D) — https://www.youtube.com/watch?v=6s4Ab_8SCaQ (106 s). This is a newer round, not the Series C clip used now.
+- **ElevenLabs:** "We raised $500M at an $11B valuation" (Series D) — https://www.youtube.com/watch?v=6s4Ab_8SCaQ (106 s)
 - **Solve Intelligence:** "$40M Series B" — https://www.youtube.com/watch?v=QlATkbNXWAE (114 s)
 
 Alternatives:
@@ -61,28 +102,3 @@ Alternatives:
 - Letter AI, "$40M Series B" — https://www.youtube.com/watch?v=Do2P-KfD-0M
 - CNBC, "AI startup Sierra raises at $4.5 billion valuation" — https://www.youtube.com/watch?v=ZRPtjagxBS0
 - Bloomberg Technology, "AI Startup Cognition Raises $1 Billion" — https://www.youtube.com/watch?v=VuyOy5WN980
-
-Until the new files arrive, the panels keep the three clips from the project library (ElevenLabs' Series C and Cartesia's raise), now cut longer.
-
-## Where v9 had to choose
-
-1. **#15, the phone's size.** The bands span 1100 px across and about 450 px down the stack. The landscape phone is 1000 × 500 px, the closest fit for the supplied phone's proportions (1 : 2). It is centred where the middle band sat.
-2. **#15, "better in any other way".** I added the blue screen, the Doorlist wordmark, the scan beam and the check badge. The QR glitch itself is the one from v8 (slices, a dropped frame, coarse pixels), now on a QR card on the phone's screen.
-3. **#17, how far the camera moves.** 230 px is as far as it can go while "It's called" stays inside the frame. The wordmark pops on frame 101, one frame into "Doorlist", once the camera has opened enough room for it to land fully inside the frame.
-4. **#13, "for".** The caption is "a year or two" as written, so "for" goes uncaptioned. Adding it is a one-word change.
-5. **#12, the clock's hands.** The camera, the clock's size and its rings are all still. The hands keep turning, more slowly than before, so the clock does not look frozen. Stopping them is a one-line change.
-
-## The RawCanvas logo
-
-It stays top left (x 56, y 48, 30 px tall). Its colour was re-measured on a v9 render without the logo, because the hook card now runs to 67, S3 has no second screen, S5 ends in the dark waveform, and S7 ends on the light page.
-
-It is black on the light grounds:
-- the white hook flash and the card on the light page (28–67)
-- the wristband/phone page (160–210)
-- the question (307–388)
-- the light page under the three videos (467–523)
-- the white card and the grid (583–619)
-
-It is white everywhere else, including the dark end of the waveform wipe (389).
-
-The colour switches at frames 28, 68, 160, 211, 307, 389, 467, 524, 583 and 620.
