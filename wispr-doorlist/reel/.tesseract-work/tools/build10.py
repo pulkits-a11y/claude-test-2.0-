@@ -1355,8 +1355,8 @@ GR3 = b.adjust('Grade · warm, slightly desaturated (vintage; v10 #16)', OS, WH3
 warm(GR3, temperature=0.14, saturation=-0.16)
 b.rect('Edge darkening (vignette, subtle; v10 #16)', OS, WH3[0], 211, (2400, 2400), [0, 0, 0, 0], pos=(960, 540),
        scale=(100, 60), gradient={"type": "gradient", "gradientType": "radial", "start": [1200, 1200], "end": [2400, 1200],
-                                  "stops": [{"offset": 0.0, "color": [0, 0, 0, 0]}, {"offset": 0.52, "color": [0, 0, 0, 0]},
-                                            {"offset": 1.0, "color": [0.05, 0.03, 0.01, 0.55]}]})
+                                  "stops": [{"offset": 0.0, "color": [0, 0, 0, 0]}, {"offset": 0.64, "color": [0, 0, 0, 0]},
+                                            {"offset": 1.0, "color": [0.05, 0.03, 0.01, 0.30]}]})
 S3C = CAP.with_(size=80, color='#000000')            # v10 #16: black, centred, a touch smaller (was 92 / 120)
 S3E = S3C.with_(size=104)
 CY3 = 292                                            # caption line: cap-height centre (clear of the top bar)
@@ -1417,8 +1417,7 @@ def phone(a, e, full, name):
     if full:
         # the phone lands from the glitch a touch big and settles (enter curve): the object, not the camera
         b.keys_xy(G, 'scale', [(f, (v, v), c) for f, v, c in fnp(a, a + 7, lambda t: 104 - 4 * CB_ENTER(t))], 'phs')
-        hud(G, 198, 211, [(QX, QY, 'box'), (PCX + PLW / 2 - 40, PCY - PLH / 2 - 34, 'pin')], [(0, 1, 30)], seed=41,
-            gap=4, op=60, ink='#24242A', name='HUD (x, y) · a box locks onto the QR, a pin on the phone corner')
+        # v10 #16: no HUD callouts inside the insert (nothing added beyond the bands, the phone and the title)
         SC = b.group('Screen content (masked to the screen)', G, a, e)
         smk = b.rect('Screen mask (rounded, landscape)', SC, a, e, (SCW, SCH), [1, 1, 1, 1], pos=(PCX, PCY), radius=SCR)
         b.mask(SC, smk)
@@ -1488,9 +1487,7 @@ def bands(a, e, live, name):
             move(Gb, 'positionY', f0, f0 + 10, y + 700, y, CB_ENTER, 'wby')
             b.keys(Gb, 'rotation', [(f0, rot, 'enter'), (f0 + 10, 0.0, 'enter')], 'wbr')
             b.motion_blur(Gb)
-            xa, ya, xb, yb = HUD_X[k]
-            hud(Gb, f0 + 7, e, [(xa, y + ya, 'pin'), (xb, y + yb, 'pin')], [(0, 1, -22)], seed=31 + k, gap=5, op=58,
-                ink='#24242A', name=f'HUD (x, y) callout on the {label} band · dark ink, subtle')
+            # v10 #16: the band's HUD callout is gone (no added decorative elements in the insert)
             f_ = f0
         else:
             Gb = b.group(f'Wristband · {label} (static)', G, a, e, pos=(960, y), anchor=(960, y))
@@ -2860,7 +2857,7 @@ hud(HUDL, 909, 938, [(905, 400, 'box'), (1448, 420, 'box'), (1632, 470, 'pin')],
 # note #13 (v4): drones replaced by the US campus map callback: campuses keep lighting, arcs fan out from UVA
 # v10 note #9: no white flashes. The map forms out of dots instead. Over the team shot, white dots start to appear
 # one by one across the frame (924-934, scattered further out than the map they belong to). From 929 they fly in to
-# their places in the US grid on the state curve, each drawn as a short streak of its last half frame (motion blur),
+# their places in the US grid on the state curve, each drawn as a short streak of its last quarter frame (motion blur),
 # and they land 937-944, so the US takes shape as the map shot arrives (938). Then the rest of the grid fades in
 # under them as they dim to it, and the campuses light up, the UVA node pops and the arcs fan out, as before.
 FM_C = (960, 520)                                     # world point the swarm converges on (the map's middle)
@@ -2870,7 +2867,7 @@ for (y, x0, x1) in MAP['rows']:
     for k in range(int(round((x1 - x0) / pitch)) + 1):
         GRID.append((x0 + k * pitch, y))
 FDOTS = []
-for (tx, ty) in rr9.sample(GRID, 1500):
+for (tx, ty) in rr9.sample(GRID, 1100):
     sx = FM_C[0] + (tx - FM_C[0]) * 1.7 + rr9.uniform(-240, 240)
     sy = FM_C[1] + (ty - FM_C[1]) * 1.7 + rr9.uniform(-200, 200)
     fa = 924 + rr9.random() * 10                      # appears
@@ -2906,15 +2903,15 @@ def fdots_frame(parent, f):
         if f >= fl:
             land += [M(tx, ty), Ln(tx + 0.01, ty)]
             continue
-        x0_, y0_ = fdot_at(d, f - 0.5)
+        x0_, y0_ = fdot_at(d, f - 0.25)               # a quarter-frame streak: motion blur, not warp lines
         if abs(x1_ - x0_) + abs(y1_ - y0_) < 0.02:
             x0_ = x1_ - 0.01
         (small if f < fa + 2 else mid).extend([M(x0_, y0_), Ln(x1_, y1_)])
     if small:
         b.shape(f'appearing dots · frame {f}', parent, f, f + 1, small, stroke=([1, 1, 1, 1], 2.6, []), opacity=60)
     if mid:
-        b.shape(f'dots in flight (streak = their last half frame) · frame {f}', parent, f, f + 1, mid,
-                stroke=([1, 1, 1, 1], 4.6, []), opacity=90)
+        b.shape(f'dots in flight (streak = their last quarter frame) · frame {f}', parent, f, f + 1, mid,
+                stroke=([1, 1, 1, 1], 4.4, []), opacity=82)
     if land:
         op_ = 90 * (1 - CB_EXIT(min(1.0, max(0.0, (f - 940) / 8))))
         b.shape(f'landed dots (dim into the grid) · frame {f}', parent, f, f + 1, land, stroke=([1, 1, 1, 1], 6, []),

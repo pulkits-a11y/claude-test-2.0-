@@ -51,6 +51,27 @@ while changed and len(segs) > 1:
 END = 988
 segs[-1][1] = END
 out = [[int(a), int(e), 'black' if v else 'white'] for a, e, v in segs]
+# v10: hand overrides for steady motion-graphics grounds the 0.5 luminance threshold gets wrong
+# (distribution.png under the S8 grid sits at 0.46, mid-grey with blind shadows: black has ~5x the contrast of white)
+OVERRIDES = [(584, 620, 'black')]
+for oa, oe, ov in OVERRIDES:
+    res = []
+    for a, e, v in out:
+        if e <= oa or a >= oe:
+            res.append([a, e, v])
+            continue
+        if a < oa:
+            res.append([a, oa, v])
+        if e > oe:
+            res.append([oe, e, v])
+    res.append([oa, oe, ov])
+    res.sort()
+    out = []
+    for sg in res:
+        if out and out[-1][2] == sg[2] and out[-1][1] == sg[0]:
+            out[-1][1] = sg[1]
+        else:
+            out.append(sg)
 json.dump(out, open('/home/user/claude-test-2.0-/wispr-doorlist/reel/.tesseract-work/build/logo_schedule.json', 'w'))
 for a, e, v in out:
     print(f'{a:4d}-{e - 1:4d} {v:5s}  mean lum {m[a:e].mean():.2f}')

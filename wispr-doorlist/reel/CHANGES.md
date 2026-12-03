@@ -50,7 +50,7 @@ Frames are at 25 fps. Notes on the same moment are grouped together.
 | #2 Zoom into Doorlist, motion blur, non-linear | 104–114 | After the wordmark pops, the camera zooms into it: 100 → 300 % over 104–115 on cubic-bezier(0.7, 0, 0.2, 1). The wordmark slides to the centre as the camera closes in, with motion blur all the way. The room and the type ride the same camera, so the door shot and the wordmark move as one. |
 | #5 The old slide transition into the graphic | 157–161 | The lawn shot and "of Virginia," whip out left while the wristband insert whips in from the right: the same 4-frame expo whip as before, with motion blur. |
 | #24 Background → QRcode.png | 157–210 | The insert's ground is now `QRcode.png`. |
-| #16 Cinematic insert | 157–210 | The insert is now graded as a shot from the same film. Black letterbox bars at the top and bottom. The three bands are unchanged in colour, texture, type, icons and serials, level and evenly spaced. Each band casts two real shadows onto the ground: a tight contact shadow and a soft long one, falling down-right from warm light at the top left. A subtle fisheye, fine film grain, a slight desaturation, a warm grade and a soft vignette. The title stays black and centred, one step smaller (92 → 80 px, emphasis 120 → 104 px). No new decorative elements. |
+| #16 Cinematic insert | 157–210 | The insert is now graded as a shot from the same film. Black letterbox bars at the top and bottom. The three bands are unchanged in colour, texture, type, icons and serials, level and evenly spaced. Each band casts two real shadows onto the ground: a tight contact shadow and a soft long one, falling down-right from warm light at the top left. A subtle fisheye, fine film grain, a slight desaturation, a warm grade and a light edge darkening (30 % at the very corners). The title stays black and centred, one step smaller (92 → 80 px, emphasis 120 → 104 px). Nothing decorative is added, and the small HUD callouts that sat beside the bands and the phone in v9 are gone, so it reads as a shot, not a slide. |
 | #15 Black bars + subtle fisheye through the whole graphic | 157–210 | The bars and the fisheye run from the whip-in to the cut at 211, phone included. |
 | #3 Only the bands glitch | 188–192 | The glitch is now on the bands and the phone only. The caption is outside the glitch and swaps to "for **QR codes**" word by word with its normal animation. |
 | #25 Box flare, no rounded corners, much faster (whole video) | all captions | Every emphasis flare is now a square-cornered box and lasts one frame, on the word's first frame. |
@@ -68,8 +68,8 @@ Frames are at 25 fps. Notes on the same moment are grouped together.
 | #12 Remove the arrow and its end dots | 716–753 | The HUD link between the two windows is gone: the dotted arrow, its chevrons and the pins with dots at both ends. What stays is the x, y readout and the corner-only brackets of the target lock. |
 | #18 Not black and white | 780–828 | The black-and-white filter is gone from all four columns. They play in colour. |
 | #8 "a year or two" fills the gap between the line and the clock | 881–889 | The caption is one line from the end of the green line (x 245) to just short of the clock's outer ring (x 1108). It is 150 px, with "year" at 190 px, and sits on the line's level (baseline y 1000). The line runs into the words and the words run into the clock. Nothing sits around the clock any more. |
-| #9 Dots form before the shot; the US forms as it arrives | 924–948 | Both white flashes are gone. Over the team shot, white dots start to appear one by one across the frame from 924. From 929 they fly in on the state curve, each drawn as a short streak of its last half frame (motion blur). They land 937–944, so the US takes shape as the map shot arrives at 938. The rest of the grid then fills in under them as they dim into it. The campuses light up from 942, the UVA node pops at 943 and the arcs fan out from 944. |
-| #13 A relevant last B-roll | 963–987 | "for years to come" is now UVA's graduating class walking down the Lawn toward the camera (B49 at 79.2 s, Final Exercises). The night shot of the Lawn is gone. |
+| #9 Dots form before the shot; the US forms as it arrives | 924–948 | Both white flashes are gone. Over the team shot, white dots start to appear one by one across the frame from 924. From 929 they fly in on the state curve, each drawn as a short streak of its last quarter frame (motion blur). They land 937–944, so the US takes shape as the map shot arrives at 938. The rest of the grid then fills in under them as they dim into it. The campuses light up from 942, the UVA node pops at 943 and the arcs fan out from 944. |
+| #13 A relevant last B-roll | 963–987 | "for years to come" is now UVA's graduating class walking down the Lawn toward the camera (B49 at 79.2 s, Final Exercises). The night shot of the Lawn is gone. It comes from the same commencement as the shot that opens this scene (890), so the scene starts and ends with the graduates. |
 
 ## Where v10 had to choose
 
@@ -85,7 +85,18 @@ Frames are at 25 fps. Notes on the same moment are grouped together.
 
 It stays top left (x 56, y 48, 30 px tall). Its colour was re-measured on a v10 render without the logo, because several grounds changed: the hook is on `hookbg.png`, S3 is darker with bars, S5 opens on footage, and S8's card is `distribution.png`.
 
-LOGO_SCHEDULE_PLACEHOLDER
+It is white on the dark grounds and footage. That includes:
+- the hook card, where the corner behind the logo falls in the window-frame shadow of `hookbg.png`
+- the wristband insert, where the logo sits on the black letterbox bar
+
+It is black on the light grounds:
+- the question on `dictation.png` once its page fills the frame (318–386)
+- the three-video page on `dictation.png` (467–523)
+- the grid on `distribution.png` (584–619)
+
+The colour switches at frames 318, 387, 467, 524, 584 and 620.
+
+One switch is set by hand. The grid's ground measures 0.46 luminance, just under the script's 0.5 threshold, so the script picked white, but black has about five times the contrast there. The override is in `logo_schedule.py`.
 
 ## YouTube (v9 note #2, still open)
 
