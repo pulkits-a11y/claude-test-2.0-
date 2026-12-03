@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = '/home/user/claude-test-2.0-/wispr-doorlist/reel'
 OUT = ROOT + '/source/cutouts/hook6_frames/'
-T0, N = 89.0, 42
+T0, N = 89.0, 67                 # v9: 67 frames (the card runs to the whip; B32 dissolves to the next guest at 67)
 S = 1.3                        # source px -> frame px (head in the top half, jacket to the bottom edge)
 SRC_FACE = (898, 236)          # anchor in the B32 source frame (his body centre x, his face y)
 FACE = (960, 209)              # where it lands on the 1920x1080 frame: body centred, face in the upper third

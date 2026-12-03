@@ -108,9 +108,9 @@ CLIPS = {
     'cm09': ('B49', 130.5, 5, None, 'full'),     # Final Exercises: the Lawn full of graduates
     'cm10': ('B50', 55.2, 8, None, 'full'),      # the lit Rotunda over the whole crowd
     # v8 note #11: real funding B-roll (YouTube clips already in the library), square crops for the three cards
-    'fund_el':  ('B27', 2.2, 24, (0, 200, 480, 600), 'card'),    # ElevenLabs: "has raised $180 million in a Series C"
-    'fund_ca':  ('B28', 13.6, 24, (0, 100, 608, 760), 'card'),   # Cartesia: "$100M to build ... AI voice"
-    'fund_el2': ('B27', 34.2, 24, (0, 120, 480, 600), 'card'),
+    'fund_el':  ('B27', 5.0, 52, (0, 200, 480, 600), 'card'),    # ElevenLabs: "has raised $180 million in a Series C"
+    'fund_ca':  ('B28', 13.6, 52, (0, 100, 608, 760), 'card'),   # Cartesia: "$100M to build ... AI voice"
+    'fund_el2': ('B27', 34.2, 52, (0, 120, 480, 600), 'card'),
     # v8 note #6: the pairing's Wispr Flow window (the ad's dictation close-up: the pill types "Nice job, Daveed!")
     'wf_dict':  ('B04', 26.55, 100, (320, 0, 1600, 900), 'full'),   # ElevenLabs: "This investment brings 11 Labs closer..."
 }

@@ -870,10 +870,10 @@
   "asset": "v3-fund_el",
   "path": "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/fund_el.mp4",
   "src": "B27",
-  "in": 2.2,
+  "in": 5.0,
   "w": 480,
   "h": 600,
-  "dur_ms": 1759,
+  "dur_ms": 2879,
   "handle_ms": 400,
   "mode": "card"
  },
@@ -884,7 +884,7 @@
   "in": 13.6,
   "w": 608,
   "h": 760,
-  "dur_ms": 1759,
+  "dur_ms": 2879,
   "handle_ms": 400,
   "mode": "card"
  },
@@ -895,7 +895,7 @@
   "in": 34.2,
   "w": 480,
   "h": 600,
-  "dur_ms": 1759,
+  "dur_ms": 2879,
   "handle_ms": 400,
   "mode": "card"
  },
