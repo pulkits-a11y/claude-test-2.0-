@@ -15,7 +15,8 @@ This version was not reviewed by critics.
 
 | | Path (in `wispr-doorlist/reel/`) |
 |---|---|
-| Render | `export/WisprDoorlist_720p25.mp4`: the v11 preview, 1280×720, 25 fps, 39.52 s (988 frames), H.264 + AAC. `export/WisprDoorlist_1080p25.mp4` is still the v10 final; it gets re-exported once v11 is approved |
+| Render | `export/WisprDoorlist_720p25.mp4`: the v11 preview, 1280×720, 25 fps, 39.52 s (988 frames), H.264 + AAC. The audio as exported measures −14.5 LUFS integrated with a −1.4 dBTP true peak. `export/WisprDoorlist_1080p25.mp4` is still the v10 final; it gets re-exported once v11 is approved |
+| Contact sheet | `export/WisprDoorlist_contact_sheet.jpg`: 16 frames from the v11 preview, one or two per note |
 | Editable project | `WisprDoorlist.tsrct`: every scene, caption word, window, camera and logo segment is a named layer |
 | Generator | `.tesseract-work/tools/build11.py` writes the actions and `make.py` assembles the .tsrct. `clips3.py` cuts the footage selects; v11 adds the eight hook shots (`hk_*`), `door_party` and the three interim funding clips (`fund_pitch`, `fund_room`, `fund_deal`) |
 | New footage | `source/stock_mixkit/`: 46884 (the party behind the door), and 42649, 42643 and 30010 (the interim funding clips). All four are under Mixkit's Free licence. Like the other footage, they are kept on disk, not in git; each can be downloaded again from mixkit.co by its number |
@@ -53,7 +54,15 @@ Frames are at 25 fps. Notes on the same moment are grouped together.
 3. **#10, how the (x, y) lines move.** The grid pans at about 52 px a frame with motion blur. Thin HUD lines riding on the grid smeared until they nearly disappeared. So the marks are locked to the screen, and their labels count with the camera, which keeps them reading as tracking the grid.
 4. **The dark grounds.** All of them are the film's dark ground (#060608), with at most a soft lift of light behind the subject. The barrel card is one step lighter (#0E0E12) so it separates from the footage behind it.
 
-LOGO_SECTION
+## The RawCanvas logo
+
+It stays top left (x 56, y 48, 30 px tall). Its colour was re-measured on a v11 render without the logo, because every ground that was light in v10 is dark now.
+
+It is white for the whole film (0–987). Two stretches come near the switch point:
+- the lilac opening (0–8), where the hook's type is white too
+- the voice AI product footage (409–457), which measures just under the threshold and was white in v10 as well
+
+One-frame flashes do not flip it. The hand-set override from v10 (black over the grid) is gone, because the grid's page is dark now.
 
 ## YouTube (#8)
 
