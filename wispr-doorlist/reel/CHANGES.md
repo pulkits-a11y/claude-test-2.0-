@@ -7,9 +7,7 @@ The easing rules are the same as before:
 - Things leaving use cubic-bezier(0.32, 0, 0.67, 0).
 - On-screen moves and camera moves use cubic-bezier(0.4, 0, 0.2, 1).
 
-Two v10 moves have their own curves, as the notes asked for non-linear speed:
-- The zoom into the Doorlist wordmark uses (0.7, 0, 0.2, 1): it builds, rushes, then lands.
-- The dive into the pill uses (0.6, 0, 0.12, 1): a long tail with no dead stop.
+One v10 move has its own curve, as the note asked for non-linear speed: the dive into the pill uses (0.6, 0, 0.12, 1), a long tail with no dead stop.
 
 Every curve is baked into keys every half frame. Linear timing is left only on continuous loops: the pill's live waveform, the colour orbs, the HUD dash march and the map arcs.
 
@@ -19,7 +17,7 @@ This version was not reviewed by critics.
 
 | | Path (in `wispr-doorlist/reel/`) |
 |---|---|
-| Render | `export/WisprDoorlist_720p25.mp4`: 1280×720, 25 fps, 39.52 s (988 frames), H.264 + AAC |
+| Render | `export/WisprDoorlist_1080p25.mp4`: 1920×1080, 25 fps, 39.52 s (988 frames), H.264 + AAC, the final version. `export/WisprDoorlist_720p25.mp4` is the 720p review preview, which still has the Doorlist zoom |
 | Editable project | `WisprDoorlist.tsrct`: every scene, caption word, window, camera and logo segment is a named layer |
 | Generator | `.tesseract-work/tools/build10.py` writes the actions and `make.py` assembles the .tsrct. `clips3.py` cuts the footage selects; v10 adds `grads_lawn` (B49 at 79.2 s) |
 | Backgrounds | `source/backgrounds/`: `hookbg.png`, `QRcode.png`, `dictation.png` and `distribution.png`, the four images supplied with this review, at 1920×1080 |
@@ -47,7 +45,7 @@ Frames are at 25 fps. Notes on the same moment are grouped together.
 |---|---|---|
 | #23 Hook background → hookbg.png | 30–66 | The light page behind the card is now `hookbg.png`, full frame. The card, Tanay's cut-out and "students" sit on it unchanged. |
 | #1 No slide; the white silhouette flicker from the end | 64–70 | The whip from the card to the party is gone. It is now the same idea as the end flicker: one frame (64) of the party's people as a pure white silhouette on black, then the card for two more frames, a hard cut to the party on 67, and one more frame (69) where the club's people flash white over their own shot. The silhouettes are real person mattes of the next shot's exact frames, not drawn shapes (see "Where v10 had to choose", 7). The letterbox bars now cut in with the party instead of sliding. |
-| #2 Zoom into Doorlist, motion blur, non-linear | 104–114 | After the wordmark pops, the camera zooms into it: 100 → 300 % over 104–115 on cubic-bezier(0.7, 0, 0.2, 1). The wordmark slides to the centre as the camera closes in, with motion blur all the way. The room and the type ride the same camera, so the door shot and the wordmark move as one. |
+| #2 Zoom into Doorlist, motion blur, non-linear | 104–114 | **Removed after review, on request.** The 720p preview had a camera zoom into the wordmark (100 → 300 %, 104–115). The final 1080p version goes back to the v9 door shot: the camera trucks right, the wordmark pops beside the door, then the glitch out to the Rotunda. |
 | #5 The old slide transition into the graphic | 157–161 | The lawn shot and "of Virginia," whip out left while the wristband insert whips in from the right: the same 4-frame expo whip as before, with motion blur. |
 | #24 Background → QRcode.png | 157–210 | The insert's ground is now `QRcode.png`. |
 | #16 Cinematic insert | 157–210 | The insert is now graded as a shot from the same film. Black letterbox bars at the top and bottom. The three bands are unchanged in colour, texture, type, icons and serials, level and evenly spaced. Each band casts two real shadows onto the ground: a tight contact shadow and a soft long one, falling down-right from warm light at the top left. A subtle fisheye, fine film grain, a slight desaturation, a warm grade and a light edge darkening (30 % at the very corners). The title stays black and centred, one step smaller (92 → 80 px, emphasis 120 → 104 px). Nothing decorative is added, and the small HUD callouts that sat beside the bands and the phone in v9 are gone, so it reads as a shot, not a slide. |

@@ -1189,29 +1189,10 @@ def win_keys(lid, tag):
     b.keys(lid, 'scaleY', [(f, DOOR_H, 'linear') for f in GAP_FS], tag + 'sy')
 
 
-# ---- v10 note #2: a camera zoom into the wordmark (104-115): it builds, then rushes in, the wordmark sliding to the
-# centre of the frame as it grows (zoom in log space, 100 -> 300 %, cubic-bezier .7,0,.2,1; motion blur). Two camera
-# groups with the same keys: one over the type, one over the room.
-ZM2 = (104, 115)
-S_ZM2 = 300.0
-CB_ZM2 = cubic_bezier(.7, 0, .2, 1)
-WM_SX = DL + DOOR_W + 110 + 330 - TRUCK                         # the wordmark's screen x once the truck has settled
-
-
-def zoom2_keys(lid, tag):
-    u = lambda t: CB_ZM2(t)
-    b.keys_xy(lid, 'scale', [(f, (v, v), c) for f, v, c in
-                             fnp(ZM2[0], ZM2[1], lambda t: 100 * (S_ZM2 / 100) ** u(t))], tag + 's')
-    b.keys(lid, 'positionX', fnp(ZM2[0], ZM2[1], lambda t: lerp(WM_SX, 960, u(t))), tag + 'x')
-    b.keys(lid, 'positionY', fnp(ZM2[0], ZM2[1], lambda t: lerp(DOOR_C[1], 540, u(t))), tag + 'y')
-    b.motion_blur(lid)
-
-
-ZMT = b.group('Camera zoom into the wordmark (type) · 104-115, v10 #2', TYPE, 90, 115, pos=(WM_SX, DOOR_C[1]),
-              anchor=(WM_SX, DOOR_C[1]))
-zoom2_keys(ZMT, 'z2t')
+# ---- v10 note #2's zoom into the wordmark was removed on request after review: the door shot holds as in v9 (the
+# truck right, the wordmark pops beside the door), then the glitch out to the Rotunda
 # ---- type camera: the type is part of the room, so it trucks with it
-CAM2T = b.group('Type camera · trucks right with the room (96-110, state curve)', ZMT, 90, 115)
+CAM2T = b.group('Type camera · trucks right with the room (96-110, state curve)', TYPE, 90, 115)
 b.keys(CAM2T, 'positionX', truck_keys, 'c2tx')
 b.motion_blur(CAM2T)
 # "It's called" on the dark, left of the door (strong serif, white), each word arriving soft then sharp
@@ -1251,10 +1232,7 @@ b.effect(wmk, {"type": "dropShadow", "enabled": True, "blendMode": "normal", "bl
                "color": [0, 0, 0, 0.45], "offset": [0, 5], "spreadRadius": 0})
 
 # ---- the room camera: everything below trucks with it
-ZMR = b.group('Camera zoom into the wordmark (room) · 104-115, v10 #2', S2, 90, 115, pos=(WM_SX, DOOR_C[1]),
-              anchor=(WM_SX, DOOR_C[1]))
-zoom2_keys(ZMR, 'z2r')
-CAM2 = b.group('Camera · trucks right 96-110 (state curve): the room slides 230 px left', ZMR, 90, 115)
+CAM2 = b.group('Camera · trucks right 96-110 (state curve): the room slides 230 px left', S2, 90, 115)
 b.keys(CAM2, 'positionX', truck_keys, 'c2x')
 b.motion_blur(CAM2)
 
