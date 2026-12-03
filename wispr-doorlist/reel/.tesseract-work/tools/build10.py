@@ -84,22 +84,32 @@ def warm(lid, temperature=0.3, saturation=0.0, tint=0.0):
 
 
 def silhouette(cid, parent, a, e, off=0, name=None):
-    """v10 #1: the people in a clip as a white silhouette on black (native Person Matte: the layer's own frame
-    becomes the matte, person white, background black). Screen-blend it to lay the white people over a shot."""
+    """v10 #1: the people in a clip as a white silhouette on black, for a one-frame flicker.
+    The CLI's native Person Matte could not fetch its segmentation model through this container's HTTPS proxy
+    (the CLI only trusts its own certificate list), so the matte of that exact source frame is computed with
+    MediaPipe's selfie multiclass segmenter (tools/person_matte.py) and imported as an image:
+    source/mattes/<clip>_f<frame>_person_matte.png. NATIVE_MATTE=1 switches back to the native effect."""
     c = CL[cid]
-    asset(c['asset'], 'video', c['path'])
     src_in = c['handle_ms'] + ms(off)
     dur = ms(e) - ms(a)
     assert src_in >= 0 and src_in + dur <= c['dur_ms'], (cid, src_in, dur, c['dur_ms'])
-    lid = b.nid()
-    b._base("createFxVideoLayer", lid, name or f'{cid} · white silhouette (person matte)', parent, a, e,
-            {"transform": xf((960, 540), (960, 540)),
-             "sourceRange": {"start": int(src_in), "duration": dur},
-             "sourceIntrinsicDuration": int(c['dur_ms']), "volume": 0.0,
-             "source": {"assetId": c['asset'], "fit": fit_custom(c['w'], c['h'], W, H),
-                        "sourceRect": {"x": 0.0, "y": 0.0, "width": float(W), "height": float(H)}}})
-    b.effect(lid, {"type": "personMatte", "emptyFallback": "hide"})
-    return lid
+    if os.environ.get('NATIVE_MATTE') == '1':
+        asset(c['asset'], 'video', c['path'])
+        lid = b.nid()
+        b._base("createFxVideoLayer", lid, name or f'{cid} · white silhouette (person matte)', parent, a, e,
+                {"transform": xf((960, 540), (960, 540)),
+                 "sourceRange": {"start": int(src_in), "duration": dur},
+                 "sourceIntrinsicDuration": int(c['dur_ms']), "volume": 0.0,
+                 "source": {"assetId": c['asset'], "fit": fit_custom(c['w'], c['h'], W, H),
+                            "sourceRect": {"x": 0.0, "y": 0.0, "width": float(W), "height": float(H)}}})
+        b.effect(lid, {"type": "personMatte", "emptyFallback": "hide"})
+        return lid
+    assert e - a == 1, 'image mattes cover one frame'
+    fr = int(round(src_in / 40))
+    aid = f'img-matte-{cid}-f{fr}'
+    asset(aid, 'image', ROOT + f'/source/mattes/{cid}_f{fr}_person_matte.png')
+    return still(name or f'{cid} · white silhouette (person matte of source frame {fr})', parent, a, e, aid,
+                 (c['w'], c['h']), (W, H), (960, 540))
 
 
 def still(name, parent, a, e, aid, src_wh, box, pos, focus=None, zoom=1.0, rot=0, scale=(100, 100), opacity=100):

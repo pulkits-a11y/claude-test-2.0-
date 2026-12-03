@@ -10,9 +10,9 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/logos/rawcanvas_wordmark_black.png"
  ],
  [
-  "v3-pb_selfie",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/pb_selfie.mp4"
+  "img-matte-pb_selfie-f4",
+  "image",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/mattes/pb_selfie_f4_person_matte.png"
  ],
  [
   "img-t6001",
@@ -353,6 +353,16 @@
   "img-hookbg",
   "image",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/backgrounds/hookbg.png"
+ ],
+ [
+  "img-matte-pb_selfie-f6",
+  "image",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/mattes/pb_selfie_f6_person_matte.png"
+ ],
+ [
+  "v3-pb_selfie",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/pb_selfie.mp4"
  ],
  [
   "img-doorlist_wordmark-white",

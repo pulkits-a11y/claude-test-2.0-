@@ -23,6 +23,7 @@ This version was not reviewed by critics.
 | Editable project | `WisprDoorlist.tsrct`: every scene, caption word, window, camera and logo segment is a named layer |
 | Generator | `.tesseract-work/tools/build10.py` writes the actions and `make.py` assembles the .tsrct. `clips3.py` cuts the footage selects; v10 adds `grads_lawn` (B49 at 79.2 s) |
 | Backgrounds | `source/backgrounds/`: `hookbg.png`, `QRcode.png`, `dictation.png` and `distribution.png`, the four images supplied with this review, at 1920×1080 |
+| Mattes | `source/mattes/`: the two person mattes for the hook flicker, made by `.tesseract-work/tools/person_matte.py` |
 | Notes | `.tesseract-work/review_v10_comments.txt`: the 25 notes as they appear on Frame.io |
 
 ## The four backgrounds
@@ -45,7 +46,7 @@ Frames are at 25 fps. Notes on the same moment are grouped together.
 | Note | Frames | What v10 does |
 |---|---|---|
 | #23 Hook background → hookbg.png | 30–66 | The light page behind the card is now `hookbg.png`, full frame. The card, Tanay's cut-out and "students" sit on it unchanged. |
-| #1 No slide; the white silhouette flicker from the end | 64–70 | The whip from the card to the party is gone. It is now the same idea as the end flicker: one frame (64) of the party's people as a pure white silhouette on black, then the card for two more frames, a hard cut to the party on 67, and one more frame (69) where the club's people flash white over their own shot. The silhouettes are real person mattes of the next shot (native Person Matte), not drawn shapes. The letterbox bars now cut in with the party instead of sliding. |
+| #1 No slide; the white silhouette flicker from the end | 64–70 | The whip from the card to the party is gone. It is now the same idea as the end flicker: one frame (64) of the party's people as a pure white silhouette on black, then the card for two more frames, a hard cut to the party on 67, and one more frame (69) where the club's people flash white over their own shot. The silhouettes are real person mattes of the next shot's exact frames, not drawn shapes (see "Where v10 had to choose", 7). The letterbox bars now cut in with the party instead of sliding. |
 | #2 Zoom into Doorlist, motion blur, non-linear | 104–114 | After the wordmark pops, the camera zooms into it: 100 → 300 % over 104–115 on cubic-bezier(0.7, 0, 0.2, 1). The wordmark slides to the centre as the camera closes in, with motion blur all the way. The room and the type ride the same camera, so the door shot and the wordmark move as one. |
 | #5 The old slide transition into the graphic | 157–161 | The lawn shot and "of Virginia," whip out left while the wristband insert whips in from the right: the same 4-frame expo whip as before, with motion blur. |
 | #24 Background → QRcode.png | 157–210 | The insert's ground is now `QRcode.png`. |
@@ -78,6 +79,7 @@ Frames are at 25 fps. Notes on the same moment are grouped together.
 4. **#10, which dotted lines.** At frame 698 there were two kinds: the dotted background and the two dotted tracking lines. Both are gone.
 5. **#8, the caption's height.** "Fill the distance between the clock and the line" is read as filling it horizontally, on the line's own level, so the line, the words and the clock read left to right as one row.
 6. **#13, the B-roll.** The graduating class on the Lawn fits "for years to come": the next students, on the campus the story is about. The other options were the Rotunda drone shot (already used earlier) and more party crowds (off-message for the line).
+7. **#1, how the silhouettes are made.** Tesseract's own Person Matte effect downloads its segmentation model the first time it renders. This container's HTTPS proxy blocks that download, because the CLI only trusts its own certificate list. So the two mattes, one per flicker frame, were made with MediaPipe's selfie segmentation model from the same source frames and imported as images. On a machine where the CLI can reach its model server, `NATIVE_MATTE=1 python3 build10.py` switches both flickers back to the native effect.
 
 ## The RawCanvas logo
 
