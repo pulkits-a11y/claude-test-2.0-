@@ -225,29 +225,24 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/pb_selfie.mp4"
  ],
  [
-  "v3-pa_varsity",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/pa_varsity.mp4"
- ],
- [
-  "img-doorlist_wordmark-dark",
+  "img-doorlist_wordmark-white",
   "image",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/logos/doorlist_wordmark_dark.png"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/logos/doorlist_wordmark_white.png"
  ],
  [
-  "img-c05",
-  "image",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/cutouts/C05_screen_B43.png"
- ],
- [
-  "v3-crowd_top",
+  "v3-scan_qr",
   "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/crowd_top.mp4"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/scan_qr.mp4"
  ],
  [
-  "v3-lights3",
+  "v3-party_lights",
   "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/lights3.mp4"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/party_lights.mp4"
+ ],
+ [
+  "v3-scan_valid",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/scan_valid.mp4"
  ],
  [
   "v3-crowd_porch",
@@ -255,14 +250,44 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/crowd_porch.mp4"
  ],
  [
+  "v3-lights3",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/lights3.mp4"
+ ],
+ [
+  "v3-crowd_top",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/crowd_top.mp4"
+ ],
+ [
   "v3-party_arms",
   "video",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/party_arms.mp4"
  ],
  [
-  "v3-party_lights",
+  "v3-crowd_night",
   "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/party_lights.mp4"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/crowd_night.mp4"
+ ],
+ [
+  "v3-party_cheer",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/party_cheer.mp4"
+ ],
+ [
+  "v3-lawn_night",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/lawn_night.mp4"
+ ],
+ [
+  "v3-party_hands",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/party_hands.mp4"
+ ],
+ [
+  "v3-crowd_lawn",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/crowd_lawn.mp4"
  ],
  [
   "img-qr-only",
@@ -290,11 +315,6 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/wristbands/prepared/band_all_access.png"
  ],
  [
-  "img-dotgrid-ink",
-  "image",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/textures/dotgrid_ink_4000x1180.png"
- ],
- [
   "v3-lawn",
   "video",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/lawn.mp4"
@@ -310,9 +330,54 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/rotunda.mp4"
  ],
  [
-  "v3-crowd_lawn",
+  "v3-cm10",
   "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/crowd_lawn.mp4"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cm10.mp4"
+ ],
+ [
+  "v3-cm09",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cm09.mp4"
+ ],
+ [
+  "v3-cm08",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cm08.mp4"
+ ],
+ [
+  "v3-cm07",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cm07.mp4"
+ ],
+ [
+  "v3-cm06",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cm06.mp4"
+ ],
+ [
+  "v3-cm05",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cm05.mp4"
+ ],
+ [
+  "v3-cm04",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cm04.mp4"
+ ],
+ [
+  "v3-cm03",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cm03.mp4"
+ ],
+ [
+  "v3-cm02",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cm02.mp4"
+ ],
+ [
+  "v3-cm01",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cm01.mp4"
  ],
  [
   "v3-aerial3",
@@ -425,14 +490,19 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/rack_nv.mp4"
  ],
  [
-  "img-wispr_flow_logo-white",
-  "image",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/logos/wispr_flow_logo_white.png"
+  "v3-fund_el",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/fund_el.mp4"
  ],
  [
-  "v3-summit",
+  "v3-fund_ca",
   "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/summit.mp4"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/fund_ca.mp4"
+ ],
+ [
+  "v3-fund_el2",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/fund_el2.mp4"
  ],
  [
   "v3-wer2",
@@ -440,39 +510,19 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/wer2.mp4"
  ],
  [
-  "v3-wispr_team",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/wispr_team.mp4"
+  "img-wispr_flow_logo-dark",
+  "image",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/logos/wispr_flow_logo_dark.png"
  ],
  [
-  "v3-party_cheer",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/party_cheer.mp4"
+  "img-wispr_flow_logo-white",
+  "image",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/logos/wispr_flow_logo_white.png"
  ],
  [
-  "v3-scan_valid",
+  "v3-pa_varsity",
   "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/scan_valid.mp4"
- ],
- [
-  "v3-crowd_night",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/crowd_night.mp4"
- ],
- [
-  "v3-scan_qr",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/scan_qr.mp4"
- ],
- [
-  "v3-party_hands",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/party_hands.mp4"
- ],
- [
-  "v3-lawn_night",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/lawn_night.mp4"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/pa_varsity.mp4"
  ],
  [
   "v3-grads",
@@ -510,9 +560,9 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/office_move.mp4"
  ],
  [
-  "img-doorlist_wordmark-white",
-  "image",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/logos/doorlist_wordmark_white.png"
+  "v3-wf_dict",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/wf_dict.mp4"
  ],
  [
   "img-dots-canvas",

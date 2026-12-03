@@ -96,6 +96,23 @@ CLIPS = {
     # ---- v5 additions: free stock (Mixkit licence), source/stock_mixkit
     'pa_varsity':   ('../stock_mixkit/46884', 9.0, 30, None, 'full'),    # house party, varsity jacket dancing
     'pb_selfie':    ('../stock_mixkit/42292', 4.4, 26, None, 'full'),    # two friends, phone selfie in a club
+    # ---- v8 additions: S4 crowd match cut (note #16), crowds growing in scale, 3 frames each
+    'cm01': ('B03', 129.5, 5, None, 'full'),     # crowd close, arms up
+    'cm02': ('B03', 100.5, 5, None, 'full'),     # crowd, arms up
+    'cm03': ('B03', 188.5, 5, None, 'full'),     # crowd round the band
+    'cm04': ('B03', 104.5, 5, None, 'full'),     # wide crowd under the trees
+    'cm05': ('B03', 182.5, 5, None, 'full'),     # wide crowd from above
+    'cm06': ('B03', 95.5, 5, None, 'full'),      # huge crowd from the porch
+    'cm07': ('B03', 146.5, 5, None, 'full'),     # the whole lawn
+    'cm08': ('B50', 53.5, 5, None, 'full'),      # Lighting of the Lawn: the night crowd
+    'cm09': ('B49', 130.5, 5, None, 'full'),     # Final Exercises: the Lawn full of graduates
+    'cm10': ('B50', 55.2, 8, None, 'full'),      # the lit Rotunda over the whole crowd
+    # v8 note #11: real funding B-roll (YouTube clips already in the library), square crops for the three cards
+    'fund_el':  ('B27', 2.2, 24, (0, 200, 480, 600), 'card'),    # ElevenLabs: "has raised $180 million in a Series C"
+    'fund_ca':  ('B28', 13.6, 24, (0, 100, 608, 760), 'card'),   # Cartesia: "$100M to build ... AI voice"
+    'fund_el2': ('B27', 34.2, 24, (0, 120, 480, 600), 'card'),
+    # v8 note #6: the pairing's Wispr Flow window (the ad's dictation close-up: the pill types "Nice job, Daveed!")
+    'wf_dict':  ('B04', 26.55, 100, (320, 0, 1600, 900), 'full'),   # ElevenLabs: "This investment brings 11 Labs closer..."
 }
 
 STILLS = {   # photo cards for "doubling down on distribution"

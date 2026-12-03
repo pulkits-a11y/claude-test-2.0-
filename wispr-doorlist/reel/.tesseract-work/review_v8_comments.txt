@@ -1,0 +1,64 @@
+#20 t=2.89s (frame 72) dur=0.356913 annot=no parent=None attach=0 completed=False
+  remove this specifc part
+#19 t=2.92s (frame 73) dur=None annot=no parent=None attach=0 completed=False
+  remove the text "students here"
+#5 t=3.57s (frame 89) dur=1.005846 annot=no parent=None attach=0 completed=False
+  I feel like in here, we could do a fast paced cut of different revelevant clips. 
+
+But I want something which sort of "Dramatically introduces Doorlist". This is like it's intro and this is going to set the base for the rest of the video. 
+
+So I want this to be good. And I want this to be really unique and look like alot of time has been spent on it. 
+#4 t=6.42s (frame 161) dur=1.979245 annot=no parent=None attach=0 completed=False
+  Remove the dotted & "+" and make this have the same background as the Animation at 0:23
+
+But keep the (x, y) kinds of animation. It's subtle and it is a part of the style although that isn't exactly there at 0:23. So don't remove that aspect.
+#17 t=6.42s (frame 161) dur=1.979245 annot=no parent=None attach=0 completed=False
+  Here I want the "Swapping party wristbands" to be two lines, maybe wristbands could  be the word on the second line. I want the font to be much stronger like some other parts where it's alot more bolder. 
+
+and I want the TEXT to be the highlight where that is more so in the center ish / takes up as much space in terms of width as the wrist bands images. Zoom out if you'd like rescale things etc - you get the point but get the look I want achieved. 
+#18 t=7.84s (frame 196) dur=None annot=no parent=None attach=0 completed=False
+  Make the "For QR" text not just be a regular caption weight but like there are some other text in the video where the font is alot more stronger and bolder and weighter, so I want that for this one. And I want the text to be on the left side and also bigger in font size as there are alot of gaps on the sides. And I want the phone to take up the right side of the screen. Manage the camera position and the sizing of the elements and text accordingly accordingly 
+#16 t=10.95s (frame 274) dur=1.168079 annot=no parent=None attach=0 completed=False
+  I feel like here it feels a bit slow and we can have like a match cut of like multiple different crowds together to really show the impact and how big the number is. Just like how we did a match cut with the "trying to build the best model" screen. 
+#21 t=13.44s (frame 336) dur=None annot=no parent=None attach=0 completed=False
+  And since these lines are going to be 2 lines, instead of 1. In order to not have too much space between the two lines, place the dictation pill next to the "dictation" word. Keep everything as is, don't change anything about the animation and the way it enters etc, just change it's postion from bottom of the word "dictation" -> right next to it. 
+#8 t=13.56s (frame 339) dur=1.330312 annot=no parent=None attach=0 completed=False
+  This line is a bit too long, so maybe it being a single line is not a super good idea, so make it two let's see how it looks like. 
+
+and the font weight is too thin / weak right now. 
+Make it stronger in some way - make it the same weight as the other font weights that we're using already in the video which are stronger than this current one. 
+#1 t=18.49s (frame 462) dur=2.530837 annot=no parent=None attach=0 completed=False
+  This motion graphic is just not upto standard that I want. Several changes. 
+#9 t=18.49s (frame 462) dur=2.530837 annot=no parent=None attach=0 completed=False
+  Make the background light, like the backgrounds that we've used for the "while they focus on distribution" (paraphrased) line where you can see a off white BG, use that here.
+
+#10 t=18.92s (frame 473) dur=None annot=no parent=None attach=0 completed=False
+  Remove the rounded corners & the reduce the drop shadow significantly from the "zoom out"ness of the broll.  
+#11 t=19.63s (frame 491) dur=None annot=no parent=None attach=0 completed=False
+  I feel like having a motion graphic here would be kind of forced and we'd just be resorting to cards like these which are really bland and amateur. 
+
+So as a better way to show other start ups raising money. 
+
+Find me BROLL 3 of them which would be suitable to be added here from youtube. and let's use it here. And those video cards are not gonna have rounded borders or even borders, and not alot of drop shadow too. And those 3 will be replacing these three cards that are here in this timestamp. 
+
+And these three cards aren't exactly in the center of the shot vertically, so that is something that also needs to be fixed. 
+#12 t=20.02s (frame 500) dur=None annot=no parent=None attach=0 completed=False
+  I don't want a slide transition here. I want a hard cut / switch. 
+#13 t=20.80s (frame 520) dur=None annot=no parent=None attach=0 completed=False
+  I feel like here having really big and bold typography could help. Where the texts take up the entire screen. And its laid out in a way like 
+
+"Just to" & "Keep up with" "Wispr" (The logo) (and no zoom / increase in scale for the logo when the VO says it) And they come in one by one. as the VO reads them out. 
+#14 t=22.00s (frame 550) dur=None annot=no parent=None attach=0 completed=False
+  Instead of writting out wisper here, we could use the "waveform + flow text" logo of Wispr (basically the logo which is not just the icon, im sorry my terms aren't the best)
+#15 t=23.16s (frame 579) dur=None annot=no parent=None attach=0 completed=False
+  where is the text before "smarter move"? It's just blank and that's obvious? 
+#6 t=28.48s (frame 712) dur=2.465944 annot=no parent=None attach=0 completed=False
+  Style consistency | Too basic
+#7 t=31.28s (frame 782) dur=1.589886 annot=no parent=None attach=0 completed=False
+  This entire motion graphic is really good but it's kind of small and there's a lot of unutilized empty space which I really think could be better filled. 
+
+So just make the entire scene bigger. Make sure you don't fuck up the spacings or the animation in an attempt to do that
+#2 t=31.34s (frame 784) dur=None annot=no parent=None attach=0 completed=False
+  between these two seperate graphics, while going down, why not have super minimal small arrows pointing down? like three of them in a row?
+#3 t=31.92s (frame 798) dur=None annot=no parent=None attach=0 completed=False
+  I want the greenline to have an appear animation here and as the camera moves, we travel along the line. (EDIT THIS)

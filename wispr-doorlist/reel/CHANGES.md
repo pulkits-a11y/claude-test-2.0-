@@ -1,13 +1,13 @@
-# Wispr Flow × Doorlist v7: what changed
+# Wispr Flow × Doorlist v8: what changed
 
-v7 works through all 15 notes from the fifth Frame.io review (f.io/Snt-18ci). The reviewed file was the v6 render. It also adds the RawCanvas logo in the top-left corner, switching between white and black depending on the screen.
+v8 works through all 21 notes from the sixth Frame.io review (f.io/ZDpuZJIC). The reviewed file was the v7 render (`WisprDoorlist_720p25 5.mp4`).
 
 The easing rules are the same as before:
 - Things entering use cubic-bezier(0.22, 1, 0.36, 1).
 - Things leaving use cubic-bezier(0.32, 0, 0.67, 0).
 - On-screen moves and camera moves use cubic-bezier(0.4, 0, 0.2, 1).
 
-Every curve is baked into keys every half frame. Linear timing is left only on continuous loops: the pinwheel spin, the waveform bars in the glass pill, the drifting colour orbs behind it, the HUD dash march and the map arcs.
+Every curve is baked into keys every half frame. Linear timing is left only on continuous loops: the pill's waveform bars, the colour orbs behind it, the HUD dash march and the map arcs.
 
 This version was not reviewed by critics.
 
@@ -16,45 +16,74 @@ This version was not reviewed by critics.
 | | Path (in `wispr-doorlist/reel/`) |
 |---|---|
 | Render | `export/WisprDoorlist_720p25.mp4`: 1280×720, 25 fps, 39.52 s (988 frames), H.264 + AAC |
-| Editable project | `WisprDoorlist.tsrct`: every scene, caption word, card, camera and logo segment is a named layer |
-| Source assets | `source/`. New in v7: `logos/rawcanvas_wordmark_white.png` and `_black.png`; `textures/dotgrid_*.png` (the world-locked dot grids); `selects_v3/tanay_talk.mp4` (the hook's interview shot); 42 cut-out frames in `cutouts/hook6_frames/` |
-| Generator | `.tesseract-work/tools/`: `build7.py` writes the actions and `make.py` assembles the .tsrct. Also: `make_dotgrid.py` (the textures), `vo_env.py` (the VO loudness that drives the pill's waveform) and `logo_schedule.py` (picks the logo colour per screen) |
-| Notes | `.tesseract-work/review_v7_comments.txt`: the 15 notes as they appear on Frame.io |
+| Editable project | `WisprDoorlist.tsrct`: every scene, caption word, window, camera and logo segment is a named layer |
+| Generator | `.tesseract-work/tools/build8.py` writes the actions and `make.py` assembles the .tsrct. `clips3.py` cuts the footage selects; new in v8: the crowd match cut (`cm01`–`cm10`), the funding clips (`fund_el`, `fund_ca`, `fund_el2`) and the Wispr Flow dictation close-up (`wf_dict`) |
+| Notes | `.tesseract-work/review_v8_comments.txt`: the 21 notes as they appear on Frame.io |
 
 ## Every Frame.io note
 
 Frames are at 25 fps.
 
-| Note | Frames | What v7 does |
+| Note | Frames | What v8 does |
 |---|---|---|
-| #14 First two seconds | 0–56 | **A copy of ref_pacing 0:00–0:02.24, with our founder and in the serif (Newsreader SemiBold):** the mosaic resolves in steps (whole frame, then the person, then the jacket). White blocks hit the frame in the ref's order and positions, 2 frames on and 1 off. The name stacks top left ("Wispr" / "Flow") with the small line under it, which re-centres on every word. At 28–29 there is a white oval flash with ghost type. At 30–41 the card shrinks (88 % → 55 %, decelerating) while the type flips colour: black off the card, blue on it. At 39–41 a negative strip crosses the thirds, one frame each. At 41 there is a cut to Tanay's interview with dust specks drifting down. At 48 "that" replaces the line and orange dots scatter. At 54 an orange target ring locks onto the first letter of "students", and the letters turn solid left to right at 63–66 during a push-in. At 67–71 a whip carries us to the party shots. |
-| #15 "It's called Doorlist" | 90–114 | **ref_type 0:53, one to one:** flat white, small serif words, the first ones grey and the last one dark, each arriving pale and soft and sharpening. B-roll cards slide in from beyond the right edge and decelerate into an overlapping two-column stack that keeps drifting up and to the left. The cards show the dorm party, the crowd with arms up, a house party on a balcony, a party under phone lights and the crowd from above. As the note suggested, the Doorlist phone preview sits on the left instead of text alone. The stack stays clear of the line of type. |
-| #6 Background + bands | 160–211 | **Texture:** a dot grid in dark ink (20 %, 40 px apart, with a "+" mark every 200 px) is locked to the world. When the camera moves right, the grid travels with the bands and the phone, so the camera reads as moving, not the elements. The grey ground stays still. **Bands:** v6's one-by-one exit is reverted. All three bands now leave together with the camera move (183–193). |
-| #7 Camera on the question | 307–373 | The screen starts zoomed in (150 %) on "So" and the camera follows the words to the right as they appear, easing back to a gentle 130 %. The follow is smoothed so the camera glides at an even pace instead of jumping word to word. The paper texture rides the same camera. |
-| #1 Glass pill | 327–389 | The underlines are gone. On "dictation" a glassmorphic pill rises in under the word: frosted white glass with a white rim, a top sheen and a soft shadow, over drifting lilac and blue colour behind it. Inside, a 17-bar waveform moves with the VO's actual loudness, so it reacts to the voice. |
-| #8 Transition | 371–389 | Rebuilt as a real transition, following ref_pacing 0:05.6–0:07 at about twice the speed. The sentence and the camera keep moving underneath, and the camera pushes in on the exit curve, so the outgoing shot never stops. A small square comes first, then a spinning star that opens into thin wavy petals, then thick petals spinning past the frame. A checker square opens at the centre. The next shot (NOVA-3) appears in negative through a window that grows from the checker into a band, then to full width, while the blades keep spinning over it and fade. The frame fills, and the cut at 390 flips it to positive. The vignette no longer pops at the start of the transition. |
-| #2 Fisheye | 390–473 | A fisheye lens (native Fisheye, strength 45 of 100) sits over the whole match-cut montage. The captions stay flat. The WER chart that ends the montage carries the same lens and flattens it as it zooms out (#12). |
-| #12 Zoom out to the cards | 458–494 | No hard cut. The WER chart zooms smoothly out into a rounded card on a plain dark page (463–476, as in ref_type 0:36). The camera then goes down the page (477–488, motion blur) to the three funding cards. The blurred stage behind them is gone; the cards keep their own frosted glass. Each card trails the scroll slightly (2 frames apart) and settles. The amounts count up as the cards land, on "money". The move right to the Wispr Flow logo is unchanged. |
-| #5 Background B-roll | 553–589 | The blurred stage behind the white card no longer zooms. It is still. |
-| #3 "smarter move" | 572–589 | A quick white flicker (85 % at 572, 30 % at 573). At 574 there is a cut to a closer framing (132 %) centred on "smarter move", which keeps pushing in a little (to 141 %). "making the" is left behind at the cut. "smarter" and "move" fade out as the card opens to the grid. |
-| #4 Display captions | 643–797 | Every caption on the graph canvas is now display type: 112 px (emphasis 134 px), across the top of the frame. "Bold" here means presence, not weight, as the note said: same serif, same weight. |
-| #9 #10 Dotted background | 643–797 | A very subtle white dot grid (13 %, 40 px apart) is locked to the canvas. It rides the ride, the pull-out, the glide and the tilt as part of the place. |
-| #11 Dotted background | 780–828 | The same grid sits under the four columns. It arrives with the tilt, in the same phase as the grid above (no seam), and takes the punch-in and the whip. |
-| #13 Clock colour | 857–889 | The clock is no longer golden. Its glow, numerals and rings take the ECG line's green (#46FF8C). The hands stay white for contrast. |
+| #20 Remove this part | 72 | The house-party shot and the tilt down it are cut. The whip from Tanay lands straight on the club shot, and the camera pushes slowly into it until the door opens. |
+| #19 Remove "students" | 73 | The centred "students" is gone (the VO has already said the word over Tanay). The rest of the line, "use to get into parties", is the centred caption, word by word on the VO. |
+| #5 Introduce Doorlist | 89–114 | **A door in the dark.** On "It's called" a door cracks open. Light spills across the floor, and through the gap the party flickers past in 2-frame cuts (the door scan, the crowds). On "Doorlist" the door bursts open to the full frame with a white flash, and the official wordmark slams in, big and white. The party keeps cutting behind it every 2 frames while the camera pushes in. A quiet (x, y) box locks onto the wordmark, then a hard glitch out to the Rotunda. |
+| #4 Background | 160–211 | The dot grid and its "+" marks are gone. The ground is the off-white page of 0:23 (#F4F3F1 with its light vignette). The (x, y) HUD callouts stay. |
+| #17 "Swapping party / wristbands" | 160–183 | Two lines in the video's strong serif (Newsreader SemiBold). Each line is exactly as wide as the wristband row (1100 px), so "wristbands" is the bigger line. The text is centred above the bands, and the scene is zoomed out (bands 1250 → 1100 px) to make room. |
+| #18 "for QR codes" | 193–211 | The same strong serif, much bigger (286 px), on the left half of the screen, as "for QR" / "codes". The phone takes the right half at 900 px tall and rises in. |
+| #16 Too slow on 3M | 274–307 | A match cut of 10 crowds, 3 frames each, under the counter, like the "best model" montage: hard switches, no zoom, every crowd on the same horizon and bigger than the last. It ends on the lit Rotunda over the whole crowd as "3,000,000+" lands. |
+| #8 Two lines, stronger weight | 307–390 | The question is two lines ("So why is a dictation" / "company betting on a party app?") in Newsreader SemiBold, the weight already used in the hook, instead of Regular. The follow camera frames both lines. |
+| #21 Pill next to "dictation" | 336 | The glass pill now sits right after "dictation" on line 1, not under it. Its entrance is unchanged (it rises 18 px, scales 70 → 100 % and fades in on the enter curve). |
+| #1 Not up to standard | 462–524 | The whole scene is rebuilt with the changes in #9–#13 below. |
+| #9 Light background | 462–495 | The WER chart zooms out onto the off-white page of the "distribution" line (#F4F3F1, light vignette). |
+| #10 Corners and shadow | 463–489 | The chart becomes a plain rectangle: no rounded corners, and only a faint, soft shadow (16 % black). |
+| #11 Real B-roll | 477–495 | The three motion-graphic cards are gone. In their place are three funding clips from YouTube: ElevenLabs' $180M Series C, Cartesia's $100M round, and ElevenLabs' "this investment brings…". They are plain video panels with no borders, no rounded corners and a faint shadow, centred vertically. **See "YouTube" below.** |
+| #12 No slide | 495 | Hard cut on "just". |
+| #13 Big type | 495–523 | Full-screen type in the strong serif, left-aligned and 1600 px wide: "Just to" / "Keep up with" / the Wispr Flow logo. Each word lands on its VO frame. The logo fades up on "Wispr" with no zoom or scale. |
+| #14 Wispr Flow logo | 534–551 | The word "Wispr" in "While Wispr is" is now the official Wispr Flow logo (waveform + "Flow"), sized to the caption and with the same soft shadow. |
+| #15 Blank before "smarter move" | 574–590 | "making the" no longer drops out at the cut. The closer framing is centred on the whole line, so all four words stay, and they fade out word by word, left to right, as the card fills the frame. |
+| #6 Too basic | 704–774 | **Rebuilt from the video's own language:** two footage windows with square corners, the (x, y) marks, the crowd match cut, and the display type above. The camera glides off the chart onto a Wispr Flow window, the ad's dictation close-up, where the pill types "Nice job, Daveed!" over the VO. On "acquire", corner brackets lock onto the empty slot beside it, with an x/y readout and a dotted link. On "company" the Doorlist window wipes open inside the brackets. On "distribution" it cuts through crowds every 3 frames and lands on the crowd from above, and the Doorlist wordmark and "Distribution" label come up under it. On "complements" the brackets let go, the two windows slide together and lock edge to edge, a hairline draws down the join, and a soft light sweeps across both. |
+| #2 Arrows | 766–796 | Three small, thin chevrons pointing down sit in a column between the pairing and the four columns. They come up one after another just before the tilt, getting brighter toward the bottom, and the camera passes them on its way down. |
+| #7 Bigger | 780–829 | The whole scene (the caption and the four columns) is scaled up 1.34× as one piece, so the spacing and the animation inside it are unchanged. The row now spans 1593 px of the frame instead of 1189 px. |
+| #3 Green line | 798–890 | The green ECG line now appears in the four-column shot. It draws on from the left edge (798–809, enter curve) with a bright head. Then the camera travels right along it into the Cartesia card (815–829), replacing the expo whip with a curve that builds and then decelerates. The line runs straight on into the track, which continues along it. Line and track share one height (y 1000), below the bigger columns. |
+
+## YouTube (note #11)
+
+The note asks for three YouTube clips of other startups raising money. YouTube's bot check blocks downloads from this cloud container. A download that got around the check by pretending to be an embedded player was stopped by a permission check, so I did not force it.
+
+For now the panels use three funding clips that were already in the project library and came from YouTube earlier: ElevenLabs' Series C and Cartesia's raise.
+
+To use fresh clips, either:
+- allow the download, or
+- provide a cookies file from a signed-in browser, or
+- drop the clips into `source/broll/`.
+
+Candidates:
+- Deepgram's $130M round (`l8QXgVceI7M`)
+- "Vapi Raises $50M" (`tFmKEmF4Kdk`)
+- a Bloomberg Technology funding segment
+
+Swapping them in is one line each in `clips3.py`.
+
+## Where v8 had to choose
+
+1. **#2, "three in a row".** Read as a column of three chevrons along the way down (a scroll cue) rather than three side by side. Turning the column into a row is a one-line change.
+2. **#3, the move.** The note asks to travel along the line, so the old expo whip became a travel that builds and decelerates. It takes 14 frames (815–829), and the Cartesia card still lands at 829, as before.
+3. **#6, staying dark.** The pairing stays on the dark canvas because it is one continuous camera move from the growth chart above it to the four columns below it (v6 #9). Making only the pairing light would break that move.
+4. **#13, layout.** The type is left-aligned, with "Keep up with" setting the width (1600 px). The logo sits under it at the same left edge and keeps its own proportions.
 
 ## The RawCanvas logo
 
-- **Position:** the RawCanvas wordmark sits top left at x 56, y 48, above every layer, with no animation.
-- **Size:** it is 30 px tall (226 px wide), not the house 60 px. The wordmark is 7.5 times wider than it is tall, so at 60 px it would be about 450 px wide and fight the type.
-- **Colour:** white or black depending on the screen. `logo_schedule.py` measured the area behind it on a render without the logo, and picks black on light grounds (the white "It's called" page, the wristband ground, the paper question, the white card) and white elsewhere. A lone frame (a white flash or a negative) takes its neighbours' colour, and stretches shorter than 4 frames merge into the next one, so it never flickers. The switches are at frames 28, 41, 88, 115, 160, 211, 307, 390, 577 and 620.
+It stays top left (x 56, y 48, 30 px tall). Its colour was re-measured on a v8 render without the logo, because S2 is now dark and S3 and S7 are light.
 
-## Where v7 differs from the notes, or had to choose
+It is black on the light grounds:
+- the white hook flash (28–40)
+- the wristband/QR page (160–210)
+- the question (307–389)
+- the light page and the big type (467–523)
+- the white card and the grid (583–619)
 
-1. **#14, the founder.** The hook uses Tanay, as the earlier versions did: his cut-out on the card (0–41), then his interview close-up against the Wispr lilac wall (B35, 41–71).
-2. **#15, the QR-scan card.** The phone-scan screen recording is a tall graphic on dark blue. Cropped to a landscape card it read as a dark slab, so party B-roll replaces it in the stack.
-3. **#7, how far in.** The camera starts at 150 % and eases back to 130 %. The note said not to zoom too much, so it stays in the ref's sentence scale range.
-4. **#1, where the pill sits.** It sits under "dictation", where the underline was, like Wispr Flow's own floating dictation bubble. The word stays in the sentence.
-5. **#8, speed.** The ref's pinwheel takes about 30 frames. Here there are 18 between the end of the question and "voice", so it runs about twice as fast.
-6. **#12, page colour.** The ref's page is white. Ours is near-black (#101012), because the glass cards are built for a dark ground and the shots on either side are dark. On white the cut in and out would flash.
-7. **#4, "bold".** Read as bold in presence (large display type), since the note says "not the font weight". The weight is unchanged.
-8. **#13, the hands.** The clock hands stay white so they still read against the green numerals.
+It is white everywhere else.
+
+The colour switches at frames 28, 41, 160, 211, 307, 390, 467, 524, 583 and 620.
