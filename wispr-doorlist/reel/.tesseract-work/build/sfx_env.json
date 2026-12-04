@@ -1,0 +1,314 @@
+{
+ "music/es_conundrums.mp3": {
+  "dur": 156167,
+  "on": 10,
+  "pk": 120400,
+  "pkdb": 0.51
+ },
+ "sfx/bar10.mp3": {
+  "dur": 179999,
+  "on": 590,
+  "pk": 81750,
+  "pkdb": -9.12
+ },
+ "sfx/hit_fx9.wav": {
+  "dur": 566,
+  "on": 0,
+  "pk": 60,
+  "pkdb": -8.18
+ },
+ "sfx/gl_text8.wav": {
+  "dur": 599,
+  "on": 30,
+  "pk": 110,
+  "pkdb": -15.5
+ },
+ "sfx/flash1.wav": {
+  "dur": 1333,
+  "on": 0,
+  "pk": 150,
+  "pkdb": -19.13
+ },
+ "sfx/hit1.mp3": {
+  "dur": 2639,
+  "on": 40,
+  "pk": 80,
+  "pkdb": -10.08
+ },
+ "sfx/camflash.wav": {
+  "dur": 1052,
+  "on": 70,
+  "pk": 270,
+  "pkdb": -8.7
+ },
+ "sfx/gl_text2.wav": {
+  "dur": 565,
+  "on": 40,
+  "pk": 200,
+  "pkdb": -12.64
+ },
+ "sfx/btn3.wav": {
+  "dur": 123,
+  "on": 0,
+  "pk": 0,
+  "pkdb": -3.07
+ },
+ "sfx/ui_c.wav": {
+  "dur": 612,
+  "on": 0,
+  "pk": 10,
+  "pkdb": -20.47
+ },
+ "sfx/btn1.wav": {
+  "dur": 1100,
+  "on": 0,
+  "pk": 30,
+  "pkdb": -13.66
+ },
+ "sfx/ui_e.wav": {
+  "dur": 648,
+  "on": 20,
+  "pk": 120,
+  "pkdb": -24.37
+ },
+ "sfx/gl_text5.wav": {
+  "dur": 666,
+  "on": 0,
+  "pk": 280,
+  "pkdb": -12.99
+ },
+ "sfx/flash2.wav": {
+  "dur": 2434,
+  "on": 210,
+  "pk": 460,
+  "pkdb": -9.77
+ },
+ "sfx/gl_text3.wav": {
+  "dur": 649,
+  "on": 210,
+  "pk": 430,
+  "pkdb": -8.76
+ },
+ "sfx/wh_coolwhip.wav": {
+  "dur": 999,
+  "on": 20,
+  "pk": 80,
+  "pkdb": -3.32
+ },
+ "sfx/es_select1.mp3": {
+  "dur": 4295,
+  "on": 40,
+  "pk": 120,
+  "pkdb": -14.21
+ },
+ "sfx/ok2.wav": {
+  "dur": 799,
+  "on": 0,
+  "pk": 10,
+  "pkdb": -1.88
+ },
+ "sfx/riser_cine.wav": {
+  "dur": 2564,
+  "on": 590,
+  "pk": 2110,
+  "pkdb": -3.63
+ },
+ "sfx/riser_fast.wav": {
+  "dur": 1100,
+  "on": 510,
+  "pk": 1010,
+  "pkdb": -2.08
+ },
+ "sfx/hit_cine.wav": {
+  "dur": 5495,
+  "on": 0,
+  "pk": 230,
+  "pkdb": -0.62
+ },
+ "sfx/subdrop.mp3": {
+  "dur": 5589,
+  "on": 30,
+  "pk": 2100,
+  "pkdb": 0.16
+ },
+ "sfx/shutter_bot.wav": {
+  "dur": 1567,
+  "on": 80,
+  "pk": 330,
+  "pkdb": -15.61
+ },
+ "sfx/wh_fast.wav": {
+  "dur": 895,
+  "on": 190,
+  "pk": 350,
+  "pkdb": -8.92
+ },
+ "sfx/impact05.wav": {
+  "dur": 4574,
+  "on": 30,
+  "pk": 610,
+  "pkdb": -1.61
+ },
+ "sfx/wh_sparkle1.wav": {
+  "dur": 2334,
+  "on": 110,
+  "pk": 310,
+  "pkdb": -9.85
+ },
+ "sfx/glitch_impact.wav": {
+  "dur": 799,
+  "on": 0,
+  "pk": 130,
+  "pkdb": -0.25
+ },
+ "sfx/wh_smooth.wav": {
+  "dur": 3229,
+  "on": 300,
+  "pk": 800,
+  "pkdb": -6.51
+ },
+ "sfx/wh_whip.wav": {
+  "dur": 999,
+  "on": 0,
+  "pk": 60,
+  "pkdb": -5.58
+ },
+ "sfx/wh_quick.wav": {
+  "dur": 1123,
+  "on": 240,
+  "pk": 590,
+  "pkdb": -5.51
+ },
+ "sfx/wh_deep1.wav": {
+  "dur": 999,
+  "on": 40,
+  "pk": 210,
+  "pkdb": -1.04
+ },
+ "sfx/gl_combo2.wav": {
+  "dur": 3435,
+  "on": 210,
+  "pk": 510,
+  "pkdb": -11.58
+ },
+ "sfx/ok1.wav": {
+  "dur": 2919,
+  "on": 0,
+  "pk": 80,
+  "pkdb": -14.29
+ },
+ "sfx/gl_b.wav": {
+  "dur": 1073,
+  "on": 0,
+  "pk": 220,
+  "pkdb": -5.9
+ },
+ "sfx/wh_deep5.wav": {
+  "dur": 2538,
+  "on": 620,
+  "pk": 930,
+  "pkdb": -16.02
+ },
+ "sfx/wh_data.wav": {
+  "dur": 2846,
+  "on": 360,
+  "pk": 790,
+  "pkdb": -19.84
+ },
+ "sfx/slidecount.wav": {
+  "dur": 866,
+  "on": 160,
+  "pk": 460,
+  "pkdb": -8.99
+ },
+ "sfx/countup2.wav": {
+  "dur": 1367,
+  "on": 40,
+  "pk": 1130,
+  "pkdb": -21.89
+ },
+ "sfx/hit2.mp3": {
+  "dur": 7535,
+  "on": 100,
+  "pk": 230,
+  "pkdb": -16.62
+ },
+ "sfx/pwrdown05.wav": {
+  "dur": 933,
+  "on": 0,
+  "pk": 20,
+  "pkdb": -12.21
+ },
+ "sfx/sweet_open.wav": {
+  "dur": 1074,
+  "on": 20,
+  "pk": 20,
+  "pkdb": -5.97
+ },
+ "sfx/riser_layered.wav": {
+  "dur": 2132,
+  "on": 310,
+  "pk": 1880,
+  "pkdb": -15.02
+ },
+ "sfx/impact02.wav": {
+  "dur": 4413,
+  "on": 30,
+  "pk": 200,
+  "pkdb": -1.17
+ },
+ "sfx/wh_deep9.wav": {
+  "dur": 2538,
+  "on": 790,
+  "pk": 1150,
+  "pkdb": -16.62
+ },
+ "sfx/gl_404.wav": {
+  "dur": 1066,
+  "on": 40,
+  "pk": 90,
+  "pkdb": -17.65
+ },
+ "sfx/spin1.wav": {
+  "dur": 1166,
+  "on": 20,
+  "pk": 400,
+  "pkdb": -23.86
+ },
+ "sfx/es_uibeeps.mp3": {
+  "dur": 9791,
+  "on": 20,
+  "pk": 30,
+  "pkdb": -13.05
+ },
+ "sfx/riser_4.wav": {
+  "dur": 966,
+  "on": 80,
+  "pk": 790,
+  "pkdb": -18.16
+ },
+ "sfx/es_transmit.mp3": {
+  "dur": 2687,
+  "on": 0,
+  "pk": 1730,
+  "pkdb": -17.9
+ },
+ "sfx/flip.wav": {
+  "dur": 832,
+  "on": 20,
+  "pk": 380,
+  "pkdb": -19.07
+ },
+ "sfx/clock_tick.mp3": {
+  "dur": 17161,
+  "on": 1140,
+  "pk": 15160,
+  "pkdb": -12.29
+ },
+ "sfx/riser_flash.wav": {
+  "dur": 2143,
+  "on": 30,
+  "pk": 2050,
+  "pkdb": -4.32
+ }
+}

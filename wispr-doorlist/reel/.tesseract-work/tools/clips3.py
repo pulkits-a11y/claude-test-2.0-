@@ -135,6 +135,21 @@ CLIPS = {
     'hk_app':     ('B11', 33.96, 10, (0, 0, 608, 1000), 'card'),      # a phone scans a QR entry pass (vertical)
     'hk_pong':    ('B03', 228.00, 10, (270, 167, 1600, 900), 'full'), # UVA house party: beer pong, rock-on hands
     'hk_point':   ('B49', 83.02, 17, (251, 69, 1700, 956), 'full'),   # a grad points into the lens
+    # v12 hook (the IG reference's 0:02-0:05 video wall, Tanay as the subject like the reference's one person)
+    'w_open':      ('B35', 1989.60, 30, None, 'full'),                  # Tanay, lilac wall, points into the lens (single camera)
+    'w_t_mic':     ('B17', 89.00, 30, (380, 0, 790, 870), 'card'),      # Tanay at the mic (burned subtitles cropped)
+    'w_t_name':    ('B17', 17.00, 44, (300, 150, 780, 600), 'card'),    # Tanay + "Tanay Kothari, CEO of Wispr Flow"
+    'w_t_stage1':  ('B32', 70.00, 44, None, 'full'),                    # Tanay on the Voice Summit stage, gesturing
+    'w_t_stage2':  ('B32', 850.00, 44, None, 'full'),                   # Tanay on stage, both hands
+    'w_t_event':   ('B34', 245.00, 44, None, 'full'),                   # Tanay at an event, lanyard
+    'w_t_lanyard': ('B34', 365.00, 44, None, 'full'),                   # Tanay close, lanyard, talking
+    'w_t_tee':     ('B34', 405.00, 44, None, 'full'),                   # Tanay in a white tee, talking
+    'w_t_close':   ('B34', 5.00, 44, None, 'full'),                     # Tanay close-up, white room
+    'w_app':       ('B12', 100.00, 30, None, 'full'),                   # the Doorlist app scanning a QR ticket
+    'w_qr':        ('B12', 60.00, 30, None, 'full'),                    # a Doorlist QR ticket
+    'w_porch':     ('B10', 38.00, 44, (40, 0, 284, 213), 'card'),       # students partying on a porch (news chyron cropped)
+    'w_block':     ('B10', 34.00, 30, (60, 0, 284, 213), 'card'),       # students in the street
+    'w_street':    ('B10', 64.00, 30, (40, 0, 284, 213), 'card'),       # block-party street
 }
 PILL_BG = '0xE0ACFF'      # B04's lilac is perfectly flat (224, 172, 255): the pill is cut out and set back on it
 

@@ -10,19 +10,74 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/logos/rawcanvas_wordmark_black.png"
  ],
  [
-  "v3-hk_pill",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/hk_pill.mp4"
+  "img-matte-w_open-f20",
+  "image",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/mattes/w_open_f20_person_matte.png"
  ],
  [
-  "v3-hk_flow",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/hk_flow.mp4"
+  "img-matte-w_open-f21",
+  "image",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/mattes/w_open_f21_person_matte.png"
  ],
  [
-  "v3-hk_gong",
+  "img-matte-w_open-f22",
+  "image",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/mattes/w_open_f22_person_matte.png"
+ ],
+ [
+  "v3-w_open",
   "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/hk_gong.mp4"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/w_open.mp4"
+ ],
+ [
+  "v3-w_t_mic",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/w_t_mic.mp4"
+ ],
+ [
+  "v3-w_t_stage1",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/w_t_stage1.mp4"
+ ],
+ [
+  "v3-w_t_name",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/w_t_name.mp4"
+ ],
+ [
+  "v3-w_t_event",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/w_t_event.mp4"
+ ],
+ [
+  "v3-w_t_tee",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/w_t_tee.mp4"
+ ],
+ [
+  "v3-w_t_lanyard",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/w_t_lanyard.mp4"
+ ],
+ [
+  "v3-w_t_stage2",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/w_t_stage2.mp4"
+ ],
+ [
+  "v3-w_t_close",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/w_t_close.mp4"
+ ],
+ [
+  "v3-rotunda",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/rotunda.mp4"
+ ],
+ [
+  "v3-lawn",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/lawn.mp4"
  ],
  [
   "v3-hk_steps",
@@ -30,14 +85,39 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/hk_steps.mp4"
  ],
  [
+  "v3-uva_drone",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/uva_drone.mp4"
+ ],
+ [
   "v3-hk_founder",
   "video",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/hk_founder.mp4"
  ],
  [
-  "v3-hk_app",
+  "v3-w_porch",
   "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/hk_app.mp4"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/w_porch.mp4"
+ ],
+ [
+  "v3-grads",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/grads.mp4"
+ ],
+ [
+  "v3-w_app",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/w_app.mp4"
+ ],
+ [
+  "v3-w_qr",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/w_qr.mp4"
+ ],
+ [
+  "v3-hk_point",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/hk_point.mp4"
  ],
  [
   "v3-hk_pong",
@@ -45,9 +125,29 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/hk_pong.mp4"
  ],
  [
-  "v3-hk_point",
+  "v3-party_cheer",
   "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/hk_point.mp4"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/party_cheer.mp4"
+ ],
+ [
+  "v3-w_block",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/w_block.mp4"
+ ],
+ [
+  "v3-cm01",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cm01.mp4"
+ ],
+ [
+  "v3-w_street",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/w_street.mp4"
+ ],
+ [
+  "v3-crowd_top",
+  "video",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/crowd_top.mp4"
  ],
  [
   "img-matte-pb_selfie-f6",
@@ -95,21 +195,6 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/wristbands/prepared/band_all_access.png"
  ],
  [
-  "v3-lawn",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/lawn.mp4"
- ],
- [
-  "v3-uva_drone",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/uva_drone.mp4"
- ],
- [
-  "v3-rotunda",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/rotunda.mp4"
- ],
- [
   "v3-cm10",
   "video",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cm10.mp4"
@@ -153,16 +238,6 @@
   "v3-cm02",
   "video",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cm02.mp4"
- ],
- [
-  "v3-cm01",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/cm01.mp4"
- ],
- [
-  "v3-crowd_top",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/crowd_top.mp4"
  ],
  [
   "v3-aerial3",
@@ -290,11 +365,6 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/logos/wispr_flow_logo_white.png"
  ],
  [
-  "v3-party_cheer",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/party_cheer.mp4"
- ],
- [
   "v3-scan_valid",
   "video",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/scan_valid.mp4"
@@ -343,11 +413,6 @@
   "v3-lawn_night",
   "video",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/lawn_night.mp4"
- ],
- [
-  "v3-grads",
-  "video",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/selects_v3/grads.mp4"
  ],
  [
   "v3-lights3",
@@ -468,5 +533,265 @@
   "vo",
   "audio",
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/vo/VO_processed.wav"
+ ],
+ [
+  "bgm-conundrums",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/music/es_conundrums.mp3"
+ ],
+ [
+  "amb-bar10",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/bar10.mp3"
+ ],
+ [
+  "sfx-hit_fx9",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/hit_fx9.wav"
+ ],
+ [
+  "sfx-gl_text8",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/gl_text8.wav"
+ ],
+ [
+  "sfx-flash1",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/flash1.wav"
+ ],
+ [
+  "sfx-hit1",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/hit1.mp3"
+ ],
+ [
+  "sfx-camflash",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/camflash.wav"
+ ],
+ [
+  "sfx-gl_text2",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/gl_text2.wav"
+ ],
+ [
+  "sfx-btn3",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/btn3.wav"
+ ],
+ [
+  "sfx-ui_c",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/ui_c.wav"
+ ],
+ [
+  "sfx-btn1",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/btn1.wav"
+ ],
+ [
+  "sfx-ui_e",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/ui_e.wav"
+ ],
+ [
+  "sfx-gl_text5",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/gl_text5.wav"
+ ],
+ [
+  "sfx-flash2",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/flash2.wav"
+ ],
+ [
+  "sfx-gl_text3",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/gl_text3.wav"
+ ],
+ [
+  "sfx-wh_coolwhip",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_coolwhip.wav"
+ ],
+ [
+  "sfx-es_select1",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/es_select1.mp3"
+ ],
+ [
+  "sfx-ok2",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/ok2.wav"
+ ],
+ [
+  "sfx-riser_cine",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/riser_cine.wav"
+ ],
+ [
+  "sfx-riser_fast",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/riser_fast.wav"
+ ],
+ [
+  "sfx-hit_cine",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/hit_cine.wav"
+ ],
+ [
+  "sfx-subdrop",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/subdrop.mp3"
+ ],
+ [
+  "sfx-shutter_bot",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/shutter_bot.wav"
+ ],
+ [
+  "sfx-wh_fast",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_fast.wav"
+ ],
+ [
+  "sfx-impact05",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/impact05.wav"
+ ],
+ [
+  "sfx-wh_sparkle1",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_sparkle1.wav"
+ ],
+ [
+  "sfx-glitch_impact",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/glitch_impact.wav"
+ ],
+ [
+  "sfx-wh_smooth",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_smooth.wav"
+ ],
+ [
+  "sfx-wh_whip",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_whip.wav"
+ ],
+ [
+  "sfx-wh_quick",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_quick.wav"
+ ],
+ [
+  "sfx-wh_deep1",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_deep1.wav"
+ ],
+ [
+  "sfx-gl_combo2",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/gl_combo2.wav"
+ ],
+ [
+  "sfx-ok1",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/ok1.wav"
+ ],
+ [
+  "sfx-gl_b",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/gl_b.wav"
+ ],
+ [
+  "sfx-wh_deep5",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_deep5.wav"
+ ],
+ [
+  "sfx-wh_data",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_data.wav"
+ ],
+ [
+  "sfx-slidecount",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/slidecount.wav"
+ ],
+ [
+  "sfx-countup2",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/countup2.wav"
+ ],
+ [
+  "sfx-hit2",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/hit2.mp3"
+ ],
+ [
+  "sfx-pwrdown05",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/pwrdown05.wav"
+ ],
+ [
+  "sfx-sweet_open",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/sweet_open.wav"
+ ],
+ [
+  "sfx-riser_layered",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/riser_layered.wav"
+ ],
+ [
+  "sfx-impact02",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/impact02.wav"
+ ],
+ [
+  "sfx-wh_deep9",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_deep9.wav"
+ ],
+ [
+  "sfx-gl_404",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/gl_404.wav"
+ ],
+ [
+  "sfx-spin1",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/spin1.wav"
+ ],
+ [
+  "sfx-es_uibeeps",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/es_uibeeps.mp3"
+ ],
+ [
+  "sfx-riser_4",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/riser_4.wav"
+ ],
+ [
+  "sfx-es_transmit",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/es_transmit.mp3"
+ ],
+ [
+  "sfx-flip",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/flip.wav"
+ ],
+ [
+  "sfx-clock_tick",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/clock_tick.mp3"
+ ],
+ [
+  "sfx-riser_flash",
+  "audio",
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/riser_flash.wav"
  ]
 ]

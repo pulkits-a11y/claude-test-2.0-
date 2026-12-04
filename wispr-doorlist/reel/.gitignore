@@ -19,3 +19,6 @@ __pycache__/
 .tesseract-work/critic-input/
 .tesseract-work/critic-frames/
 source/cutouts/hook6_frames/
+
+# Music and SFX from the Drive folders (kept on disk, not in git)
+source/audio/
