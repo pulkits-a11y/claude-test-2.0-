@@ -1,18 +1,10 @@
-# Wispr Flow × Doorlist v12: what changed
+# Wispr Flow × Doorlist v13: what changed
 
-v12 covers five requests:
-1. A new hook.
-2. More letterbox bars.
-3. The 0:31 arrows repeated at 0:19.
-4. One dark ground for every motion graphic.
-5. Background music and sound effects, mixed properly.
+v13 is a sound pass. The picture is the same as v12.
 
-The easing rules have not changed:
-- Things entering use cubic-bezier(0.22, 1, 0.36, 1).
-- Things leaving use cubic-bezier(0.32, 0, 0.67, 0).
-- On-screen moves and camera moves use cubic-bezier(0.4, 0, 0.2, 1).
-
-Linear timing is still used only on continuous loops.
+It covers two requests:
+1. Thunderstruck as the background music, edited with breaks, risers, dims and fades instead of laid under the video.
+2. Better sound effects. Every effect you flagged is fixed, and the effects across the rest of the video were redone the same way.
 
 This version was not reviewed by critics.
 
@@ -20,173 +12,123 @@ This version was not reviewed by critics.
 
 | | Path (in `wispr-doorlist/reel/`) |
 |---|---|
-| Render | `export/WisprDoorlist_1080p25.mp4`: the v12 final. 1920×1080, 25 fps, 39.52 s (988 frames), H.264 with 256 kb/s AAC. Loudness: see [the mix](#the-mix) |
-| Contact sheet | `export/WisprDoorlist_contact_sheet.jpg`: 16 frames from the final, from the hook wall to the payoff bars |
+| Render | `export/WisprDoorlist_1080p25.mp4`: the v13 final. 1920×1080, 25 fps, 39.52 s (988 frames), H.264 with 256 kb/s AAC |
+| Contact sheet | `export/WisprDoorlist_contact_sheet.jpg`: 16 frames from the final |
 | Export log | `export/export_log_1080p.json`: the export's progress and its measured audio |
-| Editable project | `WisprDoorlist.tsrct`. Every scene, wall tile, caption word, logo segment, music edit and sound effect is a named layer. The music's cuts, dims and filter sweeps are native mixer automation, so they can be moved by hand |
-| Generator | `.tesseract-work/tools/build12.py` writes the actions, and `make.py` assembles the .tsrct. `clips3.py` cuts the footage selects; v12 adds the 14 hook-wall selects (`w_*`) |
-| Sound sources | `source/audio/`: the music and effects from the three Drive folders, kept on disk but not in git. `source/audio/sfx/_manifest.tsv` maps each effect to its Drive file |
-| Mattes | `source/mattes/w_open_f20/f21/f22_person_matte.png`: Tanay's person mattes for the white silhouette flash on "Flow" |
+| Editable project | `WisprDoorlist.tsrct`. Each piece of the song and each sound effect is a named Audio layer. The cuts, dims, filter sweeps and fades are mixer automation on each layer, so they can be moved by hand |
+| Generator | `.tesseract-work/tools/build13.py` (the sound is at the end of the file), assembled by `make.py` |
+| Sound sources | `source/audio/music/thunderstruck_instr.wav` (your upload, decoded) and `source/audio/sfx_es/` (the new effects). Both stay on disk and out of git. `.tesseract-work/sfx_es_manifest.tsv` lists each effect with its Epidemic Sound ID |
 
-## 1. The hook (0:00 to 0:02.7): the reference's 0:02–0:05, rebuilt with our footage and Tanay
+## 1. The music: Thunderstruck, edited to the story
 
-I read "Tanmay" as Tanay Kothari, Wispr Flow's CEO.
+The song is cut into five pieces. Each join sits inside a moment of silence, so no join can be heard. Like the reference reel, the video has four drops, and each comes after a short break with a riser.
 
-The reference's 0:02–0:05 is a video wall: one person in the centre, a 3 × 2 wall of tiles around them that keeps changing, white blocks that flash in before each new tile, and large white captions word by word. v12 rebuilds that layout with our footage. Tanay is the one person, as Larry Fink is in the reference. It replaces the v11 match-cut montage (frames 0–66). The party on "use to get into parties" (67) and everything after it are unchanged.
+I measured where the song's hits fall and placed the pieces so that they land on the picture. Frames are at 25 fps.
 
-Frames are at 25 fps:
+| Frames | Time | Moment | What the music does |
+|---|---|---|---|
+| 0–63 | 0:00–0:02.5 | The hook wall | The intro riff, brought up in level and filtered at first. The filter opens over the wall, so it builds |
+| 64–66 | 0:02.6 | The white-out | **Break.** The music stops for a tenth of a second, and a riser fills the gap |
+| 67 | 0:02.7 | The party | **Drop 1.** The song's first "thunder" hit lands on the cut, with a boom and a sub drop |
+| 90–100 | 0:03.6–0:04 | The door | The music is muffled while the door is shut, as if heard through a wall |
+| 101 | 0:04 | "Doorlist" | The door opens on the song's next hit, and the music opens up |
+| 146, 213, 236 | 0:05.8, 0:08.5, 0:09.4 | The whip to the wristbands, the aerials, the US map | Each lands on one of the song's own hits |
+| 303–309 | 0:12.1–0:12.4 | "So why…" | The last hit rings out and the music stops. The question starts in silence |
+| 330–374 | 0:13.2–0:15 | The question | The riff creeps back in, quiet and filtered, opening as the question goes on. It stops a breath before "Because" |
+| 377 | 0:15.1 | "Because" | **Drop 2.** The full band comes in (the verse), with a riser, a boom and a sub |
+| 551–571 | 0:22–0:22.8 | "making the smarter" | Dimmed under a filter inside the barrel card. It opens fully on the white flash at "move" |
+| 611–619 | 0:24.4–0:24.8 | "…distribution" | **Break.** Silence, with a riser |
+| 620 | 0:24.8 | "$2B" | **Drop 3.** The loudest part of the song before the solo comes in |
+| 796–805 | 0:31.8–0:32.2 | "what" | Dips 12 dB and goes muffled |
+| 806 | 0:32.2 | "Doorlist" | The music slams back with the flash |
+| 822–888 | 0:32.9–0:35.5 | The competitor line (the clock) | Dimmed 8 dB and darkened under the ticking clock. It slowly opens towards the end |
+| 888–889 | 0:35.5 | Before "The distribution" | **Break.** Silence, with a riser |
+| 890 | 0:35.6 | "The distribution" | **Drop 4.** The slam that ends the song's stop-start section |
+| 978–979 | 0:39.1 | Before "come" | A two-frame break |
+| 980 | 0:39.2 | "come" | The song's own final chord, with a boom, to the end |
 
-| Frames | Picture | Caption |
+The music also ducks under the voice by itself, through a compressor on each piece that listens to the voice. A presence dip (−4 dB at 2.8 kHz) makes room for the voice.
+
+## 2. Your notes, one by one
+
+Each v12 sound you named is gone. Nothing new reuses the v12 sounds.
+
+| Your note | What was there in v12 | v13 |
 |---|---|---|
-| 0–16 | Tanay, full frame on the lilac wall, pointing into the lens (B35). A slow push from 100 % to 103 %. On "Flow" (10–12), a white silhouette of Tanay flashes three times and fades, cut from real person mattes | "Wispr Flow", top centre |
-| 17 | A white block in the centre | |
-| 18–31 | Tanay at the mic in the centre (B17). The wall builds around Tanay, one tile at a time, each tile flashing white first: Tanay on stage twice (B32), at the event, with a lanyard, in the tee and in close-up (B34), and under the name chyron (B17). A 60 % white flash at 21 | "just acquired" (serif, with white bars standing in for each word until it is spoken) |
-| 32–44 | The topic switches with a white centre. The Rotunda takes the centre on "college", and the tiles turn white one by one and become the college: the Lawn, grads on the steps, the drone over the grounds, grads in FOUNDER stoles, a porch and the grads | "a college". "a" lands on the white block, so it is near-black there and turns white when the Rotunda arrives |
-| 45–53 | "app": the Doorlist app scanning a QR ticket in the centre (B12), and the QR pass on a tile | "app" |
-| 54–66 | "students": a grad pointing into the lens in the centre. The tiles turn into the parties: beer pong, a cheering crowd, the block and the street at night (B10), and two crowd shots. From 62 the wall whites out tile by tile into a full white frame at 66 | "that students" |
-| 67 | The cut to the party | "use to get into parties" |
+| 0:01: want a camera shutter | A pop for each tile, glitch text sounds and camera-flash zaps | A real camera shutter on every white block, tile and flash on the wall. The runs of tiles (the college at 35–40, the parties at 55–60) are fast shutter runs, like a camera on motor drive. A heavier shutter marks each topic switch |
+| 0:07: the glitch is bad | A glitch where the wristbands turn into the phone, a glitch on the QR, a select tone | A heavier shutter as the bands turn into the phone, a short one as the screen wakes, a single shutter as the QR flashes in |
+| 0:08: remove the checkmark, don't replace it | A tick on the check badge | Removed. Nothing plays there |
+| 0:12: a shutter for each word | One hit on "So" | A shutter on every word of the question as it pops up. "dictation" gets a two-part shutter, and "app?" a heavier one. The negative flash into the question is a big SLR shutter |
+| 0:16: want a camera shutter for the switching | Glitch text sounds on the title cuts | A shutter on every title switch: a motor-drive run through the 13 quick cuts, then a fuller shutter on each of the three flash cuts (the GPU rack, the fan wall, "accurate") |
+| 0:18: the whoosh is bad | A deep whoosh on the WER card | A shutter on the hard cut to the card, and a soft, short swish as it zooms out |
+| 0:21: horrendous, replace it | A glitch and a whip | A clean shutter on the hard cut to the stage, and another on the cut to the team |
+| 0:22: fix it | A spinning sound on the barrel card and a flash sound on "smarter" | A big SLR shutter on the negative flash into the barrel card (as at 0:12), a shutter on each word, and a heavier shutter on the white flash at "move" |
+| 0:23: remove it | A whoosh on the grid and HUD beeps | Removed. 0:23 has no effects |
+| The switch to 0:28 | A transmit sound under the graph and a tone on the brackets | A fast, bright swish on the whip to "acquire", and a shutter as the green brackets lock on Wispr Flow, like a viewfinder. Another shutter plays as the brackets take Doorlist |
 
-Details:
-- Like the reference, the wall is flat. There is no vignette over it, the gaps between tiles are the film's dark ground (#060608), and the white blocks are pure white.
-- The tiles are cropped to their subjects. Burned-in subtitles and news chyrons in the sources are cropped out.
-- The RawCanvas logo switches between black and white across the hook, so it stays readable over the white blocks (see [the logo](#the-rawcanvas-logo)).
+## 3. The rest of the video, done the same way
 
-New footage selects (`clips3.py`):
-- B35: Tanay on the lilac wall.
-- B17: at the mic, and the name chyron.
-- B32: on stage.
-- B34: at the event.
-- B12: the Doorlist app.
-- B10: the street shots.
+I measured each v12 sound for how tonal it is, meaning how much of it is beep rather than noise. The ones you flagged were almost all tonal and beepy, and real camera shutters are not. So v13 uses one consistent set of sounds, the one the reference reel uses:
 
-The earlier `hk_*`, campus and party selects fill the remaining tiles.
+- **Camera shutters** on cuts, flashes and words popping up. There are eight recordings from six real cameras, rotated so that a run never sounds like a loop.
+- **A few clean whooshes**, only on the big camera moves and whips.
+- **A boom and a sub drop** under each of the four drops.
+- **A riser** into each drop.
+- **Tiny clicks**, only on the down arrows and the campus lights.
 
-## 2. Letterbox bars
+Removed everywhere:
+- Every glitch, beep, chime, pop, select tone and UI sound.
+- The ticks on caption lines.
+- The power-down before the question.
+- The sparkle on the wordmark.
 
-The bars at 0:11 (the crowd under the counter) are in, as asked. I also added them to the other full-frame footage that has the same cinematic feel:
+The other v12 effects were replaced:
 
-| Frames | Time | Shot |
+| Frames | Moment | v13 |
 |---|---|---|
-| 211–234 | 0:08.4–0:09.4 | The aerials. S3's bars now run on through them instead of stopping at 211 |
-| 264–305 | 0:10.6–0:12.2 | The 0:11 crowd under the counter (the request) |
-| 620–643 | 0:24.8–0:25.7 | The Wispr office under the $2B |
-| 890–938 | 0:35.6–0:37.5 | The payoff: grads and the Wispr team |
-| 963–987 | 0:38.5–0:39.5 | The class walking down the Lawn |
+| 0 | The first frame | A shutter |
+| 10 | "Flow": the white silhouette | A two-part DSLR shutter across its three flashes |
+| 89 | The white frame into the door | A big SLR shutter |
+| 96 | The camera trucks past the door | A soft swish |
+| 101 | The Doorlist wordmark | A hard boom on the song's hit |
+| 114 | The glitch to the Rotunda | A bright swish (no glitch sound) |
+| 130, 146 | The whips | Short dry swishes |
+| 165, 171, 177 | The wristbands rise in | A soft swish each |
+| 219, 227, 234 | The aerial cuts, the US map | Shutters |
+| 274–301 | The crowd match cuts under the counter | A motor-drive shutter run, with a fuller shutter as "3,000,000+" lands |
+| 389 | The dive through the waveform | A bright swish |
+| 459–481 | The WER card, the arrows, the scroll | A shutter, a soft swish, tiny clicks, a swish |
+| 513 | The Wispr Flow logo | A shutter |
+| 643, 730, 781 | The camera moves on the canvas | Swishes |
+| 787–802 | "That's exactly": the cards switch pictures | A motor-drive shutter run, which stops for the "Doorlist" flash |
+| 806 | "Doorlist": the punch-in flash | A boom and a shutter |
+| 829 | The clock | The clock tick (kept) |
+| 908, 963 | The cuts to the team and the Lawn | Shutters |
+| 938 | The particles gather into the map | A deep reversed whoosh |
+| 980 | "come" | A boom under the song's final chord |
 
-The bars from earlier versions stay: the party and the door (67–118), the wristband scene (117–211) and the fundraising stage (524–553).
+The party crowd ambience under the party and through the door is kept, a little quieter.
 
-The bars stay off the motion graphics (the map, the question, the three-video page, the grid, the graph and the clock) and off the hook wall. Each of those is framed to the full screen already.
+## 4. The mix
 
-## 3. Arrows at 0:19
-
-0:19 now has three down-chevrons like the ones at 0:31. They come in at 470, 472 and 474, under the zoomed-out WER panel, and point down the page to the row of three funding videos.
-
-They are built the same way as 0:31's:
-- Each one drops 10 px and fades in on the enter curve, two frames after the last.
-- Their opacities are 45, 70 and 95 %.
-- They are the same size on screen.
-
-They sit on the page, so they scroll up and away with it (477–488).
-
-## 4. One dark ground: the 0:26 graph's #060608
-
-Every motion graphic with a dark ground now uses the graph's flat #060608. The soft lifts of lighter grey behind subjects are gone.
-
-| Frames | Graphic | Before |
-|---|---|---|
-| 0–66 | The hook wall's gaps | (new) |
-| 90–115 | The room around the door | A radial, a little lighter near the door |
-| 157–210 | The wristband insert | #26252C at the centre to #060608 |
-| 234–264 | The US dot map | Its own dark ground |
-| 307–389 | The question page | #1B1A21 to #060608 |
-| 458–523 | The three-video page | #1B1A21 to #060608 |
-| 553–619 | The barrel card and the grid | #0E0E12 |
-| 823–889 | The clock | Kept its green glow around the dial; the ground is #060608 |
-| 938–962 | The campus map | Had a lilac wash, now removed |
-
-## 5. Music and sound effects
-
-All the sound is in the project as native Audio layers, with native EQ, compression and automation, so everything can be edited:
-- 1 music bed
-- 1 ambience layer
-- 131 sound effects
-- the voiceover
-
-### The music: "Conundrums" (Epidemic Sound)
-
-I chose Conundrums from the Drive's music folder. It is a dark, tense track at 87 bpm with a hard drop, which fits a story about a deal nobody saw coming. Most of the other tracks in the folder are instrumentals of commercial rap songs (see [licensing](#licensing)).
-
-The track starts 8.38 s in, so its drop lands on the cut to the party at frame 67.
-
-The music is edited to the story rather than laid under it. Every move below is volume or filter automation on the music's own channel:
-
-| Frames | Moment | What the music does |
-|---|---|---|
-| 0–64 | The hook | It starts filtered (a low-pass at 1.8 kHz) and slightly lifted, and the filter opens over the whole hook, so it builds towards the drop. A riser runs under the last tiles |
-| 64–67 | The white-out | The music drops out for a beat of silence before the drop |
-| 67 | The party | The drop lands, 1.5 dB hot, then settles |
-| 90–101 | The door | It is muffled while the door is shut (the low-pass falls to 420 Hz, as if heard through a wall). It opens up as the door opens, with a hit |
-| 301–308 | "So why…" | The music cuts out under a power-down, so the question is asked in silence |
-| 336–374 | The question | It creeps back in, quiet and filtered, rising under the line |
-| 377 | "Because…" | A riser, then the music returns in full on the answer |
-| 796–806 | The punchline | It dips 12 dB and darkens, then comes back on "Doorlist" |
-| 823–889 | The serious line (the clock) | It dims 7 dB and is filtered under a ticking clock, then slowly opens back up |
-| 889–890 | "The distribution…" | A breath of silence, then a riser into the full return |
-| 972–987 | The end | It fades out under the final hit |
-
-The music also ducks under the voice by itself: a gentle compressor on the music listens to the voice (2:1, 400 ms release). A presence dip (−3.5 dB at 2.8 kHz) clears room for the voice.
-
-### The sound effects
-
-The effects come from the two SFX folders. Each one is placed so that its peak, not its start, lands on the frame it belongs to.
-
-| Element | Sound |
-|---|---|
-| The hook wall | A soft pop for each tile, a camera flash for each white block, the silhouette flash on "Flow", hits on the topic switches, glitch text accents on the caption words, rising pops as the wall whites out, then two risers into the drop |
-| The drop (67) | A cinematic hit and a sub drop |
-| The party and the door | Crowd ambience from the party (it follows the door, muffled and opening up), a whoosh as the door swings, and an impact and a sparkle as it opens |
-| Transitions | A whoosh matched to each whip, push and wipe: fast, deep, smooth, data or whip types, depending on the move |
-| UI moments | A click on the app scan and on the chevrons, a select tone on the phone, a confirmation chime on approvals, beeps on the grid's HUD, and a transmit sound on the graph |
-| Counters and data | A count-up under the numbers rolling, a slide on the stack, a flip on the card flips |
-| Emphasis | Hits and impacts on the big reveals ($2B, "Because", "Doorlist", "The distribution") |
-| Captions | A quiet tick on each caption line that has no other sound within three frames (10 in all). Ticks on every word were distracting |
-
-### The mix
-
-- **Levels.** The voice leads. Before the master, the music sits 8–14 dB under the voice and the effects about 12 dB under it, except on the big hits.
+- **Levels.** The voice leads. Before the master, the music sits 8–16 dB under the voice. It sits lower in the dims, which is on purpose. Most shutters peak 7–17 dB under the voice, so they are felt more than heard. The drops are the only sounds that come up to the voice's level.
 - **Master.** A gentle compressor (2.5:1), then a true-peak limiter with its ceiling at −2 dBFS.
-- **The delivered file (AAC 256 kb/s), as measured by the export:** −14.2 LUFS integrated (−14.16), with a −1.9 dBTP true peak (−1.91). The target was −16 to −14 LUFS with a true peak of −1 dBTP or lower.
+- **The delivered file (AAC 256 kb/s), as measured by the export:** (measured when the export finishes; see `export/export_log_1080p.json`)
 
-I cannot listen to audio from this machine. I checked the timing and balance by measuring, not by ear. That means:
-- Every cue's place was checked against its frame.
-- The voice, music and effects levels were measured per section by muting each part in turn.
+I cannot listen to audio from this machine. I checked the sound in three ways:
+- **Timing.** I measured every hit of the song in the decoded file and checked the rendered music against its frame. Each lands within a frame.
+- **Joins.** I checked that each join between the pieces of the song falls in true silence.
+- **Balance.** I measured the voice, music and effects levels per section by muting each part in turn. A sound classifier confirmed that the shutters and booms are what they say they are. It also found no vocals or guitar solo in the parts of the song I used, though it is only a coarse check.
 
 Please listen through once on headphones and on a phone speaker.
 
-### Licensing
+## 5. Licensing
 
-- Conundrums and the other `es_*` files are from Epidemic Sound. They need an Epidemic Sound subscription that covers the channel posting the reel.
-- Most of the other music in the Drive folder is instrumentals of commercial songs: Kanye West, Metro Boomin and Don Toliver among them. Those carry copyright risk on a commercial post, so I did not use them.
-- I have not checked the licences of the SFX folders' files.
+- **Thunderstruck is a commercial AC/DC recording, so posting it carries copyright risk.** It may be muted or blocked, or the post taken down, on Instagram, TikTok or YouTube, especially on a branded or commercial account. I used it because you asked for it. The music is separate layers in the project, so it can be swapped for a licensed track without touching the effects.
+- The new effects are from Epidemic Sound. They need an Epidemic Sound subscription that covers the channel posting the reel.
 
-## The RawCanvas logo
+## Where v13 had to choose
 
-It stays top left. Its colour was measured again on a v12 render without the logo, because the hook is now white blocks and footage:
-
-| Frames | Colour |
-|---|---|
-| 0–16 | Black (over the lilac wall) |
-| 17–28 | White |
-| 29–34 | Black |
-| 35–55 | White |
-| 56–66 | Black |
-| 67–987 | White |
-
-The schedule is in `.tesseract-work/build/logo_schedule.json`.
-
-## Where v12 had to choose
-
-1. **"Tanmay."** I took this to mean Tanay Kothari, Wispr Flow's CEO, who is the person in our footage.
-2. **"Copy the timestamp."** Per the clarification, I copied the reference's layout, timing and style: the video wall with one subject, the white blocks and the word-by-word captions. The reference's own footage is not used.
-3. **"Wherever else you deem necessary" (the bars).** The bars go on cinematic full-frame footage only, never on the motion graphics or the hook wall.
-4. **The music.** Conundrums is the only track in the folder that is both cleared and right in tone. Its drop is placed on the party, the first big cut.
+1. **"Fix more other stuff too."** I read this as the rest of the sound, since the message is about the music and the effects. Every effect in the video was redone, not only the ones at your timestamps. The picture is unchanged from v12.
+2. **The checkmark at 0:08.** You said to remove it and not replace it, so 0:08 has no effect on the check badge. The cut to the aerials just after it (0:08.5) carries only the song's own hit.
+3. **The song's structure.** A 40-second reel cannot use the song in order. I took the riff and the "thunder" hits for the first 12 seconds, the verse for "Because", the loudest part before the solo for "$2B", the slam that ends the stop-start section for "The distribution", and the song's real ending for the last word. The guitar solo is left out, so it does not fight the voice.
