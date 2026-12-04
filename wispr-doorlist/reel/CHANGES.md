@@ -13,7 +13,7 @@ This version was not reviewed by critics.
 | | Path (in `wispr-doorlist/reel/`) |
 |---|---|
 | Render | `export/WisprDoorlist_1080p25.mp4`: the v13 final. 1920×1080, 25 fps, 39.52 s (988 frames), H.264 with 256 kb/s AAC |
-| Contact sheet | `export/WisprDoorlist_contact_sheet.jpg`: 16 frames from the final |
+| Contact sheet | `export/WisprDoorlist_contact_sheet.jpg`: one frame per shot from the final (51 shots) |
 | Export log | `export/export_log_1080p.json`: the export's progress and its measured audio |
 | Editable project | `WisprDoorlist.tsrct`. Each piece of the song and each sound effect is a named Audio layer. The cuts, dims, filter sweeps and fades are mixer automation on each layer, so they can be moved by hand |
 | Generator | `.tesseract-work/tools/build13.py` (the sound is at the end of the file), assembled by `make.py` |
@@ -113,7 +113,7 @@ The party crowd ambience under the party and through the door is kept, a little 
 
 - **Levels.** The voice leads. Before the master, the music sits 8–16 dB under the voice. It sits lower in the dims, which is on purpose. Most shutters peak 7–17 dB under the voice, so they are felt more than heard. The drops are the only sounds that come up to the voice's level.
 - **Master.** A gentle compressor (2.5:1), then a true-peak limiter with its ceiling at −2 dBFS.
-- **The delivered file (AAC 256 kb/s), as measured by the export:** (measured when the export finishes; see `export/export_log_1080p.json`)
+- **The delivered file (AAC 256 kb/s), as measured by the export:** −14.3 LUFS integrated (−14.28), with a −2.0 dBTP true peak (−1.96). The target was −16 to −14 LUFS with a true peak of −1 dBTP or lower.
 
 I cannot listen to audio from this machine. I checked the sound in three ways:
 - **Timing.** I measured every hit of the song in the decoded file and checked the rendered music against its frame. Each lands within a frame.
