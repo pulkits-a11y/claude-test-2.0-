@@ -21,6 +21,8 @@ This version was not reviewed by critics.
 | | Path (in `wispr-doorlist/reel/`) |
 |---|---|
 | Render | `export/WisprDoorlist_1080p25.mp4`: the v12 final. 1920×1080, 25 fps, 39.52 s (988 frames), H.264 with 256 kb/s AAC. Loudness: see [the mix](#the-mix) |
+| Contact sheet | `export/WisprDoorlist_contact_sheet.jpg`: 16 frames from the final, from the hook wall to the payoff bars |
+| Export log | `export/export_log_1080p.json`: the export's progress and its measured audio |
 | Editable project | `WisprDoorlist.tsrct`. Every scene, wall tile, caption word, logo segment, music edit and sound effect is a named layer. The music's cuts, dims and filter sweeps are native mixer automation, so they can be moved by hand |
 | Generator | `.tesseract-work/tools/build12.py` writes the actions, and `make.py` assembles the .tsrct. `clips3.py` cuts the footage selects; v12 adds the 14 hook-wall selects (`w_*`) |
 | Sound sources | `source/audio/`: the music and effects from the three Drive folders, kept on disk but not in git. `source/audio/sfx/_manifest.tsv` maps each effect to its Drive file |
@@ -153,7 +155,7 @@ The effects come from the two SFX folders. Each one is placed so that its peak, 
 
 - **Levels.** The voice leads. Before the master, the music sits 8–14 dB under the voice and the effects about 12 dB under it, except on the big hits.
 - **Master.** A gentle compressor (2.5:1), then a true-peak limiter with its ceiling at −2 dBFS.
-- **The delivered file (AAC 256 kb/s), as measured by the export:** LUFS_PLACEHOLDER. The target was −16 to −14 LUFS with a true peak of −1 dBTP or lower.
+- **The delivered file (AAC 256 kb/s), as measured by the export:** −14.2 LUFS integrated (−14.16), with a −1.9 dBTP true peak (−1.91). The target was −16 to −14 LUFS with a true peak of −1 dBTP or lower.
 
 I cannot listen to audio from this machine. I checked the timing and balance by measuring, not by ear. That means:
 - Every cue's place was checked against its frame.
