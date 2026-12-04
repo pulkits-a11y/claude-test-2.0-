@@ -1,0 +1,32 @@
+file	epidemic_sound_id	title	used_for
+s_g2.wav	97c68af6-5273-4cec-add4-423626d97c84	Camera, Panasonic DMC G2 Digital Camera, Shutter	single shutter (cuts, white blocks, brackets)
+s_zenit01.wav	075b129e-49ec-4155-b840-1f167fefa6c8	Camera, KMZ Zenit 12XP Camera, Shutter 01	heavier shutter (topic switches, flashes)
+s_f4_01.wav	c65951a5-5846-4953-bbcd-32ac4116d331	Camera, Shutter Release, Nikon F4 01	short shutter
+s_f4_02.wav	3a908c02-63fb-4c58-afd4-7a41389747cf	Camera, Shutter Release, Nikon F4 02	short shutter (motor-drive runs)
+s_f4_03.wav	2c51b8ea-7497-43e9-96f5-7f53a675dd89	Camera, Shutter Release, Nikon F4 03	short shutter (motor-drive runs)
+s_olymp.wav	c2b4d7f8-5d87-4d03-a837-b76a98bb85c8	Camera, Olympus OM D E M10 Digital Camera, Shutter	(spare)
+s_d7200.wav	a34c1033-3997-4d96-a5db-e3c36e4f8c3c	Camera, Nikon D7200, Digital Camera, Shutter, Without Flash	two-part DSLR shutter (flashes)
+s_sony.wav	d8dd8d3d-9d9f-480b-8067-3db6c5fd6a8c	Camera, Digital SLR, Sony Alpha, Take Photo, Shutter Click Only	short shutter
+s_fuji.wav	f7a45f9f-0d43-4d07-9bed-47a9758e0b59	Camera, Digital Camera, Fujifilm X T100, Shutter	(spare)
+s_eos5d.wav	cad01d18-bc44-4deb-b361-689f382d2e6c	Camera, Digital Camera, Canon EOS 5D, Shutter	big SLR shutter (the negative flashes, the door)
+s_phonequick.wav	6c14f9b0-fc31-4527-aa70-7c65fd5417f1	Camera, Cell Phone, Take Photos, Quick Shutter Clicks	(spare)
+s_a1burst.wav	6333ef81-d676-4ce5-baec-f6db8da025a9	Camera, SLR, Canon A1, 35mm, Shutter Release, Motor Power Winder, Burst	(spare)
+w_classic.wav	61fa6548-f0c4-468b-8256-daaf853800b9	Swooshes, Swish, Short, Classic, Noise, Filter, Dry	whips, camera moves
+w_office2.wav	6a3cac7d-7046-4976-88c5-b21a6fee99a1	Swooshes, Swish, Short, Office Style 02	soft swishes
+w_brightfast.wav	93505bfe-e95d-4b5f-96aa-508d405b7013	Swooshes, Swish, Short, Bright, Fast, Flyby	fast whips
+w_harshdry.wav	fc2ead45-3357-4bd3-9ed3-239aa6d94b71	Swooshes, Swish, Short, Harsh, Dry 02	whip onto the wristbands
+w_deeprev.wav	14f0f3a4-cc2b-4d8b-b453-49fd070c591d	Swooshes, Whoosh, Short, Deep Reversed, Dry	the particles into the map
+w_hardimpact.wav	35e5d4a6-38e2-4aeb-8540-e415b3e85b83	Swooshes, Whoosh, Hard, Impact, Short	(spare)
+w_softhit.wav	e1c4c3b0-fdd4-47c3-8339-8ddc787e8176	Swooshes, Whoosh, Soft Hit, Short	(spare)
+b_deep.wav	2f0a40ab-f23a-4927-a911-1d70459d52e7	Designed, Boom, Cinematic, Deep, Boom, Impact	drops 1, 2, 4 and the last chord
+b_hard01.wav	87f499ca-8c02-4e3d-86fd-eebd5b81bee2	Designed, Boom, Impact, Dark, Cinematic, Hard Hit 01	drop 3 ($2B), the wordmark
+b_distkick.wav	cdeb68aa-fd68-4b07-9d0b-d6f0c80b6ada	Designed, Boom, Impact, Dark, Cinematic, Distorted Kick	"Doorlist" punch-in
+b_cinlow.wav	240e5b47-f13f-49e8-a66a-75720e0a2428	Designed, Boom, Cinematic Hit, Low Boom	(spare)
+sub_short.wav	8df9a95d-0493-44d5-8ac0-7d05be21be39	Designed, Bass Dive, Bass Drop, Deep Sub, Very Short 01	sub under each drop
+sub_deep.wav	e596619e-357b-47ec-8e4e-559aaec2c6b7	Designed, Bass Dive, Bass Drop, Deep	(spare)
+r_buildup.wav	f49e5a72-8c82-441c-86ae-a53a85c4dfc9	Designed, Riser, Short, Fast, Build Up, Suspenseful	riser into "Because"
+r_whfast1.wav	4a3b779f-9545-4f5c-aa44-038b4813f77e	Designed, Riser, Transition, Whoosh, Fast, Short 01	risers into the party, $2B, "The distribution"
+r_revcym.wav	dbd5c65b-6273-498f-891d-f89bb2bea94c	Designed, Riser, Transition, Traditional, Reverse, Cymbal, Fast	(spare)
+r_clean01.wav	7ab8bf54-dd59-49ac-9f98-2a27ed8539be	Designed, Riser, Transition, Fast, Short, Clean 01	(spare)
+c_tech05.wav	3fae9d22-4446-4929-88b5-a9f3abc4f764	User Interface, Click, Tech Button 05	tiny clicks (arrows, campus lights)
+All files: Epidemic Sound WAVs, resampled to 48 kHz 24-bit; the originals are in _orig/.

@@ -1,0 +1,140 @@
+{
+ "music/thunderstruck_instr.wav": {
+  "dur": 292384,
+  "on": 450,
+  "pk": 289320,
+  "pkdb": -2.19
+ },
+ "sfx/bar10.mp3": {
+  "dur": 179999,
+  "on": 590,
+  "pk": 81750,
+  "pkdb": -9.1
+ },
+ "sfx_es/s_g2.wav": {
+  "dur": 633,
+  "on": 40,
+  "pk": 50,
+  "pkdb": -19.11
+ },
+ "sfx_es/s_d7200.wav": {
+  "dur": 757,
+  "on": 20,
+  "pk": 180,
+  "pkdb": -18.33
+ },
+ "sfx_es/s_f4_01.wav": {
+  "dur": 440,
+  "on": 30,
+  "pk": 120,
+  "pkdb": -14.13
+ },
+ "sfx_es/s_f4_02.wav": {
+  "dur": 360,
+  "on": 10,
+  "pk": 90,
+  "pkdb": -16.63
+ },
+ "sfx_es/s_f4_03.wav": {
+  "dur": 329,
+  "on": 0,
+  "pk": 90,
+  "pkdb": -13.61
+ },
+ "sfx_es/s_sony.wav": {
+  "dur": 378,
+  "on": 10,
+  "pk": 230,
+  "pkdb": -13.09
+ },
+ "sfx_es/s_zenit01.wav": {
+  "dur": 753,
+  "on": 30,
+  "pk": 190,
+  "pkdb": -19.2
+ },
+ "sfx_es/r_whfast1.wav": {
+  "dur": 3014,
+  "on": 1580,
+  "pk": 2670,
+  "pkdb": -17.53
+ },
+ "sfx_es/b_deep.wav": {
+  "dur": 2799,
+  "on": 10,
+  "pk": 110,
+  "pkdb": -0.76
+ },
+ "sfx_es/sub_short.wav": {
+  "dur": 1050,
+  "on": 100,
+  "pk": 330,
+  "pkdb": -4.48
+ },
+ "sfx_es/s_eos5d.wav": {
+  "dur": 830,
+  "on": 20,
+  "pk": 480,
+  "pkdb": -23.83
+ },
+ "sfx_es/w_office2.wav": {
+  "dur": 599,
+  "on": 50,
+  "pk": 200,
+  "pkdb": -17.58
+ },
+ "sfx_es/b_hard01.wav": {
+  "dur": 5002,
+  "on": 0,
+  "pk": 110,
+  "pkdb": -3.78
+ },
+ "sfx_es/w_brightfast.wav": {
+  "dur": 991,
+  "on": 280,
+  "pk": 510,
+  "pkdb": -12.5
+ },
+ "sfx_es/w_classic.wav": {
+  "dur": 671,
+  "on": 40,
+  "pk": 140,
+  "pkdb": -14.6
+ },
+ "sfx_es/w_harshdry.wav": {
+  "dur": 1510,
+  "on": 330,
+  "pk": 570,
+  "pkdb": -11.61
+ },
+ "sfx_es/r_buildup.wav": {
+  "dur": 2859,
+  "on": 570,
+  "pk": 2510,
+  "pkdb": -19.87
+ },
+ "sfx_es/c_tech05.wav": {
+  "dur": 521,
+  "on": 0,
+  "pk": 0,
+  "pkdb": -15.98
+ },
+ "sfx_es/b_distkick.wav": {
+  "dur": 4288,
+  "on": 0,
+  "pk": 60,
+  "pkdb": -6.09
+ },
+ "sfx/clock_tick.mp3": {
+  "dur": 17161,
+  "on": 1140,
+  "pk": 15160,
+  "pkdb": -12.02
+ },
+ "sfx_es/w_deeprev.wav": {
+  "dur": 877,
+  "on": 320,
+  "pk": 500,
+  "pkdb": -4.01
+ }
+}

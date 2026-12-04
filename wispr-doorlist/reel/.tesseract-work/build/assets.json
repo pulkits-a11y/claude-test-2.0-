@@ -535,9 +535,9 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/vo/VO_processed.wav"
  ],
  [
-  "bgm-conundrums",
+  "bgm-thunderstruck",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/music/es_conundrums.mp3"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/music/thunderstruck_instr.wav"
  ],
  [
   "amb-bar10",
@@ -545,244 +545,99 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/bar10.mp3"
  ],
  [
-  "sfx-hit_fx9",
+  "sfx-s_g2",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/hit_fx9.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/s_g2.wav"
  ],
  [
-  "sfx-gl_text8",
+  "sfx-s_d7200",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/gl_text8.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/s_d7200.wav"
  ],
  [
-  "sfx-flash1",
+  "sfx-s_f4_01",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/flash1.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/s_f4_01.wav"
  ],
  [
-  "sfx-hit1",
+  "sfx-s_f4_02",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/hit1.mp3"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/s_f4_02.wav"
  ],
  [
-  "sfx-camflash",
+  "sfx-s_f4_03",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/camflash.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/s_f4_03.wav"
  ],
  [
-  "sfx-gl_text2",
+  "sfx-s_sony",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/gl_text2.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/s_sony.wav"
  ],
  [
-  "sfx-btn3",
+  "sfx-s_zenit01",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/btn3.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/s_zenit01.wav"
  ],
  [
-  "sfx-ui_c",
+  "sfx-r_whfast1",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/ui_c.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/r_whfast1.wav"
  ],
  [
-  "sfx-btn1",
+  "sfx-b_deep",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/btn1.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/b_deep.wav"
  ],
  [
-  "sfx-ui_e",
+  "sfx-sub_short",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/ui_e.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/sub_short.wav"
  ],
  [
-  "sfx-gl_text5",
+  "sfx-s_eos5d",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/gl_text5.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/s_eos5d.wav"
  ],
  [
-  "sfx-flash2",
+  "sfx-w_office2",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/flash2.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/w_office2.wav"
  ],
  [
-  "sfx-gl_text3",
+  "sfx-b_hard01",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/gl_text3.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/b_hard01.wav"
  ],
  [
-  "sfx-wh_coolwhip",
+  "sfx-w_brightfast",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_coolwhip.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/w_brightfast.wav"
  ],
  [
-  "sfx-es_select1",
+  "sfx-w_classic",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/es_select1.mp3"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/w_classic.wav"
  ],
  [
-  "sfx-ok2",
+  "sfx-w_harshdry",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/ok2.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/w_harshdry.wav"
  ],
  [
-  "sfx-riser_cine",
+  "sfx-r_buildup",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/riser_cine.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/r_buildup.wav"
  ],
  [
-  "sfx-riser_fast",
+  "sfx-c_tech05",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/riser_fast.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/c_tech05.wav"
  ],
  [
-  "sfx-hit_cine",
+  "sfx-b_distkick",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/hit_cine.wav"
- ],
- [
-  "sfx-subdrop",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/subdrop.mp3"
- ],
- [
-  "sfx-shutter_bot",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/shutter_bot.wav"
- ],
- [
-  "sfx-wh_fast",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_fast.wav"
- ],
- [
-  "sfx-impact05",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/impact05.wav"
- ],
- [
-  "sfx-wh_sparkle1",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_sparkle1.wav"
- ],
- [
-  "sfx-glitch_impact",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/glitch_impact.wav"
- ],
- [
-  "sfx-wh_smooth",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_smooth.wav"
- ],
- [
-  "sfx-wh_whip",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_whip.wav"
- ],
- [
-  "sfx-wh_quick",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_quick.wav"
- ],
- [
-  "sfx-wh_deep1",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_deep1.wav"
- ],
- [
-  "sfx-gl_combo2",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/gl_combo2.wav"
- ],
- [
-  "sfx-ok1",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/ok1.wav"
- ],
- [
-  "sfx-gl_b",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/gl_b.wav"
- ],
- [
-  "sfx-wh_deep5",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_deep5.wav"
- ],
- [
-  "sfx-wh_data",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_data.wav"
- ],
- [
-  "sfx-slidecount",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/slidecount.wav"
- ],
- [
-  "sfx-countup2",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/countup2.wav"
- ],
- [
-  "sfx-hit2",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/hit2.mp3"
- ],
- [
-  "sfx-pwrdown05",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/pwrdown05.wav"
- ],
- [
-  "sfx-sweet_open",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/sweet_open.wav"
- ],
- [
-  "sfx-riser_layered",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/riser_layered.wav"
- ],
- [
-  "sfx-impact02",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/impact02.wav"
- ],
- [
-  "sfx-wh_deep9",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/wh_deep9.wav"
- ],
- [
-  "sfx-gl_404",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/gl_404.wav"
- ],
- [
-  "sfx-spin1",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/spin1.wav"
- ],
- [
-  "sfx-es_uibeeps",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/es_uibeeps.mp3"
- ],
- [
-  "sfx-riser_4",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/riser_4.wav"
- ],
- [
-  "sfx-es_transmit",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/es_transmit.mp3"
- ],
- [
-  "sfx-flip",
-  "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/flip.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/b_distkick.wav"
  ],
  [
   "sfx-clock_tick",
@@ -790,8 +645,8 @@
   "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/clock_tick.mp3"
  ],
  [
-  "sfx-riser_flash",
+  "sfx-w_deeprev",
   "audio",
-  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx/riser_flash.wav"
+  "/home/user/claude-test-2.0-/wispr-doorlist/reel/source/audio/sfx_es/w_deeprev.wav"
  ]
 ]
