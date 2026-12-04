@@ -39,7 +39,7 @@ Frames are at 25 fps:
 | 0–16 | Tanay, full frame on the lilac wall, pointing into the lens (B35). A slow push from 100 % to 103 %. On "Flow" (10–12), a white silhouette of Tanay flashes three times and fades, cut from real person mattes | "Wispr Flow", top centre |
 | 17 | A white block in the centre | |
 | 18–31 | Tanay at the mic in the centre (B17). The wall builds around Tanay, one tile at a time, each tile flashing white first: Tanay on stage twice (B32), at the event, with a lanyard, in the tee and in close-up (B34), and under the name chyron (B17). A 60 % white flash at 21 | "just acquired" (serif, with white bars standing in for each word until it is spoken) |
-| 32–44 | The topic switches with a white centre. The Rotunda takes the centre on "college", and the tiles turn white one by one and become the college: the Lawn, grads on the steps, the drone over the grounds, grads in FOUNDER stoles, a porch and the grads | "a college" |
+| 32–44 | The topic switches with a white centre. The Rotunda takes the centre on "college", and the tiles turn white one by one and become the college: the Lawn, grads on the steps, the drone over the grounds, grads in FOUNDER stoles, a porch and the grads | "a college". "a" lands on the white block, so it is near-black there and turns white when the Rotunda arrives |
 | 45–53 | "app": the Doorlist app scanning a QR ticket in the centre (B12), and the QR pass on a tile | "app" |
 | 54–66 | "students": a grad pointing into the lens in the centre. The tiles turn into the parties: beer pong, a cheering crowd, the block and the street at night (B10), and two crowd shots. From 62 the wall whites out tile by tile into a full white frame at 66 | "that students" |
 | 67 | The cut to the party | "use to get into parties" |

@@ -1069,9 +1069,10 @@ def hk_bar(G, f, e, x, w, st, base, txt):
     b.screen(gl)
 
 
-def hk_line(name, st, cy, a, e, words, glow=True):
+def hk_line(name, st, cy, a, e, words, glow=True, dark=None):
     """words: [(text, word frame, bar frame or None)]: laid out centred in their final slots, each word appears in
-    place (a white bar first where given), the line holds to e and cuts."""
+    place (a white bar first where given), the line holds to e and cuts. dark={word: frame}: that word sits on a white
+    block when it lands, so it is set in the dark ground colour (no shadow) until the frame given, then turns white."""
     G = b.group(f'Hook type · {name}', TYPE, a, e)
     sp = st.advance(' ')
     total = sum(st.advance(t) for t, _, _ in words) + sp * (len(words) - 1)
@@ -1081,6 +1082,10 @@ def hk_line(name, st, cy, a, e, words, glow=True):
         w = st.advance(t)
         if fb is not None and fb < fw:
             hk_bar(G, fb, fw, x, w, st, base, t)
+        if dark and t in dark:
+            b.text(f'{t} (VO frame {fw}) · dark on the white block until {dark[t]}', G, fw, dark[t], t,
+                   st.with_(color='#060608'), (x, base))
+            fw = dark[t]
         hk_text(G, fw, e, t, st, x, base, glow)
         x += w + sp
     return G
@@ -1090,7 +1095,7 @@ hk_line('"Wispr Flow" on top of the opener (serif, glow)', TOPC, 150, 1, 17, [('
 hk_line('"just acquired" (serif, glow; white bar, then the word)', SERIF, LINE_Y, 18, 32,
         [('just', 20, 18), ('acquired', 23, 21)])
 hk_line('"a college app" (bold sans)', SANS, LINE_Y, 32, 49, [('a', 32, None), ('college', 34, None), ('app', 45, 43)],
-        glow=False)
+        glow=False, dark={'a': 34})               # "a" lands on the topic switch's white centre (32-33)
 hk_line('"that students" (bold sans)', SANS, LINE_Y, 49, 66, [('that', 49, None), ('students', 54, 52)], glow=False)
 
 # ---- the party (from 67, as v10/v11): full frame, drifting right; centred type word by word on the VO
@@ -1118,7 +1123,7 @@ ground(S1, 0, HK_END, HK_DARK, 'Ground #060608 (v12: the 0:26 graph ground)')
 
 # ================================================================== S2 · "It's called Doorlist." 90-114
 # v8 note #5: a door in the dark. On "It's called" the door cracks open: light spills out onto the floor and, through the
-# gap, the party (v11 note #5: one real house-party shot, a girl dancing in pink light, not 2-frame cut-ins).
+# gap, the party (v11 note #5: one real house-party shot, a dancer in pink light, not 2-frame cut-ins).
 # v9 notes #17 and #1: no burst to the B-roll. The shot stays on the door. Around "Doorlist" (100) the camera trucks right
 # (96-110, state curve, 230 px), so the whole room slides left and opens space beside the door, and the official
 # wordmark (the word, no icon) pops up there on 101. Hard glitch out to the Rotunda (113-115), as before.
