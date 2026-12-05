@@ -68,7 +68,9 @@ const cssGlow = (g: number) =>
 export const Title: React.FC<{ t: number; layer?: TitleLayer }> = ({ t, layer = "full" }) => {
   const n = reelFrame(frameOf(t));
   const dx = table(T.card.dx720, T.reel.first, n) * 1.5;
-  const s = n < T.card.scaleFrom ? T.card.scaleBefore : table(T.card.scale, T.card.scaleFrom, n);
+  // the reel eases its card out by 6 % once the words are on (its 569-577); here the card holds its scale and cuts
+  // straight to "was the" (T.card.scale is kept in title.json for reference)
+  const s = T.card.scaleBefore;
   const mask = layer === "mask";
 
   return (

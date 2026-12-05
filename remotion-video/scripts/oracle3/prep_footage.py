@@ -1,10 +1,12 @@
 """Footage for BuffettOracle3 as 30 fps JPEG sequences in public/buffett_oracle3/seq/<name>/f000.jpg ...
-  g_*  "was the greatest investor of all time", reel DgfQe49vPsF's opening (its 0-42) with Buffett in place of its
-       buildings: Buffett shots from the Drive clips in the reel's black and white (blacks ~12, whites ~235, soft
-       contrast); its two whip pans (its 1-5 and 14-18) are baked here as fast pans, a long blur along x
-  m_*  "a man worth around $150 billion", reel DgieV0Zvmvn's opening: the 2023 Berkshire meeting, its burnt-in
-       subtitles, source line, YAPSS watermark and the two-shot's placard words painted out, in that reel's grade (navy curtain, warm skin, crushed
-       suits), measured on its frames 2 and 20
+  g_*  "was the greatest investor of all time", reel DgfQe49vPsF's opening (its 0-42) shot for shot, with Buffett in
+       place of its buildings: wide, busy Buffett shots from the Drive clips in the reel's black and white (blacks
+       ~10, whites ~235, soft contrast, local detail lifted); its whip pans are baked here as fast pans, a long blur
+       along x
+  m_*  "a man worth around $150 billion" on David Rubenstein's Bloomberg interview (its bug painted out): the two-shot
+       and the over-the-shoulder single in reel DgieV0Zvmvn's grade (navy shadows, warm skin, crushed blacks), and the
+       countdown's close-up: reframed as tight as the user's countdown reference, held still on his face (tracked),
+       and graded like it: dark, soft and hazy, lit from the left, cool shadows and a warm face
 usage (from remotion-video/): python3 -I scripts/oracle3/prep_footage.py <clips dir> <drive2 dir> [names...]
 """
 import os, sys, shutil, subprocess
@@ -17,27 +19,47 @@ clips, drive2 = sys.argv[1:3]
 only = set(sys.argv[3:])
 
 LIFE = "crop=1916:900:0:0"  # drops the "From Becoming Warren Buffett / HBO/Life Stories" caption
-HBO = "delogo=x=1108:y=622:w=154:h=74"  # the HBO bug on hbo_becoming
-MEET = f"{clips}/berkshire2023.mp4"
+FUN = "crop=1280:576:0:0"  # drops funniest.mp4's burnt-in subtitles
+HBO = "crop=1100:619:0:0"  # hbo_becoming without its HBO bug (bottom right; painting it out left a ghost)
+MOVE = 0.3  # how far a whip-panned frame travels, as a fraction of its smear's speed
+LUMA = np.array([0.114, 0.587, 0.299], np.float32)  # BGR -> grey (Rec. 601)
 
-# name: (source, start s, frames, ffmpeg filter, extra)
+# name: (source, start s, frames, ffmpeg filter, extra). extra: "whip": per-frame pan speeds (fractions of the width a
+# frame, see whip()); "mid": the shot's median grey after the grade (0-1) and "black": its black level (0-255), measured
+# on the reel's clips (its whip-panned clips: blacks 3-15, medians 0.26-0.45; its typing clip: blacks ~35, median ~0.4);
+# "x2": a whip baked with two frames per frame (timing.ts seq3x2); "move": its travel (default MOVE); "src24": a 24 fps source taken frame for frame (held frames, the reel's own 24 fps step) instead of interpolated
 SEQS = {
-    # the cuts under "greatest" (our 33-54): his desk at Kiewit Plaza, sharp for a frame, then whipped away
-    "g_desk": (f"{clips}/lifestories.mp4", 131.0, 7, LIFE, {"whip": [0.0, 0.1, 0.22, 0.3, 0.3, 0.34, 0.3]}),
-    "g_lobby": (f"{clips}/lifestories.mp4", 260.4, 3, LIFE, {}),  # standing in the Berkshire lobby (the reel's playground)
-    "g_stage": (f"{drive2}/godfather.mp4", 1139.15, 3, "", {}),  # waving on stage: the white flash
-    "g_lectern": (f"{drive2}/godfather.mp4", 1135.0, 3, "", {}),
-    "g_close": (f"{drive2}/rubenstein.mp4", 1484.85, 3, "", {"bloomberg": True}),
-    "g_behind": (f"{clips}/hbo_becoming.mp4", 16.25, 6, HBO, {"whip": [0.07, 0.12, 0.18, 0.2, 0.18, 0.14]}),
-    # behind the typed "investor of all time" (our 55-84): the Bloomberg interview, talking with his hands
-    "g_type": (f"{drive2}/rubenstein.mp4", 1452.0, 32, "", {"bloomberg": True}),
-    # the meeting: the two-shot, the single (talking), and the punch-in (laughing)
-    "m_wide": (MEET, 22.0, 14, "", {"meet": "wide"}),
-    # place: scale, x, y of the frame's top-left corner, and the picture row from which it goes black. The reel's
-    # single has his head 0.145 W wide at x 0.256-0.401, its top at 0.164 H; its punch-in 0.197 W at 0.244-0.441,
-    # top 0.105 H (the 2023 close-ups are tighter: his head is 0.203 / 0.197 W, its top at 0.017 / 0.039 H)
-    "m_close": (MEET, 158.0, 56, "", {"meet": "close", "place": (0.75, -61, 163, 0.9)}),
-    "m_punch": (MEET, 169.2, 27, "", {"meet": "close", "place": (1.0, -271, 71, 0.9)}),
+    # reel DgfQe49vPsF's opening, shot for shot, with Buffett in its pictures (wide, busy, bright black and white):
+    # 33-38 "was": in his office among the framed pictures, talking, still for three frames, then whip-panned away (the
+    # reel's facade, its 0-3)
+    "g_a": (f"{clips}/funniest.mp4", 354.0, 6, FUN, {"x2": True, "whip": [0, 0, 0, 0.12, 0.2, 0.22], "mid": 0.42, "black": 10, "src24": True}),
+    # 39-45 "the": in his file room, the city through the window, still, then whipped (its 1-4; "greatest" burns in on
+    # the whip's last frame, as the reel's "2" does)
+    "g_b": (f"{clips}/hbo_becoming.mp4", 17.05, 7, HBO, {"x2": True, "whip": [0, 0, 0, 0.12, 0.2, 0.22, 0.22], "mid": 0.42, "black": 10}),
+    # 46: a frame of another whip, walking away past the Berkshire Hathaway sign (its 5)
+    "g_c": (f"{clips}/hbo_becoming.mp4", 16.3, 1, HBO, {"x2": True, "whip": [0.22], "mid": 0.44, "black": 10}),
+    # 47-48: with fans by the window (its playground, 6-7)
+    "g_d": (f"{clips}/lifestories.mp4", 245.6, 2, LIFE, {"mid": 0.44, "black": 10, "src24": True}),
+    # 49-51: the Medal of Freedom, under the white flash (its skyline, 8-9)
+    "g_e": (f"{clips}/hbo_becoming.mp4", 44.95, 3, HBO, {"mid": 0.46, "black": 12}),
+    # 52-53: driving past Kiewit Plaza, the sky (its trees and sun, 10-11)
+    "g_f": (f"{clips}/lifestories.mp4", 261.0, 2, LIFE, {"mid": 0.46, "black": 10, "src24": True}),
+    # 54-56: at the furniture mart under his own poster (its palm and tower, 12-13)
+    "g_g": (f"{clips}/funniest.mp4", 12.0, 3, FUN, {"mid": 0.44, "black": 10, "src24": True}),
+    # 57-63: walking away down the corridor, whip-panned (its 14-18)
+    "g_h": (f"{clips}/lifestories.mp4", 252.0, 7, LIFE, {"x2": True, "move": 0.12, "whip": [0.12, 0.18, 0.22, 0.22, 0.22, 0.2, 0.18], "mid": 0.4, "black": 10, "src24": True}),
+    # 64-98 behind the typed "investor of all time" (its aerial city, 19-42): reading the paper in his office, the
+    # reel's airy grade (lifted blacks) a little darker in the middle, where the white type sits
+    "g_i": (f"{clips}/hbo_becoming.mp4", 13.8, 35, HBO, {"mid": 0.34, "black": 28}),
+    # 165-173 "a man": the two-shot (reel DgieV0Zvmvn's 0-11)
+    "m_two": (f"{drive2}/rubenstein.mp4", 985.6, 9, "", {"bloomberg": True, "grade": "meet"}),
+    # 174-194 "worth around": over Rubenstein's shoulder, Buffett on the left, the words on the dark right (its 12-)
+    "m_single": (f"{drive2}/rubenstein.mp4", 1017.5, 21, "", {"bloomberg": True, "grade": "meet"}),
+    # 195-255 "one hundred and fifty billion": the countdown's close-up, not the reference's clip: Buffett talking, as
+    # tight as the reference's (his glasses half the frame wide, their middle at x 0.38, y 0.37, under the number), the
+    # face held there as he leans (track: the box followed, as fractions of the source; 85 % of its motion taken out),
+    # dark and soft like the reference
+    "m_cd": (f"{drive2}/rubenstein.mp4", 831.45, 61, "", {"bloomberg": True, "grade": "dark", "frame": (1.7, (0.33, 0.285), (0.38, 0.37)), "track": ((0.20, 0.21, 0.47, 0.37), 0.85)}),
 }
 
 
@@ -46,8 +68,9 @@ def probe(path, entries):
     return r.stdout.strip().split(",")
 
 
-def frames(path, ss, n, vf, width=1920):
-    """n frames at 30 fps from ss, after vf, scaled to width (even height), as uint8 BGR"""
+def frames(path, ss, n, vf, width=1920, hold=False):
+    """n frames at 30 fps from ss, after vf, scaled to width (even height), as uint8 BGR; hold: a 24 fps source's frames
+    repeated (2:2:2:4-ish, like the reel's own 24 fps footage) instead of motion-interpolated"""
     a, b = probe(path, "r_frame_rate")[0].split("/")
     fr = float(a) / float(b)
     w, h = [int(v) for v in probe(path, "width,height")[:2]]
@@ -56,7 +79,7 @@ def frames(path, ss, n, vf, width=1920):
             w, h = [int(v) for v in part[5:].split(":")[:2]]
     oh = int(round(h * width / w / 2)) * 2
     chain = [c for c in [vf] if c]
-    chain.append("fps=30" if abs(fr - 30) < 0.2 else "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1")
+    chain.append("fps=30" if hold or abs(fr - 30) < 0.2 else "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1")
     chain.append(f"scale={width}:{oh}:flags=lanczos")
     p = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-t", f"{n / 30 + 0.5:.3f}", "-i", path, "-vf", ",".join(chain), "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True, check=True)
     raw = np.frombuffer(p.stdout, np.uint8)
@@ -78,75 +101,6 @@ def bloomberg_mask(path):
     return cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
 
 
-def yapss_mask():
-    """the YAPSS watermark (top right, light letters over the curtain), from the median of a few frames: whatever is
-    brighter than the curtain once strokes narrower than 61 px are opened away"""
-    st = np.median(np.stack([grab(MEET, t) for t in (24.0, 160.0, 170.0)]), 0).astype(np.uint8)
-    g = cv2.cvtColor(st, cv2.COLOR_BGR2GRAY)
-    m = np.zeros(g.shape, np.uint8)
-    y0, y1, x0, x1 = 0, 150, 1450, 1920
-    roi = g[y0:y1, x0:x1]
-    bg = cv2.morphologyEx(roi, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61)))
-    m[y0:y1, x0:x1] = ((roi.astype(np.int16) - bg) > 12).astype(np.uint8) * 255
-    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
-    return cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
-
-
-# the two placards standing on the table in the two-shot ("AVAILABLE FOR SALE", "HELD-TO-MATURITY"): x0, y0, x1, y1
-PLACARDS = [(205, 632, 768, 748), (828, 632, 1392, 748)]
-
-
-CLOSE_PLACARD = [(595, 778, 1920, 1042)]  # the close-ups' "AVAILABLE FOR SALE", in the rows taken from the plate
-
-
-def blank_placards(f, rects=PLACARDS):
-    """the placards' white letters inpainted, then their faces smoothed (inset from the edges) so no ghost is left"""
-    g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
-    m = np.zeros(g.shape, np.uint8)
-    inner = np.zeros(g.shape, np.float32)
-    for x0, y0, x1, y1 in rects:
-        roi = g[y0:y1, x0:x1].astype(np.int16)
-        m[y0:y1, x0:x1] = ((roi - np.median(roi)) > 35).astype(np.uint8) * 255
-        inner[y0 + 8 : y1 - 6, x0 + 8 : x1 - 8] = 1
-    m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
-    out = cv2.inpaint(f, m, 9, cv2.INPAINT_NS).astype(np.float32)
-    inner = cv2.GaussianBlur(inner, (0, 0), 3)[..., None]
-    noise = np.random.default_rng(7).normal(0, 2.0, out.shape).astype(np.float32)
-    out = out * (1 - inner) + (cv2.GaussianBlur(out, (0, 0), 14) + noise) * inner
-    return np.clip(out, 0, 255).astype(np.uint8)
-
-
-def place(img, sc, ox, oy, black_from=None):
-    """the frame scaled by sc with its top-left corner at (ox, oy) on a 1920x1080 canvas, as the reel frames its man.
-    Where the picture does not reach, the curtain is carried on: mirrored at the right, and up from the picture's top
-    row at the top (its folds are vertical, so each column's colour continues upward, with a little vertical texture).
-    Below the picture, and from the picture's row `black_from` down, it is black (the reel's dark table front)."""
-    h, w = img.shape[:2]
-    sw, sh = int(round(w * sc)), int(round(h * sc))
-    src = cv2.resize(img, (sw, sh), interpolation=cv2.INTER_AREA if sc < 1 else cv2.INTER_LINEAR).astype(np.float32)
-    if black_from is not None:
-        rows = np.arange(sh, dtype=np.float32)[:, None, None] / sh
-        src *= 1 - np.clip((rows - black_from) / 0.04, 0, 1)
-    out = np.zeros((1080, 1920, 3), np.float32)
-    x0, y0 = max(0, ox), max(0, oy)
-    x1, y1 = min(1920, ox + sw), min(1080, oy + sh)
-    out[y0:y1, x0:x1] = src[y0 - oy : y1 - oy, x0 - ox : x1 - ox]
-    if x1 < 1920:  # mirror the picture's right part into the gap
-        k = 1920 - x1
-        out[y0:y1, x1:] = out[y0:y1, x1 - k : x1][:, ::-1]
-    if x0 > 0:
-        out[y0:y1, :x0] = out[y0:y1, x0 : 2 * x0][:, ::-1]
-    if y0 > 0:
-        base = out[y0 : y0 + 4].mean(0)  # each column's curtain at the picture's top
-        t = np.arange(y0, dtype=np.float32)[:, None, None] / y0
-        tex = cv2.GaussianBlur(np.random.default_rng(11).normal(0, 1, (y0, 1920)).astype(np.float32), (0, 0), sigmaX=0.8, sigmaY=6)
-        ext = base[None] * (0.9 + 0.1 * t) * (1 + 0.05 * tex[..., None])
-        out[:y0] = ext
-        ramp = np.clip(np.arange(10, dtype=np.float32) / 10, 0, 1)[:, None, None]  # soften the seam
-        out[y0 : y0 + 10] = out[y0 : y0 + 10] * ramp + base[None] * (1 - ramp)
-    return np.clip(out, 0, 255)
-
-
 def bw(img, lo, hi, black=12.0, white=235.0, gamma=1.0, contrast=0.18):
     """the reel's black and white: luma stretched from the shot's 0.5/99.5 percentiles to black..white, a soft S"""
     L = img.astype(np.float32) @ LUMA
@@ -155,103 +109,155 @@ def bw(img, lo, hi, black=12.0, white=235.0, gamma=1.0, contrast=0.18):
     return np.repeat((black + (white - black) * np.clip(x, 0, 1))[..., None], 3, 2)
 
 
-def whip(seq_, speeds):
-    """a fast pan to the left: frame i moves by the running sum of speeds (fractions of the width a frame) and is
-    blurred along x by its own speed (a full shutter); the frame is mirrored out sideways so nothing runs out"""
+def clarity(img, radius=6.0, amount=0.4):
+    """the reel's footage is crunchy, full of local detail (its texture is the pictures', not grain: its flat areas are
+    clean): local contrast lifted at a few px, before any whip smears it"""
+    return img + amount * (img - cv2.GaussianBlur(img, (0, 0), radius))
+
+
+def bw_gamma(sample, lo, hi, mid, black, white=235.0, contrast=0.18):
+    """the gamma that puts the shot's median grey at mid (0-1) after bw()"""
+    L = np.median(sample.astype(np.float32) @ LUMA)
+    x = float(np.clip((L - lo) / max(1.0, hi - lo), 1e-3, 1 - 1e-3))
+    target = (mid * 255 - black) / (white - black)
+    best, err = 1.0, 9.0
+    for g in np.linspace(0.3, 3.0, 271):
+        y = x**g
+        y = y + contrast * (y - 0.5) * (1 - abs(2 * y - 1))
+        if abs(y - target) < err:
+            best, err = g, abs(y - target)
+    return float(best)
+
+
+def whip(seq_, speeds, x2=False, move=None):
+    """the reel's whip pans: frame i blurred along x over half of speeds[i] (fractions of the width a frame, a
+    180-degree shutter: at 0.2 W a frame the smear is ~190 px) while the picture itself moves left by only MOVE of
+    that, as the reel's do (its streaked facade and trees hardly travel from frame to frame); a mirrored copy carries
+    the picture on past its right edge. x2: two frames per frame, each half the move with the same smear (smooth at
+    60 fps, the streaks as long)"""
     n, h, w, _ = seq_.shape
     out = []
     pos = 0.0
-    for i, v in enumerate(speeds):
+    sub = 2 if x2 else 1
+    for i, v in [(i, v) for i, v in enumerate(speeds) for _ in range(sub)]:
         img = seq_[min(i, n - 1)].astype(np.float32)
-        pos += v * w
-        wide = np.concatenate([img, img[:, ::-1], img, img[:, ::-1], img], 1)
+        pos += (MOVE if move is None else move) * v * w / sub
+        wide = np.concatenate([img[:, ::-1], img, img[:, ::-1], img, img[:, ::-1]], 1)  # wide[w:2w] is the frame itself
         x0 = int(round(pos)) % (2 * w)
         crop = wide[:, x0 : x0 + 3 * w]  # a frame's width of margin each side of the one we keep
-        k = int(round(v * w))
+        k = int(round(0.5 * v * w))
         if k > 2:
             crop = cv2.blur(crop, (k, 1))
-            crop = cv2.GaussianBlur(crop, (0, 0), sigmaX=0.1 + k * 0.02, sigmaY=1.2)
+            crop = cv2.GaussianBlur(crop, (0, 0), sigmaX=0.6 + k * 0.03, sigmaY=0.8 + 4 * v)
         out.append(crop[:, w : 2 * w])
     return np.stack(out)
 
 
-# the meeting grade, measured from the source to the reel's frames 2 and 20: its curtain is navy (18,36,74), its skin
-# warm (cheek (193,127,77), lit forehead (237,226,166)), its whites cream. One set of curves for what is blue in the
-# source (the curtain (35,44,60), the suits), one for what is warm or neutral (skin (116,80,73)..(203,176,170), shirt,
-# hair), blended by how blue each pixel is.
-def curves(points):
-    return np.stack([np.interp(np.arange(256), [p[0] for p in points[c]], [p[1] for p in points[c]]) for c in (0, 1, 2)], 1).astype(np.float32)
+def reframe(img, s, src, dst):
+    """img scaled by s so that its point src (fractions of its width and height) lands on dst (fractions of the
+    1920x1080 frame); past its edges it is reflected"""
+    h, w = img.shape[:2]
+    M = np.float32([[s, 0, dst[0] * 1920 - s * src[0] * w], [0, s, dst[1] * 1080 - s * src[1] * h]])
+    return cv2.warpAffine(img, M, (1920, 1080), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 
-COOL = curves({
-    2: [(0, 0), (35, 14), (53, 24), (70, 42), (120, 130), (170, 202), (215, 240), (255, 255)],  # R
-    1: [(0, 0), (44, 33), (80, 64), (130, 136), (180, 202), (225, 236), (255, 250)],  # G
-    0: [(0, 2), (30, 34), (60, 74), (71, 78), (100, 90), (150, 120), (200, 165), (255, 215)],  # B
-})
-WARM = curves({
-    2: [(0, 0), (50, 30), (116, 140), (180, 215), (230, 245), (255, 255)],
-    1: [(0, 0), (50, 28), (80, 90), (130, 150), (180, 205), (230, 236), (255, 250)],
-    0: [(0, 0), (60, 30), (73, 50), (120, 90), (170, 145), (230, 200), (255, 225)],
-})
+NAVY = np.array([74, 36, 18], np.float32)  # BGR: reel DgieV0Zvmvn's curtain
 
 
-def navy(img):
-    x = np.clip(img, 0, 255).astype(np.uint8)
-    cool = np.stack([COOL[x[..., c], c] for c in range(3)], -1)
-    warm = np.stack([WARM[x[..., c], c] for c in range(3)], -1)
-    b_r = cv2.GaussianBlur(x[..., 0].astype(np.float32) - x[..., 2].astype(np.float32), (0, 0), 1.5)
-    w = np.clip((b_r + 10) / 30, 0, 1)[..., None]
-    return cool * w + warm * (1 - w)
+def meet_grade(img):
+    """reel DgieV0Zvmvn's look on the interview: its warm skin and cream whites kept, the shadows and the restaurant
+    behind pulled towards the reel's navy, crushed blacks, a gentle S"""
+    x = img.astype(np.float32)
+    L = x @ LUMA
+    x = L[..., None] + 0.8 * (x - L[..., None])
+    w = np.clip(1 - L / 110, 0, 1)[..., None] ** 1.2  # the darker, the more navy
+    x = x * (1 - 0.7 * w) + NAVY * np.clip(L / 60, 0, 1.2)[..., None] * 0.7 * w
+    y = np.clip((x - 8) / 235, 0, 1)
+    y = y + 0.2 * (y - 0.5) * (1 - np.abs(2 * y - 1))
+    return np.clip(y * 255, 0, 255)
 
 
-plate = None
-ymask = None
+# the countdown reference's picture, measured on its settled frames without the words: its luma (Rec. 601) and the
+# colour there as B, G, R multiples of it: cool shadows, a warm face; its blacks ~14, most of its background 15-20, the
+# lit face up to ~110 and nothing brighter (its brightest tones, neutral-cool, are a window's light on the left: here
+# the face's highlights stay warm)
+CD_L = np.array([13.0, 16.9, 23.6, 36.2, 53.1, 69.9, 90.8, 112.0], np.float32)
+CD_RATIO = np.array([[1.225, 1.073, 0.770], [1.103, 0.992, 0.889], [0.973, 1.009, 1.014], [0.915, 0.986, 1.061], [0.869, 0.974, 1.099], [0.888, 0.987, 1.068], [0.91, 0.99, 1.05], [0.94, 0.995, 1.035]], np.float32)
+CD_LO, CD_HI = 13.0, 116.0  # the picture's black and its brightest
+CD_P95 = 92.0  # its lit face (its 95th percentile is 101, with the light on the left; the face itself sits lower)
+
+
+def dark_grade(frames_, spot):
+    """the countdown's picture like the user's countdown reference: soft and hazy (its picture is far softer and
+    flatter than the source), the light falling off away from his face (spot: its centre and radius in px) into the
+    reference's dark, the face's own contrast kept (a straight gain that puts the lit face where the reference's is,
+    between its lifted black and its dim white) and its colours by tone"""
+    yy, xx = np.mgrid[0:1080, 0:1920].astype(np.float32)
+    cx, cy, r = spot
+    light = 0.1 + 0.9 * np.exp(-(((xx - cx) / r) ** 2 + ((yy - cy) / (1.1 * r)) ** 2))
+    L = np.stack([cv2.GaussianBlur(f.astype(np.float32) @ LUMA, (0, 0), 3.2) for f in frames_]) / 255 * light
+    G = 1.25  # a little deeper in the shadows, as the reference's face falls off into its dark
+    gain = ((CD_P95 - CD_LO) / (CD_HI - CD_LO)) / np.percentile(L[::6], 95) ** G
+    out = []
+    for l in L:
+        t = gain * l**G
+        t = np.where(t > 0.85, 0.85 + 0.15 * np.tanh((t - 0.85) / 0.15), t)  # a soft shoulder up to its white
+        y = CD_LO + (CD_HI - CD_LO) * t
+        y = 0.8 * y + 0.2 * cv2.GaussianBlur(y, (0, 0), 30)  # the haze: less local contrast
+        ratio = np.stack([np.interp(y, CD_L, CD_RATIO[:, c]) for c in range(3)], -1)
+        out.append(np.clip(y[..., None] * ratio, 0, 255))
+    return np.stack(out)
+
+
+def track(frames_, box, keep):
+    """the box (fractions of the frame) found in every frame by matching the first frame's; returns each frame's
+    offset from the first (fractions), smoothed, times keep"""
+    h, w = frames_[0].shape[:2]
+    x0, y0, x1, y1 = int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h)
+    grey = [cv2.GaussianBlur(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), (0, 0), 1.5) for f in frames_]
+    tpl = grey[0][y0:y1, x0:x1]
+    offs = []
+    for g in grey:
+        res = cv2.matchTemplate(g, tpl, cv2.TM_CCOEFF_NORMED)
+        _, score, _, (mx, my) = cv2.minMaxLoc(res)
+        offs.append(((mx - x0) / w, (my - y0) / h, score))
+    o = np.array(offs, np.float32)
+    print("  track: score min %.2f, x offset %.3f..%.3f, y offset %.3f..%.3f" % (o[:, 2].min(), o[:, 0].min(), o[:, 0].max(), o[:, 1].min(), o[:, 1].max()))
+    sm = np.stack([cv2.GaussianBlur(o[:, k].reshape(-1, 1), (1, 0), 3, borderType=cv2.BORDER_REPLICATE).ravel() for k in (0, 1)], 1)
+    return sm * keep
+
+
 bmasks = {}
 
 for name, (path, ss, n, vf, extra) in SEQS.items():
     if only and name not in only:
         continue
     k = len(extra.get("whip", [])) or n
-    fr = frames(path, ss, max(n, k), vf)
+    fr = frames(path, ss, max(n, k), vf, hold=extra.get("src24", False))
     if extra.get("bloomberg"):
         if path not in bmasks:
             bmasks[path] = bloomberg_mask(path)
         m = bmasks[path]
         fr = np.stack([cv2.inpaint(f, m, 7, cv2.INPAINT_TELEA) for f in fr])
-    meet = extra.get("meet")
-    if meet:
-        if ymask is None:
-            ymask = yapss_mask()
-            ys, xs = np.nonzero(ymask)
-            print(f"  YAPSS mask: {len(xs)} px, x {xs.min()}-{xs.max()}, y {ys.min()}-{ys.max()}")
-        h = fr.shape[1]
-        rows = np.arange(h, dtype=np.float32)[:, None, None] / h
-        if meet == "wide":
-            # the reel's two-shot has a clean table: the placards' words are painted out (plain dark panels)
-            fr = np.stack([blank_placards(f) for f in fr])
-            # under the table it is black: the subtitles and the source line go with it
-            a = np.clip((rows - 0.695) / 0.015, 0, 1)
-            fr = np.stack([(f * (1 - a)).astype(np.uint8) for f in fr])
-        else:
-            # the placard under the subtitles never moves: take those rows from a frame without a subtitle, with the
-            # placard's words painted out (a plain dark panel, like the reel's table front)
-            if plate is None:
-                plate = blank_placards(grab(MEET, 166.0), CLOSE_PLACARD).astype(np.float32)
-            a = np.clip((rows - 0.775) / 0.02, 0, 1)
-            fr = np.stack([(f * (1 - a) + plate * a).astype(np.uint8) for f in fr])
-        fr = np.stack([cv2.inpaint(f, ymask, 7, cv2.INPAINT_NS) for f in fr])
-        fr = np.stack([np.clip(navy(f), 0, 255).astype(np.uint8) for f in fr])
-        if "place" in extra:
-            # framed as the reel frames its man (his head's box measured on the reel's 20-60 and 74-82), the
-            # source's sharpness taken down to the reel's (its footage is ~720 px across)
-            sc, ox, oy, bf = extra["place"]
-            fr = np.stack([np.clip(cv2.GaussianBlur(place(f, sc, ox, oy, bf), (0, 0), 1.3), 0, 255).astype(np.uint8) for f in fr])
+    if "frame" in extra:
+        sc, src, dst = extra["frame"]
+        offs = track(fr, *extra["track"]) if "track" in extra else np.zeros((len(fr), 2), np.float32)
+        fr = np.stack([reframe(f, sc, (src[0] + o[0], src[1] + o[1]), dst) for f, o in zip(fr, offs)])
+    grade = extra.get("grade")
+    if grade == "meet":
+        fr = np.stack([meet_grade(f).astype(np.uint8) for f in fr])
+    elif grade == "dark":
+        sc, src, dst = extra["frame"]
+        fr = dark_grade(fr, (dst[0] * 1920 - 150, dst[1] * 1080 + 40, 640)).astype(np.uint8)  # lit from the left, like the reference
     else:
-        L = fr[:: max(1, len(fr) // 4)].astype(np.float32) @ LUMA
+        sample = fr[:: max(1, len(fr) // 4)]
+        L = sample.astype(np.float32) @ LUMA
         lo, hi = np.percentile(L, 0.5), np.percentile(L, 99.5)
-        fr = np.stack([np.clip(bw(f, lo, hi), 0, 255).astype(np.uint8) for f in fr])
+        black = float(extra.get("black", 12))
+        gamma = bw_gamma(sample, lo, hi, extra["mid"], black) if "mid" in extra else 1.0
+        fr = np.stack([np.clip(clarity(bw(f, lo, hi, black=black, gamma=gamma)), 0, 255).astype(np.uint8) for f in fr])
         if extra.get("whip"):
-            fr = np.clip(whip(fr, extra["whip"]), 0, 255).astype(np.uint8)
+            fr = np.clip(whip(fr, extra["whip"], extra.get("x2", False), extra.get("move")), 0, 255).astype(np.uint8)
     d = os.path.join(OUT, name)
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)

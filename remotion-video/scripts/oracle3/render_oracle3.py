@@ -1,15 +1,20 @@
-"""Final BuffettOracle3 render: motion blur where things move inside a frame, the finish, and the voiceover.
-The title card (0-32) is rendered twice, unblurred like the reel's (it steps on the reel's 24 fps frames): the card
-without its words (layer "photo") and the words' coverage (layer "mask"); post_oracle3.py draws the words' fills and
-glow from the two. The whip away from the typed words (81-83, many sub-frames: it moves up to ~1000 px a frame) and
-the article's fast first drift (84-95) are averaged from sub-frames across a centred 180-degree shutter. Everything
-else is rendered at its exact time: the reel's cuts, typing, flash, collage and meeting are crisp from frame to frame
-(their whip pans are baked into the footage by scripts/oracle3/prep_footage.py).
+"""Final BuffettOracle3 render: motion blur where things move inside a frame, the finish, and the voiceover, at 30 or
+60 fps. The composition's times are 30 fps frames; at 60 fps every frame f is drawn twice, at f and f + 0.5 (cuts,
+typing, flashes and inverts stay on f's two frames, smooth moves and whips step at 60), and each output frame gets its
+own grain.
+The title card (0-32), "greatest" (45-63) and the countdown (195-255) are rendered twice, unblurred like their
+references: the picture without the glowing type (layer "photo") and that type's coverage (layer "mask");
+post_oracle3.py draws the fills, the countdown's smear and the glow from the two. The article's fast entrance
+(99-105) is averaged from sub-frames across a centred 180-degree shutter. Everything else is rendered at its exact
+time: the reel's cuts, typing, flash, collage, meeting and countdown are crisp from frame to frame (its whip pans are
+baked into the footage by scripts/oracle3/prep_footage.py, the countdown's smear is post_oracle3.py's).
 The collage frames (111-164) get BuffettOracle2's curved screen on each sub-frame (scripts/buffett/post_collage.py with
-the reel's light grey bezel); then every frame gets post_oracle3.py's finish, is written to <work>/avg/f000.png ...,
-and the whole is encoded with public/buffett_oracle2/audio/vo.wav (BuffettOracle's voiceover).
+the reel's light grey bezel); then every frame gets post_oracle3.py's finish, is written to <work>/avg/f000.png ...
+(f0000.png ... at 60 fps), and the whole is encoded with public/buffett_oracle2/audio/vo.wav (BuffettOracle's
+voiceover).
 usage (from remotion-video/): python3 -I scripts/oracle3/render_oracle3.py <bundle dir> <work dir> <out.mp4>
-       [--frames A-B,C,...] [--workers 3] [--shutter 0.5] [--draft] [--encode-only] [--plan]
+       [--fps 30|60] [--frames A-B,C,...] [--workers 3] [--draft] [--encode-only] [--plan]
+       --frames are 30 fps frames (at 60 fps each one is two output frames)
 """
 import os, sys, subprocess, argparse, json
 import numpy as np, cv2
@@ -18,38 +23,67 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)  # -I leaves the script's own folder off the path
 sys.path.insert(0, os.path.join(ROOT, "scripts/buffett"))
-from post_oracle3 import FRAMES, FPS, G_START, B_START, M_START, post  # noqa: E402
+from post_oracle3 import FRAMES, G_START, NEWS_START, B_START, M_START, CD_START, WORD_FROM, WORD_TO, post  # noqa: E402
 import post_collage  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("bundle")
 ap.add_argument("work")
 ap.add_argument("out")
+ap.add_argument("--fps", type=int, default=30, choices=(30, 60))
 ap.add_argument("--frames", default=f"0-{FRAMES - 1}")
 ap.add_argument("--workers", type=int, default=3)
-ap.add_argument("--shutter", type=float, default=0.5)
 ap.add_argument("--chunk", type=int, default=12)
 ap.add_argument("--draft", action="store_true")
 ap.add_argument("--plan", action="store_true")
 ap.add_argument("--encode-only", action="store_true")
+ap.add_argument("--crf", type=float, default=None, help="x264 quality (default 14 at 30 fps, 10 at 60)")
 ap.add_argument("--audio", default=os.path.join(ROOT, "public/buffett_oracle2/audio/vo.wav"))
 a = ap.parse_args()
 
+K = a.fps // 30  # output frames per composition frame
+SHUTTER = 0.5 / K  # 180 degrees, in composition frames
 
-def samples(f):
+
+def frame_of(J):
+    return J // K
+
+
+def offset_of(J):
+    return (J % K) / K
+
+
+def samples(J):
+    f = frame_of(J)
     if a.draft or f < G_START:
         return 1  # the title card steps unblurred, like the reel's
-    if 81 <= f <= 83:
-        return 12  # the whip away from the typed words
-    if 84 <= f <= 89:
-        return 4  # the article's first drift (~75 px a frame)
-    if 90 <= f <= 95:
-        return 2
+    if NEWS_START <= f <= NEWS_START + 2:
+        return 8 // K  # the article coming in fast from the right
+    if NEWS_START + 3 <= f <= NEWS_START + 6:
+        return 4 // K
     return 1
 
 
-def sub_t(f, j, n):
-    return f + ((j + 0.5) / n - 0.5) * a.shutter if n > 1 else float(f)
+def masked(J):
+    """frames drawn from a second pass, layer "mask": the title's words, "greatest"'s letters and the countdown's
+    number and caption"""
+    f = frame_of(J)
+    return f < G_START or WORD_FROM <= f <= WORD_TO or f >= CD_START
+
+
+def sub_t(J, j, n):
+    t = frame_of(J) + offset_of(J)
+    return t + ((j + 0.5) / n - 0.5) * SHUTTER if n > 1 else t
+
+
+def raw_name(J, j):
+    off = offset_of(J)
+    tag = f"_h{round(off * 100)}" if off else ""
+    return f"f{frame_of(J):03d}{tag}_s{j:02d}.png"
+
+
+def avg_name(J):
+    return f"f{J:04d}.png" if K > 1 else f"f{J:03d}.png"
 
 
 raw = os.path.join(a.work, "raw")
@@ -61,27 +95,34 @@ os.makedirs(avg, exist_ok=True)
 want = []
 for part in a.frames.split(","):
     lo, _, hi = part.partition("-")
-    want += range(int(lo), int(hi or lo) + 1)
-todo = [f for f in sorted(set(want)) if not os.path.exists(os.path.join(avg, f"f{f:03d}.png"))]
+    for f in range(int(lo), int(hi or lo) + 1):
+        want += [K * f + k for k in range(K)]
+todo = [J for J in sorted(set(want)) if not os.path.exists(os.path.join(avg, avg_name(J)))]
 if a.plan:
-    counts = [samples(f) for f in range(FRAMES)]
-    print("sub-frames per frame:", " ".join(f"{f}:{c}" for f, c in enumerate(counts) if c > 1))
+    counts = [samples(J) for J in range(FRAMES * K)]
+    print("sub-frames per output frame:", " ".join(f"{J}:{c}" for J, c in enumerate(counts) if c > 1))
     print("total sub-frames:", sum(counts))
     sys.exit(0)
 
 
+def spec(J, n):
+    off = offset_of(J)
+    return f"{frame_of(J)}:{n}:{SHUTTER}" + (f":{off}" if off else "")
+
+
 def start(chunk):
     loads = [[] for _ in range(a.workers)]
-    for f in sorted(chunk, key=samples, reverse=True):
-        min(loads, key=lambda l: sum(samples(x) for x in l)).append(f)
-    def run(out, spec, layer):
-        env = dict(os.environ, COMP="BuffettOracle3", PROPS=json.dumps({"withAudio": False, "layer": layer}))
-        return subprocess.Popen(["node", os.path.join(ROOT, "scripts/subframes.mjs"), out, spec, a.bundle, str(a.shutter)], cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    for J in sorted(chunk, key=samples, reverse=True):
+        min(loads, key=lambda l: sum(samples(x) for x in l)).append(J)
 
-    procs = [run(raw, ",".join(f"{f}:{samples(f)}" for f in sorted(l)), "photo") for l in loads if l]
-    titles = [f for f in chunk if f < G_START]
+    def run(out, specs, layer):
+        env = dict(os.environ, COMP="BuffettOracle3", PROPS=json.dumps({"withAudio": False, "layer": layer}))
+        return subprocess.Popen(["node", os.path.join(ROOT, "scripts/subframes.mjs"), out, specs, a.bundle, str(SHUTTER)], cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+
+    procs = [run(raw, ",".join(spec(J, samples(J)) for J in sorted(l)), "photo") for l in loads if l]
+    titles = [J for J in chunk if masked(J)]
     if titles:
-        procs.append(run(rawmask, ",".join(f"{f}:1" for f in titles), "mask"))
+        procs.append(run(rawmask, ",".join(spec(J, 1) for J in titles), "mask"))
     return procs
 
 
@@ -92,56 +133,58 @@ def finish(procs):
             sys.exit(f"subframes worker failed:\n{err[-3000:]}")
 
 
-def average(f):
-    n = samples(f)
+def average(J):
+    f = frame_of(J)
+    n = samples(J)
     acc = None
     for j in range(n):
-        path = os.path.join(raw, f"f{f:03d}_s{j:02d}.png")
+        path = os.path.join(raw, raw_name(J, j))
         img = cv2.imread(path, cv2.IMREAD_COLOR)
         if img is None:
             sys.exit(f"missing sub-frame {path}")
         if B_START <= f < M_START:
-            img = post_collage.process(img, sub_t(f, j, n), light=True)
+            img = post_collage.process(img, sub_t(J, j, n), light=True)
         acc = img.astype(np.float32) if acc is None else acc + img
     mask = None
-    if f < G_START:
-        mpath = os.path.join(rawmask, f"f{f:03d}_s00.png")
+    if masked(J):
+        mpath = os.path.join(rawmask, raw_name(J, 0))
         mask = cv2.imread(mpath, cv2.IMREAD_COLOR)
         if mask is None:
-            sys.exit(f"missing title mask {mpath}")
+            sys.exit(f"missing mask {mpath}")
         mask = mask.astype(np.float32)
-    out = np.clip(post(acc / n, f, mask) + 0.5, 0, 255).astype(np.uint8)
-    cv2.imwrite(os.path.join(avg, f"f{f:03d}.png"), out, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    out = np.clip(post(acc / n, f, mask, seed=J) + 0.5, 0, 255).astype(np.uint8)
+    cv2.imwrite(os.path.join(avg, avg_name(J)), out, [cv2.IMWRITE_PNG_COMPRESSION, 1])
     for j in range(n):
-        os.remove(os.path.join(raw, f"f{f:03d}_s{j:02d}.png"))
-    if f < G_START:
-        os.remove(os.path.join(rawmask, f"f{f:03d}_s00.png"))
+        os.remove(os.path.join(raw, raw_name(J, j)))
+    if masked(J):
+        os.remove(os.path.join(rawmask, raw_name(J, 0)))
 
 
 if not a.encode_only and todo:
     chunks = [todo[i : i + a.chunk] for i in range(0, len(todo), a.chunk)]
-    total = sum(samples(f) for f in todo)
+    total = sum(samples(J) for J in todo)
     done = 0
     procs = start(chunks[0])
     for k, chunk in enumerate(chunks):
         finish(procs)
         procs = start(chunks[k + 1]) if k + 1 < len(chunks) else []  # the next chunk renders while this one averages
-        for f in chunk:
-            average(f)
-        done += sum(samples(f) for f in chunk)
-        print(f"frames {chunk[0]}-{chunk[-1]} done ({done}/{total} sub-frames)", flush=True)
+        for J in chunk:
+            average(J)
+        done += sum(samples(J) for J in chunk)
+        print(f"output frames {chunk[0]}-{chunk[-1]} done ({done}/{total} sub-frames)", flush=True)
 
-missing = [f for f in range(FRAMES) if not os.path.exists(os.path.join(avg, f"f{f:03d}.png"))]
+missing = [J for J in range(FRAMES * K) if not os.path.exists(os.path.join(avg, avg_name(J)))]
 if missing:
     print(f"{len(missing)} frames not rendered yet (first {missing[0]}); not encoding")
     sys.exit(0)
+crf = a.crf if a.crf is not None else (14 if K == 1 else 10)
 audio = ["-i", a.audio, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "320k"] if os.path.exists(a.audio) else ["-map", "0:v"]
 subprocess.run(
-    ["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(avg, "f%03d.png"), *audio,
+    ["ffmpeg", "-v", "error", "-y", "-framerate", str(a.fps), "-i", os.path.join(avg, "f%04d.png" if K > 1 else "f%03d.png"), *audio,
      "-vf", "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv",
-     "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-profile:v", "high", "-tune", "film",
+     "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-profile:v", "high", "-tune", "film",
      "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
-     "-movflags", "+faststart", "-t", f"{FRAMES / FPS:.4f}", a.out],
+     "-movflags", "+faststart", "-t", f"{FRAMES / 30:.4f}", a.out],
     check=True,
 )
 print("wrote", a.out)

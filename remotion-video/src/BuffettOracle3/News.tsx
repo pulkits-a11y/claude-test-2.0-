@@ -1,12 +1,13 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { SANS } from "./fonts";
-import { frameOf, reelR, table } from "./timing";
+import { NEWS_START, frameOf, table } from "./timing";
 
-// 84-110 "of all time": reel DgfQe49vPsF's article cutout (its 43-65), with the BBC's obituary of Buffett ("Warren
-// Buffett: 'The world's greatest investor' who pledged to give his fortune away", Tim Bowler, BBC News): a light grey
-// page of big black type drifting left and settling (an ease-out, 665 px), a blue highlight stretching over
-// "investors of all time" in step with the voice, the first two frames out of focus. Measured on the reel at 720p,
+// 99-110 after "of all time": reel DgfQe49vPsF's article cutout (its 43-65, two of its frames to one of ours, so it
+// settles before "The Oracle of Omaha"), with the BBC's obituary of Buffett ("Warren Buffett: 'The world's greatest
+// investor' who pledged to give his fortune away", Tim Bowler, BBC News): a light grey page of big black type
+// drifting left and settling (an ease-out, 665 px), a blue highlight stretching over "investors of all time", the
+// first two frames out of focus. Measured on the reel at 720p,
 // scaled 1.5x: the highlight's left edge (fixed to the page) and its width each frame; type ~120 px with lines every
 // 168.75 px, the highlighted line's baseline at 556; page #e5e5e5, ink (20,14,24), highlight #133FD5 with white type.
 // Lines above and below run off both sides of the frame, like the reel's: the end of the first paragraph, a blank
@@ -46,10 +47,10 @@ const top = (base: number) => base - SIZE * 0.864;
 
 export const News: React.FC<{ t: number }> = ({ t }) => {
   const f = frameOf(t);
-  const r = reelR(t);
+  const r = 43 + 2 * (t - NEWS_START); // the reel's frame
   const x = table(BOX_L, 43, r) * 1.5 + PAD; // the anchor on screen
   const grow = table(BOX_W, 43, r) / 793; // how much of the phrase the highlight covers (793 at the end)
-  const blur = f <= 84 ? 5 : f === 85 ? 2.5 : 0;
+  const blur = f <= NEWS_START ? 5 : f === NEWS_START + 1 ? 2.5 : 0;
   return (
     <AbsoluteFill style={{ backgroundColor: "#e5e5e5", overflow: "hidden" }}>
       <AbsoluteFill style={{ filter: blur ? `blur(${blur}px)` : undefined }}>

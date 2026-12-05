@@ -1,32 +1,35 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
-import { SANS, SERIF } from "./fonts";
+import { SANS, SERIF, SERIF_UP } from "./fonts";
+import type { TitleLayer } from "./Title";
 import { M_START, frameOf, seq3 } from "./timing";
+import CD from "./countdown.json";
 
-// 165-255 "a man worth around $150 billion": reel DgieV0Zvmvn's opening ("If I died / tonight ... I think the stock
-// would go up. / Tomorrow") on the 2023 Berkshire meeting (scripts/oracle3/prep_footage.py: subtitles, source line and
-// watermark painted out, the reel's navy grade). Measured on the reel, frame by frame:
-//   - its 0-11, the two-shot: clean, then inverted tiles a frame pair each: a square on his face, the top-left block,
-//     the top-middle block (inverted = the picture's colours flipped; two overlapping tiles flip back). Ours is three
-//     frames shorter (165-173, clean for 3), so the first words come ~5 frames after "a man" (169) as the reel's do
-//   - its 12-15, the single: the whole frame inverted with the first words, a square and a block left the right way
-//     round; 16-17 the right way round with an inverted block at the bottom (our 174-179)
-//   - the words come in with the voice on the right half: a bold grotesk on the first line, the italic serif under it
-//     (white, a soft halo), a blank gap of two frames, then the next phrase; an inverted square on his face just
-//     before the cut to a punch-in, where the last word sits larger in the serif, and once more four frames in
-// The vignette is here, under the words (the reel's words stay bright in its black); the halation, softness,
-// scanlines and grain are scripts/oracle3/post_oracle3.py's.
-// v: the reel's vignette on each shot, under the words (a Gaussian fall-off in px from a centre, measured on its
-// curtain): the two-shot's is gentle and centred (its edges half the middle), the single's and the punch-in's are
-// centred on the man and fall to black at the right, where the words sit
-// lift: the reel's levels on its finished frames (its faces ~(182,131,84) in the single, ~(192,151,98) in the two-shot)
-type Shot = { from: number; seq: string; n: number; s: number; x: number; y: number; v: [number, number, number]; lift: string };
+// 165-255 "a man worth around $150 billion", on David Rubenstein's Bloomberg interview with Buffett (not the
+// references' footage; scripts/oracle3/prep_footage.py paints out its bug and grades it):
+// 165-194 "a man worth around": reel DgieV0Zvmvn's opening ("If I died / tonight ...") grammar, measured on the reel:
+//   - the two-shot (its 0-11): clean, then inverted tiles a frame pair each: a square on his face, the top-left block,
+//     the top-middle block (inverted = the picture's colours flipped; two overlapping tiles flip back)
+//   - the single over Rubenstein's shoulder (its 12-17): the whole frame inverted with the first words, a square on
+//     his face and a block left the right way round; then the right way round with an inverted block at the bottom;
+//     a square on his face once more just before the cut (the reel's, before its punch-in)
+//   - the words with the voice on the dark right: a bold grotesk on the first line, the italic serif under it, white
+//     with a white halo
+//   The vignette is here, under the words (the reel's words stay bright in its black); the halation, softness,
+//   scanlines and grain are scripts/oracle3/post_oracle3.py's.
+// 195-255 "one hundred and fifty billion": the user's countdown reference (countdown.json): a white flash (195-196)
+//   cut to a dark, soft close-up (Buffett talking, held still in the frame), "A man worth around" small and centred,
+//   and the number rolling up from "$1 billion" to "$150 billion" in the upright Instrument Serif, 12 steps a second,
+//   each line stretched tall and smeared along the roll, cut off by a hard window, settling on "billion" (232) with its
+//   white glow. The final
+//   render draws the number and the caption in post from layer "mask" (the number red and unclipped, the caption
+//   green) over layer "photo" (the close-up); layer "full", the default, is the Studio preview (no smear).
+// v: the reel's vignette on each shot (a Gaussian fall-off in px from a centre): the two-shot's gentle and centred, the
+// single's centred on Buffett and falling to black at the right, where the words sit (and Rubenstein's head)
+type Shot = { from: number; seq: string; n: number; v: [number, number, number] };
 const SHOTS: Shot[] = [
-  // the two-shot: both men in, heads at 0.19 H like the reel's; the close-ups are framed like the reel's single and
-  // punch-in in scripts/oracle3/prep_footage.py (his head 0.15 W at x 0.26-0.40, then 0.20 W at 0.24-0.44)
-  { from: 165, seq: "m_wide", n: 14, s: 1, x: 0, y: -140, v: [960, 486, 1130], lift: "brightness(1.25) contrast(1.15)" },
-  { from: 174, seq: "m_close", n: 56, s: 1, x: 0, y: 0, v: [720, 486, 555], lift: "brightness(1.2)" },
-  { from: 231, seq: "m_punch", n: 27, s: 1, x: 0, y: 0, v: [790, 486, 600], lift: "brightness(1.2)" },
+  { from: 165, seq: "m_two", n: 9, v: [960, 450, 1130] },
+  { from: 174, seq: "m_single", n: 21, v: [660, 430, 560] },
 ];
 const vignette = ([cx, cy, sigma]: [number, number, number]) => {
   const stops = Array.from({ length: 15 }, (_, i) => {
@@ -38,42 +41,38 @@ const vignette = ([cx, cy, sigma]: [number, number, number]) => {
 
 type Box = [number, number, number, number]; // x0, y0, x1, y1 as fractions of the frame
 // inverted tiles per frame; a frame listed in FULL is inverted whole first, so its tiles come back the right way round
+const FACE_TWO: Box = [0.14, 0.115, 0.27, 0.345]; // Buffett's face in the two-shot
+const FACE_SINGLE: Box = [0.258, 0.095, 0.343, 0.245]; // and in the single
 const TILES: Record<number, Box[]> = {
-  168: [[0.115, 0.17, 0.245, 0.4]],
-  169: [[0.115, 0.17, 0.245, 0.4]],
+  168: [FACE_TWO],
+  169: [FACE_TWO],
   170: [[0, 0, 0.32, 0.33]],
   171: [[0, 0, 0.32, 0.33]],
   172: [[0.32, 0, 0.67, 0.33]],
   173: [[0.32, 0, 0.67, 0.33]],
-  174: [[0.25, 0.15, 0.335, 0.3], [0.675, 0.33, 1, 0.63]],
-  175: [[0.25, 0.15, 0.335, 0.3], [0.675, 0.33, 1, 0.63]],
+  174: [FACE_SINGLE, [0.675, 0.33, 1, 0.63]],
+  175: [FACE_SINGLE, [0.675, 0.33, 1, 0.63]],
   176: [[0, 0.33, 0.135, 0.63]],
   177: [[0, 0.33, 0.135, 0.63]],
   178: [[0.33, 0.72, 0.67, 1]],
   179: [[0.33, 0.72, 0.67, 1]],
-  227: [[0.24, 0.14, 0.42, 0.44]],
-  228: [[0.24, 0.14, 0.42, 0.44]],
-  236: [[0.21, 0.08, 0.45, 0.5]],
-  237: [[0.21, 0.08, 0.45, 0.5]],
+  192: [[0.24, 0.05, 0.36, 0.27]],
+  193: [[0.24, 0.05, 0.36, 0.27]],
 };
 const FULL = new Set([174, 175, 176, 177]);
 
-// the words: line 1 in the bold grotesk (the reel's "If I died" / "I think the stock"), line 2 in the serif ("tonight"),
-// and the punch-in's word large in the serif ("Tomorrow"). Sizes and places from the reel at 1080 px.
+// the words: line 1 in the bold grotesk (the reel's "If I died"), line 2 in the italic serif ("tonight"); sizes and
+// places from the reel at 1080 px; each on its word in the voice (a man 169.5, worth 177, around 186.5)
 const L1 = { x: 906, base: 232, size: 126 };
 const L2 = { x: 918, base: 356, size: 167 };
-const BIG = { x: 1018, base: 374, size: 245 };
-const words = (f: number): { l1?: string; l2?: string; big?: string } => {
+const words = (f: number): { l1?: string; l2?: string } => {
   if (f < 174) return {};
   if (f < 178) return { l1: "A man" };
   if (f < 187) return { l1: "A man worth" };
-  if (f < 195) return { l1: "A man worth", l2: "around" };
-  if (f < 197) return {};
-  if (f < 231) return { l1: "$150" };
-  return { big: "billion" };
+  return { l1: "A man worth", l2: "around" };
 };
 
-const GLOW = "0 0 3px rgba(255,255,255,0.55), 0 0 12px rgba(255,255,255,0.34), 0 0 30px rgba(255,255,255,0.2), 0 0 60px rgba(190,205,255,0.12)";
+const GLOW = "0 0 3px rgba(255,255,255,0.55), 0 0 12px rgba(255,255,255,0.34), 0 0 30px rgba(255,255,255,0.2), 0 0 60px rgba(255,255,255,0.12)";
 const INK = "rgb(246,244,240)";
 
 const Line: React.FC<{ text: string; x: number; base: number; size: number; serif?: boolean }> = ({ text, x, base, size, serif }) => (
@@ -112,27 +111,115 @@ const flip = (b: Box, key: string) => (
   />
 );
 
-export const Meeting: React.FC<{ t: number }> = ({ t }) => {
-  const f = frameOf(t);
+const Interview: React.FC<{ f: number }> = ({ f }) => {
   let shot = SHOTS[0];
   for (const s of SHOTS) if (f >= s.from) shot = s;
   const w = words(f);
   return (
     <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
       <AbsoluteFill style={{ isolation: "isolate" }}>
-        <Img
-          src={staticFile(seq3(shot.seq, f - shot.from, shot.n))}
-          style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transformOrigin: "0 0", transform: `translate(${shot.x}px, ${shot.y}px) scale(${shot.s})`, filter: shot.lift }}
-        />
+        <Img src={staticFile(seq3(shot.seq, f - shot.from, shot.n))} style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080 }} />
         <AbsoluteFill style={{ background: vignette(shot.v) }} />
         {w.l1 ? <Line text={w.l1} {...L1} /> : null}
         {w.l2 ? <Line text={w.l2} {...L2} serif /> : null}
-        {w.big ? <Line text={w.big} {...BIG} serif /> : null}
         {FULL.has(f) ? flip([0, 0, 1, 1], "full") : null}
         {(TILES[f] ?? []).map((b, i) => flip(b, `t${i}`))}
       </AbsoluteFill>
     </AbsoluteFill>
   );
+};
+
+// ---- the countdown ----
+// the roll's step at frame f: [from, position, smear px]
+const stepAt = (f: number) => {
+  let st = CD.steps[0];
+  for (const s of CD.steps) if (f >= s[0]) st = s;
+  return st;
+};
+// Instrument Serif's line box one em tall puts the baseline 0.84 em down; Inter's 0.864
+const N = CD.number;
+const C = CD.caption;
+const PREVIEW_GLOW = "0 0 4px rgba(255,255,255,0.5), 0 0 10px rgba(255,255,255,0.3), 0 0 24px rgba(255,255,255,0.22)";
+
+const Countdown: React.FC<{ t: number; layer: TitleLayer }> = ({ t, layer }) => {
+  const f = frameOf(t);
+  const [, s, stretch] = stepAt(f);
+  const mask = layer === "mask";
+  const photo = layer === "photo";
+  const lines =
+    f < CD.numberFrom
+      ? []
+      : CD.values
+          .map((v, k) => ({ text: v + CD.suffix, base: N.base + (k - s) * N.pitch }))
+          .filter((l) => l.base > -200 && l.base < 1400); // the strip unclipped in the mask (post smears it, then cuts the window)
+  const [top, bottom] = CD.window;
+  const number = (
+    <div style={mask ? undefined : { position: "absolute", inset: 0, clipPath: `inset(${top}px 0 ${1080 - bottom}px 0)` }}>
+      {lines.map((l) => (
+        <div
+          key={l.text}
+          style={{
+            position: "absolute",
+            left: 0,
+            width: 1920,
+            top: l.base - 0.84 * N.size,
+            // stretched round the middle of its figures (0.37 em above the baseline, 0.47 em down the line box)
+            transform: `translateX(${N.shift}px) scaleY(${stretch})`,
+            transformOrigin: `50% ${0.47 * N.size}px`,
+            textAlign: "center",
+            fontFamily: SERIF_UP,
+            fontSize: N.size,
+            lineHeight: 1,
+            letterSpacing: `${N.tracking}px`,
+            whiteSpace: "pre",
+            color: mask ? "#ff0000" : INK,
+            mixBlendMode: mask ? "screen" : undefined,
+            textShadow: mask ? undefined : PREVIEW_GLOW,
+          }}
+        >
+          {l.text}
+        </div>
+      ))}
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
+      {mask ? null : <Img src={staticFile(seq3("m_cd", t - CD.start, 61))} style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080 }} />}
+      {photo ? null : (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              width: 1920,
+              top: C.base - 0.864 * C.size,
+              textAlign: "center",
+              fontFamily: SANS,
+              fontWeight: C.weight,
+              fontSize: C.size,
+              lineHeight: 1,
+              letterSpacing: `${C.tracking}em`,
+              whiteSpace: "pre",
+              color: mask ? "#00ff00" : INK,
+              mixBlendMode: mask ? "screen" : undefined,
+              textShadow: mask ? undefined : PREVIEW_GLOW,
+            }}
+          >
+            {C.text}
+          </div>
+          {number}
+          {/* the flash, in the preview (the final render's is post_oracle3.py's) */}
+          {!mask && CD.flash.includes(f) ? <AbsoluteFill style={{ background: "rgba(210,210,210,0.8)" }} /> : null}
+        </>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+export const Meeting: React.FC<{ t: number; layer?: TitleLayer }> = ({ t, layer = "full" }) => {
+  const f = frameOf(t);
+  if (f >= CD.start) return <Countdown t={t} layer={layer} />;
+  return layer === "mask" ? <AbsoluteFill style={{ backgroundColor: "#000" }} /> : <Interview f={f} />;
 };
 
 export { M_START };
