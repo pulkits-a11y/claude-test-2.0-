@@ -8,6 +8,7 @@ import { BuffettOracle, BO_FRAMES } from "./BuffettOracle";
 import { BuffettV2, V2_FRAMES } from "./BuffettV2";
 import { BuffettFlow, FLOW_FRAMES } from "./BuffettFlow";
 import { BuffettOracle2, OR_FRAMES } from "./BuffettOracle2";
+import { BuffettOracle3, O3_FRAMES } from "./BuffettOracle3";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -78,6 +79,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="BuffettFlow" component={BuffettFlow} durationInFrames={FLOW_FRAMES} fps={30} width={1080} height={1080} defaultProps={{ withAudio: true }} />
       {/* BuffettOracle rebuilt on the reference reel's frames: design canvas and card dive, video tile collage, "now worth" money run. 1920x1080, 30 fps, 8.53 s */}
       <Composition id="BuffettOracle2" component={BuffettOracle2} durationInFrames={OR_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ withAudio: true }} />
+      {/* BuffettOracle's voiceover with two reels' openings: glowing title card, red "greatest" and typed words, BBC cutout, BuffettOracle2's collage, the "If I died tonight" meeting. 1920x1080, 30 fps, 8.53 s */}
+      <Composition id="BuffettOracle3"component={BuffettOracle3} durationInFrames={O3_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ withAudio: true }} />
     </>
   );
 };
