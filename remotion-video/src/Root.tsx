@@ -5,6 +5,7 @@ import { AshtonDistribution } from "./AshtonDistribution";
 import { PalmerTitles, DURATION as PALMER_DURATION } from "./PalmerTitles";
 import { PalmerShort, SHORT_FRAMES } from "./PalmerTitles/Short";
 import { BuffettOracle, BO_FRAMES } from "./BuffettOracle";
+import { BuffettV2, V2_FRAMES } from "./BuffettV2";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -69,6 +70,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PalmerShort" component={PalmerShort} durationInFrames={SHORT_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ version: "palmer" as const }} />
       {/* Warren Buffett, "the greatest investor of all time, the Oracle of Omaha": glow write-on, tile -> plus -> collage. 1920x1080, 30 fps, 5.6 s */}
       <Composition id="BuffettOracle" component={BuffettOracle} durationInFrames={BO_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ withAudio: true }} />
+      {/* BuffettV2: the same voiceover cut on the WIIVE reel's opening (loops, glow type, flashes, circle, corner marks, big type). 1080x1080, 30 fps, 8.53 s */}
+      <Composition id="BuffettV2" component={BuffettV2} durationInFrames={V2_FRAMES} fps={30} width={1080} height={1080} defaultProps={{ withAudio: true }} />
     </>
   );
 };

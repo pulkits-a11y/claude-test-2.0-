@@ -14,6 +14,9 @@ snapshots/
 # Dependencies
 node_modules/
 
+# Python bytecode
+__pycache__/
+
 .DS_Store
 
 # Project media the compositions need (small source clips, not renders)

@@ -8,3 +8,6 @@ out
 
 # scene assets for the AshtonDistribution composition (not a build output)
 !/public/dist/
+
+# BuffettV2: Satoshi (Indian Type Foundry, ITF Free Font License) is fetched locally, not redistributed here
+/public/buffett2/fonts/
