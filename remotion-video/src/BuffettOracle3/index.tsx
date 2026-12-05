@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
 import "./fonts";
-import { Title } from "./Title";
+import { Title, TitleLayer } from "./Title";
 import { Greatest } from "./Greatest";
 import { News } from "./News";
 import { Meeting } from "./Meeting";
@@ -21,20 +21,21 @@ import { B_START, G_START, M_START, NEWS_START, O3_FRAMES, frameOf } from "./tim
 // for motion blur; cuts, flickers and inverts switch on the frame a sub-frame belongs to.
 export { O3_FRAMES };
 
-const Frame: React.FC<{ t: number }> = ({ t }) => {
+const Frame: React.FC<{ t: number; layer?: TitleLayer }> = ({ t, layer }) => {
   const f = frameOf(t);
-  if (f < G_START) return <Title t={t} />;
+  if (f < G_START) return <Title t={t} layer={layer} />;
   if (f < NEWS_START) return <Greatest t={t} />;
   if (f < B_START) return <News t={t} />;
   if (f < M_START) return <Collage t={t} />;
   return <Meeting t={t} />;
 };
 
-export const BuffettOracle3: React.FC<{ subOffset?: number; withAudio?: boolean }> = ({ subOffset, withAudio = true }) => {
+// layer: the title card's render passes (Title.tsx); the other sections ignore it
+export const BuffettOracle3: React.FC<{ subOffset?: number; withAudio?: boolean; layer?: TitleLayer }> = ({ subOffset, withAudio = true, layer }) => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <Frame t={frame + (subOffset ?? 0)} />
+      <Frame t={frame + (subOffset ?? 0)} layer={layer} />
       {withAudio ? <Audio src={staticFile("buffett_oracle2/audio/vo.wav")} /> : null}
     </AbsoluteFill>
   );

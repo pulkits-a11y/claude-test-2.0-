@@ -1,0 +1,42 @@
+{
+  "_about": "The 'Warren Buffett' title card (0-32), measured frame by frame on reel DgfQe49vPsF's 'Ari Rastegar' card (its 551-577, 720p). Read by Title.tsx (positions) and scripts/oracle3/post_oracle3.py (fill and glow). Our frame f shows the reel's frame round(first + perFrame * f): the card holds on the reel's own 24 fps frames and nothing in it is motion-blurred, which is why it steps.",
+  "reel": { "first": 551, "perFrame": 0.7992 },
+  "card": {
+    "_about": "the whole card's slide (content offset to the right, 720p px) from reel 551 and its zoom: 1.0608 until 569, then easing to 1",
+    "dx720": [353.0, 315.5, 279.6, 246.4, 216.4, 189.6, 165.5, 144.4, 125.1, 108.5, 93.8, 80.2, 68.2, 57.7, 48.4, 39.9, 32.6, 26.6, 20.8, 15.8, 11.6, 8.4, 5.6, 3.3, 1.8, 0.6, 0],
+    "scaleBefore": 1.0608,
+    "scaleFrom": 569,
+    "scale": [1.0608, 1.0588, 1.0576, 1.0529, 1.0482, 1.0417, 1.0308, 1.0168, 1.0]
+  },
+  "slide720": [33.3, 22.4, 15.8, 11.0, 7.8, 5.3, 3.3, 2.0, 1.1, 0.6, 0.1, 0],
+  "_slide": "each word's own slide on the card, 720p px to the right of its place, for the reel frames from its first one (the same ease-out for all three)",
+  "words": {
+    "_about": "start: the reel frame a word first shows on. fill: its fill opacity per reel frame from then on (the last value holds). glow: its glow strength relative to gain (null: follows fill). core: its fill's level, 0-1, neutral white. Each word's glow is knocked out of its own letters (a see-through word glows round its outline, the 'neon' frames 555-556) and lies over the other words' letters.",
+    "warren": {
+      "start": 555,
+      "fill": [0.71, 0.89, 0.55, 0.78, 0.97, 0.99, 0.95, 0.96, 0.97, 0.99, 1.0],
+      "glow": [1.89, 2.96, 0.90, 1.26, 1.53, 1.54, 1.22, 1.16, 1.15, 1.11, 1.10, 1.09, 1.06, 1.03, 1.04, 1.03, 1.03, 1.02, 1.01, 1.01, 1.0],
+      "gain": 1.40,
+      "core": 0.83
+    },
+    "subtitle": {
+      "start": 558,
+      "fill": [0.59, 1.0],
+      "glow": null,
+      "gain": 0.30,
+      "core": 0.44
+    },
+    "buffett": {
+      "start": 561,
+      "fill": [0.61, 0.72, 0.80, 0.85, 0.89, 0.92, 0.93, 0.95, 0.96, 0.97, 0.97, 0.97, 0.99, 0.99, 0.99, 1.0],
+      "glow": [0.43, 0.57, 0.66, 0.74, 0.79, 0.82, 0.86, 0.88, 0.91, 0.92, 0.94, 0.94, 0.96, 0.96, 0.98, 0.99, 1.0],
+      "gain": 1.12,
+      "core": 0.77
+    }
+  },
+  "glow720": {
+    "_about": "the glow's shape: the sum of amp * Gaussian blur(the word's coverage, sigma), fitted on the reel's halo (sigma in 720p px: x1.5 at 1080p)",
+    "sigma": [1.5, 6, 12, 48, 96, 192],
+    "amp": [0.062, 0.147, 0.024, 0.506, 0.059, 2.630]
+  }
+}

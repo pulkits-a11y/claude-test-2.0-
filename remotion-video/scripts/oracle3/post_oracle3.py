@@ -1,5 +1,8 @@
 """BuffettOracle3's finish, applied to each rendered frame (float BGR 0-255 in, float out).
-  0-32    the title card (reel DgfQe49vPsF's 551-577): a little softness, a soft dark edge and fine grain
+  0-32    the title card (reel DgfQe49vPsF's 551-577): its words drawn here from Title.tsx's two passes (the card
+          without them, and their coverage) with the fills and the glow measured on the reel (src/BuffettOracle3/
+          title.json): each word's fill over the card, then its glow, a wide white halo knocked out of its own letters;
+          then a little softness, a soft dark edge and fine grain
   33-83   "was the greatest investor": the same reel's opening, black and white: softness, a darker edge, grain, and its
           white flash (its 8-9, our 43-44): the whole picture blown out towards white, with a bloom
   84-110  the article cutout: barely soft, a faint edge, light grain
@@ -11,7 +14,11 @@
           grain. The reel has no real RGB split: its colour fringes are its encoder's chroma, measured on the words'
           edges (channels aligned to 0.06 px).
 """
+import json, math, os
 import numpy as np, cv2
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+TITLE = json.load(open(os.path.join(ROOT, "src/BuffettOracle3/title.json")))
 
 FPS = 30
 FRAMES = 256
@@ -49,10 +56,54 @@ def glow(x, threshold, sigma, amount, tint=None):
     return 1 - (1 - x) * (1 - np.clip(b, 0, 1))
 
 
-def post(img, f):
-    """img: the averaged frame, float BGR 0-255"""
+def reel_frame(f):
+    """the reel frame the title shows at our frame f (Title.tsx's reelFrame: JavaScript's Math.round)"""
+    return int(math.floor(TITLE["reel"]["first"] + TITLE["reel"]["perFrame"] * f + 0.5))
+
+
+def _at(v, k):
+    return v[min(max(k, 0), len(v) - 1)]
+
+
+def title_glow(m):
+    """the reel's glow round one word: sum of amp * Gaussian blur(coverage, sigma), sigma x1.5 for 1080p; the wide
+    ones on a smaller copy (they are smooth), nothing reflected in from beyond the frame's edges"""
+    out = np.zeros_like(m)
+    for sig, amp in zip(TITLE["glow720"]["sigma"], TITLE["glow720"]["amp"]):
+        s = sig * 1.5
+        k = 1 if s < 12 else 2 if s < 40 else 8
+        src = m if k == 1 else cv2.resize(m, (W // k, H // k), interpolation=cv2.INTER_AREA)
+        b = cv2.GaussianBlur(src, (0, 0), s / k, borderType=cv2.BORDER_CONSTANT)
+        out += amp * (b if k == 1 else cv2.resize(b, (W, H), interpolation=cv2.INTER_CUBIC))
+    return out
+
+
+TITLE_CHANNELS = (("warren", 2), ("subtitle", 0), ("buffett", 1))  # the mask pass's colours, BGR: Warren red, ...
+
+
+def title(x, mask, f):
+    """x: the card without the words (float BGR 0-1); mask: the words' coverage from Title.tsx's layer "mask" """
+    n = reel_frame(f)
+    glows = np.zeros((H, W), np.float32)
+    for name, ch in TITLE_CHANNELS:
+        w = TITLE["words"][name]
+        k = n - w["start"]
+        if k < 0:
+            continue
+        m = mask[..., ch]
+        a = _at(w["fill"], k)
+        g = w["gain"] * (_at(w["glow"], k) if w["glow"] else a)
+        x = x * (1 - a * m[..., None]) + w["core"] * a * m[..., None]
+        glows += g * title_glow(m) * (1 - m)
+    return x + glows[..., None]
+
+
+def post(img, f, mask=None):
+    """img: the averaged frame, float BGR 0-255; mask: for the title, its words' coverage (float BGR 0-255)"""
     x = np.clip(img / 255.0, 0, 1).astype(np.float32)
     if f < G_START:
+        if mask is not None:
+            x = title(x, np.clip(mask / 255.0, 0, 1).astype(np.float32), f)
         x = soft(x, 0.5)
         x = vignette(x, 0.25)
         x = grain(x, f, 0.012)

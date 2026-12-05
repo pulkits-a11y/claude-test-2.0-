@@ -1,8 +1,10 @@
 """Final BuffettOracle3 render: motion blur where things move inside a frame, the finish, and the voiceover.
-The title card's slide (0-24) is averaged from sub-frames across a centred 180-degree shutter, as are the whip away
-from the typed words (81-83, many sub-frames: it moves up to ~1000 px a frame) and the article's fast first drift
-(84-95). Everything else is rendered at its exact time: the reel's cuts, typing, flash, collage and meeting are crisp
-from frame to frame (their whip pans are baked into the footage by scripts/oracle3/prep_footage.py).
+The title card (0-32) is rendered twice, unblurred like the reel's (it steps on the reel's 24 fps frames): the card
+without its words (layer "photo") and the words' coverage (layer "mask"); post_oracle3.py draws the words' fills and
+glow from the two. The whip away from the typed words (81-83, many sub-frames: it moves up to ~1000 px a frame) and
+the article's fast first drift (84-95) are averaged from sub-frames across a centred 180-degree shutter. Everything
+else is rendered at its exact time: the reel's cuts, typing, flash, collage and meeting are crisp from frame to frame
+(their whip pans are baked into the footage by scripts/oracle3/prep_footage.py).
 The collage frames (111-164) get BuffettOracle2's curved screen on each sub-frame (scripts/buffett/post_collage.py with
 the reel's light grey bezel); then every frame gets post_oracle3.py's finish, is written to <work>/avg/f000.png ...,
 and the whole is encoded with public/buffett_oracle2/audio/vo.wav (BuffettOracle's voiceover).
@@ -16,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)  # -I leaves the script's own folder off the path
 sys.path.insert(0, os.path.join(ROOT, "scripts/buffett"))
-from post_oracle3 import FRAMES, FPS, B_START, M_START, post  # noqa: E402
+from post_oracle3 import FRAMES, FPS, G_START, B_START, M_START, post  # noqa: E402
 import post_collage  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -35,12 +37,8 @@ a = ap.parse_args()
 
 
 def samples(f):
-    if a.draft:
-        return 1
-    if f <= 12:
-        return 4  # the title's slide at its fastest (~45 px a frame)
-    if f <= 24:
-        return 2
+    if a.draft or f < G_START:
+        return 1  # the title card steps unblurred, like the reel's
     if 81 <= f <= 83:
         return 12  # the whip away from the typed words
     if 84 <= f <= 89:
@@ -55,8 +53,10 @@ def sub_t(f, j, n):
 
 
 raw = os.path.join(a.work, "raw")
+rawmask = os.path.join(a.work, "rawmask")  # the title words' coverage (Title.tsx's layer "mask")
 avg = os.path.join(a.work, "avg")
 os.makedirs(raw, exist_ok=True)
+os.makedirs(rawmask, exist_ok=True)
 os.makedirs(avg, exist_ok=True)
 want = []
 for part in a.frames.split(","):
@@ -74,12 +74,14 @@ def start(chunk):
     loads = [[] for _ in range(a.workers)]
     for f in sorted(chunk, key=samples, reverse=True):
         min(loads, key=lambda l: sum(samples(x) for x in l)).append(f)
-    env = dict(os.environ, COMP="BuffettOracle3", PROPS=json.dumps({"withAudio": False}))
-    procs = []
-    for l in loads:
-        if l:
-            spec = ",".join(f"{f}:{samples(f)}" for f in sorted(l))
-            procs.append(subprocess.Popen(["node", os.path.join(ROOT, "scripts/subframes.mjs"), raw, spec, a.bundle, str(a.shutter)], cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE))
+    def run(out, spec, layer):
+        env = dict(os.environ, COMP="BuffettOracle3", PROPS=json.dumps({"withAudio": False, "layer": layer}))
+        return subprocess.Popen(["node", os.path.join(ROOT, "scripts/subframes.mjs"), out, spec, a.bundle, str(a.shutter)], cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+
+    procs = [run(raw, ",".join(f"{f}:{samples(f)}" for f in sorted(l)), "photo") for l in loads if l]
+    titles = [f for f in chunk if f < G_START]
+    if titles:
+        procs.append(run(rawmask, ",".join(f"{f}:1" for f in titles), "mask"))
     return procs
 
 
@@ -101,10 +103,19 @@ def average(f):
         if B_START <= f < M_START:
             img = post_collage.process(img, sub_t(f, j, n), light=True)
         acc = img.astype(np.float32) if acc is None else acc + img
-    out = np.clip(post(acc / n, f) + 0.5, 0, 255).astype(np.uint8)
+    mask = None
+    if f < G_START:
+        mpath = os.path.join(rawmask, f"f{f:03d}_s00.png")
+        mask = cv2.imread(mpath, cv2.IMREAD_COLOR)
+        if mask is None:
+            sys.exit(f"missing title mask {mpath}")
+        mask = mask.astype(np.float32)
+    out = np.clip(post(acc / n, f, mask) + 0.5, 0, 255).astype(np.uint8)
     cv2.imwrite(os.path.join(avg, f"f{f:03d}.png"), out, [cv2.IMWRITE_PNG_COMPRESSION, 1])
     for j in range(n):
         os.remove(os.path.join(raw, f"f{f:03d}_s{j:02d}.png"))
+    if f < G_START:
+        os.remove(os.path.join(rawmask, f"f{f:03d}_s00.png"))
 
 
 if not a.encode_only and todo:
