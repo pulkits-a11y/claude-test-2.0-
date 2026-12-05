@@ -3,6 +3,9 @@ Measured on the reel's frames 198-244: the board bends like a curved screen (hor
 almost flat on the hold), radial RGB fringes, fine vertical RGB stripes, bloom, soft dark frame edges, whole-frame
 inverts and an inverted strip; from its frame 233 it sits inside a grey TV bezel, and at 241-242 the picture pulls back
 with mirrored edges while the bezel bends inward; then two dark-grey frames.
+BuffettOracle2 calls process(img, t, light=True): the bezel as the reel draws it from its frame 234, light grey plastic
+out to the frame's edge with a thin dark line and a soft inner shadow round the picture (the default, for BuffettOracle,
+is the dark surround with a light ring the reel shows on its first bezel frame, 233).
 usage: python3 -I post_collage.py < list      (each line: <png path> <t in frames>; files are rewritten in place)
 """
 import sys
@@ -31,6 +34,14 @@ STRIPS = {129: (0.19, 0.29, 0.06, 0.52)}  # inverted band: y0, y1, x0, x1 (fract
 BEZEL_FROM = 145.5
 EXIT_DARK = 161.5
 INSET, RING, RADIUS = 16.0, 9.0, 44.0  # bezel ring: distance in from the frame edge, thickness, corner radius (px)
+# the light bezel (the reel's 234-242 at 720p, scaled): ~28 px of grey at the sides on the hold, ~3 px at the top and
+# bottom (the screen's bend adds ~10 px at the middle of each side, hence the negative inset), a ~5 px dark line, a short
+# inner shadow; grey 0.42-0.47 after the vignette, a little warm
+LIGHT_INSET = (18.0, -8.0)
+LINE = 5.0
+SHADE = 14.0
+EDGE_SOFT = 110.0  # px over which the picture goes soft towards the bezel, like the reel's screen edges
+GREY = np.array([0.47, 0.49, 0.51], np.float32)  # BGR, before finish() (its vignette takes ~10 % off at the sides)
 
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 U = xx / W * 2 - 1
@@ -58,7 +69,7 @@ def finish(x):
     return cv2.GaussianBlur(x, (0, 0), 0.6) * VIG
 
 
-def process(img, t):
+def process(img, t, light=False):
     f = int(np.floor(t + 0.5))
     if t >= EXIT_DARK:
         return (np.clip(finish(img.astype(np.float32) / 255), 0, 1) * 255 + 0.5).astype(np.uint8)
@@ -81,15 +92,26 @@ def process(img, t):
     if f in INVERT:
         x = 1 - x
     if bez:
+        light = light and t >= BEZEL_FROM + 1  # the reel's first bezel frame (its 233) is still dark outside the ring
+        ix, iy = LIGHT_INSET if light else (INSET, INSET)
         # rounded-rect distance (px) to the bezel line, measured in the bent screen space so the bezel bends too
         px, py = np.abs(bu) * W / 2, np.abs(bv) * H / 2
-        hx, hy = W / 2 - INSET, H / 2 - INSET
+        hx, hy = W / 2 - ix, H / 2 - iy
         qx, qy = px - (hx - RADIUS), py - (hy - RADIUS)
         d = np.sqrt(np.maximum(qx, 0) ** 2 + np.maximum(qy, 0) ** 2) + np.minimum(np.maximum(qx, qy), 0) - RADIUS
-        outside = smooth(0, RING, d)[..., None]
-        ring = (np.clip(1 - np.abs(d - RING * 0.5) / (RING * 0.5), 0, 1) ** 0.7)[..., None]
-        x = x * (1 - 0.78 * outside)
-        x = x * (1 - ring) + ring * np.array([0.7, 0.71, 0.72], np.float32)
+        if light:
+            m = smooth(-EDGE_SOFT, 0, d)[..., None]
+            x = x * (1 - m) + cv2.GaussianBlur(x, (0, 0), 3.5) * m  # soft towards the edge
+            x = x * (1 - 0.5 * smooth(-SHADE, 0, d))[..., None]  # the picture darkens into the line
+            line = smooth(-0.8, 0.8, d)[..., None]
+            out_a = smooth(LINE - 0.8, LINE + 0.8, d)[..., None]
+            grey = GREY * (0.84 + 0.16 * smooth(LINE, LINE + 30, d))[..., None]  # brighter towards the frame's edge
+            x = x * (1 - line) + line * (0.07 * (1 - out_a) + grey * out_a)
+        else:
+            outside = smooth(0, RING, d)[..., None]
+            ring = (np.clip(1 - np.abs(d - RING * 0.5) / (RING * 0.5), 0, 1) ** 0.7)[..., None]
+            x = x * (1 - 0.78 * outside)
+            x = x * (1 - ring) + ring * np.array([0.7, 0.71, 0.72], np.float32)
     else:
         x = x * EDGE
     return (np.clip(finish(x), 0, 1) * 255 + 0.5).astype(np.uint8)

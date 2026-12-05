@@ -7,6 +7,7 @@ import { PalmerShort, SHORT_FRAMES } from "./PalmerTitles/Short";
 import { BuffettOracle, BO_FRAMES } from "./BuffettOracle";
 import { BuffettV2, V2_FRAMES } from "./BuffettV2";
 import { BuffettFlow, FLOW_FRAMES } from "./BuffettFlow";
+import { BuffettOracle2, OR_FRAMES } from "./BuffettOracle2";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -75,6 +76,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="BuffettV2" component={BuffettV2} durationInFrames={V2_FRAMES} fps={30} width={1080} height={1080} defaultProps={{ withAudio: true }} />
       {/* the same piece as one continuous camera move over a board (no cuts) */}
       <Composition id="BuffettFlow" component={BuffettFlow} durationInFrames={FLOW_FRAMES} fps={30} width={1080} height={1080} defaultProps={{ withAudio: true }} />
+      {/* BuffettOracle rebuilt on the reference reel's frames: design canvas and card dive, video tile collage, "now worth" money run. 1920x1080, 30 fps, 8.53 s */}
+      <Composition id="BuffettOracle2" component={BuffettOracle2} durationInFrames={OR_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ withAudio: true }} />
     </>
   );
 };
