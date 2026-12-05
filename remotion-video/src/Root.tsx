@@ -4,6 +4,7 @@ import { AshtonDots } from "./AshtonDots/AshtonDots";
 import { AshtonDistribution } from "./AshtonDistribution";
 import { PalmerTitles, DURATION as PALMER_DURATION } from "./PalmerTitles";
 import { PalmerShort, SHORT_FRAMES } from "./PalmerTitles/Short";
+import { BuffettOracle, BO_FRAMES } from "./BuffettOracle";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -66,6 +67,8 @@ export const RemotionRoot: React.FC = () => {
       {/* 5.5 s single-shot versions: one eased zoom-out on a full-screen face, pieces glitching in three bursts */}
       <Composition id="PalmerStarkShort" component={PalmerShort} durationInFrames={SHORT_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ version: "stark" as const }} />
       <Composition id="PalmerShort" component={PalmerShort} durationInFrames={SHORT_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ version: "palmer" as const }} />
+      {/* Warren Buffett, "the greatest investor of all time, the Oracle of Omaha": glow write-on, tile -> plus -> collage. 1920x1080, 30 fps, 5.6 s */}
+      <Composition id="BuffettOracle" component={BuffettOracle} durationInFrames={BO_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ withAudio: true }} />
     </>
   );
 };
