@@ -5,7 +5,8 @@ inverts and an inverted strip; from its frame 233 it sits inside a grey TV bezel
 with mirrored edges while the bezel bends inward; then two dark-grey frames.
 BuffettOracle2 calls process(img, t, light=True): the bezel as the reel draws it from its frame 234, light grey plastic
 out to the frame's edge with a thin dark line and a soft inner shadow round the picture (the default, for BuffettOracle,
-is the dark surround with a light ring the reel shows on its first bezel frame, 233).
+is the dark surround with a light ring the reel shows on its first bezel frame, 233). bend(m, t) is the same bend
+alone, for a layer drawn over the finished picture (BuffettOracle3's words).
 usage: python3 -I post_collage.py < list      (each line: <png path> <t in frames>; files are rewritten in place)
 """
 import sys
@@ -69,15 +70,34 @@ def finish(x):
     return cv2.GaussianBlur(x, (0, 0), 0.6) * VIG
 
 
+def geometry(t):
+    """the screen's bend at t: where each output pixel samples the picture (bu, bv in -1..1) and the zoom; with the
+    bezel on, normalised so the bezel's corners stay in the frame's corners"""
+    ay, ax, z = keys(CY, t), keys(CX, t), keys(ZOOM, t)
+    bez = t >= BEZEL_FROM
+    bu = U * (1 - ax * V * V) * (1 / (1 - ax) if bez else 1)
+    bv = V * (1 - ay * U * U) * (1 / (1 - ay) if bez else 1)
+    return bu, bv, z
+
+
+def bend(m, t):
+    """the screen's bend alone (no fringes, stripes, inverts or bezel) on a layer drawn over the finished picture, as
+    the picture's green channel is bent: BuffettOracle3's words (their coverage, H x W x C); nothing on the board's
+    dark frames (from EXIT_DARK)"""
+    if t >= EXIT_DARK:
+        return np.zeros_like(m)
+    bu, bv, z = geometry(t)
+    mx = ((bu * z + 1) * W / 2).astype(np.float32)
+    my = ((bv * z + 1) * H / 2).astype(np.float32)
+    return cv2.remap(m, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+
+
 def process(img, t, light=False):
     f = int(np.floor(t + 0.5))
     if t >= EXIT_DARK:
         return (np.clip(finish(img.astype(np.float32) / 255), 0, 1) * 255 + 0.5).astype(np.uint8)
-    ay, ax, z = keys(CY, t), keys(CX, t), keys(ZOOM, t)
+    bu, bv, z = geometry(t)  # screen space: the bend
     bez = t >= BEZEL_FROM
-    # screen space: the bend; with the bezel on, normalised so the bezel's corners stay in the frame's corners
-    bu = U * (1 - ax * V * V) * (1 / (1 - ax) if bez else 1)
-    bv = V * (1 - ay * U * U) * (1 / (1 - ay) if bez else 1)
     k = CA_SPIKE.get(f, keys(CA, t)) / (W / 2)
     out = np.empty_like(img)
     for ch, kk in ((0, -k), (1, 0.0), (2, k)):  # B pulled in, R pushed out: radial fringes

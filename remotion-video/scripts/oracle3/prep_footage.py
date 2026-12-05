@@ -1,12 +1,13 @@
 """Footage for BuffettOracle3 as 30 fps JPEG sequences in public/buffett_oracle3/seq/<name>/f000.jpg ...
-  g_*  "was the greatest investor of all time", reel DgfQe49vPsF's opening (its 0-42) shot for shot, with Buffett in
+  g_*  "was the greatest investor of all time", reel DgfQe49vPsF's opening (its 0-18) shot for shot, with Buffett in
        place of its buildings: wide, busy Buffett shots from the Drive clips in the reel's black and white (blacks
        ~10, whites ~235, soft contrast, local detail lifted); its whip pans are baked here as fast pans, a long blur
-       along x
+       along x; then one moving shot under "investor of all time"
   m_*  "a man worth around $150 billion" on David Rubenstein's Bloomberg interview (its bug painted out): the two-shot
        and the over-the-shoulder single in reel DgieV0Zvmvn's grade (navy shadows, warm skin, crushed blacks), and the
-       countdown's close-up: reframed as tight as the user's countdown reference, held still on his face (tracked),
-       and graded like it: dark, soft and hazy, lit from the left, cool shadows and a warm face
+       countdown's three shots (cut with white clicks under the rolling number): reframed like the user's countdown
+       reference (the close-up as tight as its, held still on his face, tracked), and graded like it: dark, soft and
+       hazy, lit from the left, cool shadows and a warm face
 usage (from remotion-video/): python3 -I scripts/oracle3/prep_footage.py <clips dir> <drive2 dir> [names...]
 """
 import os, sys, shutil, subprocess
@@ -21,6 +22,7 @@ only = set(sys.argv[3:])
 LIFE = "crop=1916:900:0:0"  # drops the "From Becoming Warren Buffett / HBO/Life Stories" caption
 FUN = "crop=1280:576:0:0"  # drops funniest.mp4's burnt-in subtitles
 HBO = "crop=1100:619:0:0"  # hbo_becoming without its HBO bug (bottom right; painting it out left a ghost)
+CBS = "crop=1066:600:100:0"  # cbs_sunday above its sun bug (bottom right, from y 605)
 MOVE = 0.3  # how far a whip-panned frame travels, as a fraction of its smear's speed
 LUMA = np.array([0.114, 0.587, 0.299], np.float32)  # BGR -> grey (Rec. 601)
 
@@ -48,9 +50,9 @@ SEQS = {
     "g_g": (f"{clips}/funniest.mp4", 12.0, 3, FUN, {"mid": 0.44, "black": 10, "src24": True}),
     # 57-63: walking away down the corridor, whip-panned (its 14-18)
     "g_h": (f"{clips}/lifestories.mp4", 252.0, 7, LIFE, {"x2": True, "move": 0.12, "whip": [0.12, 0.18, 0.22, 0.22, 0.22, 0.2, 0.18], "mid": 0.4, "black": 10, "src24": True}),
-    # 64-98 behind the typed "investor of all time" (its aerial city, 19-42): reading the paper in his office, the
-    # reel's airy grade (lifted blacks) a little darker in the middle, where the white type sits
-    "g_i": (f"{clips}/hbo_becoming.mp4", 13.8, 35, HBO, {"mid": 0.34, "black": 28}),
+    # 64-110 under "investor of all time": walking into a diner with Jane Pauley, the camera backing away in front of
+    # them (CBS Sunday Morning), in the reel's black and white a little darker in the middle, where the white words sit
+    "g_i": (f"{clips}/cbs_sunday.mp4", 2.85, 48, CBS, {"mid": 0.3, "black": 20}),
     # 165-173 "a man": the two-shot (reel DgieV0Zvmvn's 0-11)
     "m_two": (f"{drive2}/rubenstein.mp4", 985.6, 9, "", {"bloomberg": True, "grade": "meet"}),
     # 174-194 "worth around": over Rubenstein's shoulder, Buffett on the left, the words on the dark right (its 12-)
@@ -59,7 +61,15 @@ SEQS = {
     # tight as the reference's (his glasses half the frame wide, their middle at x 0.38, y 0.37, under the number), the
     # face held there as he leans (track: the box followed, as fractions of the source; 85 % of its motion taken out),
     # dark and soft like the reference
+    # 195-216 ("one hundred and"; 61 frames graded together, as first made, the first 22 shown); then the edit under
+    # the number, a white click on each cut (countdown.json)
     "m_cd": (f"{drive2}/rubenstein.mp4", 831.45, 61, "", {"bloomberg": True, "grade": "dark", "frame": (1.7, (0.33, 0.285), (0.38, 0.37)), "track": ((0.20, 0.21, 0.47, 0.37), 0.85)}),
+    # 217-230 "fifty": the other camera, over Rubenstein's shoulder, Buffett seated up on the left and Rubenstein's head
+    # a dark shape at the right edge
+    "m_cd2": (f"{drive2}/rubenstein.mp4", 484.6, 14, "", {"bloomberg": True, "grade": "dark", "frame": (1.1, (0.286, 0.213), (0.34, 0.3))}),
+    # 231-255 "billion": a punch-in on his face, tighter than the first close-up (his glasses two-thirds of the frame
+    # wide), held still under the settled number
+    "m_cd3": (f"{drive2}/rubenstein.mp4", 1303.9, 25, "", {"bloomberg": True, "grade": "dark", "frame": (2.0, (0.365, 0.36), (0.4, 0.36)), "track": ((0.22, 0.28, 0.52, 0.45), 0.85)}),
 }
 
 

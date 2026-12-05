@@ -18,12 +18,13 @@ import CD from "./countdown.json";
 //   The vignette is here, under the words (the reel's words stay bright in its black); the halation, softness,
 //   scanlines and grain are scripts/oracle3/post_oracle3.py's.
 // 195-255 "one hundred and fifty billion": the user's countdown reference (countdown.json): a white flash (195-196)
-//   cut to a dark, soft close-up (Buffett talking, held still in the frame), "A man worth around" small and centred,
-//   and the number rolling up from "$1 billion" to "$150 billion" in the upright Instrument Serif, 12 steps a second,
-//   each line stretched tall and smeared along the roll, cut off by a hard window, settling on "billion" (232) with its
-//   white glow. The final
-//   render draws the number and the caption in post from layer "mask" (the number red and unclipped, the caption
-//   green) over layer "photo" (the close-up); layer "full", the default, is the Studio preview (no smear).
+//   cut to a dark, soft close-up (Buffett talking, held still in the frame) and the number rolling up from "$1 billion"
+//   to "$150 billion" in the upright Instrument Serif, 12 steps a second, each line stretched tall and smeared along
+//   the roll, cut off by a hard window, settling on "billion" (232) with its white glow. Under it the picture is cut
+//   like an edit, a white click on each cut: the close-up, Buffett over Rubenstein's shoulder on "fifty" (217), a
+//   punch-in on his face on "billion" (231). The final render draws the number and the clicks in post from layer
+//   "mask" (the number red and unclipped) over layer "photo" (the picture); layer "full", the default, is the Studio
+//   preview (no smear).
 // v: the reel's vignette on each shot (a Gaussian fall-off in px from a centre): the two-shot's gentle and centred, the
 // single's centred on Buffett and falling to black at the right, where the words sit (and Rubenstein's head)
 type Shot = { from: number; seq: string; n: number; v: [number, number, number] };
@@ -136,10 +137,21 @@ const stepAt = (f: number) => {
   for (const s of CD.steps) if (f >= s[0]) st = s;
   return st;
 };
-// Instrument Serif's line box one em tall puts the baseline 0.84 em down; Inter's 0.864
+// Instrument Serif's line box one em tall puts the baseline 0.84 em down
 const N = CD.number;
-const C = CD.caption;
 const PREVIEW_GLOW = "0 0 4px rgba(255,255,255,0.5), 0 0 10px rgba(255,255,255,0.3), 0 0 24px rgba(255,255,255,0.22)";
+// the picture under the number at frame f: [from, sequence, frames]
+const shotAt = (f: number) => {
+  let sh = CD.shots[0];
+  for (const x of CD.shots) if (f >= (x[0] as number)) sh = x;
+  return { from: sh[0] as number, seq: sh[1] as string, n: sh[2] as number };
+};
+// how far the picture is flashed towards white at t: the latest cut's click, falling off (post_oracle3.py's cd_click)
+export const clickAt = (t: number) => {
+  let k = 0;
+  for (const c of CD.clicks.at) if (t >= c) k = CD.clicks.amp * Math.exp(-(t - c) / CD.clicks.tau);
+  return k;
+};
 
 const Countdown: React.FC<{ t: number; layer: TitleLayer }> = ({ t, layer }) => {
   const f = frameOf(t);
@@ -182,33 +194,16 @@ const Countdown: React.FC<{ t: number; layer: TitleLayer }> = ({ t, layer }) => 
       ))}
     </div>
   );
+  const shot = shotAt(f);
+  const click = clickAt(t);
   return (
     <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
-      {mask ? null : <Img src={staticFile(seq3("m_cd", t - CD.start, 61))} style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080 }} />}
+      {mask ? null : <Img src={staticFile(seq3(shot.seq, t - shot.from, shot.n))} style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080 }} />}
       {photo ? null : (
         <>
-          <div
-            style={{
-              position: "absolute",
-              left: 0,
-              width: 1920,
-              top: C.base - 0.864 * C.size,
-              textAlign: "center",
-              fontFamily: SANS,
-              fontWeight: C.weight,
-              fontSize: C.size,
-              lineHeight: 1,
-              letterSpacing: `${C.tracking}em`,
-              whiteSpace: "pre",
-              color: mask ? "#00ff00" : INK,
-              mixBlendMode: mask ? "screen" : undefined,
-              textShadow: mask ? undefined : PREVIEW_GLOW,
-            }}
-          >
-            {C.text}
-          </div>
+          {/* the preview's clicks and flash (the final render's are post_oracle3.py's): the clicks under the number */}
+          {!mask && click > 0.003 ? <AbsoluteFill style={{ background: `rgba(235,235,235,${click.toFixed(3)})` }} /> : null}
           {number}
-          {/* the flash, in the preview (the final render's is post_oracle3.py's) */}
           {!mask && CD.flash.includes(f) ? <AbsoluteFill style={{ background: "rgba(210,210,210,0.8)" }} /> : null}
         </>
       )}

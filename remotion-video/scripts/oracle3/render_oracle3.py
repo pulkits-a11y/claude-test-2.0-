@@ -1,15 +1,16 @@
-"""Final BuffettOracle3 render: motion blur where things move inside a frame, the finish, and the voiceover, at 30 or
-60 fps. The composition's times are 30 fps frames; at 60 fps every frame f is drawn twice, at f and f + 0.5 (cuts,
-typing, flashes and inverts stay on f's two frames, smooth moves and whips step at 60), and each output frame gets its
-own grain.
-The title card (0-32), "greatest" (45-63) and the countdown (195-255) are rendered twice, unblurred like their
-references: the picture without the glowing type (layer "photo") and that type's coverage (layer "mask");
-post_oracle3.py draws the fills, the countdown's smear and the glow from the two. The article's fast entrance
-(99-105) is averaged from sub-frames across a centred 180-degree shutter. Everything else is rendered at its exact
-time: the reel's cuts, typing, flash, collage, meeting and countdown are crisp from frame to frame (its whip pans are
-baked into the footage by scripts/oracle3/prep_footage.py, the countdown's smear is post_oracle3.py's).
-The collage frames (111-164) get BuffettOracle2's curved screen on each sub-frame (scripts/buffett/post_collage.py with
-the reel's light grey bezel); then every frame gets post_oracle3.py's finish, is written to <work>/avg/f000.png ...
+"""Final BuffettOracle3 render: the finish and the voiceover, at 30 or 60 fps. The composition's times are 30 fps
+frames; at 60 fps every frame f is drawn twice, at f and f + 0.5 (cuts, the words' sweeps, flashes and inverts stay on
+f's two frames, smooth moves and whips step at 60), and each output frame gets its own grain.
+Every frame is rendered at its exact time, with no motion blur, like the references: their cuts, sweeps, flash,
+collage, meeting and countdown are crisp from frame to frame (the whip pans are baked into the footage by
+scripts/oracle3/prep_footage.py, the countdown's smear is post_oracle3.py's); the sub-frame averaging is kept for a
+frame that would need it (samples()).
+The title card (0-32), every glowing word (33-164) and the countdown (195-255) are rendered twice: the picture without
+the glowing type (layer "photo") and that type's coverage (layer "mask"); post_oracle3.py draws the fills, the
+countdown's smear and the glow from the two.
+The collage frames (111-164) get BuffettOracle2's curved screen (scripts/buffett/post_collage.py with the reel's light
+grey bezel) at BuffettOracle2's time, a quarter frame back (as Oracle.tsx's collage), and their words' coverage is
+bent with it (post_collage.bend); then every frame gets post_oracle3.py's finish, is written to <work>/avg/f000.png ...
 (f0000.png ... at 60 fps), and the whole is encoded with public/buffett_oracle2/audio/vo.wav (BuffettOracle's
 voiceover).
 usage (from remotion-video/): python3 -I scripts/oracle3/render_oracle3.py <bundle dir> <work dir> <out.mp4>
@@ -23,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)  # -I leaves the script's own folder off the path
 sys.path.insert(0, os.path.join(ROOT, "scripts/buffett"))
-from post_oracle3 import FRAMES, G_START, NEWS_START, B_START, M_START, CD_START, WORD_FROM, WORD_TO, post  # noqa: E402
+from post_oracle3 import FRAMES, B_START, M_START, CD_START, post  # noqa: E402
 import post_collage  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -54,21 +55,21 @@ def offset_of(J):
 
 
 def samples(J):
-    f = frame_of(J)
-    if a.draft or f < G_START:
-        return 1  # the title card steps unblurred, like the reel's
-    if NEWS_START <= f <= NEWS_START + 2:
-        return 8 // K  # the article coming in fast from the right
-    if NEWS_START + 3 <= f <= NEWS_START + 6:
-        return 4 // K
+    """sub-frames averaged for output frame J: one everywhere (no frame needs motion blur)"""
     return 1
 
 
 def masked(J):
-    """frames drawn from a second pass, layer "mask": the title's words, "greatest"'s letters and the countdown's
-    number and caption"""
+    """frames drawn from a second pass, layer "mask": the title's words, the glowing words ("was the" to "Omaha") and
+    the countdown's number"""
     f = frame_of(J)
-    return f < G_START or WORD_FROM <= f <= WORD_TO or f >= CD_START
+    return f < M_START or f >= CD_START
+
+
+def collage_t(t):
+    """BuffettOracle2's time for BuffettOracle3's t on the collage: a quarter frame back, as Oracle.tsx draws it (BO2
+    switches its frames at t + 0.5, BO3 at t + 0.25)"""
+    return t - 0.25
 
 
 def sub_t(J, j, n):
@@ -87,7 +88,7 @@ def avg_name(J):
 
 
 raw = os.path.join(a.work, "raw")
-rawmask = os.path.join(a.work, "rawmask")  # the title words' coverage (Title.tsx's layer "mask")
+rawmask = os.path.join(a.work, "rawmask")  # the glowing type's coverage (layer "mask")
 avg = os.path.join(a.work, "avg")
 os.makedirs(raw, exist_ok=True)
 os.makedirs(rawmask, exist_ok=True)
@@ -143,7 +144,7 @@ def average(J):
         if img is None:
             sys.exit(f"missing sub-frame {path}")
         if B_START <= f < M_START:
-            img = post_collage.process(img, sub_t(J, j, n), light=True)
+            img = post_collage.process(img, collage_t(sub_t(J, j, n)), light=True)
         acc = img.astype(np.float32) if acc is None else acc + img
     mask = None
     if masked(J):
@@ -152,7 +153,9 @@ def average(J):
         if mask is None:
             sys.exit(f"missing mask {mpath}")
         mask = mask.astype(np.float32)
-    out = np.clip(post(acc / n, f, mask, seed=J) + 0.5, 0, 255).astype(np.uint8)
+        if B_START <= f < M_START:
+            mask = post_collage.bend(mask, collage_t(sub_t(J, 0, 1)))  # the words on the curved screen
+    out = np.clip(post(acc / n, f, mask, seed=J, t=sub_t(J, 0, 1)) + 0.5, 0, 255).astype(np.uint8)
     cv2.imwrite(os.path.join(avg, avg_name(J)), out, [cv2.IMWRITE_PNG_COMPRESSION, 1])
     for j in range(n):
         os.remove(os.path.join(raw, raw_name(J, j)))

@@ -89,7 +89,8 @@ const box = (x0: number, y0: number, x1: number, y1: number): React.CSSPropertie
 // "The Oracle / of Omaha": each word flickers on with the voice, like the reel's glowing words
 const ORACLE_AT = [C0 + 1, VO.oracle, VO.of2, VO.omaha];
 
-export const Collage: React.FC<{ t: number }> = ({ t }) => {
+// words: false leaves them out (BuffettOracle3 draws its own over the board, src/BuffettOracle3/Oracle.tsx)
+export const Collage: React.FC<{ t: number; words?: boolean }> = ({ t, words = true }) => {
   const f = frameOf(t);
   if (f >= B_DARK) {
     // the reel's two dark-grey frames between the collage and the next shot
@@ -128,7 +129,7 @@ export const Collage: React.FC<{ t: number }> = ({ t }) => {
       </AbsoluteFill>
       {/* a soft dark bed so the words read on the busy board */}
       <AbsoluteFill style={{ opacity: clamp01((t - (C0 + 1)) / 3), background: "radial-gradient(ellipse 32% 26% at 50% 50%, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.36) 50%, rgba(0,0,0,0) 100%)" }} />
-      <GlyphSet set="oracle" x={960} y={530} alpha={(i, w) => flicker(f, ORACLE_AT[w], ORACLE_AT[w] + 6, i, 11 + w)} />
+      {words ? <GlyphSet set="oracle" x={960} y={530} alpha={(i, w) => flicker(f, ORACLE_AT[w], ORACLE_AT[w] + 6, i, 11 + w)} /> : null}
     </AbsoluteFill>
   );
 };

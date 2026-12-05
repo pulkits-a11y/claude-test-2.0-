@@ -3,24 +3,25 @@
           without them, and their coverage) with the fills and the glow measured on the reel (src/BuffettOracle3/
           title.json): each word's fill over the card, then its glow, a wide white halo knocked out of its own letters;
           then a little softness, a soft dark edge and fine grain
-  33-98   "was the greatest investor of all time": the same reel's opening, black and white: softness, a soft
+  33-110  "was the greatest investor of all time": the same reel's opening, black and white: softness, a soft
           halation, a darker edge and grain (the reel's texture is mostly its footage's detail, lifted in
-          prep_footage.py); "greatest" (45-63) drawn from Greatest.tsx's layer "mask": its plain letters flat white, its
-          white-hot ones (45-55) as the reel draws its "2020", a soft burning core with the picture faintly showing
-          through, a wide mottled halo, both screened on; its white flash (its 8-9, our 49-51): the whole picture blown
-          out towards white, with a bloom. The typed words (64-98) are flat: no halation
-  99-110  the reel's article: a little softness, a light edge and fine grain
+          prep_footage.py); every word drawn from layer "mask" (GlowType.tsx): its plain letters flat white, its
+          white-hot ones as the reel draws its "2020", a soft burning core with the picture faintly showing through, a
+          wide mottled halo, both screened on; from "investor" (64) on a soft dark bed, the diner's walls being white;
+          "greatest"'s white flash (its 8-9, our 49-51): the whole picture blown
+          out towards white, with a bloom
   111-164 the collage: BuffettOracle2's curved screen (scripts/buffett/post_collage.py, applied to each sub-frame by
-          render_oracle3.py), then its grain
+          render_oracle3.py), its words drawn as above from layer "mask", bent with the screen (render_oracle3.py) and
+          inverted with it on its inverts, then its grain
   165-194 "a man worth around" (reel DgieV0Zvmvn's opening): its vignette and inverts are in the component
           (Meeting.tsx), under and over the words; here a white halation round the highlights (white hair, shirt, the
           words), a little softness, the fine horizontal scanlines (a 3 px period on the reel's 720 px picture: 8 px
           here, about 2-3 % deep) and grain. The reel has no real RGB split: its colour fringes are its encoder's
           chroma, measured on the words' edges (channels aligned to 0.06 px).
-  195-255 the countdown (the user's countdown reference, src/BuffettOracle3/countdown.json): the number drawn from
-          Meeting.tsx's layer "mask" (red, unclipped): smeared across the roll's travel, cut to the reference's
-          window, its white glow added round it (fitted to the reference's), then its warm white core; the caption
-          (green) the same with half the glow; the white flash (195-196) over it all; a soft dark edge and grain
+  195-255 the countdown (the user's countdown reference, src/BuffettOracle3/countdown.json): a white click on each of
+          the picture's cuts, under the number; the number drawn from Meeting.tsx's layer "mask" (red, unclipped):
+          smeared across the roll's travel, cut to the reference's window, its white glow added round it (fitted to
+          the reference's), then its warm white core; the white flash (195-196) over it all; a soft dark edge and grain
 """
 import json, math, os
 import numpy as np, cv2
@@ -32,11 +33,11 @@ CD = json.load(open(os.path.join(ROOT, "src/BuffettOracle3/countdown.json")))
 FPS = 30
 FRAMES = 256
 W, H = 1920, 1080
-G_START, NEWS_START, B_START, M_START = 33, 99, 111, 165
-FLASH = {49: 4.2, 50: 3.6, 51: 1.6}  # 1 - (1 - x) ** k: how far each frame is blown out towards white
-WORD_FROM, WORD_TO = 45, 63  # frames with "greatest": its letters' coverage from Greatest.tsx's layer "mask" (red: hot)
-TYPE_FROM, TYPE_TO = 64, 98  # the typed "investor of all time": flat type, no halation
-CD_START = CD["start"]  # the countdown: its number and caption drawn here from Meeting.tsx's layer "mask"
+G_START, B_START, M_START = 33, 111, 165
+BED_FROM = 64  # "investor" (timing.ts's INVESTOR_AT): from here the words sit on a soft dark bed (the diner's walls are white)
+SCREEN_INVERT = {120, 126}  # the collage screen's whole-frame inverts (scripts/buffett/post_collage.py's INVERT)
+FLASH = {49: 4.2, 50: 3.6, 51: 1.6}  # "greatest"'s: 1 - (1 - x) ** k, how far each frame is blown out towards white
+CD_START = CD["start"]  # the countdown: its number drawn here from Meeting.tsx's layer "mask"
 CD_CORE = np.array(CD["core"][::-1], np.float32) / 255  # BGR
 
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -152,11 +153,41 @@ def cd_glow(m):
     return out
 
 
-def countdown(x, m, f):
-    """the countdown's number (m's red: its strip, unclipped, each line already stretched by Meeting.tsx) and caption
-    (green) on the close-up x: the number smeared across the roll's travel with a sharper copy inside, cut to the
-    window, then both glowing and filled"""
-    num, cap = m[..., 2].copy(), m[..., 1]
+def cd_click(t):
+    """how far the countdown's picture is flashed towards white at t (in frames): its latest cut's click, falling off"""
+    k = 0.0
+    for c in CD["clicks"]["at"]:
+        if t >= c:
+            k = CD["clicks"]["amp"] * math.exp(-(t - c) / CD["clicks"]["tau"])
+    return k
+
+
+def bed(x, m, amount=0.45, sigma=40):
+    """a soft dark bed under the words (coverage m): the picture darkened round them, widely, so white letters read on
+    a white wall"""
+    cov = np.maximum(m[..., 1], m[..., 2])
+    if cov.max() <= 0:
+        return x
+    cov = cv2.dilate(cov, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
+    b = np.clip(cv2.GaussianBlur(cov, (0, 0), sigma) * 1.6, 0, 1)
+    return x * (1 - amount * b)[..., None]
+
+
+def words(x, m, f):
+    """the glowing words (GlowType.tsx) from their coverage m (0-1, BGR): the plain letters (green) flat white, as soft
+    as the picture; the white-hot ones (red) burning"""
+    plain = soft(m[..., 1], 0.7)
+    x = x * (1 - plain[..., None]) + 0.95 * plain[..., None]
+    if m[..., 2].max() > 0:
+        x = hot(x, m[..., 2], f)
+    return x
+
+
+def countdown(x, m, f, glow_k=1.0):
+    """the countdown's number (m's red: its strip, unclipped, each line already stretched by Meeting.tsx) on the
+    picture x: smeared across the roll's travel with a sharper copy inside, cut to the window, then glowing (glow_k of
+    its glow) and filled"""
+    num = m[..., 2].copy()
     travel = cd_step(f)[3]
     if travel > 1:
         # the reference's roll: a continuous smear across the step's travel (the stems run on as bright bars), with a
@@ -168,46 +199,43 @@ def countdown(x, m, f):
     top, bottom = CD["window"]
     num[:top] = 0
     num[bottom:] = 0
-    x = x + (cd_glow(num) + CD["captionGlow"] * cd_glow(cap))[..., None]
-    for a in (num, cap):
-        x = x * (1 - a[..., None]) + CD_CORE * a[..., None]
-    return x
+    x = x + glow_k * cd_glow(num)[..., None]
+    return x * (1 - num[..., None]) + CD_CORE * num[..., None]
 
 
-def post(img, f, mask=None, seed=None):
-    """img: the averaged frame, float BGR 0-255; f: its frame (30 fps); mask: the title's words' or "greatest"'s
-    coverage (float BGR 0-255); seed: the grain's, the output frame (default f; at 60 fps 2 f or 2 f + 1)"""
+def post(img, f, mask=None, seed=None, t=None):
+    """img: the averaged frame, float BGR 0-255; f: its frame (30 fps); mask: the coverage of the title's words, the
+    glowing words or the countdown's number (float BGR 0-255; the collage's already bent with its screen); seed: the
+    grain's, the output frame (default f; at 60 fps 2 f or 2 f + 1); t: its time in frames (default f)"""
     seed = f if seed is None else seed
+    t = f if t is None else t
     x = np.clip(img / 255.0, 0, 1).astype(np.float32)
+    m = None if mask is None else np.clip(mask / 255.0, 0, 1).astype(np.float32)
     if f < G_START:
-        if mask is not None:
-            x = title(x, np.clip(mask / 255.0, 0, 1).astype(np.float32), f)
+        if m is not None:
+            x = title(x, m, f)
         x = soft(x, 0.5)
         x = vignette(x, 0.25)
         x = grain(x, seed, 0.012)
-    elif f < NEWS_START:
+    elif f < B_START:
         # the reel's opening: soft (its 720p picture), a halation round the footage's highlights, its coarse grain
         x = soft(x, 0.6)
-        if not TYPE_FROM <= f <= TYPE_TO:
-            x = glow(x, 0.7, 14, 0.2)
-        if WORD_FROM <= f <= WORD_TO and mask is not None:
-            m = np.clip(mask / 255.0, 0, 1).astype(np.float32)
-            plain = soft(m[..., 1], 0.7)  # flat white, as soft as the picture
-            x = x * (1 - plain[..., None]) + 0.95 * plain[..., None]
-            if m[..., 2].max() > 0:
-                x = hot(x, m[..., 2], f)
+        x = glow(x, 0.7, 14, 0.2)
+        if m is not None:
+            if f >= BED_FROM:
+                x = bed(x, m)
+            x = words(x, m, f)
         if f in FLASH:
             k = FLASH[f]
             x = 1 - (1 - x) ** k
             x = glow(x, 0.75, 40, 0.8)
         x = vignette(x, 0.22)
         x = grain(x, seed, 0.02)
-    elif f < B_START:
-        x = soft(x, 0.45)
-        x = vignette(x, 0.1)
-        x = grain(x, seed, 0.009)
     elif f < M_START:
-        x = grain(x, seed, 0.009)  # the collage's screen (post_collage.py) is already on
+        # the collage's screen (post_collage.py) is already on; its inverts take the words with them
+        if m is not None:
+            x = 1 - words(1 - x, m, f) if f in SCREEN_INVERT else words(x, m, f)
+        x = grain(x, seed, 0.009)
     elif f < CD_START:
         x = glow(x, 0.62, 16, 0.55)  # white, like the words' own halo
         x = soft(x, 0.75)
@@ -215,11 +243,14 @@ def post(img, f, mask=None, seed=None):
         x = grain(x, seed, 0.016)
     else:
         x = soft(x, 0.6)
-        if mask is not None:
-            x = countdown(x, np.clip(mask / 255.0, 0, 1).astype(np.float32), f)
+        k = cd_click(t)
+        if k > 0.003:
+            x = x * (1 - k) + CD["clicks"]["white"] * k  # the edit's white click, under the number
+        if m is not None:
+            x = countdown(x, m, f, 1 - k)
         x = vignette(x, 0.3)
         if f in CD["flash"]:
             grey, through = CD["flashMix"]
-            x = grey + through * x  # the reference's flash: near white and flat, the picture and caption faintly through
+            x = grey + through * x  # the reference's flash: near white and flat, the picture faintly through
         x = grain(x, seed, 0.016)
     return np.clip(x, 0, 1) * 255.0

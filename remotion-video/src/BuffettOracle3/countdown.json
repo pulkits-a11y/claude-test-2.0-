@@ -1,8 +1,19 @@
 {
-  "_": "195-255 'one hundred and fifty billion', the user's countdown reference (its 0:31-0:33, our frame = its + 190), measured on its 1080p frames. Read by Meeting.tsx and scripts/oracle3/post_oracle3.py. steps: [from frame, roll position (0 = values[0] on the baseline, 9 = values[9]), vertical stretch of each line round its middle, the roll's travel in px], its 12 steps a second (its rolling numbers are a smear across that travel with a sharper copy inside, smearMix of the one and the rest of the other: the stems run through the window as bright bars, the bowls are see-through tall ovals, the figures half legible and the face shows through); window: the rows the number shows through (its hard clip); glow: sigmas (px) and amplitudes (0-255, added round the letters) fitted to its lift round the settled number (+52 at 3 px, +37 at 5, +22 at 8, +13 at 12, +7.5 at 17, +3.5 at 24, +1.5 at 34), 15 % up to its look; flashMix: the flash's grey and how much of the picture shows through (its median 210); core: its letters' colour (RGB)",
+  "_": "195-255 'one hundred and fifty billion', the user's countdown reference (its 0:31-0:33, our frame = its + 190), measured on its 1080p frames. Read by Meeting.tsx and scripts/oracle3/post_oracle3.py. steps: [from frame, roll position (0 = values[0] on the baseline, 9 = values[9]), vertical stretch of each line round its middle, the roll's travel in px], its 12 steps a second (its rolling numbers are a smear across that travel with a sharper copy inside, smearMix of the one and the rest of the other: the stems run through the window as bright bars, the bowls are see-through tall ovals, the figures half legible and the face shows through); window: the rows the number shows through (its hard clip); glow: sigmas (px) and amplitudes (0-255, added round the letters) fitted to its lift round the settled number (+52 at 3 px, +37 at 5, +22 at 8, +13 at 12, +7.5 at 17, +3.5 at 24, +1.5 at 34), 15 % up to its look; flashMix: the flash's grey and how much of the picture shows through (its median 210); core: its letters' colour (RGB). shots: the picture under the number, cut on 'fifty' and 'billion' (public/buffett_oracle3/seq, from frame, sequence, its frames); clicks: a white flash on each of those cuts, under the number (the picture mixed towards white by amp, falling off as exp(-frames / tau); the number's glow eased off as much while it lasts)",
   "start": 195,
   "flash": [195, 196],
   "numberFrom": 197,
+  "shots": [
+    [195, "m_cd", 61],
+    [217, "m_cd2", 14],
+    [231, "m_cd3", 25]
+  ],
+  "clicks": {
+    "at": [217, 231],
+    "white": 0.92,
+    "amp": 0.8,
+    "tau": 0.55
+  },
   "values": ["$1", "$17", "$25", "$71", "$93", "$110", "$126", "$134", "$146", "$150"],
   "suffix": " billion",
   "steps": [
@@ -22,12 +33,19 @@
     [230, 8.97, 1.01, 8],
     [232, 9, 1, 0]
   ],
-  "number": { "size": 251, "tracking": -11.5, "base": 570, "pitch": 260, "shift": -10.5 },
-  "caption": { "text": "A man worth around", "size": 63, "weight": 500, "tracking": -0.02, "base": 287 },
+  "number": {
+    "size": 251,
+    "tracking": -11.5,
+    "base": 570,
+    "pitch": 260,
+    "shift": -10.5
+  },
   "window": [318, 600],
   "core": [247, 244, 238],
-  "glow": { "sigma": [4, 7, 12, 20], "amp": [89.6, 63.8, 5.9, 50.6] },
-  "captionGlow": 0.5,
+  "glow": {
+    "sigma": [4, 7, 12, 20],
+    "amp": [89.6, 63.8, 5.9, 50.6]
+  },
   "flashMix": [0.82, 0.12],
   "smearMix": 0.8
 }
