@@ -7,9 +7,9 @@
           and grain; the word drawn from layer "mask" (Greatest.tsx): its plain letters flat white, its white-hot ones
           as the reel draws its "2020", a soft burning core with the picture faintly showing through, a wide mottled
           halo, both screened on; the white flash (its 8-9, our 42-44): its negative shot (prep_footage.py's g_stage)
-          blown out to the reel's light greys, 1 - (1 - x) ** 2, and the word swallowed by one white cloud, its glow
-          fitted to the reel's (white over the word and between its letters, still near white ~60 px out on the reel's
-          720 px picture, gone by ~200), a little bigger each frame, its edge billowy
+          blown out to the reel's light greys, 1 - (1 - x) ** 2, and the word's glow grown over the whole frame, the
+          word still white beneath it as the reel's "2020" is: about 0.7 white at the letters, half ~120 px out, a
+          tenth at the frame's edges, a little bigger each frame, mottled
   55-99   "investor of all time" typed (Greatest.tsx draws the type, flat, like the reel's): the same softness, edge
           and grain, and the reel's faint lift as the picture goes soft before the cut to 2.1x (its 26-28, our 64-67)
   111-164 the collage: BuffettOracle2's curved screen (scripts/buffett/post_collage.py, applied to each sub-frame by
@@ -42,10 +42,11 @@ G_START, B_START, M_START = 33, 111, 165
 B_CUT = B_START - PAUSE  # the film's frame the collage starts on
 TYPE_START = 55  # "investor of all time" typed (timing.ts): drawn in the picture, no mask
 SCREEN_INVERT = {120, 126}  # the collage screen's whole-frame inverts (scripts/buffett/post_collage.py's INVERT)
-FLASH = {42: 1.0, 43: 1.06, 44: 1.12}  # "greatest"'s white flash (the reel's 8-9): its cloud's growth each frame
-FLASH_LIFT = 2.0  # the negative under it blown out, 1 - (1 - x) ** 2: with the cloud, a mean of 0.8 like the reel's
-CLOUD = ((14, 0.071), (40, 4.158), (110, 10.405))  # (sigma, gain): the cloud 1 - exp(-sum gain * blur(word, sigma))
-CLOUD_MOTTLE = 0.35  # its billowy edge: the sum scaled by exp(0.35 * a slow noise)
+FLASH = {42: 1.0, 43: 1.06, 44: 1.12}  # "greatest"'s white flash (the reel's 8-9): its glow's growth each frame
+FLASH_LIFT = 2.0  # the negative under it blown out, 1 - (1 - x) ** 2,
+FLASH_CAP = 0.86  # its whites held to 0.86 so the glow and the word read over it: with the glow, a mean of ~0.77
+FLASH_GLOW = ((20, 0.001), (60, 0.854), (160, 1.162), (420, 11.304))  # (sigma, gain): 1 - exp(-sum gain * blur(word, sigma))
+FLASH_MOTTLE = 0.25  # the glow mottled: the sum scaled by exp(0.25 * a slow noise)
 CUT_LIFT = {64: 0.4, 65: 1.0, 66: 0.5, 67: 0.2}  # the reel's faint lift round the cut to 2.1x (its 26-28): black up ~6 levels at 1
 CD_START = CD["start"]  # the countdown: its number drawn here from Meeting.tsx's layer "mask"
 CD_CORE = np.array(CD["core"][::-1], np.float32) / 255  # BGR
@@ -157,14 +158,17 @@ def _noise(seed, cell):
     return n / (n.std() + 1e-6)
 
 
-def cloud(m, f):
-    """the reel's flash on its word (its 8-9): the letters' glow grown into one white cloud (coverage m, 0-1, in; the
-    cloud, 0-1, out): white over the word and between its letters, near white still ~90 px out and gone by ~300 (the
-    reel's falloff from its "2020", measured where the picture behind it is dark, x1.5 for 1080p), a little bigger
-    each frame, its edge billowy (a slow noise, new each frame)"""
-    E = sum(g * _blur(m, s * FLASH[f]) for s, g in CLOUD)
+def flash(x, m, f):
+    """the reel's flash on its word (its 8-9), over the blown-out negative x: the letters' glow (coverage m, 0-1)
+    grown over the whole frame, the word still there beneath it as the reel's "2020" is: about 0.7 white at the
+    letters, 0.6 at 60 px, half at ~120, a quarter at ~330 and a tenth at the frame's edges (~700), a little bigger each
+    frame, mottled (a slow noise, new each frame); then the letters' white core on top"""
+    E = sum(g * _blur(m, s * FLASH[f]) for s, g in FLASH_GLOW)
     n = 0.7 * _noise(900 + f, 48) + 0.3 * _noise(950 + f, 16)
-    return 1 - np.exp(-E * np.exp(CLOUD_MOTTLE * n))
+    a = 1 - np.exp(-E * np.exp(FLASH_MOTTLE * n))
+    x = 1 - (1 - x) * (1 - a[..., None])
+    core = np.clip(1.35 * _blur(m, 5.0), 0, 1)
+    return 1 - (1 - x) * (1 - core[..., None])
 
 
 def cd_step(f):
@@ -240,13 +244,13 @@ def post(img, f, mask=None, seed=None, t=None):
         x = grain(x, seed, 0.012)
     elif f < B_START:
         # the reel's opening as the first version finished it: soft (its 720p picture), "greatest" from the mask (in
-        # the flash: the negative blown out, the word one white cloud), the faint lift at the typing's cut, a darker
+        # the flash: the negative blown out, the word's glow over the whole frame), the faint lift at the typing's cut, a darker
         # edge and grain
         x = soft(x, 0.55)
         if f in FLASH:
-            x = 1 - (1 - x) ** FLASH_LIFT
+            x = FLASH_CAP * (1 - (1 - x) ** FLASH_LIFT)
             if m is not None:
-                x = 1 - (1 - x) * (1 - cloud(m[..., 2], f)[..., None])
+                x = flash(x, m[..., 2], f)
         elif m is not None:
             x = words(x, m, f)
         if f in CUT_LIFT:
