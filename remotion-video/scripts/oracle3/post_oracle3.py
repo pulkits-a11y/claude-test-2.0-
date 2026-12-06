@@ -6,9 +6,11 @@
   33-54   "greatest": the same reel's opening as the first version cut it, black and white: softness, a darker edge
           and grain; the word drawn from layer "mask" (Greatest.tsx): its plain letters flat white, its white-hot ones
           as the reel draws its "2020", a soft burning core with the picture faintly showing through, a wide mottled
-          halo, both screened on; the white flash (its 8-9, our 42-44): the whole picture blown out towards white and
-          the word a big glowing blob on it, the halo doubled, with a bloom
-  55-110  "investor of all time" typed (Greatest.tsx draws the type, flat, like the reel's): the same softness, edge
+          halo, both screened on; the white flash (its 8-9, our 42-44): its negative shot (prep_footage.py's g_stage)
+          blown out to the reel's light greys, 1 - (1 - x) ** 2, and the word swallowed by one white cloud, its glow
+          fitted to the reel's (white over the word and between its letters, still near white ~60 px out on the reel's
+          720 px picture, gone by ~200), a little bigger each frame, its edge billowy
+  55-99   "investor of all time" typed (Greatest.tsx draws the type, flat, like the reel's): the same softness, edge
           and grain, and the reel's faint lift as the picture goes soft before the cut to 2.1x (its 26-28, our 64-67)
   111-164 the collage: BuffettOracle2's curved screen (scripts/buffett/post_collage.py, applied to each sub-frame by
           render_oracle3.py), its words drawn as above from layer "mask", bent with the screen (render_oracle3.py) and
@@ -22,6 +24,8 @@
           the picture's cuts, under the number; the number drawn from Meeting.tsx's layer "mask" (red, unclipped):
           smeared across the roll's travel, cut to the reference's window, its white glow added round it (fitted to
           the reference's), then its warm white core; the white flash (195-196) over it all; a soft dark edge and grain
+The frames here are the third version's: from "The" on (111-255) the film shows them PAUSE frames earlier, the
+voiceover's pause after "all time" cut (source(), used by render_oracle3.py).
 """
 import json, math, os
 import numpy as np, cv2
@@ -31,12 +35,17 @@ TITLE = json.load(open(os.path.join(ROOT, "src/BuffettOracle3/title.json")))
 CD = json.load(open(os.path.join(ROOT, "src/BuffettOracle3/countdown.json")))
 
 FPS = 30
-FRAMES = 256
+PAUSE = 11  # frames of the voiceover's pause after "all time" cut (src/BuffettOracle3/timing.ts)
+FRAMES = 256 - PAUSE  # the film's
 W, H = 1920, 1080
 G_START, B_START, M_START = 33, 111, 165
+B_CUT = B_START - PAUSE  # the film's frame the collage starts on
 TYPE_START = 55  # "investor of all time" typed (timing.ts): drawn in the picture, no mask
 SCREEN_INVERT = {120, 126}  # the collage screen's whole-frame inverts (scripts/buffett/post_collage.py's INVERT)
-FLASH = {42: 1.6, 43: 4.6, 44: 3.4}  # "greatest"'s: 1 - (1 - x) ** k, how far each frame is blown out towards white
+FLASH = {42: 1.0, 43: 1.06, 44: 1.12}  # "greatest"'s white flash (the reel's 8-9): its cloud's growth each frame
+FLASH_LIFT = 2.0  # the negative under it blown out, 1 - (1 - x) ** 2: with the cloud, a mean of 0.8 like the reel's
+CLOUD = ((14, 0.071), (40, 4.158), (110, 10.405))  # (sigma, gain): the cloud 1 - exp(-sum gain * blur(word, sigma))
+CLOUD_MOTTLE = 0.35  # its billowy edge: the sum scaled by exp(0.35 * a slow noise)
 CUT_LIFT = {64: 0.4, 65: 1.0, 66: 0.5, 67: 0.2}  # the reel's faint lift round the cut to 2.1x (its 26-28): black up ~6 levels at 1
 CD_START = CD["start"]  # the countdown: its number drawn here from Meeting.tsx's layer "mask"
 CD_CORE = np.array(CD["core"][::-1], np.float32) / 255  # BGR
@@ -44,6 +53,11 @@ CD_CORE = np.array(CD["core"][::-1], np.float32) / 255  # BGR
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 R2 = ((xx / W * 2 - 1) ** 2 + (yy / H * 2 - 1) ** 2) / 2
 SCAN = (1 + 0.028 * np.cos(2 * np.pi * np.arange(H, dtype=np.float32) / 8))[:, None, None]
+
+
+def source(f):
+    """the third version's frame that the film's frame f shows: f up to "all time", PAUSE frames on from "The" """
+    return f if f < B_CUT else f + PAUSE
 
 
 def vignette(x, amount, power=1.5):
@@ -122,29 +136,35 @@ def _blur(m, s):
 
 
 def hot(x, m, f):
-    """white-hot letters (coverage m, 0-1) screened onto x, as the reel's "2020" burns (its 4-12): the letter a soft
-    near-white core (fatter than the type, its edge ~12 px soft) with the picture faintly through it, and a wide bright
-    halo, mottled like the reel's (a slow noise that changes every frame); in the flash the halo doubles"""
+    """white-hot letters (coverage m, 0-1) screened onto x, as the reel's "2020" burns (its 4-7, 10-12): the letter a
+    soft near-white core (fatter than the type, its edge ~12 px soft) with the picture faintly through it, and a wide
+    bright halo, mottled like the reel's (a slow noise that changes every frame)"""
     rng = np.random.default_rng(700 + f)
     mot = cv2.resize(rng.standard_normal((H // 24, W // 24)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
     mot = cv2.GaussianBlur(mot, (0, 0), 6)
     mot = 1 + 0.5 * mot / (mot.std() + 1e-6) * 0.22
     core = np.clip(1.35 * _blur(m, 5.0), 0, 1) * (0.92 + 0.08 * mot)
     halo = (0.95 * _blur(m, 11) + 0.8 * _blur(m, 28) + 0.6 * _blur(m, 70) + 0.34 * _blur(m, 160)) * mot
-    if f in FLASH:
-        halo *= 1.9
     a = np.clip(0.96 * core + halo, 0, 1)
     return 1 - (1 - x) * (1 - a[..., None])
 
 
-def flash(x, k):
-    """the reel's white flash (its 8-9) on the picture: overexposed (1 - (1 - x) ** k) and, at its height, squeezed
-    under the word's white into the reel's light grey (its flash frames away from the word: p5 0.62, median 0.91, p95
-    0.97, the word itself 0.98-1), with a soft bloom"""
-    y = 1 - (1 - x) ** k
-    u = min(1.0, max(0.0, (k - 1) / 3.6))
-    y = (1 - u) * y + u * (0.62 + 0.33 * y)
-    return glow(y, 0.8, 40, 0.3 * u)
+def _noise(seed, cell):
+    """a smooth noise, unit spread, its blobs about `cell` px across"""
+    rng = np.random.default_rng(seed)
+    n = rng.standard_normal((H // cell + 2, W // cell + 2)).astype(np.float32)
+    n = cv2.resize(n, (W + 2 * cell, H + 2 * cell), interpolation=cv2.INTER_CUBIC)[cell : cell + H, cell : cell + W]
+    return n / (n.std() + 1e-6)
+
+
+def cloud(m, f):
+    """the reel's flash on its word (its 8-9): the letters' glow grown into one white cloud (coverage m, 0-1, in; the
+    cloud, 0-1, out): white over the word and between its letters, near white still ~90 px out and gone by ~300 (the
+    reel's falloff from its "2020", measured where the picture behind it is dark, x1.5 for 1080p), a little bigger
+    each frame, its edge billowy (a slow noise, new each frame)"""
+    E = sum(g * _blur(m, s * FLASH[f]) for s, g in CLOUD)
+    n = 0.7 * _noise(900 + f, 48) + 0.3 * _noise(950 + f, 16)
+    return 1 - np.exp(-E * np.exp(CLOUD_MOTTLE * n))
 
 
 def cd_step(f):
@@ -204,9 +224,10 @@ def countdown(x, m, f, glow_k=1.0):
 
 
 def post(img, f, mask=None, seed=None, t=None):
-    """img: the averaged frame, float BGR 0-255; f: its frame (30 fps); mask: the coverage of the title's words, the
-    glowing words or the countdown's number (float BGR 0-255; the collage's already bent with its screen); seed: the
-    grain's, the output frame (default f; at 60 fps 2 f or 2 f + 1); t: its time in frames (default f)"""
+    """img: the averaged frame, float BGR 0-255; f: its frame (the third version's, 30 fps: see source()); mask: the
+    coverage of the title's words, the glowing words or the countdown's number (float BGR 0-255; the collage's already
+    bent with its screen); seed: the grain's, the output frame (default f; at 60 fps 2 f or 2 f + 1); t: its time in
+    frames (default f)"""
     seed = f if seed is None else seed
     t = f if t is None else t
     x = np.clip(img / 255.0, 0, 1).astype(np.float32)
@@ -218,12 +239,15 @@ def post(img, f, mask=None, seed=None, t=None):
         x = vignette(x, 0.25)
         x = grain(x, seed, 0.012)
     elif f < B_START:
-        # the reel's opening as the first version finished it: soft (its 720p picture), "greatest" from the mask, the
-        # flash, the faint lift at the typing's cut, a darker edge and grain
+        # the reel's opening as the first version finished it: soft (its 720p picture), "greatest" from the mask (in
+        # the flash: the negative blown out, the word one white cloud), the faint lift at the typing's cut, a darker
+        # edge and grain
         x = soft(x, 0.55)
         if f in FLASH:
-            x = flash(x, FLASH[f])  # under the word, so it burns on the blown-out picture as the reel's does
-        if m is not None:
+            x = 1 - (1 - x) ** FLASH_LIFT
+            if m is not None:
+                x = 1 - (1 - x) * (1 - cloud(m[..., 2], f)[..., None])
+        elif m is not None:
             x = words(x, m, f)
         if f in CUT_LIFT:
             k = CUT_LIFT[f]

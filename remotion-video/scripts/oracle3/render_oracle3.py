@@ -1,21 +1,25 @@
 """Final BuffettOracle3 render: the finish and the voiceover, at 30 or 60 fps. The composition's times are 30 fps
 frames; at 60 fps every frame f is drawn twice, at f and f + 0.5 (cuts, typing, the words' sweeps, flashes and
 inverts stay on f's two frames, smooth moves step at 60), and each output frame gets its own grain.
+The film is the third version with the voiceover's pause after "all time" cut: its frames from "The" on (100-244) are
+the third version's 111-255, which index.tsx draws and post_oracle3.py finishes by their own numbers (source()), each
+with the grain it had there, so they come out as the third version rendered them.
 Every frame is rendered at its exact time, like the references: their cuts, typing, sweeps, flash, collage, meeting
 and countdown are crisp from frame to frame (the whip pans are baked into the footage by
 scripts/oracle3/prep_footage.py, the countdown's smear is post_oracle3.py's); the sub-frame averaging (a centred
 180-degree shutter) is kept for moves that would need it, none at the moment.
 The title card (0-32), "greatest" (33-54), the collage's words (111-164) and the countdown (195-255) are rendered
 twice: the picture without the glowing type (layer "photo") and that type's coverage (layer "mask"); post_oracle3.py
-draws the fills, the countdown's smear and the glow from the two. The typing (55-110) is drawn in the picture.
+draws the fills, the flash's cloud, the countdown's smear and the glow from the two. The typing (55-99) is drawn in
+the picture.
 The collage frames (111-164) get BuffettOracle2's curved screen (scripts/buffett/post_collage.py with the reel's light
 grey bezel) at BuffettOracle2's time, a quarter frame back (as Oracle.tsx's collage), and their words' coverage is
 bent with it (post_collage.bend); then every frame gets post_oracle3.py's finish, is written to <work>/avg/f000.png ...
-(f0000.png ... at 60 fps), and the whole is encoded with public/buffett_oracle2/audio/vo.wav (BuffettOracle's
-voiceover).
+(f0000.png ... at 60 fps), and the whole is encoded with public/buffett_oracle3/audio/vo.wav (BuffettOracle's
+voiceover with its pause after "all time" cut, scripts/oracle3/vo.py).
 usage (from remotion-video/): python3 -I scripts/oracle3/render_oracle3.py <bundle dir> <work dir> <out.mp4>
        [--fps 30|60] [--frames A-B,C,...] [--workers 3] [--draft] [--encode-only] [--plan]
-       --frames are 30 fps frames (at 60 fps each one is two output frames)
+       --frames are the film's 30 fps frames (at 60 fps each one is two output frames)
 """
 import os, sys, subprocess, argparse, json
 import numpy as np, cv2
@@ -24,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)  # -I leaves the script's own folder off the path
 sys.path.insert(0, os.path.join(ROOT, "scripts/buffett"))
-from post_oracle3 import FRAMES, TYPE_START, B_START, M_START, CD_START, post  # noqa: E402
+from post_oracle3 import FRAMES, TYPE_START, B_START, M_START, CD_START, post, source  # noqa: E402
 import post_collage  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -39,7 +43,7 @@ ap.add_argument("--draft", action="store_true")
 ap.add_argument("--plan", action="store_true")
 ap.add_argument("--encode-only", action="store_true")
 ap.add_argument("--crf", type=float, default=None, help="x264 quality (default 14 at 30 fps, 10 at 60)")
-ap.add_argument("--audio", default=os.path.join(ROOT, "public/buffett_oracle2/audio/vo.wav"))
+ap.add_argument("--audio", default=os.path.join(ROOT, "public/buffett_oracle3/audio/vo.wav"))
 a = ap.parse_args()
 
 K = a.fps // 30  # output frames per composition frame
@@ -47,6 +51,7 @@ SHUTTER = 0.5 / K  # 180 degrees, in composition frames
 
 
 def frame_of(J):
+    """the film's frame output frame J belongs to"""
     return J // K
 
 
@@ -54,13 +59,20 @@ def offset_of(J):
     return (J % K) / K
 
 
-# sub-frames averaged for each output frame: [(first frame, last frame, sub-frames at 30 fps)], halved at 60 fps
+def shift(J):
+    """how far on the third version's frames are from the film's at output frame J (0, or PAUSE from "The" on)"""
+    f = frame_of(J)
+    return source(f) - f
+
+
+# sub-frames averaged for each output frame: [(first frame, last frame, sub-frames at 30 fps)] (the third version's
+# frames), halved at 60 fps
 BLUR = []
 
 
 def samples(J):
     """sub-frames averaged for output frame J, across a centred 180-degree shutter (one where nothing moves fast)"""
-    f = frame_of(J)
+    f = source(frame_of(J))
     if a.draft:
         return 1
     for lo, hi, n in BLUR:
@@ -72,7 +84,7 @@ def samples(J):
 def masked(J):
     """frames drawn from a second pass, layer "mask": the title's words, the glowing words ("greatest", "The Oracle of
     Omaha") and the countdown's number (the typing is drawn in the picture)"""
-    f = frame_of(J)
+    f = source(frame_of(J))
     return f < TYPE_START or B_START <= f < M_START or f >= CD_START
 
 
@@ -145,7 +157,8 @@ def finish(procs):
 
 
 def average(J):
-    f = frame_of(J)
+    d = shift(J)  # the raw frames are the film's; the collage's screen and the finish go by the third version's
+    f = frame_of(J) + d
     n = samples(J)
     acc = None
     for j in range(n):
@@ -154,7 +167,7 @@ def average(J):
         if img is None:
             sys.exit(f"missing sub-frame {path}")
         if B_START <= f < M_START:
-            img = post_collage.process(img, collage_t(sub_t(J, j, n)), light=True)
+            img = post_collage.process(img, collage_t(sub_t(J, j, n) + d), light=True)
         acc = img.astype(np.float32) if acc is None else acc + img
     mask = None
     if masked(J):
@@ -164,8 +177,8 @@ def average(J):
             sys.exit(f"missing mask {mpath}")
         mask = mask.astype(np.float32)
         if B_START <= f < M_START:
-            mask = post_collage.bend(mask, collage_t(sub_t(J, 0, 1)))  # the words on the curved screen
-    out = np.clip(post(acc / n, f, mask, seed=J, t=sub_t(J, 0, 1)) + 0.5, 0, 255).astype(np.uint8)
+            mask = post_collage.bend(mask, collage_t(sub_t(J, 0, 1) + d))  # the words on the curved screen
+    out = np.clip(post(acc / n, f, mask, seed=J + K * d, t=sub_t(J, 0, 1) + d) + 0.5, 0, 255).astype(np.uint8)
     cv2.imwrite(os.path.join(avg, avg_name(J)), out, [cv2.IMWRITE_PNG_COMPRESSION, 1])
     for j in range(n):
         os.remove(os.path.join(raw, raw_name(J, j)))

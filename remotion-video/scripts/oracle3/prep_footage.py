@@ -2,12 +2,15 @@
   g_*  "was the greatest investor of all time", reel DgfQe49vPsF's opening (its 0-42) as the first version cut it,
        with Buffett in place of its buildings: Buffett shots from the Drive clips in the reel's black and white (luma
        stretched from each shot's own 0.5/99.5 percentiles to 12..235, a soft S); its two whip pans baked here as fast
-       pans, a long blur along x; then the Bloomberg interview under the typed "investor of all time"
+       pans, a long blur along x; the shot under its white flash a negative; then the Bloomberg interview under the
+       typed "investor of all time"
   m_*  "a man worth around $150 billion" on David Rubenstein's Bloomberg interview (its bug painted out): the two-shot
        and the over-the-shoulder single in reel DgieV0Zvmvn's grade (navy shadows, warm skin, crushed blacks), and the
        countdown's three shots (cut with white clicks under the rolling number): reframed like the user's countdown
        reference (the close-up as tight as its, held still on his face, tracked), and graded like it: dark, soft and
        hazy, lit from the left, cool shadows and a warm face
+The frames named below are the scenes' own: from "The" on (the collage, the meeting, the countdown) they are v3's, the
+film showing them 11 frames earlier (src/BuffettOracle3/timing.ts's PAUSE).
 usage (from remotion-video/): python3 -I scripts/oracle3/prep_footage.py <clips dir> <drive2 dir> [names...]
 """
 import os, sys, shutil, subprocess
@@ -24,19 +27,21 @@ HBO = "delogo=x=1108:y=622:w=154:h=74"  # the HBO bug on hbo_becoming, painted o
 LUMA = np.array([0.114, 0.587, 0.299], np.float32)  # BGR -> grey (Rec. 601)
 
 # name: (source, start s, frames, ffmpeg filter, extra). extra: "whip": per-frame pan speeds (fractions of the width a
-# frame, see whip()); "grade_on": grade on the first n frames only; "bloomberg": the Bloomberg bug painted out; "grade":
-# the meeting's or the countdown's grade instead of the black and white; "frame", "track": the countdown's framing
+# frame, see whip()); "grade_on": grade on the first n frames only; "negative": inverted after the grade; "bloomberg":
+# the Bloomberg bug painted out; "grade": the meeting's or the countdown's grade instead of the black and white; "frame",
+# "track": the countdown's framing
 SEQS = {
-    # 33-110: reel DgfQe49vPsF's opening as the first version cut it
+    # 33-99: reel DgfQe49vPsF's opening as the first version cut it
     # 33-54 under "greatest": his desk at Kiewit Plaza, sharp for a frame, then whipped away; the Berkshire lobby (the
-    # reel's playground); waving on stage (the white flash); at the lectern; a close-up; walking away, whipped
+    # reel's playground); waving on stage under the white flash, a negative like the reel's flash shot (its 8-9, an
+    # aerial of tower blocks inverted); at the lectern; a close-up; walking away, whipped
     "g_desk": (f"{clips}/lifestories.mp4", 131.0, 7, LIFE, {"whip": [0.0, 0.1, 0.22, 0.3, 0.3, 0.34, 0.3]}),
     "g_lobby": (f"{clips}/lifestories.mp4", 260.4, 3, LIFE, {}),
-    "g_stage": (f"{drive2}/godfather.mp4", 1139.15, 3, "", {}),
+    "g_stage": (f"{drive2}/godfather.mp4", 1139.15, 3, "", {"negative": True}),
     "g_lectern": (f"{drive2}/godfather.mp4", 1135.0, 3, "", {}),
     "g_close": (f"{drive2}/rubenstein.mp4", 1484.85, 3, "", {"bloomberg": True}),
     "g_behind": (f"{clips}/hbo_becoming.mp4", 16.25, 6, HBO, {"whip": [0.07, 0.12, 0.18, 0.2, 0.18, 0.14]}),
-    # 55-110 behind the typed "investor of all time": the Bloomberg interview, talking with his hands (graded on its
+    # 55-99 behind the typed "investor of all time": the Bloomberg interview, talking with his hands (graded on its
     # first 32 frames, as first made, when the article took over at 84)
     "g_type": (f"{drive2}/rubenstein.mp4", 1452.0, 56, "", {"bloomberg": True, "grade_on": 32}),
     # 165-173 "a man": the two-shot (reel DgieV0Zvmvn's 0-11)
@@ -227,6 +232,8 @@ for name, (path, ss, n, vf, extra) in SEQS.items():
         fr = np.stack([np.clip(bw(f, lo, hi), 0, 255).astype(np.uint8) for f in fr])
         if extra.get("whip"):
             fr = np.clip(whip(fr, extra["whip"]), 0, 255).astype(np.uint8)
+        if extra.get("negative"):
+            fr = 255 - fr
     d = os.path.join(OUT, name)
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)

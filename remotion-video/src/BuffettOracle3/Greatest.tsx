@@ -2,19 +2,19 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { SANS } from "./fonts";
 import type { TitleLayer } from "./Title";
-import { G_START, TYPE_START, clamp01, frameOf, lerp, seq3, table } from "./timing";
+import { B_CUT, G_START, TYPE_START, clamp01, frameOf, lerp, seq3, table } from "./timing";
 
-// 33-110 "was the greatest investor of all time": reel DgfQe49vPsF's opening (its 0-42) as the first version cut it,
-// its red type in white (all Drive clips in black and white, scripts/oracle3/prep_footage.py's "v1" shots, which bake
+// 33-99 "was the greatest investor of all time": reel DgfQe49vPsF's opening (its 0-42) as the first version cut it,
+// its red type in white (all Drive clips in black and white, scripts/oracle3/prep_footage.py's g_* shots, which bake
 // the two whip pans):
 //   33-54  "greatest" big over fast cuts, measured on the reel's "2020 / realestatecrisis": the word 0.59 W wide in
 //          the middle, a small light grey subtitle under it; its letters go white-hot two at a time (38-41), all of them
-//          through the white flash (42-44: the reel's big glow on the whole word over the blown-out picture,
-//          scripts/oracle3/post_oracle3.py), then plain white again two at a time (45-47)
-//   55-110 the subtitle's words typed with a cursor over the interview: centred and pulling back (the reel's 19-27,
+//          through the white flash (42-44, the reel's 8-9: a negative, blown out, the word swallowed by one big white
+//          cloud, scripts/oracle3/post_oracle3.py), then plain white again two at a time (45-47)
+//   55-99  the subtitle's words typed with a cursor over the interview: centred and pulling back (the reel's 19-27,
 //          1.47x to 1.0x), the picture going soft with a faint lift (its 26-27), a cut to 2.1x on "of" (its 28, our 66),
 //          the type then running past with the cursor on the reel's path across the frame, "all" and "time" typed on
-//          the voice (76-89), held with the cursor blinking until "The" (111)
+//          the voice (76-89), held with the cursor until "The" (100; the voiceover's pause after "all time" is cut)
 // "greatest" is drawn in post from layer "mask" (its white-hot letters' coverage in red, the plain ones' in green) over
 // layer "photo" (the footage and the subtitle): the plain letters flat white, the hot ones burning; layer "full", the
 // default, is the Studio preview with a CSS glow. The typing is drawn here, flat white like the reel's red type, in
@@ -23,7 +23,7 @@ import { G_START, TYPE_START, clamp01, frameOf, lerp, seq3, table } from "./timi
 const SHOTS: { from: number; seq: string; n: number }[] = [
   { from: 33, seq: "g_desk", n: 7 }, // at his desk: sharp for a frame, then whipped (34-39)
   { from: 40, seq: "g_lobby", n: 3 },
-  { from: 42, seq: "g_stage", n: 3 }, // under the white flash
+  { from: 42, seq: "g_stage", n: 3 }, // under the white flash: a negative, like the reel's flash shot
   { from: 45, seq: "g_lectern", n: 3 },
   { from: 47, seq: "g_close", n: 3 },
   { from: 49, seq: "g_behind", n: 6 }, // walking away, whipped
@@ -33,15 +33,18 @@ const SHOTS: { from: number; seq: string; n: number }[] = [
 const reelR = (t: number) => (t - G_START) / 1.1818;
 
 const WORD = "greatest";
+// the white flash (the reel's 8-9): the negative shot, the word a white cloud, the subtitle lost in it
+const inFlash = (f: number) => f >= 42 && f <= 44;
 // letters white-hot: two more each frame from 38, all of them through the flash, then plain again from the left
 const hot = (i: number, f: number) => {
   if (f >= 38 && f <= 41) return i < 2 * (f - 37);
-  if (f >= 42 && f <= 44) return true;
+  if (inFlash(f)) return true;
   if (f >= 45 && f <= 47) return i >= 2 * (f - 44);
   return false;
 };
-// the Studio preview's stand-in for the post glow
+// the Studio preview's stand-ins for the post glow and the flash's cloud
 const HOT_CSS = "0 0 6px #fff, 0 0 18px rgba(255,255,255,0.9), 0 0 50px rgba(255,255,255,0.7), 0 0 120px rgba(255,255,255,0.5)";
+const CLOUD_CSS = "0 0 30px #fff, 0 0 70px #fff, 0 0 140px #fff, 0 0 220px rgba(255,255,255,0.9)";
 
 const Footage: React.FC<{ src: string; style?: React.CSSProperties }> = ({ src, style }) => (
   <Img src={staticFile(src)} style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", objectFit: "cover", ...style }} />
@@ -68,7 +71,7 @@ const BigWord: React.FC<{ f: number; layer: TitleLayer }> = ({ f, layer }) =>
         const h = hot(i, f);
         const color = layer === "mask" ? (h ? "#ff0000" : "#00ff00") : "#fff";
         return (
-          <span key={i} style={{ color, textShadow: layer === "full" && h ? HOT_CSS : undefined }}>
+          <span key={i} style={{ color, textShadow: layer === "full" && h ? (inFlash(f) ? CLOUD_CSS : HOT_CSS) : undefined }}>
             {c}
           </span>
         );
@@ -116,7 +119,7 @@ const typedAt = (f: number) => {
 const JUMP = 66;
 // after the cut, where the cursor sits across the frame: the reel's 28-41 (fractions of the width) as the first version
 // laid them over its 66-82 (reelR); WARP takes our frames to that version's (each letter where that version typed it),
-// its drift after the last letter stretched over the hold
+// its drift after the last letter as slow as it was over the longer hold before the pause was cut (cut off at 100)
 const CURSOR_X = [0.414, 0.481, 0.48, 0.562, 0.602, 0.622, 0.683, 0.683, 0.7625, 0.758, 0.753, 0.74, 0.727, 0.705];
 const WARP: [number, number][] = [[66, 66], [67, 67], [76, 68.5], [78, 70], [79, 70.5], [81, 71], [84, 72], [85, 73], [87, 74], [89, 75], [92, 76], [110, 82]];
 const warp = (t: number) => {
@@ -128,8 +131,9 @@ const warp = (t: number) => {
   }
   return WARP[WARP.length - 1][1];
 };
-// the cursor: on while typing and through "time", then blinking like a caret, 8 frames off and 8 on
-const cursorOn = (f: number) => f < 94 || Math.floor((f - 94) / 8) % 2 === 1;
+// the cursor: on while typing and held after it, off for the last frame before the cut, as the reel's after "crisis"
+// (on for its 36-41, off at 42, cut at 43)
+const cursorOn = (f: number) => f < B_CUT - 1;
 
 const Typing: React.FC<{ t: number }> = ({ t }) => {
   // the typing and the cut step frame by frame, like the reel's; the pull-back and the cursor's path move smoothly
@@ -196,7 +200,7 @@ export const Greatest: React.FC<{ t: number; layer?: TitleLayer }> = ({ t, layer
       {layer === "mask" ? null : (
         <>
           <Footage src={seq3(shot.seq, t - shot.from, shot.n)} />
-          <Subtitle />
+          {inFlash(f) ? null : <Subtitle />}
         </>
       )}
       <BigWord f={f} layer={layer} />
