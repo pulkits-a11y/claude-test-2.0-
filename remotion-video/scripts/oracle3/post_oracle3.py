@@ -3,13 +3,13 @@
           without them, and their coverage) with the fills and the glow measured on the reel (src/BuffettOracle3/
           title.json): each word's fill over the card, then its glow, a wide white halo knocked out of its own letters;
           then a little softness, a soft dark edge and fine grain
-  33-110  "was the greatest investor of all time": the same reel's opening, black and white: softness, a soft
-          halation, a darker edge and grain (the reel's texture is mostly its footage's detail, lifted in
-          prep_footage.py); every word drawn from layer "mask" (GlowType.tsx): its plain letters flat white, its
-          white-hot ones as the reel draws its "2020", a soft burning core with the picture faintly showing through, a
-          wide mottled halo, both screened on; from "investor" (64) on a soft dark bed, the diner's walls being white;
-          "greatest"'s white flash (its 8-9, our 49-51): the whole picture blown
-          out towards white, with a bloom
+  33-63   "was the greatest": the same reel's opening, black and white: softness, a soft halation, a darker edge and
+          grain (the reel's texture is mostly its footage's detail, lifted in prep_footage.py); every word drawn from
+          layer "mask" (GlowType.tsx): its plain letters flat white, its white-hot ones as the reel draws its "2020", a
+          soft burning core with the picture faintly showing through, a wide mottled halo, both screened on;
+          "greatest"'s white flash (its 8-9, our 49-51): the whole picture blown out towards white, with a bloom
+  64-110  "investor of all time" typed (Greatest.tsx draws the type, flat, like the reel's): the same softness, edge
+          and grain, no halation
   111-164 the collage: BuffettOracle2's curved screen (scripts/buffett/post_collage.py, applied to each sub-frame by
           render_oracle3.py), its words drawn as above from layer "mask", bent with the screen (render_oracle3.py) and
           inverted with it on its inverts, then its grain
@@ -34,7 +34,7 @@ FPS = 30
 FRAMES = 256
 W, H = 1920, 1080
 G_START, B_START, M_START = 33, 111, 165
-BED_FROM = 64  # "investor" (timing.ts's INVESTOR_AT): from here the words sit on a soft dark bed (the diner's walls are white)
+TYPE_START = 64  # "investor of all time" typed (timing.ts): flat type, no halation
 SCREEN_INVERT = {120, 126}  # the collage screen's whole-frame inverts (scripts/buffett/post_collage.py's INVERT)
 FLASH = {49: 4.2, 50: 3.6, 51: 1.6}  # "greatest"'s: 1 - (1 - x) ** k, how far each frame is blown out towards white
 CD_START = CD["start"]  # the countdown: its number drawn here from Meeting.tsx's layer "mask"
@@ -162,17 +162,6 @@ def cd_click(t):
     return k
 
 
-def bed(x, m, amount=0.45, sigma=40):
-    """a soft dark bed under the words (coverage m): the picture darkened round them, widely, so white letters read on
-    a white wall"""
-    cov = np.maximum(m[..., 1], m[..., 2])
-    if cov.max() <= 0:
-        return x
-    cov = cv2.dilate(cov, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
-    b = np.clip(cv2.GaussianBlur(cov, (0, 0), sigma) * 1.6, 0, 1)
-    return x * (1 - amount * b)[..., None]
-
-
 def words(x, m, f):
     """the glowing words (GlowType.tsx) from their coverage m (0-1, BGR): the plain letters (green) flat white, as soft
     as the picture; the white-hot ones (red) burning"""
@@ -218,12 +207,12 @@ def post(img, f, mask=None, seed=None, t=None):
         x = vignette(x, 0.25)
         x = grain(x, seed, 0.012)
     elif f < B_START:
-        # the reel's opening: soft (its 720p picture), a halation round the footage's highlights, its coarse grain
+        # the reel's opening: soft (its 720p picture), a halation round the footage's highlights (not on the typing:
+        # its type stays flat), its coarse grain
         x = soft(x, 0.6)
-        x = glow(x, 0.7, 14, 0.2)
+        if f < TYPE_START:
+            x = glow(x, 0.7, 14, 0.2)
         if m is not None:
-            if f >= BED_FROM:
-                x = bed(x, m)
             x = words(x, m, f)
         if f in FLASH:
             k = FLASH[f]

@@ -1,13 +1,14 @@
-"""Final BuffettOracle3 render: the finish and the voiceover, at 30 or 60 fps. The composition's times are 30 fps
-frames; at 60 fps every frame f is drawn twice, at f and f + 0.5 (cuts, the words' sweeps, flashes and inverts stay on
-f's two frames, smooth moves and whips step at 60), and each output frame gets its own grain.
-Every frame is rendered at its exact time, with no motion blur, like the references: their cuts, sweeps, flash,
-collage, meeting and countdown are crisp from frame to frame (the whip pans are baked into the footage by
-scripts/oracle3/prep_footage.py, the countdown's smear is post_oracle3.py's); the sub-frame averaging is kept for a
-frame that would need it (samples()).
-The title card (0-32), every glowing word (33-164) and the countdown (195-255) are rendered twice: the picture without
-the glowing type (layer "photo") and that type's coverage (layer "mask"); post_oracle3.py draws the fills, the
-countdown's smear and the glow from the two.
+"""Final BuffettOracle3 render: motion blur where the picture moves fast inside a frame, the finish and the
+voiceover, at 30 or 60 fps. The composition's times are 30 fps frames; at 60 fps every frame f is drawn twice, at f
+and f + 0.5 (cuts, typing, the words' sweeps, flashes and inverts stay on f's two frames, smooth moves and whips step
+at 60), and each output frame gets its own grain.
+The push-in onto the typing's cursor (73.5-80) is averaged from sub-frames across a centred 180-degree shutter.
+Everything else is rendered at its exact time, like the references: their cuts, typing, sweeps, flash, collage,
+meeting and countdown are crisp from frame to frame (the whip pans are baked into the footage by
+scripts/oracle3/prep_footage.py, the countdown's smear is post_oracle3.py's).
+The title card (0-32), the glowing words (33-63, 111-164) and the countdown (195-255) are rendered twice: the picture
+without the glowing type (layer "photo") and that type's coverage (layer "mask"); post_oracle3.py draws the fills, the
+countdown's smear and the glow from the two. The typing (64-110) is drawn in the picture.
 The collage frames (111-164) get BuffettOracle2's curved screen (scripts/buffett/post_collage.py with the reel's light
 grey bezel) at BuffettOracle2's time, a quarter frame back (as Oracle.tsx's collage), and their words' coverage is
 bent with it (post_collage.bend); then every frame gets post_oracle3.py's finish, is written to <work>/avg/f000.png ...
@@ -24,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)  # -I leaves the script's own folder off the path
 sys.path.insert(0, os.path.join(ROOT, "scripts/buffett"))
-from post_oracle3 import FRAMES, B_START, M_START, CD_START, post  # noqa: E402
+from post_oracle3 import FRAMES, TYPE_START, B_START, M_START, CD_START, post  # noqa: E402
 import post_collage  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -54,16 +55,22 @@ def offset_of(J):
     return (J % K) / K
 
 
+PUSH = (73, 80)  # Greatest.tsx's push-in onto the cursor (73.5-80): the frames it moves on
+
+
 def samples(J):
-    """sub-frames averaged for output frame J: one everywhere (no frame needs motion blur)"""
-    return 1
+    """sub-frames averaged for output frame J: the push-in's, across a centred 180-degree shutter; one elsewhere"""
+    f = frame_of(J)
+    if a.draft or not PUSH[0] <= f <= PUSH[1]:
+        return 1
+    return (32 if 75 <= f <= 79 else 16) // K  # more where it moves fastest
 
 
 def masked(J):
-    """frames drawn from a second pass, layer "mask": the title's words, the glowing words ("was the" to "Omaha") and
-    the countdown's number"""
+    """frames drawn from a second pass, layer "mask": the title's words, the glowing words ("was the", "greatest", "The
+    Oracle of Omaha") and the countdown's number (the typing is drawn in the picture)"""
     f = frame_of(J)
-    return f < M_START or f >= CD_START
+    return f < TYPE_START or B_START <= f < M_START or f >= CD_START
 
 
 def collage_t(t):

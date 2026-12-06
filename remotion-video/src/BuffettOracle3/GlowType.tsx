@@ -2,7 +2,8 @@ import React from "react";
 import { SANS } from "./fonts";
 import type { TitleLayer } from "./Title";
 
-// The words' animation, "greatest"'s for every word from "was" to "Omaha" (reel DgfQe49vPsF's sweep over its "2020"):
+// The words' animation, "greatest"'s for "was the", "greatest" and "The Oracle of Omaha" (reel DgfQe49vPsF's sweep over
+// its "2020"):
 // a word comes on whole on its frame in the voice, its letters going white-hot two at a time from the left, all of them
 // hot for `hold` frames, then plain white again two at a time from the left (the last pair a frame longer).
 // Inter Display Medium, tracking -0.04 em, as "greatest". A line is laid out whole, so each word sits where it ends up

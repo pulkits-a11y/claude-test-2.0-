@@ -1,10 +1,11 @@
 // BuffettOracle3 timing: 1920x1080, 30 fps, 256 frames (8.53 s), BuffettOracle's voiceover
 // "Warren Buffett was the greatest investor of all time. The Oracle of Omaha. A man worth around $150 billion."
 //   0-32    "Warren Buffett": reel DgfQe49vPsF's "Ari Rastegar / American investor" title card (its 551-577, real time)
-//  33-110   "was the greatest investor of all time": the same reel's opening cuts (its 0-18) on black-and-white
-//           Buffett footage, its red type in white: every word in "greatest"'s type, coming on with the voice and going
-//           white-hot two letters at a time, "greatest" with the white flash; "investor / of all time" over one moving
-//           shot, held to "The"
+//  33-110   "was the greatest investor of all time": the same reel's opening (its 0-42) on black-and-white Buffett
+//           footage, its red type in white and every word on the voice: "was the" and "greatest" in "greatest"'s type,
+//           coming on with the voice and going white-hot two letters at a time, "greatest" with the white flash; then
+//           "investor of all time" typed with a cursor as the reel types "real estate crisis", the pull-back and a
+//           smooth push-in onto the cursor, over one moving shot, held to "The"
 // 111-164   "The Oracle of Omaha": BuffettOracle2's tile collage, its words in "greatest"'s type and animation
 // 165-194   "a man worth around": reel DgieV0Zvmvn's opening grammar ("If I died tonight") on Rubenstein's interview
 // 195-255   "$150 billion": the user's countdown reference (src/BuffettOracle3/countdown.json)
@@ -13,7 +14,7 @@ export { clamp01, easeOut, easeInOut, lerp, hash, keys, VO } from "../BuffettOra
 export const O3_FRAMES = 256;
 export const TITLE_END = 33; // cut on "was"
 export const G_START = 33;
-export const INVESTOR_AT = 64; // "investor of all time" and its shot, from the voice's "in"
+export const TYPE_START = 64; // the reel's 19: "investor of all time" typed, from the voice's "in"
 export const B_START = 111; // BuffettOracle2's collage, on "The"
 export const M_START = 165; // the meeting, on "a man"
 
