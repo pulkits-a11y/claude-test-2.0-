@@ -10,10 +10,10 @@ import { B_START, G_START, M_START, O3_FRAMES, frameOf } from "./timing";
 
 // BuffettOracle3 - the Buffett piece with a new opening and ending, on BuffettOracle's voiceover:
 //    0-32   "Warren Buffett": reel DgfQe49vPsF's glowing serif title card over a sliding photo (Title.tsx)
-//   33-110  "was the greatest investor of all time": the same reel's opening on black-and-white Buffett footage:
-//           "was the" and "greatest" in "greatest"'s type coming on with the voice and going white-hot two letters at
-//           a time (GlowType.tsx), "greatest" with the white flash, then "investor of all time" typed with a cursor as
-//           the reel types "real estate crisis", over Buffett walking into a diner (Greatest.tsx)
+//   33-110  "was the greatest investor of all time": the same reel's opening as the first version cut it, its red type
+//           in white: a big "greatest" over black-and-white Buffett cuts, its letters going white-hot two at a time and
+//           burning through the reel's big white flash, then "investor of all time" typed with a cursor, pulling back,
+//           a cut to 2.1x on "of", "all time" typed on the voice and held to "The" (Greatest.tsx)
 //  111-164  "The Oracle of Omaha": BuffettOracle2's tile collage and curved screen, its words in "greatest"'s type and
 //           animation (Oracle.tsx)
 //  165-194  "a man worth around": reel DgieV0Zvmvn's "If I died tonight" grammar on Rubenstein's interview

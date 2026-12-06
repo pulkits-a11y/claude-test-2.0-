@@ -3,13 +3,13 @@
           without them, and their coverage) with the fills and the glow measured on the reel (src/BuffettOracle3/
           title.json): each word's fill over the card, then its glow, a wide white halo knocked out of its own letters;
           then a little softness, a soft dark edge and fine grain
-  33-63   "was the greatest": the same reel's opening, black and white: softness, a soft halation, a darker edge and
-          grain (the reel's texture is mostly its footage's detail, lifted in prep_footage.py); every word drawn from
-          layer "mask" (GlowType.tsx): its plain letters flat white, its white-hot ones as the reel draws its "2020", a
-          soft burning core with the picture faintly showing through, a wide mottled halo, both screened on;
-          "greatest"'s white flash (its 8-9, our 49-51): the whole picture blown out towards white, with a bloom
-  64-110  "investor of all time" typed (Greatest.tsx draws the type, flat, like the reel's): the same softness, edge
-          and grain, no halation
+  33-54   "greatest": the same reel's opening as the first version cut it, black and white: softness, a darker edge
+          and grain; the word drawn from layer "mask" (Greatest.tsx): its plain letters flat white, its white-hot ones
+          as the reel draws its "2020", a soft burning core with the picture faintly showing through, a wide mottled
+          halo, both screened on; the white flash (its 8-9, our 42-44): the whole picture blown out towards white and
+          the word a big glowing blob on it, the halo doubled, with a bloom
+  55-110  "investor of all time" typed (Greatest.tsx draws the type, flat, like the reel's): the same softness, edge
+          and grain, and the reel's faint lift as the picture goes soft before the cut to 2.1x (its 26-28, our 64-67)
   111-164 the collage: BuffettOracle2's curved screen (scripts/buffett/post_collage.py, applied to each sub-frame by
           render_oracle3.py), its words drawn as above from layer "mask", bent with the screen (render_oracle3.py) and
           inverted with it on its inverts, then its grain
@@ -34,9 +34,10 @@ FPS = 30
 FRAMES = 256
 W, H = 1920, 1080
 G_START, B_START, M_START = 33, 111, 165
-TYPE_START = 64  # "investor of all time" typed (timing.ts): flat type, no halation
+TYPE_START = 55  # "investor of all time" typed (timing.ts): drawn in the picture, no mask
 SCREEN_INVERT = {120, 126}  # the collage screen's whole-frame inverts (scripts/buffett/post_collage.py's INVERT)
-FLASH = {49: 4.2, 50: 3.6, 51: 1.6}  # "greatest"'s: 1 - (1 - x) ** k, how far each frame is blown out towards white
+FLASH = {42: 1.6, 43: 4.6, 44: 3.4}  # "greatest"'s: 1 - (1 - x) ** k, how far each frame is blown out towards white
+CUT_LIFT = {64: 0.4, 65: 1.0, 66: 0.5, 67: 0.2}  # the reel's faint lift round the cut to 2.1x (its 26-28): black up ~6 levels at 1
 CD_START = CD["start"]  # the countdown: its number drawn here from Meeting.tsx's layer "mask"
 CD_CORE = np.array(CD["core"][::-1], np.float32) / 255  # BGR
 
@@ -136,6 +137,16 @@ def hot(x, m, f):
     return 1 - (1 - x) * (1 - a[..., None])
 
 
+def flash(x, k):
+    """the reel's white flash (its 8-9) on the picture: overexposed (1 - (1 - x) ** k) and, at its height, squeezed
+    under the word's white into the reel's light grey (its flash frames away from the word: p5 0.62, median 0.91, p95
+    0.97, the word itself 0.98-1), with a soft bloom"""
+    y = 1 - (1 - x) ** k
+    u = min(1.0, max(0.0, (k - 1) / 3.6))
+    y = (1 - u) * y + u * (0.62 + 0.33 * y)
+    return glow(y, 0.8, 40, 0.3 * u)
+
+
 def cd_step(f):
     """the countdown's roll at frame f: [from, position, stretch, travel px]"""
     st = CD["steps"][0]
@@ -207,19 +218,19 @@ def post(img, f, mask=None, seed=None, t=None):
         x = vignette(x, 0.25)
         x = grain(x, seed, 0.012)
     elif f < B_START:
-        # the reel's opening: soft (its 720p picture), a halation round the footage's highlights (not on the typing:
-        # its type stays flat), its coarse grain
-        x = soft(x, 0.6)
-        if f < TYPE_START:
-            x = glow(x, 0.7, 14, 0.2)
+        # the reel's opening as the first version finished it: soft (its 720p picture), "greatest" from the mask, the
+        # flash, the faint lift at the typing's cut, a darker edge and grain
+        x = soft(x, 0.55)
+        if f in FLASH:
+            x = flash(x, FLASH[f])  # under the word, so it burns on the blown-out picture as the reel's does
         if m is not None:
             x = words(x, m, f)
-        if f in FLASH:
-            k = FLASH[f]
-            x = 1 - (1 - x) ** k
-            x = glow(x, 0.75, 40, 0.8)
-        x = vignette(x, 0.22)
-        x = grain(x, seed, 0.02)
+        if f in CUT_LIFT:
+            k = CUT_LIFT[f]
+            x = x + 0.025 * k * (1 - x)
+            x = glow(x, 0.7, 24, 0.12 * k)
+        x = vignette(x, 0.3)
+        x = grain(x, seed, 0.015)
     elif f < M_START:
         # the collage's screen (post_collage.py) is already on; its inverts take the words with them
         if m is not None:

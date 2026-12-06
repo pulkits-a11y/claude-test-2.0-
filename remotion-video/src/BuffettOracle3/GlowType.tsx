@@ -2,8 +2,7 @@ import React from "react";
 import { SANS } from "./fonts";
 import type { TitleLayer } from "./Title";
 
-// The words' animation, "greatest"'s for "was the", "greatest" and "The Oracle of Omaha" (reel DgfQe49vPsF's sweep over
-// its "2020"):
+// The words' animation for "The Oracle of Omaha", "greatest"'s (reel DgfQe49vPsF's sweep over its "2020"):
 // a word comes on whole on its frame in the voice, its letters going white-hot two at a time from the left, all of them
 // hot for `hold` frames, then plain white again two at a time from the left (the last pair a frame longer).
 // Inter Display Medium, tracking -0.04 em, as "greatest". A line is laid out whole, so each word sits where it ends up
@@ -13,7 +12,7 @@ import type { TitleLayer } from "./Title";
 // glow on the hot letters
 export type GlowWord = { text: string; at: number; hold?: number };
 
-export const HOLD = 3; // "greatest"'s: its white flash (49-51)
+export const HOLD = 3; // as "greatest" burns through its white flash (Greatest.tsx, 42-44)
 
 // is letter i of an n-letter word white-hot, k frames after the word came on?
 export const hotLetter = (i: number, n: number, k: number, hold = HOLD) => {

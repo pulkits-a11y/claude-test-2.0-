@@ -1,8 +1,8 @@
 """Footage for BuffettOracle3 as 30 fps JPEG sequences in public/buffett_oracle3/seq/<name>/f000.jpg ...
-  g_*  "was the greatest investor of all time", reel DgfQe49vPsF's opening (its 0-18) shot for shot, with Buffett in
-       place of its buildings: wide, busy Buffett shots from the Drive clips in the reel's black and white (blacks
-       ~10, whites ~235, soft contrast, local detail lifted); its whip pans are baked here as fast pans, a long blur
-       along x; then one moving shot under "investor of all time"
+  g_*  "was the greatest investor of all time", reel DgfQe49vPsF's opening (its 0-42) as the first version cut it,
+       with Buffett in place of its buildings: Buffett shots from the Drive clips in the reel's black and white (luma
+       stretched from each shot's own 0.5/99.5 percentiles to 12..235, a soft S); its two whip pans baked here as fast
+       pans, a long blur along x; then the Bloomberg interview under the typed "investor of all time"
   m_*  "a man worth around $150 billion" on David Rubenstein's Bloomberg interview (its bug painted out): the two-shot
        and the over-the-shoulder single in reel DgieV0Zvmvn's grade (navy shadows, warm skin, crushed blacks), and the
        countdown's three shots (cut with white clicks under the rolling number): reframed like the user's countdown
@@ -20,39 +20,25 @@ clips, drive2 = sys.argv[1:3]
 only = set(sys.argv[3:])
 
 LIFE = "crop=1916:900:0:0"  # drops the "From Becoming Warren Buffett / HBO/Life Stories" caption
-FUN = "crop=1280:576:0:0"  # drops funniest.mp4's burnt-in subtitles
-HBO = "crop=1100:619:0:0"  # hbo_becoming without its HBO bug (bottom right; painting it out left a ghost)
-CBS = "crop=1066:600:100:0"  # cbs_sunday above its sun bug (bottom right, from y 605)
-MOVE = 0.3  # how far a whip-panned frame travels, as a fraction of its smear's speed
+HBO = "delogo=x=1108:y=622:w=154:h=74"  # the HBO bug on hbo_becoming, painted out
 LUMA = np.array([0.114, 0.587, 0.299], np.float32)  # BGR -> grey (Rec. 601)
 
 # name: (source, start s, frames, ffmpeg filter, extra). extra: "whip": per-frame pan speeds (fractions of the width a
-# frame, see whip()); "mid": the shot's median grey after the grade (0-1) and "black": its black level (0-255), measured
-# on the reel's clips (its whip-panned clips: blacks 3-15, medians 0.26-0.45; its typing clip: blacks ~35, median ~0.4);
-# "x2": a whip baked with two frames per frame (timing.ts seq3x2); "move": its travel (default MOVE); "src24": a 24 fps source taken frame for frame (held frames, the reel's own 24 fps step) instead of interpolated
+# frame, see whip()); "grade_on": grade on the first n frames only; "bloomberg": the Bloomberg bug painted out; "grade":
+# the meeting's or the countdown's grade instead of the black and white; "frame", "track": the countdown's framing
 SEQS = {
-    # reel DgfQe49vPsF's opening, shot for shot, with Buffett in its pictures (wide, busy, bright black and white):
-    # 33-38 "was": in his office among the framed pictures, talking, still for three frames, then whip-panned away (the
-    # reel's facade, its 0-3)
-    "g_a": (f"{clips}/funniest.mp4", 354.0, 6, FUN, {"x2": True, "whip": [0, 0, 0, 0.12, 0.2, 0.22], "mid": 0.42, "black": 10, "src24": True}),
-    # 39-45 "the": in his file room, the city through the window, still, then whipped (its 1-4; "greatest" burns in on
-    # the whip's last frame, as the reel's "2" does)
-    "g_b": (f"{clips}/hbo_becoming.mp4", 17.05, 7, HBO, {"x2": True, "whip": [0, 0, 0, 0.12, 0.2, 0.22, 0.22], "mid": 0.42, "black": 10}),
-    # 46: a frame of another whip, walking away past the Berkshire Hathaway sign (its 5)
-    "g_c": (f"{clips}/hbo_becoming.mp4", 16.3, 1, HBO, {"x2": True, "whip": [0.22], "mid": 0.44, "black": 10}),
-    # 47-48: with fans by the window (its playground, 6-7)
-    "g_d": (f"{clips}/lifestories.mp4", 245.6, 2, LIFE, {"mid": 0.44, "black": 10, "src24": True}),
-    # 49-51: the Medal of Freedom, under the white flash (its skyline, 8-9)
-    "g_e": (f"{clips}/hbo_becoming.mp4", 44.95, 3, HBO, {"mid": 0.46, "black": 12}),
-    # 52-53: driving past Kiewit Plaza, the sky (its trees and sun, 10-11)
-    "g_f": (f"{clips}/lifestories.mp4", 261.0, 2, LIFE, {"mid": 0.46, "black": 10, "src24": True}),
-    # 54-56: at the furniture mart under his own poster (its palm and tower, 12-13)
-    "g_g": (f"{clips}/funniest.mp4", 12.0, 3, FUN, {"mid": 0.44, "black": 10, "src24": True}),
-    # 57-63: walking away down the corridor, whip-panned (its 14-18)
-    "g_h": (f"{clips}/lifestories.mp4", 252.0, 7, LIFE, {"x2": True, "move": 0.12, "whip": [0.12, 0.18, 0.22, 0.22, 0.22, 0.2, 0.18], "mid": 0.4, "black": 10, "src24": True}),
-    # 64-110 under "investor of all time": walking into a diner with Jane Pauley, the camera backing away in front of
-    # them (CBS Sunday Morning), in the reel's black and white a little darker in the middle, where the white words sit
-    "g_i": (f"{clips}/cbs_sunday.mp4", 2.85, 48, CBS, {"mid": 0.3, "black": 20}),
+    # 33-110: reel DgfQe49vPsF's opening as the first version cut it
+    # 33-54 under "greatest": his desk at Kiewit Plaza, sharp for a frame, then whipped away; the Berkshire lobby (the
+    # reel's playground); waving on stage (the white flash); at the lectern; a close-up; walking away, whipped
+    "g_desk": (f"{clips}/lifestories.mp4", 131.0, 7, LIFE, {"whip": [0.0, 0.1, 0.22, 0.3, 0.3, 0.34, 0.3]}),
+    "g_lobby": (f"{clips}/lifestories.mp4", 260.4, 3, LIFE, {}),
+    "g_stage": (f"{drive2}/godfather.mp4", 1139.15, 3, "", {}),
+    "g_lectern": (f"{drive2}/godfather.mp4", 1135.0, 3, "", {}),
+    "g_close": (f"{drive2}/rubenstein.mp4", 1484.85, 3, "", {"bloomberg": True}),
+    "g_behind": (f"{clips}/hbo_becoming.mp4", 16.25, 6, HBO, {"whip": [0.07, 0.12, 0.18, 0.2, 0.18, 0.14]}),
+    # 55-110 behind the typed "investor of all time": the Bloomberg interview, talking with his hands (graded on its
+    # first 32 frames, as first made, when the article took over at 84)
+    "g_type": (f"{drive2}/rubenstein.mp4", 1452.0, 56, "", {"bloomberg": True, "grade_on": 32}),
     # 165-173 "a man": the two-shot (reel DgieV0Zvmvn's 0-11)
     "m_two": (f"{drive2}/rubenstein.mp4", 985.6, 9, "", {"bloomberg": True, "grade": "meet"}),
     # 174-194 "worth around": over Rubenstein's shoulder, Buffett on the left, the words on the dark right (its 12-)
@@ -78,9 +64,8 @@ def probe(path, entries):
     return r.stdout.strip().split(",")
 
 
-def frames(path, ss, n, vf, width=1920, hold=False):
-    """n frames at 30 fps from ss, after vf, scaled to width (even height), as uint8 BGR; hold: a 24 fps source's frames
-    repeated (2:2:2:4-ish, like the reel's own 24 fps footage) instead of motion-interpolated"""
+def frames(path, ss, n, vf, width=1920):
+    """n frames at 30 fps from ss, after vf, scaled to width (even height), as uint8 BGR"""
     a, b = probe(path, "r_frame_rate")[0].split("/")
     fr = float(a) / float(b)
     w, h = [int(v) for v in probe(path, "width,height")[:2]]
@@ -89,7 +74,7 @@ def frames(path, ss, n, vf, width=1920, hold=False):
             w, h = [int(v) for v in part[5:].split(":")[:2]]
     oh = int(round(h * width / w / 2)) * 2
     chain = [c for c in [vf] if c]
-    chain.append("fps=30" if hold or abs(fr - 30) < 0.2 else "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1")
+    chain.append("fps=30" if abs(fr - 30) < 0.2 else "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1")
     chain.append(f"scale={width}:{oh}:flags=lanczos")
     p = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-t", f"{n / 30 + 0.5:.3f}", "-i", path, "-vf", ",".join(chain), "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True, check=True)
     raw = np.frombuffer(p.stdout, np.uint8)
@@ -111,54 +96,30 @@ def bloomberg_mask(path):
     return cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
 
 
-def bw(img, lo, hi, black=12.0, white=235.0, gamma=1.0, contrast=0.18):
+def bw(img, lo, hi, black=12.0, white=235.0, contrast=0.18):
     """the reel's black and white: luma stretched from the shot's 0.5/99.5 percentiles to black..white, a soft S"""
     L = img.astype(np.float32) @ LUMA
-    x = np.clip((L - lo) / max(1.0, hi - lo), 0, 1) ** gamma
+    x = np.clip((L - lo) / max(1.0, hi - lo), 0, 1)
     x = x + contrast * (x - 0.5) * (1 - np.abs(2 * x - 1))  # a gentle S around the middle
     return np.repeat((black + (white - black) * np.clip(x, 0, 1))[..., None], 3, 2)
 
 
-def clarity(img, radius=6.0, amount=0.4):
-    """the reel's footage is crunchy, full of local detail (its texture is the pictures', not grain: its flat areas are
-    clean): local contrast lifted at a few px, before any whip smears it"""
-    return img + amount * (img - cv2.GaussianBlur(img, (0, 0), radius))
-
-
-def bw_gamma(sample, lo, hi, mid, black, white=235.0, contrast=0.18):
-    """the gamma that puts the shot's median grey at mid (0-1) after bw()"""
-    L = np.median(sample.astype(np.float32) @ LUMA)
-    x = float(np.clip((L - lo) / max(1.0, hi - lo), 1e-3, 1 - 1e-3))
-    target = (mid * 255 - black) / (white - black)
-    best, err = 1.0, 9.0
-    for g in np.linspace(0.3, 3.0, 271):
-        y = x**g
-        y = y + contrast * (y - 0.5) * (1 - abs(2 * y - 1))
-        if abs(y - target) < err:
-            best, err = g, abs(y - target)
-    return float(best)
-
-
-def whip(seq_, speeds, x2=False, move=None):
-    """the reel's whip pans: frame i blurred along x over half of speeds[i] (fractions of the width a frame, a
-    180-degree shutter: at 0.2 W a frame the smear is ~190 px) while the picture itself moves left by only MOVE of
-    that, as the reel's do (its streaked facade and trees hardly travel from frame to frame); a mirrored copy carries
-    the picture on past its right edge. x2: two frames per frame, each half the move with the same smear (smooth at
-    60 fps, the streaks as long)"""
+def whip(seq_, speeds):
+    """the reel's whip pans, as the first version baked them: frame i moves left by the running sum of speeds (fractions of the width a frame)
+    and is blurred along x by its own speed (a full shutter); mirrored out sideways so nothing runs out"""
     n, h, w, _ = seq_.shape
     out = []
     pos = 0.0
-    sub = 2 if x2 else 1
-    for i, v in [(i, v) for i, v in enumerate(speeds) for _ in range(sub)]:
+    for i, v in enumerate(speeds):
         img = seq_[min(i, n - 1)].astype(np.float32)
-        pos += (MOVE if move is None else move) * v * w / sub
-        wide = np.concatenate([img[:, ::-1], img, img[:, ::-1], img, img[:, ::-1]], 1)  # wide[w:2w] is the frame itself
+        pos += v * w
+        wide = np.concatenate([img, img[:, ::-1], img, img[:, ::-1], img], 1)
         x0 = int(round(pos)) % (2 * w)
         crop = wide[:, x0 : x0 + 3 * w]  # a frame's width of margin each side of the one we keep
-        k = int(round(0.5 * v * w))
+        k = int(round(v * w))
         if k > 2:
             crop = cv2.blur(crop, (k, 1))
-            crop = cv2.GaussianBlur(crop, (0, 0), sigmaX=0.6 + k * 0.03, sigmaY=0.8 + 4 * v)
+            crop = cv2.GaussianBlur(crop, (0, 0), sigmaX=0.1 + k * 0.02, sigmaY=1.2)
         out.append(crop[:, w : 2 * w])
     return np.stack(out)
 
@@ -243,7 +204,7 @@ for name, (path, ss, n, vf, extra) in SEQS.items():
     if only and name not in only:
         continue
     k = len(extra.get("whip", [])) or n
-    fr = frames(path, ss, max(n, k), vf, hold=extra.get("src24", False))
+    fr = frames(path, ss, max(n, k), vf)
     if extra.get("bloomberg"):
         if path not in bmasks:
             bmasks[path] = bloomberg_mask(path)
@@ -260,14 +221,12 @@ for name, (path, ss, n, vf, extra) in SEQS.items():
         sc, src, dst = extra["frame"]
         fr = dark_grade(fr, (dst[0] * 1920 - 150, dst[1] * 1080 + 40, 640)).astype(np.uint8)  # lit from the left, like the reference
     else:
-        sample = fr[:: max(1, len(fr) // 4)]
-        L = sample.astype(np.float32) @ LUMA
+        sample = fr[: extra.get("grade_on", len(fr))]
+        L = sample[:: max(1, len(sample) // 4)].astype(np.float32) @ LUMA
         lo, hi = np.percentile(L, 0.5), np.percentile(L, 99.5)
-        black = float(extra.get("black", 12))
-        gamma = bw_gamma(sample, lo, hi, extra["mid"], black) if "mid" in extra else 1.0
-        fr = np.stack([np.clip(clarity(bw(f, lo, hi, black=black, gamma=gamma)), 0, 255).astype(np.uint8) for f in fr])
+        fr = np.stack([np.clip(bw(f, lo, hi), 0, 255).astype(np.uint8) for f in fr])
         if extra.get("whip"):
-            fr = np.clip(whip(fr, extra["whip"], extra.get("x2", False), extra.get("move")), 0, 255).astype(np.uint8)
+            fr = np.clip(whip(fr, extra["whip"]), 0, 255).astype(np.uint8)
     d = os.path.join(OUT, name)
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
