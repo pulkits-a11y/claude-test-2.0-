@@ -23,7 +23,19 @@ bash scripts/render.sh renders/berkshire_60fps.mp4
 ```
 
 Four 240 fps passes offset by j/960 s (the render-only `timeOffset` variable), averaged 8 samples per frame across a
-180-degree shutter, with the user's audio muxed in. `WORK=<dir>` keeps the passes between runs.
+180-degree shutter, with `assets/mix.wav` muxed in. `WORK=<dir>` keeps the passes between runs.
+
+## Sound
+
+`assets/mix.wav` is the voice without the background music, plus a click on every picture of the Berkshire Hathaway
+section (frames 60-128, one every 4 frames, quieter than the voice):
+
+- `vo_clean.py <user video> <remotion-video/public/buffett/audio/vo_full.mp3> assets/vo.wav`: the line taken from the
+  clean voiceover recording, found by cross-correlation (it sits at 15.550 s of it, correlation 0.96 with the user's
+  mix) at the gain it has in the user's mix (+8.9 dB), peaks held at -1 dBFS.
+- `mix_sfx.py <click.wav> assets/mix.wav`: the clicks, from Epidemic Sound's "Mechanical, Click, Heater Fan, Small,
+  Thermostat, Click On Or Off" (not committed), one sharp transient per picture, small fixed variations in level and
+  pitch.
 
 ## Assets
 
