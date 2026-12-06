@@ -1,0 +1,483 @@
+<template>
+  <style>
+    @font-face { font-family: "InterDisplay"; font-weight: 700; font-style: normal; src: url("assets/fonts/InterDisplay-Bold.otf") format("opentype"); }
+    @font-face { font-family: "InterDisplay"; font-weight: 500; font-style: normal; src: url("assets/fonts/InterDisplay-Medium.otf") format("opentype"); }
+    @font-face { font-family: "InterDisplay"; font-weight: 400; font-style: normal; src: url("assets/fonts/InterDisplay-Regular.otf") format("opentype"); }
+    @font-face { font-family: "PoorStory"; font-weight: 400; font-style: normal; src: url("assets/fonts/PoorStory-Regular.woff2") format("woff2"); }
+    #root { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+    #root #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  </style>
+  <!-- "The same man took Berkshire Hathaway, a failing textile" (the user's video, 35.000-38.783 s), cut frame for
+       frame on reel DgiKYN7IpUS's opening. One canvas draws every frame from the time alone (renderAt), at 60 fps:
+         0.000  the car shot (caption removed) slides in under the cut's white flash; "The" / "Same" / "man" built like
+                the reel's "You Posted about": white box, stair-stepped colour glitch, settle, then the dots grow
+         0.750  "took" in black on the linen, the dots gone black
+         1.000  BERKSHIRE HATHAWAY in red behind black cards: tall card, plus, stepped circle (three cards); the
+                hands, the formulas and the pictures flashing every 4 frames; the red glitch
+         2.350  the vertical cutout of the textile footage; "a" "failing" over it, red "textile" under it
+         3.367  the user's own spools shot -->
+  <div id="root" data-composition-id="berkshire" data-width="1920" data-height="1080" data-start="0" data-duration="3.784">
+    <canvas id="stage" class="clip" data-start="0" data-duration="3.784" data-track-index="0" width="1920" height="1080"></canvas>
+  </div>
+  <script>
+    (() => {
+      const W = 1920, H = 1080;
+      const cv = document.getElementById("stage");
+      const ctx = cv.getContext("2d");
+      const off = document.createElement("canvas"); off.width = W; off.height = H;
+      const octx = off.getContext("2d");
+      const off2 = document.createElement("canvas"); off2.width = 800; off2.height = 1080;
+      const o2 = off2.getContext("2d");
+      const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
+
+      // monotone cubic through (xs, ys); straight lines beyond the ends
+      function mono(xs, ys) {
+        const n = xs.length, d = [], m = new Array(n);
+        for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+        m[0] = d[0]; m[n - 1] = d[n - 2];
+        for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+        for (let i = 0; i < n - 1; i++) {
+          if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
+          const a = m[i] / d[i], b = m[i + 1] / d[i], s = a * a + b * b;
+          if (s > 9) { const k = 3 / Math.sqrt(s); m[i] = k * a * d[i]; m[i + 1] = k * b * d[i]; }
+        }
+        return (x) => {
+          if (x <= xs[0]) return ys[0] + m[0] * (x - xs[0]);
+          if (x >= xs[n - 1]) return ys[n - 1] + m[n - 1] * (x - xs[n - 1]);
+          let i = 0; while (x > xs[i + 1]) i++;
+          const h = xs[i + 1] - xs[i], t = (x - xs[i]) / h, t2 = t * t, t3 = t2 * t;
+          return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h * m[i + 1];
+        };
+      }
+      const idx = (a) => a.map((_, i) => i);
+
+      // ------------------------------------------------------------------ assets
+      const pad = (k) => String(k).padStart(3, "0");
+      const SRC = {
+        car: Array.from({ length: 48 }, (_, k) => `assets/car/c${pad(k)}.jpg`),
+        rect: Array.from({ length: 61 }, (_, k) => `assets/rect/r${pad(k)}.jpg`),
+        tail: Array.from({ length: 25 }, (_, k) => `assets/tail/t${pad(k)}.jpg`),
+        pics: ["01B_mill_sign", "02B_clock_tower", "03s_report_1955", "04m_report_1965", "05B_yearbook_1947", "06m_office_1970s",
+          "07B_formal_1980s", "08s_report_1966", "09B_bw_seated", "10m_suspenders", "11B_premiere_2010", "12s_dollar",
+          "13B_selectusa_2015", "14m_certificate"].map((p) => `assets/pics/${p}.jpg`),
+        one: { texture: "assets/texture.jpg", tallA: "assets/tall_a.jpg", tallB: "assets/tall_b.jpg", dotm: "assets/dotmatrix.jpg",
+          adam: "assets/arm_adam.png", god: "assets/arm_god.png", eqL: "assets/eq_left.svg", eqR: "assets/eq_right.svg" },
+      };
+      const IMG = {};
+      const load = (src) => new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => res(im));
+        im.onerror = () => rej(new Error("could not load " + src));
+        im.src = src;
+      });
+      const DOTS = window.__bhDots;
+
+      // ------------------------------------------------------------------ words and layout
+      let WORD = {};
+      const L = {};
+      const font = (w, px, fam = "InterDisplay") => `${w} ${px.toFixed(2)}px "${fam}"`;
+      function measure(f, ls, text) {
+        ctx.font = f; ctx.letterSpacing = ls;
+        const m = ctx.measureText(text);
+        ctx.letterSpacing = "0px";
+        return { l: m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent };
+      }
+      function text(c, s, f, ls, fill, x, y) {
+        c.font = f; c.letterSpacing = ls; c.fillStyle = fill; c.fillText(s, x, y); c.letterSpacing = "0px";
+      }
+      function layout() {
+        // A: the reel's "You / Posted / about" block, left of Buffett over the dark back seat
+        L.fSame = font(700, 232); L.lsSame = (-0.05 * 232).toFixed(2) + "px";
+        L.fSmall = font(400, 70); L.lsSmall = "-0.70px";
+        const ms = measure(L.fSame, L.lsSame, WORD.same);
+        L.sameX = 260 + ms.l; L.sameBase = 757; L.sameL = ms.l; L.sameR = ms.r; L.sameAsc = ms.a;
+        const mt = measure(L.fSmall, L.lsSmall, WORD.the), mm = measure(L.fSmall, L.lsSmall, WORD.man);
+        L.theX = 248 + mt.l; L.theBase = L.sameBase - ms.a - 21;
+        L.manX = L.sameX + ms.r + 4 - mm.r; L.manBase = L.theBase;
+        // B: "took", centred on the frame (the reel's "The")
+        L.fTook = font(400, 258); L.lsTook = "-5.16px";
+        const mk = measure(L.fTook, L.lsTook, WORD.took);
+        L.tookX = 960 - (mk.r - mk.l) / 2; L.tookBase = 540 + mk.a / 2;
+        // C: BERKSHIRE HATHAWAY as wide as the frame takes (centred at the origin; drawn scaled about the centre)
+        let fs = 200, mb = measure(font(500, fs), (-0.03 * fs).toFixed(2) + "px", WORD.brk);
+        fs = (fs * 1860) / (mb.l + mb.r);
+        L.fBrk = font(500, fs); L.lsBrk = (-0.03 * fs).toFixed(2) + "px";
+        mb = measure(L.fBrk, L.lsBrk, WORD.brk);
+        const mH = measure(L.fBrk, L.lsBrk, "H");
+        L.brkX = -(mb.r - mb.l) / 2; L.brkBase = mH.a / 2;
+        // D: the handwriting (thin, narrow, tight like the reel's "As the Foundation for Everything"), cap height 51 px
+        const g = measure(font(400, 100, "PoorStory"), "0px", "H"), fsh = (51 / g.a) * 100;
+        L.fHand = font(400, fsh, "PoorStory"); L.lsHand = (-0.03 * fsh).toFixed(2) + "px";
+        const ma = measure(L.fHand, L.lsHand, WORD.a), mf = measure(L.fHand, L.lsHand, WORD.failing), mx = measure(L.fHand, L.lsHand, WORD.textile);
+        L.aX = RX - 10.5 + ma.l; L.aBase = RY - 22.5;
+        L.fX = RX + RW + 10.5 - mf.r; L.fBase = RY - 22.5;
+        L.xX = RX + RW / 2 - (mx.r - mx.l) / 2; L.xBase = RY + RH + 15 + mx.a;
+        L.xBox = [L.xX - mx.l - 13, L.xBase - mx.a - 4, mx.l + mx.r + 26, mx.a + mx.d + 9];
+      }
+
+      // ------------------------------------------------------------------ A: "The same man" (0.000-0.750)
+      // the reel's footage slide (px at 1280 per reel frame, measured), its words' path and rise
+      const SLIDE = [138.6, 99.7, 80.6, 66.8, 55.1, 45.6, 37.6, 30.6, 24.6, 19.5, 15.0, 11.2, 7.7, 4.7, 2.1, 0, -1.8, -3.1, -4.3, -5.1, -6.0, -6.6, -7.1, -7.6, -7.9, -8.5, -9.1];
+      const TXDX = [130, 93, 75, 63, 52, 43, 36, 30, 24, 19, 15, 11, 8, 5, 2, 0, -1.8, -3.1, -4.3, -5.1, -6.0, -6.6, -7.1, -7.6, -7.9, -8.5, -9.1];
+      const TXDY = [72, 55, 40, 33, 27, 21, 17, 13, 10, 8, 6, 4, 2, 1, 1, 0, 0];
+      const slideF = mono(idx(SLIDE), SLIDE), txdxF = mono(idx(TXDX), TXDX), txdyF = mono(idx(TXDY), TXDY);
+      const back = (f, r) => (r >= 0 ? f(r) : f(0) * Math.pow(1.25, -r));   // before the reel's first frame: faster still
+      const A_T0 = 4 / 60;                       // the slide's reel frame 0
+      const CAR_Z = 1.2, CAR_TX = 10;            // reframe: the slide never opens the edge once the flash is gone; words over the seat
+      const FLASH = [0.899, 0.781, 0.639, 0.517, 0.415, 0.327, 0.253, 0.187, 0.124, 0.078, 0.034, 0.005, 0];   // the cut's own white flash
+      const flashF = mono(idx(FLASH), FLASH);
+      const WHITE = "#f6f3ef";
+      // the reel's "Posted", frame by frame: fill (left to right), copies stepped down-right, opacity, ghost copy
+      const GLITCH = {
+        4: { stops: ["#4d4542", "#63544b"], K: 6, alpha: 0.92, ghost: [22, 60, 0.4] },
+        5: { stops: ["#c8c3be"], K: 6 },
+        6: { stops: ["#a89b9a", "#a9a4a1"], K: 6 },
+        7: { stops: ["#e46d84", "#e17187", "#d18493", "#cda4aa", "#cac2c0"], K: 5 },
+        8: { stops: ["#eaacb6", "#e85c74", "#e82243", "#eb0f2e", "#e72640"], K: 4 },
+        9: { stops: ["#a39d98", "#a49795", "#af787d", "#be5763", "#c94a5c"], K: 4 },
+        10: { stops: ["#a09a95", "#a69591", "#ab8d8b", "#b38383"], K: 3 },
+        11: { stops: ["#f3f0f0", "#f6eeea"], K: 2 },
+        12: { stops: ["#a49f9a"], K: 1 },
+        13: { stops: ["#cfcac8"], K: 1 },
+      };
+      const STEP = 7.5;
+
+      function drawCar(n, T) {
+        const im = IMG.car[clamp(n, 0, IMG.car.length - 1)];
+        const sx = 1.5 * back(slideF, (T - A_T0) * 30);
+        const w = W * CAR_Z, h = H * CAR_Z, x = (W - w) / 2 + CAR_TX + sx, y = (H - h) / 2;
+        ctx.drawImage(im, x, y, w, h);
+        if (x > 0) {   // the gap the slide opens on the left (only under the flash): the frame mirrored into it
+          ctx.save(); ctx.translate(x, 0); ctx.scale(-1, 1); ctx.drawImage(im, 0, y, w, h); ctx.restore();
+        }
+        const f = T * 60;
+        const a = f >= 12 ? 0 : clamp(flashF(Math.max(0, f)));
+        if (a > 0) { ctx.fillStyle = `rgba(255,255,255,${a.toFixed(4)})`; ctx.fillRect(0, 0, W, H); }
+      }
+      function drawGlitch(st, x, y) {
+        const K = st.K, x0 = x - L.sameL, x1 = x + L.sameR + (K - 1) * STEP;
+        let fill = st.stops[0];
+        if (st.stops.length > 1) {
+          const g = octx.createLinearGradient(x0, 0, x1, 0);
+          st.stops.forEach((c, i) => g.addColorStop(i / (st.stops.length - 1), c));
+          fill = g;
+        }
+        const bx = Math.floor(x0 - 24), by = Math.floor(y - L.sameAsc - 24);
+        const bw = Math.ceil(x1 - x0 + 48), bh = Math.ceil(L.sameAsc + 60 + (K - 1) * STEP);
+        octx.clearRect(bx, by, bw, bh);
+        for (let k = 0; k < K; k++) text(octx, WORD.same, L.fSame, L.lsSame, fill, x + k * STEP, y + k * STEP);
+        ctx.save();
+        if (st.ghost) {
+          const [gx, gy, ga] = st.ghost;
+          ctx.globalAlpha = ga; ctx.drawImage(off, bx, by, bw, bh, bx + gx, by + gy, bw, bh);
+        }
+        ctx.globalAlpha = st.alpha || 1;
+        ctx.drawImage(off, bx, by, bw, bh, bx, by, bw, bh);
+        ctx.restore();
+      }
+      function drawWordsA(n, T) {
+        const r = (T - A_T0) * 30;
+        const ox = 1.5 * back(txdxF, r), oy = 1.5 * back(txdyF, r);
+        const rt = Math.floor((n - 7) / 2);       // the reel's frame for the words: each held 2 frames at 60 fps
+        if (n >= 3) text(ctx, WORD.the, L.fSmall, L.lsSmall, WHITE, L.theX + ox, L.theBase + oy);
+        if (rt >= 12) text(ctx, WORD.man, L.fSmall, L.lsSmall, rt === 12 ? "#a49f9a" : rt === 13 ? "#cfcac8" : WHITE, L.manX + ox, L.manBase + oy);
+        const x = L.sameX + ox, y = L.sameBase + oy;
+        if (rt === 2 || rt === 3) {                // the white box where the word lands
+          ctx.fillStyle = "#fbfaf7";
+          ctx.fillRect(x - L.sameL - 13.5, y - L.sameAsc - 3, L.sameL + L.sameR + 22.5, L.sameAsc + 6);
+        } else if (rt >= 4) {
+          drawGlitch(GLITCH[rt] || { stops: [WHITE], K: 1 }, x, y);
+        }
+      }
+      // the dots overlay (turned to 16:9): cells brighter than a threshold drawn as discs
+      function drawDots(F, theta, color, glow) {
+        const fr = DOTS.frames[clamp(F, 0, DOTS.frames.length - 1)];
+        ctx.save();
+        ctx.fillStyle = color;
+        if (glow) { ctx.shadowColor = "rgba(255,255,255,0.6)"; ctx.shadowBlur = 7; }
+        ctx.beginPath();
+        for (let j = 0; j < DOTS.rows; j++) for (let k = 0; k < DOTS.cols; k++) {
+          const v = (fr.charCodeAt(j * DOTS.cols + k) - 48) * 2;
+          if (v < theta) continue;
+          const cx = DOTS.x0 + k * DOTS.pitch, cy = DOTS.y0 + j * DOTS.pitch;
+          ctx.moveTo(cx + 9, cy); ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+        }
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // ------------------------------------------------------------------ B: "took" (0.750-1.000)
+      const tookS = mono([0.75, 0.7833, 0.8167, 0.85], [1.36, 1.14, 1.04, 1.0]);
+      const tookB = mono([0.75, 0.7833, 0.8167, 0.85], [6, 3, 1, 0]);
+      function drawTook(T) {
+        const s = T >= 0.85 ? 1 : tookS(Math.max(0.75, T)), b = T >= 0.85 ? 0 : Math.max(0, tookB(Math.max(0.75, T)));
+        ctx.save();
+        ctx.translate(960, 540); ctx.scale(s, s); ctx.translate(-960, -540);
+        if (b > 0.05) ctx.filter = `blur(${b.toFixed(2)}px)`;
+        text(ctx, WORD.took, L.fTook, L.lsTook, "#0a0807", L.tookX, L.tookBase);
+        ctx.restore();
+      }
+
+      // ------------------------------------------------------------------ C: BERKSHIRE HATHAWAY (1.000-2.350)
+      // the reel's MATHEMATICS: cap height per frame from f40 (98 at rest) is the scale of the word and the cards
+      const WH = [158, 138, 130, 124, 118, 114, 110, 108, 106, 104, 102, 101, 100, 100, 99, 99, 98];
+      const wordS = mono(WH.map((_, i) => 40 + i), WH.map((h) => h / 98));
+      const scaleAt = (rc) => wordS(clamp(rc, 40, 56));
+      function driftAt(rc) {                     // the slow drift right from f55, eased in and capped
+        const u = rc - 53;
+        if (u <= 0) return 0;
+        const d = u < 4 ? (3.75 * u * u) / 8 : 3.75 * (u - 2);
+        return 24 * (1 - Math.exp(-d / 24));
+      }
+      const RED = "#cf344c";
+      // the cards the shape is built from (fractions of its box): tall, then plus, then three for the stepped circle
+      const CARDS = {
+        tall: [[0, 0, 1, 1, "#060606"]],
+        plus: [[0, 0.21, 1, 0.78, "#050505"], [0.21, 0, 0.79, 1, "#080808"]],
+        circle: [[0, 0.225, 1, 0.775, "#050505"], [0.055, 0.06, 0.945, 0.94, "#070707"], [0.215, 0, 0.785, 1, "#0a0a0a"]],
+      };
+      function shapeAt(rcd, rc) {
+        const s = scaleAt(rc), cx = 960 + driftAt(rc);
+        if (rcd <= 41) return { kind: "tall", s, cx, cy: 556, w: 400 * s, h: 940 };
+        if (rcd <= 43) return { kind: "plus", s, cx, cy: 543, w: 693 * s, h: 693 * s };
+        return { kind: "circle", s, cx, cy: 540, w: 698 * s, h: 705 * s };
+      }
+      function shapePath(sh) {
+        const p = new Path2D(), x = sh.cx - sh.w / 2, y = sh.cy - sh.h / 2;
+        for (const [u0, v0, u1, v1] of CARDS[sh.kind]) p.rect(x + u0 * sh.w, y + v0 * sh.h, (u1 - u0) * sh.w, (v1 - v0) * sh.h);
+        return p;
+      }
+      function drawWord(rc, alpha = 1, blur = 0) {
+        ctx.save();
+        ctx.translate(960 + driftAt(rc), 540); ctx.scale(scaleAt(rc), scaleAt(rc));
+        ctx.globalAlpha = alpha;
+        if (blur) ctx.filter = `blur(${blur}px)`;
+        text(ctx, WORD.brk, L.fBrk, L.lsBrk, RED, L.brkX, L.brkBase);
+        ctx.restore();
+      }
+      function hudText(c, lines, x, y, size, lh, color) {
+        c.font = font(500, size); c.fillStyle = color;
+        lines.forEach((s, i) => c.fillText(s, x, y + i * lh));
+      }
+      function drawTall(sh, rcd) {               // reel f40-41: the tall card, a broken black-and-white close-up and its labels
+        const w = Math.round(sh.w), h = sh.h, x = sh.cx - w / 2, y = sh.cy - h / 2;
+        o2.save();
+        o2.clearRect(0, 0, off2.width, off2.height);
+        o2.fillStyle = "#050505"; o2.fillRect(0, 0, w, h);
+        const im = rcd === 40 ? IMG.tallA : IMG.tallB;
+        const k = Math.max(w / im.width, h / im.height) * 0.8, iw = im.width * k, ih = im.height * k;
+        o2.drawImage(im, (w - iw) / 2, (h - ih) / 2 + 0.04 * h, iw, ih);
+        const vg = o2.createRadialGradient(w * 0.5, h * 0.45, h * 0.12, w * 0.5, h * 0.45, h * 0.5);   // the face floats in black
+        vg.addColorStop(0, "rgba(5,5,5,0)"); vg.addColorStop(0.55, "rgba(5,5,5,0.35)"); vg.addColorStop(1, "rgba(5,5,5,0.97)");
+        o2.fillStyle = vg; o2.fillRect(0, 0, w, h);
+        hudText(o2, ["11.2306", "BRK 1962", "7.60 USD", "0.4471", "NEW BEDFORD", "36.0812"], 26, 34, 10, 13, "rgba(215,215,215,0.8)");
+        o2.strokeStyle = "rgba(235,235,235,0.6)"; o2.lineWidth = 1;
+        const pts = [[0.46, 0.37, 0.86, 0.3, "1965"], [0.38, 0.52, 0.22, 0.6, "BRK.A"], [0.6, 0.66, 0.93, 0.82, "TEXTILES"]];
+        hudText(o2, [], 0, 0, 10, 13, "rgba(225,225,225,0.85)");
+        for (const [ax, ay, bx, by, lab] of pts) {
+          o2.beginPath(); o2.moveTo(ax * w, ay * h); o2.lineTo(bx * w, by * h); o2.stroke();
+          o2.fillStyle = "#3d6bff"; o2.beginPath(); o2.arc(ax * w, ay * h, 4, 0, Math.PI * 2); o2.fill();
+          hudText(o2, [lab], Math.min(bx * w + 4, w - 52), by * h - 4, 10, 13, "rgba(225,225,225,0.85)");
+        }
+        o2.fillStyle = "rgba(255,255,255,0.12)"; o2.fillRect(Math.round(w * 0.56), h * 0.07, 1, h * 0.86);
+        hudText(o2, ["• 0.0412", "• 1.2290", "• 7.3315"], w - 70, h - 84, 9, 15, "rgba(200,200,200,0.7)");
+        o2.globalCompositeOperation = "destination-in";
+        const g = o2.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.08, "rgba(0,0,0,1)"); g.addColorStop(0.92, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
+        o2.fillStyle = g; o2.fillRect(0, 0, w, h);
+        o2.restore();
+        ctx.drawImage(off2, 0, 0, w, h, x, y, w, h);
+      }
+      function drawPlus(sh) {                    // reel f42-43: the plus, the dot-matrix hands across its bar
+        const x = sh.cx - sh.w / 2, y = sh.cy - sh.h / 2;
+        ctx.save();
+        ctx.clip(shapePath(sh));
+        for (const [u0, v0, u1, v1, col] of CARDS.plus) { ctx.fillStyle = col; ctx.fillRect(x + u0 * sh.w, y + v0 * sh.h, (u1 - u0) * sh.w, (v1 - v0) * sh.h); }
+        ctx.translate(x, y); ctx.scale(sh.s, sh.s);
+        const k = 693 / 1920, ih = 1080 * k;
+        ctx.filter = "grayscale(1) brightness(1.15)";
+        ctx.drawImage(IMG.dotm, 0, 0.21 * 693 + (0.57 * 693 - ih) / 2, 693, ih);
+        ctx.filter = "none";
+        hudText(ctx, ["11.2306", "BRK 1962", "7.60 USD", "0.4471", "36.0812"], 0.21 * 693 + 22, 24, 7, 9, "rgba(210,210,210,0.75)");
+        ctx.strokeStyle = "rgba(230,230,230,0.6)"; ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.moveTo(0.55 * 693, 0.79 * 693); ctx.lineTo(0.64 * 693, 0.89 * 693); ctx.stroke();
+        hudText(ctx, ["BRK.A", "1965"], 0.645 * 693, 0.895 * 693, 7, 8, "rgba(225,225,225,0.85)");
+        hudText(ctx, ["•", "•", "•"], 0.76 * 693, 0.83 * 693, 7, 16, "rgba(200,200,200,0.7)");
+        ctx.restore();
+      }
+      // the pictures: big cards replace each other; medium and small ones land on the last big card
+      const SIZES = { B: [275, 418], m: [230, 300], s: [150, 172] };
+      const KIND = ["B", "B", "s", "m", "B", "m", "B", "s", "B", "m", "B", "s", "B", "m"];
+      function drawCard(k, cx, cy) {
+        const [w, h] = SIZES[KIND[k]], x = cx - w / 2, y = cy - h / 2;
+        ctx.save();
+        ctx.shadowColor = "rgba(0,0,0,0.85)"; ctx.shadowBlur = KIND[k] === "B" ? 30 : 22; ctx.shadowOffsetY = 4;
+        ctx.fillStyle = "#000"; ctx.fillRect(x - 3, y - 3, w + 6, h + 6);   // the print's black border
+        ctx.restore();
+        ctx.drawImage(IMG.pics[k], x, y, w, h);
+      }
+      function drawCircle(sh, n, T, rcd, glitch) {
+        const x0 = sh.cx - sh.w / 2, y0 = sh.cy - sh.h / 2;
+        ctx.save();
+        ctx.clip(shapePath(sh));
+        for (const [u0, v0, u1, v1, col] of CARDS.circle) { ctx.fillStyle = col; ctx.fillRect(x0 + u0 * sh.w, y0 + v0 * sh.h, (u1 - u0) * sh.w, (v1 - v0) * sh.h); }
+        ctx.translate(x0, y0); ctx.scale(sh.s, sh.s);   // local units: the stepped circle at rest, 698 x 705
+        if (glitch >= 2) ctx.filter = glitch === 2 ? "blur(1.4px)" : "blur(3px)";
+        ctx.fillStyle = "#131313"; ctx.fillRect(35, 402, 314, 120);                // the left formula's card
+        ctx.drawImage(IMG.adam, 335 - 569 * 0.8, 352 - 143 * 0.8, 585 * 0.8, 210 * 0.8);
+        ctx.drawImage(IMG.god, 392 - 9 * 0.9, 334 - 162 * 0.9, 500 * 0.9, 280 * 0.9);
+        ctx.drawImage(IMG.eqL, 48, 432, 292, 292 / L.eqLar);
+        ctx.drawImage(IMG.eqR, 420, 470, 232, 232 / L.eqRar);
+        if (rcd <= 45) {                          // f44-45: a loading spinner between the fingertips
+          ctx.save(); ctx.translate(361, 350); ctx.rotate(Math.floor(T * 60) * 0.5);
+          for (let i = 0; i < 10; i++) {
+            ctx.rotate(Math.PI / 5); ctx.fillStyle = `rgba(235,235,235,${(0.25 + 0.07 * i).toFixed(2)})`; ctx.fillRect(9, -1.2, 7, 2.4);
+          }
+          ctx.restore();
+        } else if (rcd <= 47) {                   // f46-47: a diagram on its own card over the fingertips
+          ctx.fillStyle = "#070707"; ctx.fillRect(0.3 * 698, 0.03 * 705, 0.4 * 698, 0.94 * 705);
+          ctx.strokeStyle = "rgba(235,235,235,0.85)"; ctx.lineWidth = 1.4;
+          for (const [cx, cy, r] of [[349, 360, 150], [322, 384, 104], [384, 330, 82], [356, 392, 58], [392, 404, 122], [336, 300, 66]]) {
+            ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.fillStyle = "#f0f0f0";
+          for (const [cx, cy] of [[349, 360], [362, 352], [338, 371], [402, 293], [455, 425], [352, 381]]) { ctx.beginPath(); ctx.arc(cx, cy, 2.6, 0, Math.PI * 2); ctx.fill(); }
+        } else {                                   // f48 on: the ring behind, the cards flashing every 4 frames (2 reel frames)
+          ctx.strokeStyle = "#4a4a4a"; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.arc(349, 352, 212, 0, Math.PI * 2); ctx.stroke();
+          const k = Math.min(KIND.length - 1, Math.floor((n - 76) / 4));
+          let base = k; while (KIND[base] !== "B") base--;
+          if (base !== k) drawCard(base, 349, 352);
+          drawCard(k, k === base ? 349 : 352, k === base ? 352 : 349);
+        }
+        ctx.filter = "none";
+        // the red glitch, reel f60-63 (2 frames each)
+        if (glitch === 0) {
+          ctx.fillStyle = "#d6283d"; ctx.fillRect(0.057 * 698, 0, 0.409 * 698, 0.096 * 705);
+        } else if (glitch === 1) {
+          ctx.fillStyle = "#a61f30"; ctx.fillRect(0.06 * 698, 0, 0.4 * 698, 0.096 * 705);
+          ctx.fillStyle = "#df2a40"; ctx.fillRect(0.47 * 698, 0, 0.45 * 698, 0.096 * 705);
+          ctx.fillStyle = "#000"; ctx.fillRect(0.46 * 698, 0, 0.01 * 698, 0.096 * 705);
+        } else if (glitch === 2) {
+          ctx.fillStyle = "rgba(220,40,62,0.82)"; ctx.fillRect(0.055 * 698, 0.09 * 705, 0.41 * 698, 0.38 * 705);
+          ctx.fillStyle = "#4e0c15"; ctx.fillRect(0, 0, 698, 0.09 * 705);
+          ctx.fillStyle = "#000"; ctx.fillRect(0.466 * 698, 0, 3, 0.09 * 705);
+        } else if (glitch === 3) {
+          ctx.fillStyle = "rgba(214,42,62,0.84)"; ctx.fillRect(0, 0, 698, 705);
+          ctx.fillStyle = "#3b0a10"; ctx.fillRect(0, 0, 698, 0.06 * 705);
+          ctx.fillStyle = "#000"; ctx.fillRect(0, 0.935 * 705, 698, 0.07 * 705);
+          ctx.fillRect(0.464 * 698, 0.06 * 705, 4, 0.875 * 705); ctx.fillRect(0, 0.493 * 705, 698, 4);
+        }
+        ctx.restore();
+      }
+      let scan = null;                            // faint old-TV lines
+      function drawScanlines(alpha) {
+        if (!scan) {
+          const c = document.createElement("canvas"); c.width = 4; c.height = 3;
+          const g = c.getContext("2d"); g.fillStyle = "rgba(0,0,0,1)"; g.fillRect(0, 0, 4, 1);
+          scan = ctx.createPattern(c, "repeat");
+        }
+        ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = scan; ctx.fillRect(0, 0, W, H); ctx.restore();
+      }
+
+      // ------------------------------------------------------------------ D: "a failing textile" (2.350-3.367)
+      const RX = 781, RY = 221, RW = 358, RH = 634;     // the cutout at rest, centred
+      const DRIFT = mono([64, 65, 66, 67, 68, 69, 70, 71, 75, 76, 77, 82, 84, 88, 92], [-123, -94.5, -81, -72, -64.5, -57, -51, -45, -28.5, -24, -21, -10.5, -7.5, -3, 0]);
+      const rectDx = (T) => { const rd = 64 + (T - 2.35) * 30; return rd >= 92 ? 0 : DRIFT(Math.max(64, rd)); };
+      function drawRect(n, T) {
+        const dx = rectDx(T), x = RX + dx;
+        ctx.drawImage(IMG.rect[clamp(n - 141, 0, IMG.rect.length - 1)], x, RY, RW, RH);
+        if (n <= 144) {                           // reel f64-65: the bar above, the red glitch's spill on the footage
+          ctx.fillStyle = "#050505"; ctx.fillRect(x - 15, RY - 69, RW + 18, 51);
+          ctx.save();
+          ctx.globalCompositeOperation = "multiply";
+          ctx.fillStyle = "#e8586c"; ctx.fillRect(x, RY + 0.52 * RH, RW, 0.48 * RH);
+          ctx.globalCompositeOperation = "source-over";
+          ctx.fillStyle = "rgba(232,64,90,0.55)"; ctx.fillRect(x + 0.87 * RW, RY + 0.52 * RH, 0.13 * RW, 0.43 * RH);
+          ctx.fillStyle = "rgba(226,44,70,0.85)"; ctx.fillRect(x, RY + 0.955 * RH, RW, 0.045 * RH);
+          ctx.restore();
+        }
+        if (n >= 145 && n <= 148) {               // a dashed scratch on the linen beside the cutout (reel f66-67)
+          ctx.save(); ctx.strokeStyle = "rgba(70,70,70,0.5)"; ctx.lineWidth = 2; ctx.setLineDash([24, 14]);
+          ctx.beginPath(); ctx.moveTo(x - 178, 180); ctx.lineTo(x - 178, 760); ctx.stroke(); ctx.restore();
+        }
+        // the words: grey on their first two frames, black, then faded on the last word frames (reel f103)
+        let a = 0;
+        if (n >= 145 && n <= 146) a = 0.38; else if (n >= 147 && n <= 197) a = 1; else if (n >= 198 && n <= 199) a = 0.4;
+        if (a > 0) {
+          ctx.save(); ctx.globalAlpha = a;
+          text(ctx, WORD.a, L.fHand, L.lsHand, "#0b0908", L.aX + dx, L.aBase);
+          text(ctx, WORD.failing, L.fHand, L.lsHand, "#0b0908", L.fX + dx, L.fBase);
+          if (n >= 169) text(ctx, WORD.textile, L.fHand, L.lsHand, "#b9415b", L.xX + dx, L.xBase);
+          ctx.restore();
+        }
+        if (n >= 165 && n <= 168) {               // the black bar where "textile" lands (reel f80-81)
+          const [bx, by, bw, bh] = L.xBox; ctx.fillStyle = "#050505"; ctx.fillRect(bx + dx, by, bw, bh);
+        }
+      }
+
+      // ------------------------------------------------------------------ the frame
+      function renderAt(t) {
+        const off = typeof window.__hfGetTimeOffset === "function" ? window.__hfGetTimeOffset() : 0;   // motion-blur passes
+        const T = t + off;
+        const n = Math.max(0, Math.floor(T * 60 + 1e-4));    // the 60 fps frame: cuts, words and pictures change on it
+        ctx.save();
+        ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
+        if (n <= 44) {
+          drawCar(n, T);
+          drawWordsA(n, T);
+          if (n >= 36) drawDots(n - 36, 24 - (n - 36) * 1.5, "#f4f1ec", true);
+        } else if (n <= 59) {
+          ctx.drawImage(IMG.texture, 0, 0, W, H);
+          drawTook(T);
+          if (n <= 54) drawDots(n - 36, 12 + (n - 45) * 1.6, "#080606", false);
+        } else if (n <= 140) {
+          ctx.drawImage(IMG.texture, 0, 0, W, H);
+          const rc = (T - 1.0) * 30 + 40, rcd = 40 + Math.floor((n - 60) / 2);
+          const glitch = n >= 133 ? Math.min(3, Math.floor((n - 133) / 2)) : -1;
+          drawWord(rc, glitch === 3 ? 0.72 : 1, glitch === 3 ? 2.2 : glitch === 2 ? 0.8 : 0);
+          const sh = shapeAt(rcd, rc);
+          if (sh.kind === "tall") drawTall(sh, rcd);
+          else if (sh.kind === "plus") drawPlus(sh);
+          else drawCircle(sh, n, T, rcd, glitch);
+          if (n >= 137) {                           // a pale scratch beside the shape (reel f62-63)
+            ctx.fillStyle = "rgba(255,255,255,0.55)"; ctx.fillRect(Math.round(sh.cx - sh.w / 2 - 44), 0, 2, H);
+          }
+          drawScanlines(0.05);
+        } else if (n <= 201) {
+          ctx.drawImage(IMG.texture, 0, 0, W, H);
+          drawRect(n, T);
+        } else {
+          ctx.drawImage(IMG.tail[clamp(n - 202, 0, IMG.tail.length - 1)], 0, 0, W, H);
+        }
+        ctx.restore();
+      }
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["berkshire"] = (async () => {
+        await Promise.all([
+          document.fonts.load('700 100px "InterDisplay"'), document.fonts.load('500 100px "InterDisplay"'),
+          document.fonts.load('400 100px "InterDisplay"'), document.fonts.load('400 100px "PoorStory"'),
+        ]);
+        await document.fonts.ready;
+        const [car, rect, tail, pics] = await Promise.all([SRC.car, SRC.rect, SRC.tail, SRC.pics].map((a) => Promise.all(a.map(load))));
+        Object.assign(IMG, { car, rect, tail, pics });
+        for (const [k, s] of Object.entries(SRC.one)) IMG[k] = await load(s);
+        L.eqLar = IMG.eqL.naturalWidth / IMG.eqL.naturalHeight || 4.563;
+        L.eqRar = IMG.eqR.naturalWidth / IMG.eqR.naturalHeight || 3.746;
+        const v = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+        WORD = {
+          the: v.wordThe || "The", same: v.wordSame || "Same", man: v.wordMan || "man", took: v.wordTook || "took",
+          brk: v.wordBerkshire || "BERKSHIRE HATHAWAY", a: v.wordA || "a", failing: v.wordFailing || "failing", textile: v.wordTextile || "textile",
+        };
+        layout();
+        const tl = gsap.timeline({ paused: true, onUpdate: () => renderAt(tl.time()) });
+        tl.to({ p: 0 }, { p: 1, duration: 3.784, ease: "none" }, 0);
+        window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+        renderAt(0);
+        window.__timelines["berkshire"] = tl;
+      })();
+    })();
+  </script>
+</template>
