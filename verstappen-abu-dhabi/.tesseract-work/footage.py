@@ -20,7 +20,7 @@ def probe(path):
 
 
 def make_select(shot):
-    """Cut [in - handle, in + srcdur + handle] from the original at full quality."""
+    """Cut [in - handle, in + srcdur + handle] from the original (CRF 18: transparent on these web sources, and keeps the .tsrct under GitHub's 100 MB file limit)."""
     src = os.path.join(ROOT, "broll", shot["src"] + ".mp4")
     srcdur = (shot["f1"] - shot["f0"]) / 30 * shot.get("rate", 1.0)
     start = max(0.0, shot["in"] - HANDLE)
@@ -29,7 +29,7 @@ def make_select(shot):
     if not os.path.exists(out):
         subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.3f}", "-i", src,
                                "-t", f"{srcdur + shot['handle'] + HANDLE:.3f}", "-c:v", "libx264",
-                               "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p", "-an", out])
+                               "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-an", out])
     shot["select"] = out
     shot["w"], shot["h"] = probe(out)
     return out
@@ -53,15 +53,19 @@ def import_select(project, shot):
 
 
 def frame_rect(shot):
-    """Cover-fit frame rect so the subject's x lands on its target x."""
+    """Cover-fit frame rect so the subject's x lands on its target x.
+
+    shot["box"] = [x0, y0, x1, y1] (source px) cover-fits only that part of the source: used to crop
+    burned-in captions off vertical Shorts and to fill the frame from a box or PiP inside a broadcast.
+    """
     w, h = shot["w"], shot["h"]
-    k = H / h
-    fw = w * k
-    sx = shot.get("sx", w / 2)
+    bx0, by0, bx1, by1 = shot.get("box", (0, 0, w, h))
+    k = max(W / (bx1 - bx0), H / (by1 - by0))
+    sx = shot.get("sx", (bx0 + bx1) / 2)
     tx = shot.get("tx", 540)
-    x0 = tx - sx * k
-    x0 = min(0.0, max(W - fw, x0))
-    return {"x": round(x0, 1), "y": 0.0, "width": round(fw, 1), "height": float(H)}, k, x0
+    x0 = min(-bx0 * k, max(W - bx1 * k, tx - sx * k))
+    y0 = min(-by0 * k, max(H - by1 * k, H / 2 - (by0 + by1) / 2 * k))
+    return {"x": round(x0, 1), "y": round(y0, 1), "width": round(w * k, 1), "height": round(h * k, 1)}, k, x0
 
 
 def place(b: Batch, shot, parent, broadcast_fx=True):
@@ -70,7 +74,7 @@ def place(b: Batch, shot, parent, broadcast_fx=True):
     sy = shot.get("sy", shot["h"] / 2)
     # Pivot for pushes: the subject (eyes / face) in canvas space.
     ax = x0 + shot.get("sx", shot["w"] / 2) * k
-    ay = sy * k
+    ay = rect["y"] + sy * k
     ax = min(max(ax, 0), W)
     lid = b.nid()
     f0, f1 = shot["f0"], shot["f1"]
@@ -83,6 +87,8 @@ def place(b: Batch, shot, parent, broadcast_fx=True):
            "transform": xf((ax, ay), (ax, shot.get("ty", ay)), shot.get("scale0", 100)),
            "source": {"assetId": shot["asset"], "fit": "cover", "sourceRect": rect}})
     shot["layer"] = lid
+    if shot.get("rate", 1.0) < 1:
+        b.add({"type": "setFxVideoFrameBlending", "layerId": lid, "enabled": True, "mode": "opticalFlow"})
     if shot.get("broadcast") and broadcast_fx:
         # Broadcast correction from "The look": saturation 0.85, temperature +4.
         b.effect(lid, {"type": "hueSaturation", "hue": 0, "saturation": -15, "lightness": 0})

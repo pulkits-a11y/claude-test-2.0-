@@ -67,7 +67,7 @@ def main():
            "activeRange": rng(0, TOTAL), "transform": xf()})
     b.effect(grade, {"type": "temperatureTint", "temperature": 6, "tint": 2})
     b.effect(grade, {"type": "hueSaturation", "hue": 0, "saturation": -10, "lightness": 0})
-    b.effect(grade, {"type": "brightnessContrast", "brightness": 0, "contrast": -5})
+    b.effect(grade, {"type": "brightnessContrast", "brightness": 0, "contrast": -15})  # plan: contrast 0.95 (AE /300)
 
     scene_names = ["S1 kid + Jos (Max's audio)", "S2 truck driver", "S3 Abu Dhabi + Hamilton",
                    "S4 nearly didn't finish", "S5 passing people (top-down)", "S6 one car ahead (top-down)",
@@ -86,7 +86,7 @@ def main():
     scenes.dip_and_card(b, groups[1])
     scenes.glitch(b, groups[1])
     hero = scenes.shot("3.4")
-    ham.build_ham(b, groups[3], hero, cut["heads"], cut["trophy"], cut["shards"])
+    ham.build_ham(b, groups[3], hero, cut["heads"], cut["trophy"], cut["shards"], cut["face_track"], cut["hero_mask"])
     textaudio.build_text(b, text_g)
     textaudio.build_audio(b, "max_b01", "vo_115", 32912)
 

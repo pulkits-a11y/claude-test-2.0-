@@ -66,12 +66,24 @@ class Batch:
 
     # ---- keyframes -------------------------------------------------------
     def keys(self, layer, prop, keys, layer_start_frame=0):
-        """keys: list of (frame_absolute, value, ease_into_this_key)."""
+        """keys: list of (frame_absolute, value, ease_into_this_key).
+
+        Tesseract applies a keyframe's easing to the segment that ENDS at it ("easing belongs to the
+        destination key", tesseract-motion motion.md), so each key carries its own ease. Keys on the
+        same frame are merged (later value, earlier ease).
+        """
+        merged = []
+        for f, v, e in sorted(keys, key=lambda k: k[0]):
+            if merged and merged[-1][0] == f:
+                merged[-1] = (f, v, merged[-1][2])
+            else:
+                merged.append((f, v, e))
         kfs = []
-        for f, v, e in keys:
+        for i, (f, v, e) in enumerate(merged):
+            out = e if i > 0 else "linear"
             self.kf_seq += 1
             kfs.append({"id": f"k{self.kf_seq}", "layerTime": ms(f) - ms(layer_start_frame),
-                        "value": {"type": "float", "value": float(v)}, "easing": easing(e)})
+                        "value": {"type": "float", "value": float(v)}, "easing": easing(out)})
         self.add({"type": "setFxPropertyKeyframes", "property": {"layerId": layer, "propertyType": prop},
                   "keyframes": kfs})
 

@@ -1,4 +1,6 @@
 """Captions, hero words and the two audio sources (Max from B01, the narrator)."""
+import json, os
+
 from lib import Batch, rng, ms, xf
 from text_cues import CUES
 
@@ -7,7 +9,21 @@ CAP_FONT = ("Inter Display Light", "Regular")   # stand-in for Neue Haas Grotesk
 HERO_FONT = ("Inter Display", "Regular")        # stand-in for Neue Haas Grotesk Display 55 Roman
 
 
+LUMA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "caption_luma.json")
+
+
 def build_text(b: Batch, parent):
+    # Caption contrast (plan): white, no shadow or box; where the frame is bright behind the words, a black
+    # solid at 25 % sits over the shot, under the text. Measured from a render (median luma >= 0.5 or
+    # 75th percentile >= 0.68 in a 200 px band at the text's y, x 72-940): see caption_luma.json.
+    bright = {d["i"] for d in json.load(open(LUMA))
+              if d["median"] >= 0.5 or d["p75"] >= 0.68} if os.path.exists(LUMA) else set()
+    for i, (words, style, x, y, f0, f1, size) in enumerate(CUES):
+        if i in bright:
+            solid = b.nid()
+            b.add({"type": "createFxRectLayer", "layerId": solid, "name": f"caption contrast 25 % ({words})",
+                   "parentLayerId": parent, "activeRange": rng(f0, f1), "transform": xf(opacity=25),
+                   "rect": {"size": [1080, 1920], "fillColor": [0, 0, 0, 1]}})
     for words, style, x, y, f0, f1, size in CUES:
         lid = b.nid()
         hero = style == "hero"

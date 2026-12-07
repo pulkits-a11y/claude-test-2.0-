@@ -54,3 +54,28 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def refine(img_path, poly_pts, band=14, iters=6, eps=1.0):
+    """GrabCut seeded by a rough hand-drawn outline: outside the outline is background,
+    deep inside it is foreground, and a band either side of it is left for GrabCut to decide."""
+    img = cv2.imread(img_path)
+    rough = np.zeros(img.shape[:2], np.uint8)
+    cv2.fillPoly(rough, [np.array(poly_pts, np.int32)], 255)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (band * 2 + 1, band * 2 + 1))
+    inner = cv2.erode(rough, k)
+    outer = cv2.dilate(rough, k)
+    mask = np.full(img.shape[:2], cv2.GC_BGD, np.uint8)
+    mask[outer > 0] = cv2.GC_PR_BGD
+    mask[rough > 0] = cv2.GC_PR_FGD
+    mask[inner > 0] = cv2.GC_FGD
+    bgd = np.zeros((1, 65), np.float64); fgd = np.zeros((1, 65), np.float64)
+    cv2.grabCut(img, mask, None, bgd, fgd, iters, cv2.GC_INIT_WITH_MASK)
+    fg = np.where((mask == cv2.GC_FGD) | (mask == cv2.GC_PR_FGD), 255, 0).astype(np.uint8)
+    kk = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+    fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, kk, iterations=1)
+    fg = cv2.morphologyEx(fg, cv2.MORPH_CLOSE, kk, iterations=2)
+    cnts, _ = cv2.findContours(fg, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    c = max(cnts, key=cv2.contourArea)
+    c = cv2.approxPolyDP(c, eps, True)
+    return [(float(p[0][0]), float(p[0][1])) for p in c]

@@ -18,7 +18,6 @@ MAXL = (540.0, 960.0)
 PLATE_W, PLATE_H = 2160.0, 3838.0      # 941x1672 plates at 2x: track ~1150 px wide, so a 400 px car is to scale
 PLATE_SCALE = 2160.0 / 941.0 * 100.0   # and the 55-64 % wide framings never show past the plate edges
 PLATE_X = -540.0
-SEAM = 240.0
 SPEED = 50.0                           # px per frame at 100 %
 
 # Camera framings: (f0, f1, scale keys [(f, s, ease)], target: canvas point Max's base sits on,
@@ -67,7 +66,8 @@ def car_plan():
     # T3 (55): all four cars of the stint, band y 720-920 kept clear for "four cars".
     t = (540, 1460)
     put("max", 595, (540, 1460), t, 55)
-    put("pia", 595, (600, 380), t, 55); put("nor", 595, (480, 600), t, 55)
+    # The McLarens run side by side above the "four cars" band, clear of the caption line (y 300-350).
+    put("pia", 595, (690, 520), t, 55); put("nor", 595, (420, 540), t, 55)
     put("ant", 595, (580, 1080), t, 55)
     put("rus", 595, (500, 1800), t, 55); put("rus", 618 - 1, (500, 2050), t, 55, "easeInQuad")
     # T4 (110): through the corner, Antonelli ahead at (600,760), Max closes 1500 -> 1300.
@@ -75,16 +75,17 @@ def car_plan():
     put("max", 618, (500, 1500), t, 110); put("max", 636 - 1, (500, 1300), t, 110, "easeInOutQuad")
     put("ant", 618, (600, 760), t, 110)
     put("nor", 618, (480, -1400), t, 110); put("pia", 618, (600, -2200), t, 110)
-    # T5 (125): the fight. Max draws alongside on the inside (-130 px), noses level at 647;
+    # T5 (125): the fight. Max draws alongside on the inside (-220 px), noses level at 647, with
+    # 440 px between the two cars so they never overlap;
     # Antonelli drops 120 px (647-655), fights back 80 px (655-659), then falls out the bottom.
     t = (540, 1320)
     put("max", 636, (540, 1320), t, 125)
-    put("max", 647, (410, 1320), t, 125, "easeInOutCubic")
-    put("max", 659, (410, 1320), t, 125, "easeInOutCubic")
+    put("max", 647, (320, 1320), t, 125, "easeInOutCubic")
+    put("max", 659, (320, 1320), t, 125, "easeInOutCubic")
     put("max", 667 - 1, (540, 1320), t, 125, "easeInOutCubic")
-    put("ant", 636, (660, 1060), t, 125); put("ant", 647, (660, 1320), t, 125, "easeInOutQuad")
-    put("ant", 655, (660, 1440), t, 125, "easeInOutQuad"); put("ant", 659, (660, 1360), t, 125, "easeOutQuad")
-    put("ant", 667 - 1, (660, 2400), t, 125, "easeInQuad")
+    put("ant", 636, (760, 1060), t, 125); put("ant", 647, (760, 1320), t, 125, "easeInOutQuad")
+    put("ant", 655, (760, 1440), t, 125, "easeInOutQuad"); put("ant", 659, (760, 1360), t, 125, "easeOutQuad")
+    put("ant", 667 - 1, (760, 2400), t, 125, "easeInQuad")
     # T7 (140 -> 60): camera rises off Max; Norris behind him falls away; empty track ahead.
     t = (540, 1150)
     put("max", 694, (540, 1150), t, 140)
@@ -98,19 +99,6 @@ def car_plan():
     put("pia", 748, (560, 700), t, 110); put("pia", 764 - 1, (560, 840), t, 110, "easeInOutQuad")
     # T10: the camera pushes about Piastri, who holds where T9 left him.
     return P
-
-
-def plates_layout():
-    """Content y of each plate (top edge), bottom to top, A03 (the corner) placed under T4."""
-    total = SPEED * (F1 - F0) + 4000
-    y = 1920.0 + 600 - PLATE_H
-    tiles = []
-    i = 0
-    while y > -total:
-        tiles.append(y)
-        y -= PLATE_H - SEAM        # overlap at each seam
-        i += 1
-    return tiles
 
 
 def scroll_keys():
@@ -157,45 +145,30 @@ def build_topdown(b: Batch, parent, cars, plate_assets, overlay_assets):
     b.effect(strip, {"type": "directionalBlur", "direction": 0, "blurLength": 10})
     b.keys(strip, "positionY", [(f, v, e) for f, v, e in scroll_keys()], 0)
 
-    # Plates and overlays, stacked bottom to top. A03 sits under T4's view.
-    tiles = plates_layout()
-    t4_center = MAXL[1] - scroll_at(627)          # content y under Max's base mid-T4
-    corner_idx = min(range(len(tiles)), key=lambda i: abs((tiles[i] + PLATE_H / 2) - (t4_center - 300)))
-    order = []
-    for i, y in enumerate(tiles):
-        name = "A03" if i == corner_idx else ("A01" if (i % 2 == 0) else "A02")
-        order.append((name, y))
-    for i, (name, y) in enumerate(order):
-        g = b.group(f"plate {i:02d} {name}", 0, TOTAL, parent=strip)
-        img = b.nid()
-        b.add({"type": "createFxImageLayer", "layerId": img, "name": f"{name} plate", "parentLayerId": g,
-               "activeRange": rng(F0, F1), "transform": xf((0, 0), (PLATE_X, y), PLATE_SCALE),
-               "source": {"assetId": plate_assets[name]}})
-        if i > 0:
-            # Feathered seam: the upper plate fades into the one below over the 120 px overlap.
-            m = b.nid()
-            b.add({"type": "createFxShapeLayer", "layerId": m, "name": f"seam mask {i:02d}", "parentLayerId": g,
-                   "insertIndex": 0, "activeRange": rng(F0, F1), "transform": xf(),
-                   "shape": {"path": rect_path(PLATE_X - 20, y + SEAM / 2, PLATE_W + 40, PLATE_H - SEAM / 2 + 20),
-                             "fills": [{"paint": {"type": "solid", "color": [1, 1, 1, 1]},
-                                        "fillRule": "nonZeroWinding", "blendMode": "normal", "opacity": 1}]}})
-            b.add({"type": "setFxLayerMasks", "layerId": img, "masks": [
-                {"id": b.nid(), "mode": "add", "opacity": 1, "inverted": False, "expansion": 0,
-                 "feather": [0, SEAM / 2], "layer": m}]})
-    # Overlays above the plates, moving with them.
-    for i, (name, y) in enumerate(order):
-        if i % 2 == 0:
-            o = b.nid()
-            b.add({"type": "createFxImageLayer", "layerId": o, "name": f"A04 tyre marks {i:02d}", "parentLayerId": strip,
-                   "insertIndex": 0, "activeRange": rng(F0, F1), "transform": xf((0, 0), (PLATE_X, y), PLATE_SCALE, opacity=70),
-                   "source": {"assetId": overlay_assets["A04"]}})
-            b.add({"type": "updateLayerField", "layerId": o, "propertyName": "blendMode", "value": "multiply"})
-        if i % 2 == 1:
-            o = b.nid()
-            b.add({"type": "createFxImageLayer", "layerId": o, "name": f"A05 floodlight pools {i:02d}", "parentLayerId": strip,
-                   "insertIndex": 0, "activeRange": rng(F0, F1), "transform": xf((0, 0), (PLATE_X, y), PLATE_SCALE, opacity=60),
-                   "source": {"assetId": overlay_assets["A05"]}})
-            b.add({"type": "updateLayerField", "layerId": o, "propertyName": "blendMode", "value": "screen"})
+    # Plates: each plate design is mirror-tiled (every other tile flipped vertically), so a tile's
+    # edge always meets the same row of pixels and the road runs on without a seam. The plate design
+    # changes only on the hard cuts between framings: A01 (kerb left) for T1-T5, the A03 corner over
+    # the whole of T4, A02 (kerb right) after the cutaway for T7-T10.
+    pia_T10 = car_plan()["pia"][-1][1]
+    for name, f0, f1, plate, overlays in [("A01 straight", 542, 694, "A01", True),
+                                          ("A02 straight", 694, F1, "A02", True)]:
+        y0, y1 = visible_content_y(f0, f1, pia_T10)
+        col = b.group(f"plates {name} (mirror-tiled) {f0}-{f1}", 0, TOTAL, parent=strip)
+        mirror_column(b, col, plate_assets[plate], plate, y0 - 400, y1 + 400, f0, f1)
+        if overlays:
+            mirror_column(b, col, overlay_assets["A04"], "A04 tyre marks", y0 - 400, y1 + 400, f0, f1,
+                          opacity=70, blend="multiply", index=0, offset=PLATE_H / 2)
+            mirror_column(b, col, overlay_assets["A05"], "A05 floodlight pools", y0 - 400, y1 + 400, f0, f1,
+                          opacity=60, blend="screen", index=0, offset=PLATE_H / 3)
+    # T4: the A03 corner as one plate covering the whole framing, above the A01 column.
+    y0, y1 = visible_content_y(618, 636, pia_T10)
+    corner = b.group("plate A03 corner (T4 only) 618-636", 0, TOTAL, parent=strip, index=0)
+    cy = (y0 + y1) / 2 + A03_DY
+    img = b.nid()
+    b.add({"type": "createFxImageLayer", "layerId": img, "name": "A03 plate", "parentLayerId": corner,
+           "activeRange": rng(618, 636),
+           "transform": xf((941 / 2, 1672 / 2), (PLATE_X + PLATE_W / 2 + A03_DX, cy), PLATE_SCALE),
+           "source": {"assetId": plate_assets["A03"]}})
 
     # Cars.
     plan = car_plan()
@@ -234,13 +207,12 @@ def build_topdown(b: Batch, parent, cars, plate_assets, overlay_assets):
     blur = b.effect(car_layers["max"], {"type": "gaussianBlur", "blurriness": 0})
     b.add({"type": "setFxLayerEffectParamAnimator", "layerId": car_layers["max"], "effectId": blur,
            "paramName": "blurriness", "dependencies": [],
-           "animator": {"type": "keyframes", "keyframes": [
+           "animator": {"type": "keyframes", "enabled": True, "keyframes": [
                {"id": "maxblur0", "layerTime": ms(F0), "value": {"type": "float", "value": 0}, "easing": {"type": "hold"}},
                {"id": "maxblur1", "layerTime": ms(748), "value": {"type": "float", "value": 6}, "easing": {"type": "hold"}},
                {"id": "maxblur2", "layerTime": ms(764), "value": {"type": "float", "value": 0}, "easing": {"type": "hold"}}]}})
 
     # Camera: each framing is a scale + anchor/position of TOPDOWN; framings change on hard cuts.
-    pia_T10 = plan["pia"][-1][1]
     sk, ax, ay, px, py = [], [], [], [], []
     for name, f0, f1, skeys, target, tkeys, _e in FRAMINGS:
         anchor = MAXL if name != "T10" else pia_T10
@@ -257,6 +229,53 @@ def build_topdown(b: Batch, parent, cars, plate_assets, overlay_assets):
     b.keys(cam, "anchorPointX", ax, 0); b.keys(cam, "anchorPointY", ay, 0)
     b.keys(cam, "positionX", px, 0); b.keys(cam, "positionY", py, 0)
     return cam
+
+
+A03_DX, A03_DY = 0.0, 0.0      # nudges the corner plate under T4's cars
+
+
+def visible_content_y(f0, f1, pia_T10):
+    """Strip-content y range seen on canvas between frames f0 and f1 (conservative)."""
+    lo, hi = 1e9, -1e9
+    ks = scroll_keys()
+    for name, a, z, skeys, target, tkeys, _e in FRAMINGS:
+        if z <= f0 or a >= f1:
+            continue
+        anchor = MAXL if name != "T10" else pia_T10
+        tgts = [target if name != "T10" else (540, 700)] + [p for _f, p, _e2 in (tkeys or [])]
+        scales = [s for _f, s, _e2 in skeys]
+        # The strip's scroll inside this framing runs between its two keys.
+        sc = [p for f, p, _e2 in ks if a <= f <= z]
+        for k in (min(scales), max(scales)):
+            for t in tgts:
+                top = anchor[1] + (0 - t[1]) / (k / 100)
+                bot = anchor[1] + (1920 - t[1]) / (k / 100)
+                for s in sc:
+                    lo = min(lo, top - s); hi = max(hi, bot - s)
+    return lo, hi
+
+
+def mirror_column(b, parent, asset, label, y0, y1, f0, f1, opacity=100, blend=None, index=None, offset=0.0):
+    """Tiles of one image from content y0 to y1, every other one flipped vertically (seamless)."""
+    step = PLATE_H - 2.0
+    k0 = math.floor((y0 - offset) / step)
+    k = k0
+    while k * step + offset < y1:
+        y = k * step + offset
+        flip = (k % 2 == 1)
+        lid = b.nid()
+        a = {"type": "createFxImageLayer", "layerId": lid,
+             "name": f"{label} tile {k - k0:02d}" + (" (flipped)" if flip else ""), "parentLayerId": parent,
+             "activeRange": rng(f0, f1),
+             "transform": xf((941 / 2, 1672 / 2), (PLATE_X + PLATE_W / 2, y + PLATE_H / 2),
+                             (PLATE_SCALE, -PLATE_SCALE if flip else PLATE_SCALE), opacity=opacity),
+             "source": {"assetId": asset}}
+        if index is not None:
+            a["insertIndex"] = index
+        b.add(a)
+        if blend:
+            b.add({"type": "updateLayerField", "layerId": lid, "propertyName": "blendMode", "value": blend})
+        k += 1
 
 
 def rect_path(x, y, w, h):

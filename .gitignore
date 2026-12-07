@@ -25,3 +25,8 @@ verstappen-abu-dhabi/.work/
 **/.tesseract-work/__pycache__/
 **/.tesseract-work/edits.json
 **/.tesseract-work/editable.json
+
+# Critic review scratch (deleted after delivery)
+**/.tesseract-work/critic-input/
+**/.tesseract-work/critic-frames/
+**/.tesseract-work/contact_tmp/
