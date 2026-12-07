@@ -4,82 +4,123 @@
  "vo_file": "voiceover/VO_narration_115.wav",
  "vo_length_s": 32.912,
  "max_clip": {
-  "source": "main reference (instagram.com/p/DeepaZUsuhK) 0.000-3.033 s, video with its own original audio, untreated",
-  "frames": "0-91"
+  "source": "main reference B01 (instagram.com/p/DeepaZUsuhK), its own original audio, untouched; picture comes from B02 (VPRO 2009 film), not B01",
+  "segments": [
+   {
+    "what": "\"My dad never said I was going to be a champion. He was always the opposite.\"",
+    "source_s": [
+     0.0,
+     3.0
+    ],
+    "frames": [
+     0,
+     90
+    ]
+   },
+   {
+    "what": "pause: 0.38 s of silence (0.5 s total with the natural gap)",
+    "source_s": null,
+    "frames": [
+     90,
+     101
+    ]
+   },
+   {
+    "what": "\"He would tell me I was going to be a truck driver or-\" (hard stop, 5 ms fade)",
+    "source_s": [
+     3.0,
+     5.04
+    ],
+    "frames": [
+     101,
+     162
+    ]
+   },
+   {
+    "what": "glitch, silent",
+    "source_s": null,
+    "frames": [
+     162,
+     167
+    ]
+   }
+  ],
+  "frames": "0-167"
  },
- "vo_timeline_offset_frames": 91,
- "total_frames": 1078,
+ "vo_timeline_offset_frames": 167,
+ "total_frames": 1154,
  "lines": [
   {
    "line": "L01",
-   "source": "main reference clip, its own audio, 0.000-3.033 s (frames 0-91)",
+   "source": "Max, B01 audio in two clips (see max_clip); frames 0-167",
    "vo_start": null,
    "vo_end": null,
    "frame_start": 0,
-   "frame_end": 91
+   "frame_end": 167,
+   "text": "My dad never said I was going to be a champion. He was always the opposite. [0.5 s pause] He would tell me I was going to be a truck driver or-"
   },
   {
    "line": "L02",
    "vo_start": 0.0,
    "vo_end": 2.38,
-   "frame_start": 91,
-   "frame_end": 162,
+   "frame_start": 167,
+   "frame_end": 238,
    "text": "His own dad said he'd end up as a truck driver."
   },
   {
    "line": "L03",
    "vo_start": 2.38,
    "vo_end": 6.58,
-   "frame_start": 162,
-   "frame_end": 288,
+   "frame_start": 238,
+   "frame_end": 364,
    "text": "Then, in Abu Dhabi, that truck driver broke a record he'd once shared with Lewis Hamilton."
   },
   {
    "line": "L04",
    "vo_start": 6.58,
    "vo_end": 12.5,
-   "frame_start": 288,
-   "frame_end": 466,
+   "frame_start": 364,
+   "frame_end": 542,
    "text": "And he nearly didn't finish the race. Halfway through the race, he said that his car was falling apart, and he almost retired it."
   },
   {
    "line": "L05",
    "vo_start": 12.5,
    "vo_end": 17.58,
-   "frame_start": 466,
-   "frame_end": 618,
+   "frame_start": 542,
+   "frame_end": 694,
    "text": "Then, he started passing people, four cars in the last stint, including Antonelli, the new world champion."
   },
   {
    "line": "L06",
    "vo_start": 17.58,
    "vo_end": 20.98,
-   "frame_start": 618,
-   "frame_end": 720,
+   "frame_start": 694,
+   "frame_end": 796,
    "text": "With two laps left, there's just one car ahead of him, and it's Oscar Piastri."
   },
   {
    "line": "L07",
    "vo_start": 20.98,
    "vo_end": 28.16,
-   "frame_start": 720,
-   "frame_end": 936,
+   "frame_start": 796,
+   "frame_end": 1012,
    "text": "He gets past Piastri with one lap to go, and wins Abu Dhabi for the sixth time, an all-time record. It's the 76th win of his career."
   },
   {
    "line": "L08",
    "vo_start": 28.16,
    "vo_end": 31.02,
-   "frame_start": 936,
-   "frame_end": 1022,
+   "frame_start": 1012,
+   "frame_end": 1098,
    "text": "He dedicated the win to his uncle, who passed away that week."
   },
   {
    "line": "L09",
    "vo_start": 31.02,
    "vo_end": 32.912,
-   "frame_start": 1022,
-   "frame_end": 1078,
+   "frame_start": 1098,
+   "frame_end": 1154,
    "text": "Not bad for a kid whose dad never said."
   }
  ],
