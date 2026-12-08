@@ -14,3 +14,19 @@ snapshots/
 node_modules/
 
 .DS_Store
+verstappen-abu-dhabi/.work/
+
+# Partial downloads
+*.part
+
+# Tesseract working files: schema dumps and checks are regenerated
+**/.tesseract-work/*.schema.json
+**/.tesseract-work/checks/
+**/.tesseract-work/__pycache__/
+**/.tesseract-work/edits.json
+**/.tesseract-work/editable.json
+
+# Critic review scratch (deleted after delivery)
+**/.tesseract-work/critic-input/
+**/.tesseract-work/critic-frames/
+**/.tesseract-work/contact_tmp/

@@ -1,0 +1,784 @@
+{
+ "fps": 30,
+ "speed": "115%",
+ "vo_file": "voiceover/VO_narration_115.wav",
+ "vo_length_s": 32.912,
+ "max_clip": {
+  "source": "main reference B01 (instagram.com/p/DeepaZUsuhK), its own original audio, untouched; picture comes from B02 (VPRO 2009 film), not B01",
+  "segments": [
+   {
+    "what": "\"My dad never said I was going to be a champion. He was always the opposite.\"",
+    "source_s": [
+     0.0,
+     3.0
+    ],
+    "frames": [
+     0,
+     90
+    ]
+   },
+   {
+    "what": "pause: 0.38 s of silence (0.5 s total with the natural gap)",
+    "source_s": null,
+    "frames": [
+     90,
+     101
+    ]
+   },
+   {
+    "what": "\"He would tell me I was going to be a truck driver or-\" (hard stop, 5 ms fade)",
+    "source_s": [
+     3.0,
+     5.04
+    ],
+    "frames": [
+     101,
+     162
+    ]
+   },
+   {
+    "what": "glitch, silent",
+    "source_s": null,
+    "frames": [
+     162,
+     167
+    ]
+   }
+  ],
+  "frames": "0-167"
+ },
+ "vo_timeline_offset_frames": 167,
+ "total_frames": 1154,
+ "lines": [
+  {
+   "line": "L01",
+   "source": "Max, B01 audio in two clips (see max_clip); frames 0-167",
+   "vo_start": null,
+   "vo_end": null,
+   "frame_start": 0,
+   "frame_end": 167,
+   "text": "My dad never said I was going to be a champion. He was always the opposite. [0.5 s pause] He would tell me I was going to be a truck driver or-"
+  },
+  {
+   "line": "L02",
+   "vo_start": 0.0,
+   "vo_end": 2.38,
+   "frame_start": 167,
+   "frame_end": 238,
+   "text": "His own dad said he'd end up as a truck driver."
+  },
+  {
+   "line": "L03",
+   "vo_start": 2.38,
+   "vo_end": 6.58,
+   "frame_start": 238,
+   "frame_end": 364,
+   "text": "Then, in Abu Dhabi, that truck driver broke a record he'd once shared with Lewis Hamilton."
+  },
+  {
+   "line": "L04",
+   "vo_start": 6.58,
+   "vo_end": 12.5,
+   "frame_start": 364,
+   "frame_end": 542,
+   "text": "And he nearly didn't finish the race. Halfway through the race, he said that his car was falling apart, and he almost retired it."
+  },
+  {
+   "line": "L05",
+   "vo_start": 12.5,
+   "vo_end": 17.58,
+   "frame_start": 542,
+   "frame_end": 694,
+   "text": "Then, he started passing people, four cars in the last stint, including Antonelli, the new world champion."
+  },
+  {
+   "line": "L06",
+   "vo_start": 17.58,
+   "vo_end": 20.98,
+   "frame_start": 694,
+   "frame_end": 796,
+   "text": "With two laps left, there's just one car ahead of him, and it's Oscar Piastri."
+  },
+  {
+   "line": "L07",
+   "vo_start": 20.98,
+   "vo_end": 28.16,
+   "frame_start": 796,
+   "frame_end": 1012,
+   "text": "He gets past Piastri with one lap to go, and wins Abu Dhabi for the sixth time, an all-time record. It's the 76th win of his career."
+  },
+  {
+   "line": "L08",
+   "vo_start": 28.16,
+   "vo_end": 31.02,
+   "frame_start": 1012,
+   "frame_end": 1098,
+   "text": "He dedicated the win to his uncle, who passed away that week."
+  },
+  {
+   "line": "L09",
+   "vo_start": 31.02,
+   "vo_end": 32.912,
+   "frame_start": 1098,
+   "frame_end": 1154,
+   "text": "Not bad for a kid whose dad never said."
+  }
+ ],
+ "narrator_words_in_vo_file": [
+  {
+   "word": "His",
+   "start": 0.0,
+   "end": 0.2
+  },
+  {
+   "word": "own",
+   "start": 0.2,
+   "end": 0.4
+  },
+  {
+   "word": "dad",
+   "start": 0.4,
+   "end": 0.62
+  },
+  {
+   "word": "said",
+   "start": 0.62,
+   "end": 0.92
+  },
+  {
+   "word": "he'd",
+   "start": 0.92,
+   "end": 1.16
+  },
+  {
+   "word": "end",
+   "start": 1.16,
+   "end": 1.22
+  },
+  {
+   "word": "up",
+   "start": 1.22,
+   "end": 1.36
+  },
+  {
+   "word": "as",
+   "start": 1.36,
+   "end": 1.46
+  },
+  {
+   "word": "a",
+   "start": 1.46,
+   "end": 1.64
+  },
+  {
+   "word": "truck",
+   "start": 1.64,
+   "end": 1.8
+  },
+  {
+   "word": "driver.",
+   "start": 1.8,
+   "end": 2.14
+  },
+  {
+   "word": "Then,",
+   "start": 2.38,
+   "end": 2.56
+  },
+  {
+   "word": "in",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "word": "Abu",
+   "start": 2.88,
+   "end": 3.1
+  },
+  {
+   "word": "Dhabi,",
+   "start": 3.1,
+   "end": 3.28
+  },
+  {
+   "word": "that",
+   "start": 3.48,
+   "end": 3.6
+  },
+  {
+   "word": "truck",
+   "start": 3.6,
+   "end": 3.9
+  },
+  {
+   "word": "driver",
+   "start": 3.9,
+   "end": 4.18
+  },
+  {
+   "word": "broke",
+   "start": 4.18,
+   "end": 4.4
+  },
+  {
+   "word": "a",
+   "start": 4.4,
+   "end": 4.66
+  },
+  {
+   "word": "record",
+   "start": 4.66,
+   "end": 4.92
+  },
+  {
+   "word": "he'd",
+   "start": 4.92,
+   "end": 5.22
+  },
+  {
+   "word": "once",
+   "start": 5.22,
+   "end": 5.38
+  },
+  {
+   "word": "shared",
+   "start": 5.38,
+   "end": 5.64
+  },
+  {
+   "word": "with",
+   "start": 5.64,
+   "end": 5.84
+  },
+  {
+   "word": "Lewis",
+   "start": 5.84,
+   "end": 6.06
+  },
+  {
+   "word": "Hamilton.",
+   "start": 6.06,
+   "end": 6.44
+  },
+  {
+   "word": "And",
+   "start": 6.58,
+   "end": 6.66
+  },
+  {
+   "word": "he",
+   "start": 6.66,
+   "end": 6.8
+  },
+  {
+   "word": "nearly",
+   "start": 6.8,
+   "end": 7.04
+  },
+  {
+   "word": "didn't",
+   "start": 7.04,
+   "end": 7.34
+  },
+  {
+   "word": "finish",
+   "start": 7.34,
+   "end": 7.58
+  },
+  {
+   "word": "the",
+   "start": 7.58,
+   "end": 7.78
+  },
+  {
+   "word": "race.",
+   "start": 7.78,
+   "end": 8.08
+  },
+  {
+   "word": "Halfway",
+   "start": 8.3,
+   "end": 8.6
+  },
+  {
+   "word": "through",
+   "start": 8.6,
+   "end": 8.82
+  },
+  {
+   "word": "the",
+   "start": 8.82,
+   "end": 8.98
+  },
+  {
+   "word": "race,",
+   "start": 8.98,
+   "end": 9.18
+  },
+  {
+   "word": "he",
+   "start": 9.34,
+   "end": 9.42
+  },
+  {
+   "word": "said",
+   "start": 9.42,
+   "end": 9.62
+  },
+  {
+   "word": "that",
+   "start": 9.62,
+   "end": 9.72
+  },
+  {
+   "word": "his",
+   "start": 9.72,
+   "end": 9.86
+  },
+  {
+   "word": "car",
+   "start": 9.86,
+   "end": 10.12
+  },
+  {
+   "word": "was",
+   "start": 10.12,
+   "end": 10.28
+  },
+  {
+   "word": "falling",
+   "start": 10.28,
+   "end": 10.62
+  },
+  {
+   "word": "apart,",
+   "start": 10.62,
+   "end": 11.06
+  },
+  {
+   "word": "and",
+   "start": 11.2,
+   "end": 11.28
+  },
+  {
+   "word": "he",
+   "start": 11.28,
+   "end": 11.42
+  },
+  {
+   "word": "almost",
+   "start": 11.42,
+   "end": 11.74
+  },
+  {
+   "word": "retired",
+   "start": 11.74,
+   "end": 12.18
+  },
+  {
+   "word": "it.",
+   "start": 12.18,
+   "end": 12.4
+  },
+  {
+   "word": "Then,",
+   "start": 12.5,
+   "end": 12.72
+  },
+  {
+   "word": "he",
+   "start": 12.92,
+   "end": 12.98
+  },
+  {
+   "word": "started",
+   "start": 12.98,
+   "end": 13.28
+  },
+  {
+   "word": "passing",
+   "start": 13.28,
+   "end": 13.68
+  },
+  {
+   "word": "people,",
+   "start": 13.68,
+   "end": 14.08
+  },
+  {
+   "word": "four",
+   "start": 14.28,
+   "end": 14.44
+  },
+  {
+   "word": "cars",
+   "start": 14.44,
+   "end": 14.76
+  },
+  {
+   "word": "in",
+   "start": 14.76,
+   "end": 14.9
+  },
+  {
+   "word": "the",
+   "start": 14.9,
+   "end": 15.02
+  },
+  {
+   "word": "last",
+   "start": 15.02,
+   "end": 15.2
+  },
+  {
+   "word": "stint,",
+   "start": 15.2,
+   "end": 15.54
+  },
+  {
+   "word": "including",
+   "start": 15.64,
+   "end": 16.0
+  },
+  {
+   "word": "Antonelli,",
+   "start": 16.0,
+   "end": 16.52
+  },
+  {
+   "word": "the",
+   "start": 16.68,
+   "end": 16.76
+  },
+  {
+   "word": "new",
+   "start": 16.76,
+   "end": 16.94
+  },
+  {
+   "word": "world",
+   "start": 16.94,
+   "end": 17.12
+  },
+  {
+   "word": "champion.",
+   "start": 17.12,
+   "end": 17.48
+  },
+  {
+   "word": "With",
+   "start": 17.58,
+   "end": 17.72
+  },
+  {
+   "word": "two",
+   "start": 17.72,
+   "end": 17.94
+  },
+  {
+   "word": "laps",
+   "start": 17.94,
+   "end": 18.14
+  },
+  {
+   "word": "left,",
+   "start": 18.14,
+   "end": 18.42
+  },
+  {
+   "word": "there's",
+   "start": 18.54,
+   "end": 18.68
+  },
+  {
+   "word": "just",
+   "start": 18.68,
+   "end": 18.84
+  },
+  {
+   "word": "one",
+   "start": 18.84,
+   "end": 19.16
+  },
+  {
+   "word": "car",
+   "start": 19.16,
+   "end": 19.38
+  },
+  {
+   "word": "ahead",
+   "start": 19.38,
+   "end": 19.6
+  },
+  {
+   "word": "of",
+   "start": 19.6,
+   "end": 19.72
+  },
+  {
+   "word": "him,",
+   "start": 19.72,
+   "end": 19.84
+  },
+  {
+   "word": "and",
+   "start": 19.9,
+   "end": 19.98
+  },
+  {
+   "word": "it's",
+   "start": 19.98,
+   "end": 20.22
+  },
+  {
+   "word": "Oscar",
+   "start": 20.22,
+   "end": 20.44
+  },
+  {
+   "word": "Piastri.",
+   "start": 20.44,
+   "end": 20.9
+  },
+  {
+   "word": "He",
+   "start": 20.98,
+   "end": 21.1
+  },
+  {
+   "word": "gets",
+   "start": 21.1,
+   "end": 21.28
+  },
+  {
+   "word": "past",
+   "start": 21.28,
+   "end": 21.6
+  },
+  {
+   "word": "Piastri",
+   "start": 21.6,
+   "end": 22.02
+  },
+  {
+   "word": "with",
+   "start": 22.02,
+   "end": 22.18
+  },
+  {
+   "word": "one",
+   "start": 22.18,
+   "end": 22.46
+  },
+  {
+   "word": "lap",
+   "start": 22.46,
+   "end": 22.64
+  },
+  {
+   "word": "to",
+   "start": 22.64,
+   "end": 22.8
+  },
+  {
+   "word": "go,",
+   "start": 22.8,
+   "end": 22.98
+  },
+  {
+   "word": "and",
+   "start": 23.08,
+   "end": 23.18
+  },
+  {
+   "word": "wins",
+   "start": 23.18,
+   "end": 23.48
+  },
+  {
+   "word": "Abu",
+   "start": 23.48,
+   "end": 23.78
+  },
+  {
+   "word": "Dhabi",
+   "start": 23.78,
+   "end": 23.94
+  },
+  {
+   "word": "for",
+   "start": 23.94,
+   "end": 24.16
+  },
+  {
+   "word": "the",
+   "start": 24.16,
+   "end": 24.4
+  },
+  {
+   "word": "sixth",
+   "start": 24.4,
+   "end": 24.62
+  },
+  {
+   "word": "time,",
+   "start": 24.62,
+   "end": 25.0
+  },
+  {
+   "word": "an",
+   "start": 25.06,
+   "end": 25.26
+  },
+  {
+   "word": "all-time",
+   "start": 25.26,
+   "end": 25.82
+  },
+  {
+   "word": "record.",
+   "start": 25.82,
+   "end": 26.18
+  },
+  {
+   "word": "It's",
+   "start": 26.24,
+   "end": 26.48
+  },
+  {
+   "word": "the",
+   "start": 26.48,
+   "end": 26.66
+  },
+  {
+   "word": "76th",
+   "start": 26.66,
+   "end": 27.44
+  },
+  {
+   "word": "win",
+   "start": 27.44,
+   "end": 27.58
+  },
+  {
+   "word": "of",
+   "start": 27.58,
+   "end": 27.68
+  },
+  {
+   "word": "his",
+   "start": 27.68,
+   "end": 27.84
+  },
+  {
+   "word": "career.",
+   "start": 27.84,
+   "end": 28.16
+  },
+  {
+   "word": "He",
+   "start": 28.16,
+   "end": 28.36
+  },
+  {
+   "word": "dedicated",
+   "start": 28.36,
+   "end": 28.78
+  },
+  {
+   "word": "the",
+   "start": 28.78,
+   "end": 28.98
+  },
+  {
+   "word": "win",
+   "start": 28.98,
+   "end": 29.1
+  },
+  {
+   "word": "to",
+   "start": 29.1,
+   "end": 29.26
+  },
+  {
+   "word": "his",
+   "start": 29.26,
+   "end": 29.36
+  },
+  {
+   "word": "uncle,",
+   "start": 29.36,
+   "end": 29.7
+  },
+  {
+   "word": "who",
+   "start": 29.86,
+   "end": 30.02
+  },
+  {
+   "word": "passed",
+   "start": 30.02,
+   "end": 30.18
+  },
+  {
+   "word": "away",
+   "start": 30.18,
+   "end": 30.48
+  },
+  {
+   "word": "that",
+   "start": 30.48,
+   "end": 30.66
+  },
+  {
+   "word": "week.",
+   "start": 30.66,
+   "end": 30.9
+  },
+  {
+   "word": "Not",
+   "start": 31.02,
+   "end": 31.14
+  },
+  {
+   "word": "bad",
+   "start": 31.14,
+   "end": 31.38
+  },
+  {
+   "word": "for",
+   "start": 31.38,
+   "end": 31.54
+  },
+  {
+   "word": "a",
+   "start": 31.54,
+   "end": 31.7
+  },
+  {
+   "word": "kid",
+   "start": 31.7,
+   "end": 31.84
+  },
+  {
+   "word": "whose",
+   "start": 31.84,
+   "end": 32.04
+  },
+  {
+   "word": "dad",
+   "start": 32.04,
+   "end": 32.28
+  },
+  {
+   "word": "never",
+   "start": 32.28,
+   "end": 32.5
+  },
+  {
+   "word": "said.",
+   "start": 32.5,
+   "end": 32.76
+  }
+ ]
+}
