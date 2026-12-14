@@ -1,0 +1,94 @@
+<template>
+  <style>
+
+@font-face { font-family: "PA Sans"; src: url("assets/fonts/FreeSansBold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Bold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Italic-latin.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #root video.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+
+    #root { background: #e7e7e7; }
+    #sF-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+    .tl-line { position: absolute; left: -200px; width: 2600px; top: 560px; height: 4px; background: #2b2b2b; }
+    .tl-tick { position: absolute; top: 551px; width: 4px; height: 22px; background: #2b2b2b; }
+    .tl-dot { position: absolute; top: 551px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #fee103; }
+    .pol { position: absolute; top: 236px; width: 392px; height: 290px; background: #fafafa; box-shadow: 0 10px 26px rgba(0,0,0,0.22); }
+    .pol video { position: absolute; left: 16px; top: 16px; width: 360px; height: 252px; }
+    .yr { position: absolute; top: 588px; width: 392px; text-align: left; font: 700 78px/1 "PA Serif"; color: #2f2f2f; letter-spacing: -0.01em; text-shadow: 0 2px 3px rgba(0,0,0,0.18); }
+    .yr span { display: inline-block; }
+    .box { position: absolute; top: 690px; width: 300px; height: 86px; background: #fee103; }
+    .lab { position: absolute; left: 26px; top: 16px; font: italic 400 50px/1 "PA Serif"; color: #2a2a2a; white-space: nowrap; }
+    .lab span { opacity: 0; }
+    .fxl { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+
+  </style>
+  <div id="root" data-composition-id="sF" data-width="1920" data-height="1080">
+    <div id="sF-cam">
+      <div class="tl-line"></div>
+      <div class="tl-tick" style="left:450px"></div>
+      <div class="tl-tick" style="left:560px"></div>
+      <div class="tl-tick" style="left:670px"></div>
+      <div class="tl-tick" style="left:780px"></div>
+      <div class="tl-tick" style="left:890px"></div>
+      <div class="tl-tick" style="left:1000px"></div>
+      <div class="tl-tick" style="left:1110px"></div>
+      <div class="tl-tick" style="left:1220px"></div>
+      <div class="tl-tick" style="left:1330px"></div>
+      <div class="tl-tick" style="left:1440px"></div>
+      <div class="tl-tick" style="left:1550px"></div>
+      <div class="tl-tick" style="left:1660px"></div>
+      <div class="tl-tick" style="left:1770px"></div>
+      <div class="tl-dot" style="left:340px"></div>
+      <div class="tl-dot" style="left:1020px"></div>
+      <div class="pol" style="left:300px">
+        <video id="sF-f1" class="clip" src="assets/clips/f1.mp4" muted playsinline data-start="0" data-duration="1.633333" data-hf-media-start-basis="local" data-track-index="2"></video>
+      </div>
+      <div id="sF-pol2" class="pol" style="left:980px">
+        <video id="sF-f2" class="clip" src="assets/clips/f2.mp4" muted playsinline data-start="0" data-duration="1.633333" data-hf-media-start-basis="local" data-track-index="3"></video>
+      </div>
+      <div class="yr" style="left:300px">2014</div>
+      <div class="yr" style="left:980px"><span id="sF-y0" style="opacity:0">2</span><span id="sF-y1" style="opacity:0">0</span><span id="sF-y2" style="opacity:0">1</span><span id="sF-y3" style="opacity:0">7</span></div>
+      <div class="box" style="left:300px"><div class="lab"><span style="opacity:1">Oculus</span></div></div>
+      <div class="box" style="left:980px"><div class="lab"><span id="sF-l0">A</span><span id="sF-l1">n</span><span id="sF-l2">d</span><span id="sF-l3">u</span><span id="sF-l4">r</span><span id="sF-l5">i</span><span id="sF-l6">l</span></div></div>
+    </div>
+    <div id="sF-vig" class="fxl" style="z-index:60;background:radial-gradient(ellipse at center, rgba(0,0,0,0) 28%, rgba(0,0,0,0.88) 100%)"></div>
+    <div id="sF-inv" class="fxl" style="z-index:62;background:#fff;mix-blend-mode:difference"></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sF-cam", { x: 0, scale: 1.0 }, { x: -170, scale: 1.045, duration: 1.633333, ease: "none" }, 0);
+    tl.fromTo("#sF-pol2", { opacity: 0 }, { opacity: 1, duration: 0.300000, ease: "power1.out" }, 0);
+    tl.fromTo("#sF-y0", { opacity: 0.6, filter: "blur(6px)", y: 8 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.100000, ease: "power2.out" }, 0.4);
+    tl.fromTo("#sF-y1", { opacity: 0.6, filter: "blur(6px)", y: 8 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.100000, ease: "power2.out" }, 0.466666);
+    tl.fromTo("#sF-y2", { opacity: 0.6, filter: "blur(6px)", y: 8 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.100000, ease: "power2.out" }, 0.533333);
+    tl.fromTo("#sF-y3", { opacity: 0.6, filter: "blur(6px)", y: 8 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.100000, ease: "power2.out" }, 0.6);
+    tl.set("#sF-l0", { opacity: 1 }, 0.9);
+    tl.set("#sF-l1", { opacity: 1 }, 0.966666);
+    tl.set("#sF-l2", { opacity: 1 }, 1.033333);
+    tl.set("#sF-l3", { opacity: 1 }, 1.1);
+    tl.set("#sF-l4", { opacity: 1 }, 1.166666);
+    tl.set("#sF-l5", { opacity: 1 }, 1.233333);
+    tl.set("#sF-l6", { opacity: 1 }, 1.3);
+    tl.set("#sF-vig", { opacity: 1 }, 1.433333);
+    tl.set("#sF-vig", { opacity: 0 }, 1.466666);
+    tl.set("#sF-vig", { opacity: 1 }, 1.5);
+    tl.set("#sF-vig", { opacity: 0 }, 1.533333);
+    tl.set("#sF-inv", { opacity: 1 }, 1.433333);
+    tl.set("#sF-inv", { opacity: 0 }, 1.466666);
+    tl.set("#sF-inv", { opacity: 1 }, 1.5);
+    tl.set("#sF-inv", { opacity: 0 }, 1.533333);
+    tl.set("#sF-inv", { opacity: 1 }, 1.566666);
+    tl.set("#sF-inv", { opacity: 0 }, 1.6);
+    tl.set("#sF-cam", { filter: "blur(9px)" }, 1.433333);
+    tl.set("#sF-cam", { filter: "blur(0px)" }, 1.466666);
+    tl.set("#sF-cam", { filter: "blur(5px)" }, 1.466666);
+    tl.set("#sF-cam", { filter: "blur(0px)" }, 1.5);
+    tl.set("#sF-cam", { filter: "blur(9px)" }, 1.5);
+    tl.set("#sF-cam", { filter: "blur(0px)" }, 1.533333);
+    window.__timelines["sF"] = tl;
+  </script>
+</template>

@@ -1,0 +1,24 @@
+<template>
+  <style>
+
+@font-face { font-family: "PA Sans"; src: url("assets/fonts/FreeSansBold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Bold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Italic-latin.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #root video.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+
+  </style>
+  <div id="root" data-composition-id="sJ1" data-width="1920" data-height="1080">
+    <video id="sJ1-j1" class="clip full" src="assets/clips/j1.mp4" muted playsinline data-start="0.000000" data-duration="0.500000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sJ1-j2" class="clip full" src="assets/clips/j2.mp4" muted playsinline data-start="0.500000" data-duration="0.400000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    window.__timelines["sJ1"] = tl;
+  </script>
+</template>

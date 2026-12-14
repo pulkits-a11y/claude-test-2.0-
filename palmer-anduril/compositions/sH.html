@@ -1,0 +1,39 @@
+<template>
+  <style>
+
+@font-face { font-family: "PA Sans"; src: url("assets/fonts/FreeSansBold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Bold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Italic-latin.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #root video.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .fxl { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+
+  </style>
+  <div id="root" data-composition-id="sH" data-width="1920" data-height="1080">
+    <video id="sH-h1" class="clip full" src="assets/clips/h1.mp4" muted playsinline data-start="0.000000" data-duration="0.566666" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sH-h2" class="clip full" src="assets/clips/h2.mp4" muted playsinline data-start="0.566666" data-duration="0.366666" data-hf-media-start-basis="local" data-track-index="1" data-color-grading='{"adjust": {"exposure": -0.35, "highlights": -0.5, "whites": -0.3}}' style="z-index:1;"></video>
+    <video id="sH-h3" class="clip full" src="assets/clips/h3.mp4" muted playsinline data-start="0.933333" data-duration="0.300000" data-hf-media-start-basis="local" data-track-index="1" data-color-grading='{"adjust": {"exposure": -0.35, "highlights": -0.5, "whites": -0.3}}' style="z-index:1;"></video>
+    <video id="sH-h4" class="clip full" src="assets/clips/h4.mp4" muted playsinline data-start="1.233333" data-duration="0.833333" data-hf-media-start-basis="local" data-track-index="1" data-color-grading='{"adjust": {"exposure": -0.35, "highlights": -0.5, "whites": -0.3}}' style="z-index:1;"></video>
+    <video id="sH-h5" class="clip full" src="assets/clips/h5.mp4" muted playsinline data-start="2.066666" data-duration="0.600000" data-hf-media-start-basis="local" data-track-index="1" data-color-grading='{"adjust": {"exposure": -0.35, "highlights": -0.5, "whites": -0.3}}' style="z-index:1;"></video>
+    <video id="sH-h6" class="clip full" src="assets/clips/h6.mp4" muted playsinline data-start="2.666666" data-duration="0.333333" data-hf-media-start-basis="local" data-track-index="1" data-color-grading='{"adjust": {"exposure": -0.35, "highlights": -0.5, "whites": -0.3}}' style="z-index:1;"></video>
+    <video id="sH-h7" class="clip full" src="assets/clips/h7.mp4" muted playsinline data-start="3.000000" data-duration="0.800000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sH-h8" class="clip full" src="assets/clips/h8.mp4" muted playsinline data-start="3.800000" data-duration="0.833333" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sH-h9" class="clip full" src="assets/clips/h9.mp4" muted playsinline data-start="4.633333" data-duration="0.433333" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sH-h10" class="clip full" src="assets/clips/h10.mp4" muted playsinline data-start="5.066666" data-duration="0.800000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sH-h11" class="clip full" src="assets/clips/h11.mp4" muted playsinline data-start="5.866666" data-duration="0.300000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sH-h12" class="clip full" src="assets/clips/h12.mp4" muted playsinline data-start="6.166666" data-duration="0.700000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sH-h13" class="clip full" src="assets/clips/h13.mp4" muted playsinline data-start="6.866666" data-duration="1.233333" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <div id="sH-inv" class="fxl" style="z-index:62;background:#fff;mix-blend-mode:difference"></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sH-h12", { scale: 1.0 }, { scale: 1.08, duration: 0.700000, ease: "power1.out" }, 6.166666);
+    tl.set("#sH-inv", { opacity: 1 }, 6.166666);
+    tl.set("#sH-inv", { opacity: 0 }, 6.866666);
+    window.__timelines["sH"] = tl;
+  </script>
+</template>

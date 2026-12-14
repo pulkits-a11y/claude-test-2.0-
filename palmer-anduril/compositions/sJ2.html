@@ -1,0 +1,77 @@
+<template>
+  <style>
+
+@font-face { font-family: "PA Sans"; src: url("assets/fonts/FreeSansBold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Bold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Italic-latin.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #root video.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+
+    #sJ2-wall { position: absolute; inset: 0; background: #e9dcc1 url("assets/tex/paper.jpg") center / cover; }
+    #sJ2-grunge { position: absolute; inset: 0; background: url("assets/tex/grunge2.jpg") center / cover; mix-blend-mode: multiply; opacity: 0.22; }
+    #sJ2-tint { position: absolute; inset: 0; background: #f2dfb6; mix-blend-mode: multiply; }
+    .wc { position: absolute; padding: 12px; background: #f6f1e6; box-shadow: 0 8px 20px rgba(0,0,0,0.28); }
+    .wc video { display: block; width: 330px; height: 220px; }
+    #sJ2-poster { position: absolute; left: 686px; top: 92px; width: 548px; padding: 14px 14px 0; background: #f7f3ea; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    #sJ2-poster video { position: absolute; left: 14px; top: 14px; width: 520px; height: 740px; }
+    #sJ2-pframe { position: relative; width: 520px; height: 740px; background: #000; }
+    #sJ2-plab { position: relative; height: 96px; }
+    .pl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 38px/1 "PA Sans"; letter-spacing: 0.04em; color: #111; white-space: nowrap; opacity: 0; }
+    .fxl { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+
+  </style>
+  <div id="root" data-composition-id="sJ2" data-width="1920" data-height="1080">
+    <div id="sJ2-fxw" style="position:absolute;inset:0">
+    <div id="sJ2-wall"></div>
+    <div id="sJ2-tint"></div>
+    <div class="wc" style="left:70px;top:90px;transform:rotate(-6deg)"><video id="sJ2-jw1" class="clip " src="assets/clips/jw1.mp4" muted playsinline data-start="0.000000" data-duration="2.500000" data-hf-media-start-basis="local" data-track-index="3" style="z-index:3;"></video></div>
+    <div class="wc" style="left:120px;top:420px;transform:rotate(4deg)"><video id="sJ2-jw2" class="clip " src="assets/clips/jw2.mp4" muted playsinline data-start="0.000000" data-duration="2.500000" data-hf-media-start-basis="local" data-track-index="3" style="z-index:3;"></video></div>
+    <div class="wc" style="left:60px;top:760px;transform:rotate(-3deg)"><video id="sJ2-jw3" class="clip " src="assets/clips/jw3.mp4" muted playsinline data-start="0.000000" data-duration="2.500000" data-hf-media-start-basis="local" data-track-index="3" style="z-index:3;"></video></div>
+    <div class="wc" style="left:1430px;top:80px;transform:rotate(5deg)"><video id="sJ2-jw4" class="clip " src="assets/clips/jw4.mp4" muted playsinline data-start="0.000000" data-duration="2.500000" data-hf-media-start-basis="local" data-track-index="3" style="z-index:3;"></video></div>
+    <div class="wc" style="left:1470px;top:420px;transform:rotate(-4deg)"><video id="sJ2-jw5" class="clip " src="assets/clips/jw5.mp4" muted playsinline data-start="0.000000" data-duration="2.500000" data-hf-media-start-basis="local" data-track-index="3" style="z-index:3;"></video></div>
+    <div class="wc" style="left:1400px;top:760px;transform:rotate(3deg)"><video id="sJ2-jw6" class="clip " src="assets/clips/jw6.mp4" muted playsinline data-start="0.000000" data-duration="2.500000" data-hf-media-start-basis="local" data-track-index="3" style="z-index:3;"></video></div>
+    <div id="sJ2-poster"><div id="sJ2-pframe"></div><div id="sJ2-plab"><div id="sJ2-pl1" class="pl">LOCKHEED MARTIN</div><div id="sJ2-pl2" class="pl">BOEING</div><div id="sJ2-pl3" class="pl">NORTHROP GRUMMAN</div></div>
+      <video id="sJ2-jp1" class="clip " src="assets/clips/jp1.mp4" muted playsinline data-start="0.000000" data-duration="0.566666" data-hf-media-start-basis="local" data-track-index="4" style="z-index:4;"></video>
+      <video id="sJ2-jp2" class="clip " src="assets/clips/jp2.mp4" muted playsinline data-start="0.566666" data-duration="0.700000" data-hf-media-start-basis="local" data-track-index="4" style="z-index:4;"></video>
+      <video id="sJ2-jp3" class="clip " src="assets/clips/jp3.mp4" muted playsinline data-start="1.266666" data-duration="1.233333" data-hf-media-start-basis="local" data-track-index="4" style="z-index:4;"></video>
+    </div>
+    <div id="sJ2-grunge"></div>
+    </div>
+    <div id="sJ2-warm" class="fxl" style="z-index:61;background:#ffc861;mix-blend-mode:multiply"></div>
+    <div id="sJ2-inv" class="fxl" style="z-index:62;background:#fff;mix-blend-mode:difference"></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.set(".pl", { opacity: 0 }, 0.0);
+    tl.set("#sJ2-pl1", { opacity: 1 }, 0.0);
+    tl.fromTo("#sJ2-poster", { scale: 1.07, rotation: -3.5 }, { scale: 1.0, rotation: -1.5, duration: 0.133333, ease: "power3.out" }, 0.0);
+    tl.set(".pl", { opacity: 0 }, 0.566666);
+    tl.set("#sJ2-pl2", { opacity: 1 }, 0.566666);
+    tl.fromTo("#sJ2-poster", { scale: 1.07, rotation: 2.5 }, { scale: 1.0, rotation: 1.0, duration: 0.133333, ease: "power3.out", immediateRender: false }, 0.566666);
+    tl.set(".pl", { opacity: 0 }, 1.266666);
+    tl.set("#sJ2-pl3", { opacity: 1 }, 1.266666);
+    tl.fromTo("#sJ2-poster", { scale: 1.07, rotation: -2.5 }, { scale: 1.0, rotation: -1.0, duration: 0.133333, ease: "power3.out", immediateRender: false }, 1.266666);
+    tl.fromTo("#sJ2-wall", { scale: 1.0 }, { scale: 1.05, duration: 2.500000, ease: "none" }, 0);
+    tl.set("#sJ2-warm", { opacity: 1 }, 2.4);
+    tl.set("#sJ2-warm", { opacity: 0 }, 2.433333);
+    tl.set("#sJ2-warm", { opacity: 1 }, 2.466666);
+    tl.set("#sJ2-warm", { opacity: 0 }, 2.5);
+    tl.set("#sJ2-inv", { opacity: 1 }, 2.366666);
+    tl.set("#sJ2-inv", { opacity: 0 }, 2.4);
+    tl.set("#sJ2-inv", { opacity: 1 }, 2.433333);
+    tl.set("#sJ2-inv", { opacity: 0 }, 2.466666);
+    tl.set("#sJ2-fxw", { filter: "blur(10px)" }, 2.366666);
+    tl.set("#sJ2-fxw", { filter: "blur(0px)" }, 2.4);
+    tl.set("#sJ2-fxw", { filter: "blur(7px)" }, 2.4);
+    tl.set("#sJ2-fxw", { filter: "blur(0px)" }, 2.433333);
+    tl.set("#sJ2-fxw", { filter: "blur(10px)" }, 2.433333);
+    tl.set("#sJ2-fxw", { filter: "blur(0px)" }, 2.466666);
+    tl.set("#sJ2-fxw", { filter: "blur(6px)" }, 2.466666);
+    tl.set("#sJ2-fxw", { filter: "blur(0px)" }, 2.5);
+    window.__timelines["sJ2"] = tl;
+  </script>
+</template>

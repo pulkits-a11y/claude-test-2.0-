@@ -1,0 +1,28 @@
+<template>
+  <style>
+
+@font-face { font-family: "PA Sans"; src: url("assets/fonts/FreeSansBold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Bold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Italic-latin.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #root video.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+
+  </style>
+  <div id="root" data-composition-id="sC" data-width="1920" data-height="1080">
+    <video id="sC-c1" class="clip full" src="assets/clips/c1.mp4" muted playsinline data-start="0.000000" data-duration="0.900000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sC-c2" class="clip full" src="assets/clips/c2.mp4" muted playsinline data-start="0.900000" data-duration="0.500000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sC-c3" class="clip full" src="assets/clips/c3.mp4" muted playsinline data-start="1.400000" data-duration="0.666666" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sC-c4" class="clip full" src="assets/clips/c4.mp4" muted playsinline data-start="2.066666" data-duration="0.733333" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sC-c5" class="clip full" src="assets/clips/c5.mp4" muted playsinline data-start="2.800000" data-duration="0.566666" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sC-c6" class="clip full" src="assets/clips/c6.mp4" muted playsinline data-start="3.366666" data-duration="0.700000" data-hf-media-start-basis="local" data-track-index="1" data-color-grading='{"adjust": {"exposure": -0.35, "highlights": -0.5, "whites": -0.3}}' style="z-index:1;"></video>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    window.__timelines["sC"] = tl;
+  </script>
+</template>

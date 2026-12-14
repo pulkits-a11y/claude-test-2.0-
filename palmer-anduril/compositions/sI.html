@@ -1,0 +1,30 @@
+<template>
+  <style>
+
+@font-face { font-family: "PA Sans"; src: url("assets/fonts/FreeSansBold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Bold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Italic-latin.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #root video.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .fxl { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+
+  </style>
+  <div id="root" data-composition-id="sI" data-width="1920" data-height="1080">
+    <video id="sI-i1" class="clip full" src="assets/clips/i1.mp4" muted playsinline data-start="0.000000" data-duration="0.800000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sI-i2" class="clip full" src="assets/clips/i2.mp4" muted playsinline data-start="0.800000" data-duration="0.366666" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sI-i3" class="clip full" src="assets/clips/i3.mp4" muted playsinline data-start="1.166666" data-duration="0.366666" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <div id="sI-inv" class="fxl" style="z-index:62;background:#fff;mix-blend-mode:difference"></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#sI-inv", { opacity: 1 }, 0.866666);
+    tl.set("#sI-inv", { opacity: 0 }, 1.166666);
+    tl.set("#sI-inv", { opacity: 1 }, 0.8);
+    tl.set("#sI-inv", { opacity: 0 }, 0.833333);
+    window.__timelines["sI"] = tl;
+  </script>
+</template>

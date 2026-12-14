@@ -1,0 +1,5 @@
+assets/audio/vo_raw.wav
+assets/audio/mix_check.wav
+.transcode-cache/
+.hyperframes/media-codec-cache.json
+.hyperframes/*.bak

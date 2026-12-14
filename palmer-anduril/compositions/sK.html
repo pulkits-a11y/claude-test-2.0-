@@ -1,0 +1,28 @@
+<template>
+  <style>
+
+@font-face { font-family: "PA Sans"; src: url("assets/fonts/FreeSansBold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Bold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Italic-latin.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #root video.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .fxl { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+
+  </style>
+  <div id="root" data-composition-id="sK" data-width="1920" data-height="1080">
+    <video id="sK-k1" class="clip full" src="assets/clips/k1.mp4" muted playsinline data-start="0.000000" data-duration="1.100000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sK-k2" class="clip full" src="assets/clips/k2.mp4" muted playsinline data-start="1.100000" data-duration="1.600000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <div id="sK-inv" class="fxl" style="z-index:62;background:#fff;mix-blend-mode:difference"></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sK-k2", { scale: 1.0 }, { scale: 1.05, duration: 1.600000, ease: "power1.out" }, 1.1);
+    tl.set("#sK-inv", { opacity: 1 }, 0.0);
+    tl.set("#sK-inv", { opacity: 0 }, 0.033333);
+    window.__timelines["sK"] = tl;
+  </script>
+</template>

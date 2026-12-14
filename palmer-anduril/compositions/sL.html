@@ -1,0 +1,37 @@
+<template>
+  <style>
+
+@font-face { font-family: "PA Sans"; src: url("assets/fonts/FreeSansBold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Bold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Italic-latin.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #root video.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+
+    #sL-script { position: absolute; left: 300px; top: 560px; z-index: 5; color: #fff; font-family: "PA Display"; font-style: italic; text-shadow: 0 2px 14px rgba(0,0,0,0.45); }
+    #sL-s1 { font-size: 78px; line-height: 1; margin-left: 120px; }
+    #sL-s2 { font-size: 170px; line-height: 0.9; }
+    #sL-card { position: absolute; inset: 0; background: #050505; z-index: 6; }
+    #sL-glyph { position: absolute; left: 0; right: 0; top: -80px; text-align: center; font: 700 1150px/1 "PA Sans"; color: #2a2a2a; }
+    #sL-ff { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font: 700 232px/0.86 "PA Sans"; letter-spacing: -0.02em; color: #c4060c;
+             -webkit-mask-image: url("assets/tex/grunge.jpg"); mask-image: url("assets/tex/grunge.jpg"); -webkit-mask-size: cover; mask-size: cover; mask-mode: luminance; }
+
+  </style>
+  <div id="root" data-composition-id="sL" data-width="1920" data-height="1080">
+    <video id="sL-l1" class="clip full" src="assets/clips/l1.mp4" muted playsinline data-start="0.000000" data-duration="0.666666" data-hf-media-start-basis="local" data-track-index="1" data-color-grading='{"adjust": {"contrast": 0.08}, "effects": {"chromaticAberration": 0.4, "chromaticAngle": 0}}' style="z-index:1;"></video>
+    <video id="sL-l2" class="clip full" src="assets/clips/l2.mp4" muted playsinline data-start="1.233333" data-duration="0.766666" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <div id="sL-script" class="clip" data-start="0" data-duration="0.666666" data-track-index="5"><div id="sL-s1">Peter</div><div id="sL-s2">Thiel</div></div>
+    <div id="sL-card" class="clip" data-start="0.666666" data-duration="0.566666" data-track-index="6" data-layout-allow-overlap data-layout-allow-overflow><div id="sL-glyph">$</div><div id="sL-ff">FOUNDERS<br>FUND</div></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sL-s1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.133333 }, 0);
+    tl.fromTo("#sL-s2", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.133333 }, 0.133333);
+    tl.fromTo("#sL-l1", { scale: 1.0 }, { scale: 1.06, duration: 0.666666, ease: "none" }, 0);
+    tl.fromTo("#sL-ff", { scale: 1.04 }, { scale: 1.0, duration: 0.566666, ease: "power2.out" }, 0.666666);
+    window.__timelines["sL"] = tl;
+  </script>
+</template>

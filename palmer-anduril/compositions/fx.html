@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .fxl { position: absolute; inset: 0; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="fx" data-width="1920" data-height="1080">
+    <div id="fx-white" class="fxl" style="background:#fff"></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#fx-white", { opacity: 1 }, 6.766666);
+    tl.set("#fx-white", { opacity: 0 }, 6.8);
+    tl.set("#fx-white", { opacity: 1 }, 6.833333);
+    tl.set("#fx-white", { opacity: 0 }, 6.866666);
+    tl.set("#fx-white", { opacity: 1 }, 6.9);
+    tl.set("#fx-white", { opacity: 0 }, 6.933333);
+    window.__timelines["fx"] = tl;
+  </script>
+</template>

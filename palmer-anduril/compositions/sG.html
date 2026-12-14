@@ -1,0 +1,35 @@
+<template>
+  <style>
+
+@font-face { font-family: "PA Sans"; src: url("assets/fonts/FreeSansBold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Bold-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "PA Serif"; src: url("assets/fonts/LiberationSerif-Italic-latin.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "PA Display"; src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #root video.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+
+    #sG-title { text-shadow: 0 0 18px rgba(255,255,255,0.45), 0 0 46px rgba(255,255,255,0.25); }
+    .tw { display: inline-block; opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="sG" data-width="1920" data-height="1080">
+    <video id="sG-g1" class="clip full" src="assets/clips/g1.mp4" muted playsinline data-start="0.000000" data-duration="0.800000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sG-g2" class="clip full" src="assets/clips/g2.mp4" muted playsinline data-start="0.800000" data-duration="0.700000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sG-g3" class="clip full" src="assets/clips/g3.mp4" muted playsinline data-start="1.500000" data-duration="0.900000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sG-g4" class="clip full" src="assets/clips/g4.mp4" muted playsinline data-start="2.400000" data-duration="0.600000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sG-g5" class="clip full" src="assets/clips/g5.mp4" muted playsinline data-start="3.000000" data-duration="0.700000" data-hf-media-start-basis="local" data-track-index="1" style="z-index:1;"></video>
+    <video id="sG-g3x" class="clip full" src="assets/clips/g3.mp4" muted playsinline data-start="1.933333" data-duration="0.133333" data-hf-media-start-basis="local" data-media-start="0.433333" data-track-index="2" data-color-grading='{"effects": {"digitalGlitch": 0.85, "digitalGlitchColorSplit": 0.7, "digitalGlitchLineTear": 0.7, "digitalGlitchPixelate": 0.2, "digitalGlitchBlockAmount": 0.6, "digitalGlitchBlockDisplacement": 0.55, "digitalGlitchBlockOpacity": 0, "digitalGlitchSpeed": 0.6}}' style="z-index:2;"></video>
+    <div id="sG-title" class="clip" data-start="0.766666" data-duration="0.733333" data-track-index="5" style="position:absolute;left:0;right:0;top:470px;z-index:5;text-align:center;font:400 168px/1 'PA Display';color:#fff;letter-spacing:0.005em;white-space:nowrap"><span id="sG-t1" class="tw">Lord</span> <span id="sG-t2" class="tw">of</span> <span id="sG-t3" class="tw">the</span> <span id="sG-t4" class="tw">Rings</span></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sG-t1", { opacity: 0.5, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.166666, ease: "power2.out" }, 0.766666);
+    tl.fromTo("#sG-t2", { opacity: 0.5, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.166666, ease: "power2.out" }, 1.0);
+    tl.fromTo("#sG-t3", { opacity: 0.5, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.166666, ease: "power2.out" }, 1.1);
+    tl.fromTo("#sG-t4", { opacity: 0.5, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.166666, ease: "power2.out" }, 1.2);
+    window.__timelines["sG"] = tl;
+  </script>
+</template>
