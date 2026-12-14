@@ -33,8 +33,8 @@ const TYPE1 = 61.5; // card 1: cap 45 px, baseline to baseline 80
 const LINE1 = 80;
 const TYPE2 = 69.5; // collage: cap 50.5 px, 91
 const LINE2 = 91;
-const LINE3 = 141.5; // card 2
-const TYPE3 = 113;
+const LINE3 = 100; // card 2 (reel 67 px at 960)
+const TYPE3 = 80; // cap 58 px (reel 39 px at 960)
 const TYPE4 = 103; // the last wall, inside its group (114 px on screen after the push)
 const CARD_W = 550;
 const CARD_H = 688;
@@ -47,14 +47,15 @@ const T_CLIP = 9 / 30; // f9: the cut-out shrinks 3.4% and is cropped to the car
 const T_CARD = 11 / 30; // f11: the card photo
 const CLICKS = [1.04, 1.2, 1.36, 1.52, 1.68, 1.84]; // the portrait clicks through the years on "Palmer Luckey"
 const CLICK_END = 2.0; // back to the official headshot
-const PULL = 2.24; // "At 17," snaps in (reel f56)
-const STEP1 = PULL + 1 / 30; // the card steps back (f57)
-const STEP2 = PULL + 4 / 30; // and again (f60); crop marks, the collage fades in
+const PULL = 2.24; // "At 17," snaps in (reel f56) and the pull-back starts (eased over 0.45 s, rendered at 15 fps)
+const STEP1 = PULL + 1 / 30; // the brackets turn into crop marks
+const PULL_END = 2.69; // the collage framing
+const COLLAGE_IN = 2.3; // the collage fades in from a blur over 0.45 s
 const PUSH = 5.74; // the push into card 2 (reel f134)
-const PUSH_END = PUSH + 0.6; // card 2 settled (f152)
-const B4X = 2650; // the last wall (the camera's end point in camera.json)
+const PUSH_END = PUSH + 0.36; // card 2 settled
+const B4X = 2700; // the last wall (the camera's end point in camera.json)
 const B4Y = -122;
-const K4 = 0.754; // the last wall's group scale (designed at zoom 1.107, seen at 1.468 after the push)
+const K4 = 1.104; // the last wall's group scale (designed at zoom 1.107, seen at 1.0044 after the push)
 const LIGHT0 = 8.45; // window light comes in (reel f276-f288), faint
 const LIGHT1 = 8.95;
 
@@ -293,35 +294,40 @@ const Card2: React.FC<{ t: number }> = ({ t }) => {
   return (
     <div style={{ position: "absolute", left: -CARD_W / 2, top: -CARD_H / 2, width: CARD_W, height: CARD_H, opacity: o }}>
       <Img src={staticFile("palmer_vr/img/card2.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
-      <Tag text="Long Beach," t={t} t0={PUSH + 0.55} top={CARD_H - 33 - 2 * 41.5 - 3} right={17} size={30} />
-      <Tag text="California" t={t} t0={PUSH + 0.68} top={CARD_H - 33 - 41.5} right={17} size={30} />
+      <Tag text="Long Beach," t={t} t0={PUSH + 0.42} top={CARD_H - 33 - 2 * 41.5 - 3} right={17} size={30} />
+      <Tag text="California" t={t} t0={PUSH + 0.55} top={CARD_H - 33 - 41.5} right={17} size={30} />
     </div>
   );
 };
 
 // the old headsets around card 1 ("every VR headset on the market"); reel f100 positions mapped to the board
 const COLLAGE: [string, number, number, number, number][] = [
-  ["famicom3d.jpg", 303, -823, 686, 468],
-  ["vb_set.jpg", -689, -252, 532, 705],
-  ["vb_ctrl.jpg", -52, 742, 641, 416],
-  ["vr_helm_b.jpg", -1264, -453, 510, 534],
-  ["nasa_view.jpg", -711, 490, 510, 634],
-  ["vb_leds.jpg", 1080, -640, 520, 520],
-  ["vr_helm.jpg", 1250, 430, 413, 755],
-  ["vb_visor.jpg", -1300, 330, 480, 560],
-  ["famicom_b.jpg", 643, 640, 541, 517],
+  // top row (cut by the frame's top edge, close above the card so no empty band opens as they rise)
+  ["vr_helm_b.jpg", -1150, -600, 510, 534],
+  ["famicom3d.jpg", -380, -600, 686, 468],
+  ["vb_leds.jpg", 560, -640, 520, 520],
+  // left
+  ["vb_set.jpg", -800, -20, 532, 705],
+  ["vb_visor.jpg", -1350, 420, 480, 560],
+  // bottom row
+  ["nasa_view.jpg", -620, 640, 510, 634],
+  ["vb_ctrl.jpg", 60, 640, 641, 416],
+  ["famicom_b.jpg", 760, 680, 541, 517],
+  // right, below the type
+  ["vr_helm.jpg", 1180, 450, 413, 755],
 ];
 const Collage: React.FC<{ t: number }> = ({ t }) => {
-  if (t < STEP2 || t > PUSH + 0.4) return null;
-  // all at once, sharp within ~0.2 s (reel f60 0.41 soft, f63 0.81, f66 1.0); out under the push's blur (f136-f144)
-  const o = ramp(t, STEP2, STEP2 + 0.2) * (1 - ramp(t, PUSH + 0.07, PUSH + 0.33));
+  if (t < COLLAGE_IN || t > PUSH + 0.4) return null;
+  // all at once, from a blur (reel f60 0.41 soft, f63 0.81, f66 1.0), slowed to 0.45 s; out under the push's blur
+  const p = ramp(t, COLLAGE_IN, COLLAGE_IN + 0.45, "outQuad");
+  const o = p * (1 - ramp(t, PUSH + 0.07, PUSH + 0.3));
   if (o <= 0.002) return null;
-  const b = 4 * (1 - EASE.outQuad((t - STEP2) / 0.2));
+  const b = 6 * (1 - p);
   return (
     <div style={{ position: "absolute", left: 0, top: 0, opacity: o, filter: b > 0.05 ? `blur(${b}px)` : undefined }}>
       {COLLAGE.map(([src, x, y, w, h], i) => (
-        // each photo rises at its own speed (reel: 31-44 px/s at 1440, i.e. 44-70 board px/s here) and grows a touch
-        <Photo key={i} src={src} x={x} y={y} w={w} h={h} t={t} t0={STEP2} dur={0.001} seed={40 + i} drift={driftFor(40 + i, [44, 70], [0, 0.007])} blur={0.7} tone="contrast(0.78) brightness(1.1)" />
+        // each photo rises slowly at its own speed (14-26 board px/s) and grows a touch: parallax, never a wobble
+        <Photo key={i} src={src} x={x} y={y} w={w} h={h} t={t} t0={COLLAGE_IN} dur={0.001} seed={40 + i} drift={driftFor(40 + i, [14, 26], [0, 0.004], 0.2, 4)} blur={0.7} tone="contrast(0.78) brightness(1.1)" />
       ))}
     </div>
   );
@@ -405,7 +411,7 @@ const KICK_BODY =
 
 // the wall the camera crosses (reel f175-f240): two columns of clippings and photos, then bare paper before the last wall
 const PanBoard: React.FC<{ t: number }> = ({ t }) => {
-  if (t < 6.3 || t > 8.3) return null;
+  if (t < 5.9 || t > 7.7) return null;
   const P = (p: Omit<React.ComponentProps<typeof Photo>, "t" | "drift">) => <Photo {...p} t={t} drift={driftFor(p.seed, [0, 4], [0, 0.004], 0.1, 3)} />;
   const C = (props: React.ComponentProps<typeof Clipping>) => (
     <div style={{ position: "absolute", inset: 0 }}>
@@ -414,20 +420,20 @@ const PanBoard: React.FC<{ t: number }> = ({ t }) => {
   );
   return (
     <>
-      <P src="" x={950} y={-268} w={372} h={344} rot={-0.8} t0={6.3} seed={71} shadow={0.16} radius={2}>
+      <P src="" x={1000} y={-300} w={372} h={344} rot={-0.8} t0={5.95} seed={71} shadow={0.16} radius={2}>
         <C w={560} h={518} fit={[372, 344]} masthead="THE COASTLINE CHRONICLE" date="LONG BEACH" head="Local teen builds his own VR headset" body={NEWS_BODY} photo="solder.jpg" photoH={170} headSize={40} />
       </P>
-      <P src="bench_wide.jpg" x={942} y={30} w={447} h={351} rot={0.6} t0={6.32} seed={72} />
-      <P src="dk1_smile.jpg" x={997} y={452} w={420} h={235} rot={-0.5} t0={6.34} seed={73} />
-      <P src="" x={1300} y={-330} w={300} h={380} rot={0.8} t0={6.36} seed={75} shadow={0.16} radius={2}>
+      <P src="bench_wide.jpg" x={980} y={60} w={447} h={351} rot={0.6} t0={5.97} seed={72} />
+      <P src="dk1_smile.jpg" x={1030} y={430} w={420} h={235} rot={-0.5} t0={5.99} seed={73} />
+      <P src="" x={1330} y={-330} w={300} h={380} rot={0.8} t0={6.01} seed={75} shadow={0.16} radius={2}>
         <C w={420} h={532} fit={[300, 380]} masthead="TECH WEEKLY" date="SEPT. 1, 2012" head="Backers pour $2.4 million into the Rift" body={KICK_BODY} headSize={36} />
       </P>
-      <P src="" x={1500} y={70} w={520} h={680} rot={1.2} t0={6.38} seed={77} shadow={0.14} radius={2}>
+      <P src="" x={1450} y={90} w={520} h={680} rot={1.2} t0={6.03} seed={77} shadow={0.14} radius={2}>
         <div style={{ position: "absolute", inset: 0 }}>
           <Notebook />
         </div>
       </P>
-      <P src="sketch.jpg" x={1330} y={500} w={420} h={236} rot={0.7} t0={6.4} seed={79} />
+      <P src="sketch.jpg" x={1350} y={520} w={420} h={236} rot={0.7} t0={6.05} seed={79} />
     </>
   );
 };
@@ -450,11 +456,11 @@ const B4Word: React.FC<{ text: string; t: number; t0: number; font: string; size
 const B4_TEXT_CY = B4Y - 62; // the statement's block centre (line 1's cap top to line 2's baseline)
 const LIGHT_BOX = { l: B4X - 1900, t: B4Y - 1210, w: 3600, h: 2400 };
 const Finale: React.FC<{ t: number }> = ({ t }) => {
-  if (t < 7.4) return null;
+  if (t < 6.5) return null;
   // the reel's last-wall photos float a little on their own (+2%/s growth against the type, a slow rise)
-  const P = (p: Omit<React.ComponentProps<typeof Photo>, "t" | "drift">) => <Photo {...p} t={t} dur={0.55} shadow={0.12} drift={driftFor(p.seed, [4, 12], [0.012, 0.022], 0.2)} />;
+  const P = (p: Omit<React.ComponentProps<typeof Photo>, "t" | "drift">) => <Photo {...p} t={t} dur={0.4} shadow={0.12} drift={driftFor(p.seed, [4, 12], [0.012, 0.022], 0.2)} />;
   const light = ramp(t, LIGHT0, LIGHT1, "inOutSine");
-  const words: [string, number][] = [["in", 7.92], ["his", 7.99], ["parents'", 8.06], ["garage", 8.14]];
+  const words: [string, number][] = [["in", 6.82], ["his", 6.97], ["parents'", 7.07], ["garage", 7.45]]; // on the voice
   const lightMove = `translate(${(t - LIGHT0) * 26}px, ${(t - LIGHT0) * 9}px) scaleX(-1)`;
   // the reel's statement sits in the light: the window's shadows fall around it, faint, and barely touch the type
   const clearPatch = `radial-gradient(ellipse 820px 330px at ${B4X - LIGHT_BOX.l}px ${B4_TEXT_CY - LIGHT_BOX.t}px, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.26) 50%, #000 100%)`;
@@ -473,17 +479,17 @@ const Finale: React.FC<{ t: number }> = ({ t }) => {
     <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: `${B4X}px ${B4Y}px`, transform: `scale(${K4})` }}>
       {/* soft photos framing the statement like the reel's f300 wall: two along the top edge, the slate right of the
           first line, a light clipping bottom-left, a photo bottom-right, none touching the type */}
-      <P src="dk1_on.jpg" x={B4X - 604} y={B4Y - 392} w={468} h={272} rot={-2.5} t0={8.25} seed={91} blur={4.5} tone={TONE} />
-      <P src="desk.jpg" x={B4X - 72} y={B4Y - 431} w={432} h={250} rot={1.5} t0={7.75} seed={92} blur={4.5} tone={TONE} />
-      <P src="" x={B4X + 649} y={B4Y - 302} w={396} h={221} rot={2.5} t0={8.1} seed={93} blur={2.2} radius={4}>
+      <P src="dk1_on.jpg" x={B4X - 604} y={B4Y - 392} w={468} h={272} rot={-2.5} t0={6.65} seed={91} blur={4.5} tone={TONE} />
+      <P src="desk.jpg" x={B4X - 72} y={B4Y - 431} w={432} h={250} rot={1.5} t0={6.5} seed={92} blur={4.5} tone={TONE} />
+      <P src="" x={B4X + 649} y={B4Y - 302} w={396} h={221} rot={2.5} t0={6.6} seed={93} blur={2.2} radius={4}>
         <Chalkboard size={80} />
       </P>
-      <P src="" x={B4X - 455} y={B4Y + 329} w={595} h={396} rot={-1} t0={7.55} seed={96} blur={2} radius={2}>
+      <P src="" x={B4X - 455} y={B4Y + 329} w={595} h={396} rot={-1} t0={6.45} seed={96} blur={2} radius={2}>
         <div style={{ position: "absolute", inset: 0 }}>
           <Clipping w={760} h={506} fit={[595, 396]} masthead="TECH WEEKLY" date="AUG. 1, 2012" head="Oculus Rift: step into the game" body={KICK_BODY} photo="dk1_front.jpg" photoH={236} photoPos="88% 80%" photoZoom={1.5} headSize={40} />
         </div>
       </P>
-      <P src="wear_dk1.jpg" x={B4X + 446} y={B4Y + 306} w={540} h={414} rot={2} t0={8.0} seed={95} blur={3} tone={TONE} />
+      <P src="wear_dk1.jpg" x={B4X + 446} y={B4Y + 306} w={540} h={414} rot={2} t0={6.55} seed={95} blur={3} tone={TONE} />
       {/* window light falling across the wall: faint, and kept off the statement */}
       {light > 0.001 ? (
         <>
@@ -540,7 +546,7 @@ function arrive(sec: number, t: number, t0: number): Style {
     const p = EASE.outQuad((t - t0) / 0.133);
     return { opacity: p, blur: (1 - p) * 4, dx: (1 - p) * 13, dy: 0 };
   }
-  if (sec === 2) return { opacity: clamp((t - t0) / 0.033), blur: 0, dx: 0, dy: 0 };
+  if (sec === 2) return { opacity: t >= t0 ? 1 : 0, blur: 0, dx: 0, dy: 0 };
   const p = EASE.outQuad((t - t0) / 0.15);
   return { opacity: p, blur: (1 - p) * 5, dx: 0, dy: 0 };
 }
@@ -570,7 +576,7 @@ const TypeLayer: React.FC<{ t: number; c: Cam; secs: number[] }> = ({ t, c, secs
   const out: React.ReactNode[] = [];
   const r = cardRect(c);
   // the collage type keeps its place through the pull-back's steps and through the push (where the card covers it)
-  const r2 = t < STEP2 ? cardRect(camera(STEP2)) : t >= PUSH ? cardRect(camera(PUSH)) : r;
+  const r2 = t < PULL_END ? cardRect(camera(PULL_END)) : t >= PUSH ? cardRect(camera(PUSH)) : r;
   const k2 = shown2(t);
   const anchor2 = (j: number) => r2.cy - 41.5 + sec2Off(Math.max(1, k2), j);
   if (secs.includes(1)) {
@@ -600,13 +606,13 @@ const TypeLayer: React.FC<{ t: number; c: Cam; secs: number[] }> = ({ t, c, secs
     });
   }
   if (secs.includes(3) && t >= t0Of(SEC3[0])) {
-    // card 2: right-aligned 13 px left of the card, placed where the card settles (reel f143: the words arrive while
+    // card 2: right-aligned 9 px left of the card, the block centred 151 px below its centre (reel f170), placed where the card settles (reel f143: the words arrive while
     // the card is still growing), then riding with it
     const r3 = t < PUSH_END ? cardRect(camera(PUSH_END)) : r;
     const shown3 = SEC3.filter((l) => t0Of(l) <= t).length;
     SEC3.forEach((ln, j) => {
       if (t < t0Of(ln)) return;
-      out.push(<TextLine key={`3-${j}`} words={ln.words} t={t} sec={3} x={r3.l - 13} y={r3.cy + 254 + (j - 1) * LINE3} size={TYPE3} bold={j === shown3 - 1} align="right" />);
+      out.push(<TextLine key={`3-${j}`} words={ln.words} t={t} sec={3} x={r3.l - 9} y={r3.cy + 180 + (j - 1) * LINE3} size={TYPE3} bold={j === shown3 - 1} align="right" />);
     });
   }
   return <>{out}</>;
@@ -632,9 +638,9 @@ const Brackets: React.FC<{ t: number; c: Cam }> = ({ t, c }) => {
     inward = false;
   } else {
     o = 1;
-    const k = c.z / 1.274;
-    gap = 40 * k;
-    arm = 46 * k;
+    const k = c.z / 0.87;
+    gap = 28.5 * k;
+    arm = 33 * k;
     inward = true;
   }
   if (o <= 0.002 || r.r < -100 || r.l > W + 100) return null;

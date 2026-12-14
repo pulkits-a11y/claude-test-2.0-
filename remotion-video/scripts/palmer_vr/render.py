@@ -2,7 +2,8 @@
 
 Every output frame is the average of exact sub-frames across the reel's exposure, ~1/68 s (16-bit average in ffmpeg,
 so the flat paper does not band). The number of sub-frames follows the camera's on-screen speed (src/PalmerVR/camera.json):
-one on the slow drifts, up to 20 on the pan, so fast moves smear like the reel's and nothing strobes.
+one on the slow drifts, more on fast moves. Where the reel drops to 15 fps (the pull-back, the push and the pan) each
+1/15 s step is drawn once as the reel draws it, a double exposure, and held.
 The composition is 30 fps; at --fps 60 every composition frame f is drawn at f and f + 0.5.
 
 usage (from remotion-video/):
@@ -99,21 +100,41 @@ def cam(t):
 
 SWAP = [s[1] for s in CAM["z"] if s[0] == "set"]
 
-def blur_len(t):
-    """Longest on-screen smear (px) of any frame corner over one shutter interval centred on t."""
-    t0, t1 = t - SHUTTER / 2, t + SHUTTER / 2
+def smear(t0, t1):
+    """Longest on-screen travel (px) of any frame corner between t0 and t1 (camera only)."""
     if any(t0 <= s <= t1 for s in SWAP):
         return 0.0
     za, xa, ya = cam(t0)
     zb, xb, yb = cam(t1)
-    zm, xm, ym = cam(t)
+    tm = (t0 + t1) / 2
+    zm, xm, ym = cam(tm)
     best = 0.0
     for sx, sy in ((0, 0), (W, 0), (0, H), (W, H), (W / 2, H / 2)):
-        bx, by = xm + (sx - W / 2) / zm, ym + (sy - H / 2) / zm  # the board point under this corner at t
+        bx, by = xm + (sx - W / 2) / zm, ym + (sy - H / 2) / zm  # the board point under this corner at tm
         pa = (W / 2 + (bx - xa) * za, H / 2 + (by - ya) * za)
         pb = (W / 2 + (bx - xb) * zb, H / 2 + (by - yb) * zb)
         best = max(best, math.hypot(pb[0] - pa[0], pb[1] - pa[1]))
     return best
+
+def blur_len(t):
+    """Longest on-screen smear (px) of any frame corner over one shutter interval centred on t."""
+    return smear(t - SHUTTER / 2, t + SHUTTER / 2)
+
+# The reel's fast moves update at 15 fps (the pull-back to the collage, the push and the pan), each image a double
+# exposure: two crisp positions. In these windows every 1/15 s step (counted from the window's start, so a transition
+# lands on a step) is drawn once, two sub-frames EXPO apart when the camera moves, and held; elsewhere frames are
+# continuous with a 1/68 s shutter. EXPO is set so the doubling at our pan's peak matches the reel's (~60 px).
+STEPPED = [(2.24, 2.76), (5.74, 7.34)]
+STEP, EXPO = 1 / 15, 1 / 140
+
+def step_of(t):
+    for i, (w0, w1) in enumerate(STEPPED):
+        if w0 <= t < w1:
+            return (i, math.floor((t - w0) / STEP + 1e-6))
+    return None
+
+def step_start(st):
+    return STEPPED[st[0]][0] + st[1] * STEP
 
 PUSH = 5.74
 DEFOCUS = [(0, 0), (0.067, 1.5), (0.133, 3.5), (0.2, 5), (0.27, 5), (0.4, 4), (0.53, 4), (0.6, 3.5), (0.67, 2.5), (0.73, 1.2), (0.8, 0)]
@@ -142,10 +163,32 @@ if a.frames:
     frames = [k for k in frames if k in sel]
 
 jobs = []  # (output frame, composition frame, samples, shutter in comp frames, offset)
-for k in frames:
-    n = samples(k)
-    f, off = divmod(k, K)
-    jobs.append((k, f, n, SHUTTER * CFPS, off / K))
+copies = {}  # output frame -> the output frame whose image it holds (15 fps steps)
+rep = {}  # step -> its first output frame over the whole film
+for k in range(NOUT):
+    st = step_of(k / a.fps)
+    if st is not None and st not in rep:
+        rep[st] = k
+need = set(frames)
+for k in frames:  # a held frame whose step image is not in this batch and not on disk renders it too
+    st = step_of(k / a.fps)
+    if st is not None and rep[st] != k:
+        need.add(rep[st])
+for k in sorted(need):
+    st = step_of(k / a.fps)
+    if st is None:
+        n = samples(k)
+        f, off = divmod(k, K)
+        jobs.append((k, f, n, SHUTTER * CFPS, off / K))
+        continue
+    if rep[st] != k:
+        copies[k] = rep[st]
+        continue
+    t0 = step_start(st)
+    n = 1 if a.draft or smear(t0, t0 + EXPO) < 2.0 else 2
+    fc = (t0 + EXPO / 2) * CFPS
+    f = int(math.floor(fc))
+    jobs.append((k, f, n, 2 * EXPO * CFPS, fc - f))  # two samples at t0 and t0 + EXPO
 print(f"{len(jobs)} frames, {sum(j[2] for j in jobs)} sub-frames, max {max(j[2] for j in jobs)} per frame", flush=True)
 if a.plan:
     sys.exit(0)
@@ -176,6 +219,8 @@ for p in procs:
 
 for k, f, n, sh, off in todo:
     dst = os.path.join(work, "seq", f"k{k:04d}.png")
+    if os.path.exists(dst):
+        continue
     srcs = [sub_name(f, off, j) for j in range(n)]
     if n == 1:
         shutil.move(srcs[0], dst)
@@ -189,6 +234,11 @@ for k, f, n, sh, off in todo:
     for s in srcs:
         os.remove(s)
     os.remove(lst)
+
+for k, kr in copies.items():
+    dst = os.path.join(work, "seq", f"k{k:04d}.png")
+    if not os.path.exists(dst):
+        shutil.copyfile(os.path.join(work, "seq", f"k{kr:04d}.png"), dst)
 
 if not a.frames:
     crf = a.crf if a.crf is not None else (12 if a.fps == 60 else 14)
