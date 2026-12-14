@@ -1,7 +1,7 @@
 """Render PalmerVR with real motion blur and the voiceover.
 
-Every output frame is the average of exact sub-frames across a 180-degree shutter (16-bit average in ffmpeg, so the
-flat paper does not band). The number of sub-frames follows the camera's on-screen speed (src/PalmerVR/camera.json):
+Every output frame is the average of exact sub-frames across the reel's exposure, ~1/68 s (16-bit average in ffmpeg,
+so the flat paper does not band). The number of sub-frames follows the camera's on-screen speed (src/PalmerVR/camera.json):
 one on the slow drifts, up to 20 on the pan, so fast moves smear like the reel's and nothing strobes.
 The composition is 30 fps; at --fps 60 every composition frame f is drawn at f and f + 0.5.
 
@@ -30,7 +30,7 @@ CAM = json.load(open(os.path.join(ROOT, "src/PalmerVR/camera.json")))
 DUR, CFPS, W, H = 9.5, 30, 1920, 1080
 K = a.fps // CFPS
 NOUT = int(round(DUR * a.fps))
-SHUTTER = 0.5 / a.fps  # seconds, 180 degrees
+SHUTTER = 1 / 68  # seconds: the reel's exposure (its pan frames show a double image ~22% of a 15 fps step long)
 
 EASE = {
     "linear": lambda x: x,
@@ -44,6 +44,30 @@ EASE = {
     "inOutCubic": lambda x: 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2,
 }
 
+def pchip(pts, u):
+    """Monotone cubic through [[u, v], ...] (the same as pchip() in src/PalmerVR/index.tsx)."""
+    n = len(pts)
+    if u <= pts[0][0]:
+        return pts[0][1]
+    if u >= pts[-1][0]:
+        return pts[-1][1]
+    h = [pts[i + 1][0] - pts[i][0] for i in range(n - 1)]
+    d = [(pts[i + 1][1] - pts[i][1]) / h[i] for i in range(n - 1)]
+    m = [0.0] * n
+    m[0], m[-1] = d[0], d[-1]
+    for i in range(1, n - 1):
+        if d[i - 1] * d[i] <= 0:
+            m[i] = 0.0
+        else:
+            w1, w2 = 2 * h[i] + h[i - 1], h[i] + 2 * h[i - 1]
+            m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i])
+    i = 0
+    while i < n - 2 and u > pts[i + 1][0]:
+        i += 1
+    s = (u - pts[i][0]) / h[i]
+    return ((2 * s ** 3 - 3 * s ** 2 + 1) * pts[i][1] + (s ** 3 - 2 * s ** 2 + s) * h[i] * m[i]
+            + (-2 * s ** 3 + 3 * s ** 2) * pts[i + 1][1] + (s ** 3 - s ** 2) * h[i] * m[i + 1])
+
 def channel(segs, base, t, log):
     enc = math.log if log else (lambda v: v)
     v = enc(base)
@@ -51,6 +75,14 @@ def channel(segs, base, t, log):
         if s[0] == "set":
             if t >= s[1]:
                 v = enc(s[2]); continue
+            break
+        if s[0] == "table":
+            _, t0, t1, to, pts = s
+            if t < t0:
+                break
+            if t >= t1:
+                v = enc(to); continue
+            v = v + (enc(to) - v) * pchip(pts, (t - t0) / (t1 - t0))
             break
         t0, t1, to, e = s
         if t < t0:
@@ -83,55 +115,23 @@ def blur_len(t):
         best = max(best, math.hypot(pb[0] - pa[0], pb[1] - pa[1]))
     return best
 
-def cut_edges(t):
-    """Screen y of the opening cut-out's top and bottom, its half width, and the backdrop band's edges (index.tsx cutPose,
-    backdropInset): the snap into the card is not a camera move, so its smear is measured here."""
-    keys = [(0.0, 1.148, 0.152, "linear"), (0.267, 1.187, 0.117, "linear"), (0.3, 1.07, 0.008, "outCubic"),
-            (0.333, 1.07, 0.008, "linear"), (0.367, 1.0, 0.0, "inOutSine")]
-    s, d = 1.0, 0.0
-    if t <= 0:
-        s, d = keys[0][1], keys[0][2]
-    else:
-        for i in range(1, len(keys)):
-            tb, sb, db, e = keys[i]
-            ta, sa, da, _ = keys[i - 1]
-            if t < tb:
-                p = EASE[e](min(1, max(0, (t - ta) / (tb - ta))))
-                s, d = sa + (sb - sa) * p, da + (db - da) * p
-                break
-    z, x, y = cam(t)
-    fig = 688 * 0.93 * z
-    bottom = H / 2 + (344 - y) * z + d * fig
-    top = bottom - fig * s
-    half = 275 * z * s
-    oc = lambda v: 1 - (1 - min(1, max(0, v))) ** 3
-    band_t = 53.5 + (33.6 - 53.5) * oc((t - 0.17) / 0.03)
-    band_b = 46.5 + (26.5 - 46.5) * oc((t - 0.17) / 0.03)
-    dn = oc((t - 0.267) / 0.033)
-    band_t, band_b = band_t + (13.3 - band_t) * dn, band_b * (1 - dn)
-    band_t *= 1 - oc((t - 0.333) / 0.034)
-    card_h = 688 * z
-    card_top = H / 2 + (-344 - y) * z
-    return (top, bottom, half, card_top + card_h * band_t / 100, card_top + card_h * (1 - band_b / 100))
+PUSH = 5.74
+DEFOCUS = [(0, 0), (0.067, 1.5), (0.133, 3.5), (0.2, 5), (0.27, 5), (0.4, 4), (0.53, 4), (0.6, 3.5), (0.67, 2.5), (0.73, 1.2), (0.8, 0)]
 
-def cut_smear(t):
-    if t > 0.42:
+def defocus(t):  # same keys as the composition (px): banding hides under it, so fewer samples are needed
+    u = t - PUSH
+    if u <= 0 or u >= DEFOCUS[-1][0]:
         return 0.0
-    a_, b_ = cut_edges(t - SHUTTER / 2), cut_edges(t + SHUTTER / 2)
-    return max(abs(u - v) for u, v in zip(a_, b_))
-
-def defocus(t):  # same curve as the composition (px): banding hides under it, so fewer samples are needed
-    if t < 5.82: return 0
-    if t < 6.05: return 16 * ((t - 5.82) / 0.23) ** 2
-    if t < 6.2: return 16
-    if t < 6.44: return 16 * (1 - (1 - (1 - (t - 6.2) / 0.24) ** 3))
-    return 0
+    for (ua, va), (ub, vb) in zip(DEFOCUS, DEFOCUS[1:]):
+        if u < ub:
+            return va + (vb - va) * (u - ua) / (ub - ua)
+    return 0.0
 
 def samples(k):
     if a.draft:
         return 1
     t = k / a.fps
-    return max(1, min(20, math.ceil(max(blur_len(t), cut_smear(t)) / (2.0 + 0.8 * defocus(t)))))
+    return max(1, min(20, math.ceil(blur_len(t) / (2.0 + 0.8 * defocus(t)))))
 
 frames = range(NOUT)
 if a.frames:

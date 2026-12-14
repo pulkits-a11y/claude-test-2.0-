@@ -9,6 +9,7 @@ Built by `scripts/palmer_vr/prep_assets.py` (see its header for how to rebuild t
 - `dk1_smile.jpg`, `dk1_on.jpg`, `desk.jpg`, `dk1_macro.jpg`: frames of `circuit_war_king.mp4`.
 - `sketch.jpg`, `solder.jpg`: frames of `wsj_reinvent_defense.mp4`.
 - `forehead.jpg`, `wear_dk1_b.jpg`: Drive photos (`closeups/07`, `final_palmer/46`).
+- `portrait_1.jpg` … `portrait_6.jpg` (card 1's "click" portraits, `scripts/palmer_vr/prep_portraits.py`): Drive photos `closeups/05` (SVVR 2014), `07` (Oculus era, Rift on his forehead), `02` (Oculus era, blazer), `06` (Web Summit 2015), `09` (Web Summit 2018), `03` (CES 2026), matted with ISNet onto card 1's backdrop and aligned by their eyes with OpenCV's YuNet face detector (MIT, used as a tool, not shipped).
 - `vo.wav`: 22.75 to 32.25 s of the Palmer voiceover.
 
 ## Wikimedia Commons

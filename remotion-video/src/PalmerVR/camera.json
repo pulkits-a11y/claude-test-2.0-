@@ -1,27 +1,21 @@
 {
-  "_doc": "PalmerVR camera, in seconds of the piece (0 = VO 22.75 s). Board px; both hero cards sit at (0,0), 550x688 at zoom 1. Each channel starts at base; a segment [t0, t1, to, ease] moves it to `to`, a ['set', t, v] jumps (hidden under the defocus swap). Zoom moves in log space. Zooms are the reel's, measured against its visible picture (its letterbox moves): card 1 = 61% of the frame height, card in the collage = 50%, card 2 = 81%, the last wall's type 114 px. The camera holds still through the opening (the cut-out's own snap into the card is in index.tsx); the pan lands at 7.75 s so the last wall's words arrive on a settled camera, and the push-in is the reel's f282-f300 (+11%). scripts/palmer_vr/render.py reads the same keys to size the motion blur.",
-  "base": { "z": 0.943, "x": 0, "y": -30 },
+  "_doc": "PalmerVR camera, in seconds of the piece (0 = VO 22.75 s), board px (both hero cards sit at 0,0, 550x688 at zoom 1). Each channel starts at base and runs its segments in order: [t0, t1, to, ease] eases to `to`; ['set', t, v] jumps; ['table', t0, t1, to, [[u, p], ...]] follows a measured curve, p = progress from the value at t0 to `to` at u = (t - t0) / (t1 - t0), interpolated monotone-cubic (PCHIP). Zoom runs in log space. Every curve is the reel's, measured frame by frame at 1440 px: the slow zoom-in of the first card and of the collage (+3%/s, linear), the stepped pull-back (two hard steps, f57 and f60), the push into card 2 (f134-f152), the pan (f158-f282, its x, its slight climb and its zoom 'breathing') and the last wall's push-in (f284-f304, +11%, type included). scripts/palmer_vr/render.py reads the same keys to size the motion blur.",
+  "base": { "z": 0.943, "x": 0, "y": -60 },
   "z": [
-    [0.37, 2.18, 0.978, "inOutSine"],
-    [2.18, 2.4, 0.759, "inOutCubic"],
-    [2.4, 5.7, 0.815, "inOutSine"],
-    [5.7, 6.125, 1.39, "inCubic"],
-    ["set", 6.125, 1.247],
-    [6.125, 6.45, 1.272, "outCubic"],
-    [6.45, 6.55, 1.274, "inOutSine"],
-    [6.55, 7.75, 0.99, "inOutCubic"],
-    [7.75, 8.35, 0.996, "inOutSine"],
-    [8.35, 9.0, 1.107, "inOutSine"],
-    [9.0, 9.5, 1.112, "outSine"]
+    [0.367, 2.24, 0.9966, "linear"],
+    ["set", 2.2733, 0.9099],
+    ["set", 2.3733, 0.759],
+    [2.3733, 5.74, 0.8384, "linear"],
+    ["table", 5.74, 6.34, 1.274, [[0, 0], [0.111, 0.077], [0.222, 0.233], [0.333, 0.635], [0.444, 0.85], [0.556, 0.925], [0.667, 0.968], [0.778, 0.986], [0.889, 0.997], [1, 1]]],
+    ["table", 6.45, 8.35, 1.3251, [[0, 0], [0.2, -0.36], [0.35, -0.644], [0.45, -0.565], [0.55, -0.051], [0.62, 0.752], [0.7, 1.29], [0.78, 1.482], [0.86, 1.12], [1, 1]]],
+    ["table", 8.6, 9.27, 1.4709, [[0, 0], [0.1, 0.0], [0.2, 0.25], [0.3, 0.457], [0.5, 0.799], [0.7, 0.925], [0.9, 0.98], [1, 1]]]
   ],
   "x": [
-    [5.7, 6.125, -46, "inCubic"],
-    ["set", 6.125, -51.3],
-    [6.125, 6.45, -50.3, "outCubic"],
-    [6.55, 7.75, 4250, "inOutCubic"]
+    ["table", 5.74, 6.34, -50.3, [[0, 0], [0.111, 0.077], [0.222, 0.233], [0.333, 0.635], [0.444, 0.85], [0.556, 0.925], [0.667, 0.968], [0.778, 0.986], [0.889, 0.997], [1, 1]]],
+    ["table", 6.45, 8.35, 2650, [[0, 0], [0.048, 0.002], [0.097, 0.0077], [0.145, 0.0175], [0.194, 0.0327], [0.242, 0.055], [0.29, 0.0872], [0.339, 0.1339], [0.387, 0.2038], [0.435, 0.3136], [0.484, 0.4874], [0.532, 0.6703], [0.581, 0.787], [0.629, 0.8578], [0.677, 0.9039], [0.726, 0.9357], [0.774, 0.9572], [0.823, 0.9778], [0.871, 0.9886], [0.919, 0.9963], [0.968, 0.9996], [1, 1]]]
   ],
   "y": [
-    [0.37, 1.25, 0, "inOutSine"],
-    [6.55, 7.75, -40, "inOutCubic"]
+    [0.067, 1.3, 0, "outCubic"],
+    ["table", 6.45, 8.35, -122, [[0, 0], [0.048, 0.0049], [0.097, 0.0124], [0.145, 0.0251], [0.194, 0.0426], [0.242, 0.0673], [0.29, 0.1025], [0.339, 0.1512], [0.387, 0.2259], [0.435, 0.3366], [0.484, 0.5197], [0.532, 0.7141], [0.581, 0.842], [0.629, 0.8813], [0.677, 0.9298], [0.726, 0.9663], [0.774, 0.9857], [0.823, 0.992], [0.871, 0.9972], [0.919, 0.9974], [0.968, 0.9989], [1, 1]]]
   ]
 }
