@@ -3812,9 +3812,9 @@
   },
   "renders": {
     "latest": {
-      "id": "05418d65-3a9c-4baf-a346-7f5c6e2e4cfe",
-      "completedAt": 1797286757351,
-      "output": "/tmp/claude-0/s/634846033740/scratchpad/pa_render/palmer_anduril_60fps_v1.mp4",
+      "id": "57c9704b-2d57-4a57-bcfa-05c4364b4947",
+      "completedAt": 1797287820376,
+      "output": "/tmp/claude-0/s/634846033740/scratchpad/pa_render/palmer_anduril_60fps_v2.mp4",
       "status": "completed",
       "revision": null
     },
