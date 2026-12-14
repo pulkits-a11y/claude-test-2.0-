@@ -29,7 +29,8 @@ ap.add_argument("--plan", action="store_true", help="print the sub-frame plan an
 a = ap.parse_args()
 
 CAM = json.load(open(os.path.join(ROOT, "src/PalmerVR/camera.json")))
-DUR, CFPS, W, H = 9.5, 30, 1920, 1080
+TM = CAM["times"]  # the same moments the composition reads
+DUR, CFPS, W, H = TM["DUR"], 30, 1920, 1080
 K = a.fps // CFPS
 NOUT = int(round(DUR * a.fps))
 SHUTTER = 1 / 68  # seconds: the reel's exposure (its pan frames show a double image ~22% of a 15 fps step long)
@@ -125,7 +126,7 @@ def blur_len(t):
 # exposure: two crisp positions. In these windows every 1/15 s step (counted from the window's start, so a transition
 # lands on a step) is drawn once, two sub-frames EXPO apart when the camera moves, and held; elsewhere frames are
 # continuous with a 1/68 s shutter. EXPO is set so the doubling at our pan's peak matches the reel's (~60 px).
-STEPPED = [(2 / 30, 11 / 30), (2.24, 2.76), (5.74, 7.45), (8.15, 9.5)]
+STEPPED = [(2 / 30, 11 / 30), (TM["PULL"], TM["PULL_END"] + 0.07), (TM["PUSH"], TM["PAN1"]), (TM["OC"], DUR)]
 STEP, EXPO = 1 / 15, 1 / 140
 
 def step_of(t):
@@ -139,7 +140,7 @@ def step_start(st):
 
 # the composition's whole-frame blur (sceneBlur() in src/PalmerVR/index.tsx, px): banding hides under it, so fewer
 # samples are needed
-T_CUT, T_CARD, PUSH, OUT0, OC = 2 / 30, 11 / 30, 5.74, 7.95, 8.15
+T_CUT, T_CARD, PUSH, OUT0, OC = 2 / 30, 11 / 30, TM["PUSH"], TM["OUT0"], TM["OC"]
 OPEN_BLUR = [(T_CUT, 2), (4 / 30, 2.5), (6 / 30, 3.5), (8 / 30, 4.5)]
 DEFOCUS = [(0, 0), (0.067, 3), (0.133, 6.5), (0.2, 9.3), (0.267, 8.5), (0.333, 6.8), (0.4, 5.5), (0.5, 4.8), (0.567, 3.8), (0.633, 2.2), (0.7, 0)]
 OUT_BLUR = [(0, 0), (0.05, 3.5), (0.1, 8.5), (0.2, 11)]

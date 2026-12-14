@@ -23,7 +23,7 @@ import cam from "./camera.json";
 // Throughout: a faint brightness flicker in 12 fps steps, the reel's grain and softness.
 // Type: Inter Display Regular + Inter Bold (newest line bold), paper #d4cdca, ink #38322f.
 export const PV_FPS = 30;
-export const PV_DUR = 9.5;
+export const PV_DUR = cam.times.DUR; // the voiceover with its long pause after "Luckey" cut (scripts/palmer_vr/mix_audio.py)
 export const PV_FRAMES = Math.round(PV_DUR * PV_FPS);
 const W = 1920;
 const H = 1080;
@@ -37,10 +37,8 @@ const TYPE2 = 69.5; // collage: cap 50.5 px, 91
 const LINE2 = 91;
 const LINE3 = 100; // card 2 (reel 67 px at 960)
 const TYPE3 = 80; // cap 58 px (reel 39 px at 960)
-const TYPE4 = 103; // the garage wall, inside its group (114 px on screen after the push-in)
-const LINE4 = 117.5;
-const TYPE5 = 92; // the Oculus frame
-const LINE5 = 103;
+const TYPE4 = 98; // the garage wall, inside its group (108 px on screen after the push-in), one line
+const TYPE5 = 190; // the Oculus frame: big, on the right
 const CARD_W = 550;
 const CARD_H = 688;
 
@@ -50,23 +48,27 @@ const T_CUT = 2 / 30; // reel f2: the cut-out appears
 const T_BAND = 6 / 30; // f6: the grey band behind his chest
 const T_CLIP = 9 / 30; // f9: the cut-out shrinks 3.4% and is cropped to the card; the backdrop fills down
 const T_CARD = 11 / 30; // f11: the card photo
-const CLICKS = Array.from({ length: 10 }, (_, i) => (31 + 3 * i) / 30); // ten portraits, 0.1 s each, on "Palmer Luckey"
-const CLICK_END = 61 / 30; // back to the official headshot
-const PULL = 2.24; // "At 17" comes in (reel f56) and the pull-back starts (eased over 0.45 s, rendered at 15 fps)
+// the moments live in camera.json ("times", "clicks", "words"), shared with scripts/palmer_vr/render.py and mix_audio.py
+const TM = cam.times;
+const WT = cam.words; // when each line or word comes in, on the (cut) voiceover
+// ten portraits, 1/12 s each (5 frames at 60 fps), through "is Palmer Luckey"; then back to the official headshot
+const CLICKS = Array.from({ length: cam.clicks.n }, (_, i) => (cam.clicks.frame60 + i * cam.clicks.every60) / 60);
+const CLICK_END = (cam.clicks.frame60 + cam.clicks.n * cam.clicks.every60) / 60;
+const PULL = TM.PULL; // "At 17" comes in (reel f56) and the pull-back starts (eased over 0.45 s, rendered at 15 fps)
 const STEP1 = PULL + 1 / 30; // the brackets turn into crop marks
-const PULL_END = 2.69; // the collage framing
+const PULL_END = TM.PULL_END; // the collage framing
 const COLLAGE_IN = PULL + 4 / 30; // reel f60: the collage's first step
-const PUSH = 5.74; // the push into card 2 (reel f134)
-const PUSH_END = PUSH + 0.36; // card 2 settled
+const PUSH = TM.PUSH; // the push into card 2 (reel f134), as "sucks" ends
+const PUSH_END = TM.PUSH_END; // card 2 settled
 const PAN0 = PUSH_END; // the pan (camera.json)
-const PAN1 = 7.45; // it lands on the garage wall as he says "garage"
+const PAN1 = TM.PAN1; // it lands on the garage wall as he says "garage"
 const B4X = 2250; // the garage wall (the pan's end point in camera.json)
 const B4Y = -103;
 const K4 = 1.104; // the garage wall's group scale (designed at zoom 1.0, after the push-in)
-const LIGHT0 = 7.3; // window light on the garage wall, faint
-const LIGHT1 = 7.9;
-const OUT0 = 7.95; // the garage wall blurs out (reel f360)
-const OC = 8.15; // cut to the Oculus frame (reel f367)
+const LIGHT0 = PAN1 - 0.15; // window light on the garage wall, faint
+const LIGHT1 = PAN1 + 0.45;
+const OUT0 = TM.OUT0; // the garage wall blurs out (reel f360)
+const OC = TM.OC; // cut to the Oculus frame (reel f367)
 
 const FONTS: [string, string, string, string][] = [
   ["PVDisp", "palmer_vr/fonts/InterDisplay-Regular.otf", "400", "normal"],
@@ -234,7 +236,7 @@ function flicker(t: number) {
 const PULL_BARS = [[-0.1, 62], [-0.033, 65], [0.067, 74], [0.133, 98], [0.233, 105], [0.3, 107], [0.4, 108]]; // reel f53-f68
 const PUSH_BARS = [[-0.133, 109], [0, 110], [0.083, 118], [0.167, 135], [0.25, 150], [0.333, 157], [0.36, 158]]; // f130-f158
 const PAN_BARS = [[0, 158], [0.1, 157], [0.18, 153], [0.26, 145], [0.3, 138], [0.34, 128], [0.38, 113], [0.42, 90], [0.46, 57], [0.5, 29], [0.54, 11], [0.565, 4], [0.58, 0]]; // f158-f230 by pan progress
-const WALL_BARS = [[0, 0], [0.033, 20], [0.1, 62], [0.183, 103], [0.25, 124], [0.333, 135], [0.417, 142], [0.5, 147]]; // f282-f306
+const WALL_BARS = [[-0.3, 0], [-0.267, 20], [-0.2, 62], [-0.117, 103], [-0.05, 124], [0.033, 135], [0.117, 142], [0.2, 147]]; // f282-f306, closing in as the camera lands
 const OUT_BARS = [[0, 147], [0.083, 139], [0.167, 128]]; // f323-f328
 const OC_BARS = [[0, 87], [0.167, 94], [0.35, 98]]; // f368-f398
 function bars(t: number) {
@@ -243,8 +245,8 @@ function bars(t: number) {
   if (t < PULL - 0.1) return 60;
   if (t < PUSH - 0.133) return keys(PULL_BARS, q12(t, PULL - 0.1) - PULL);
   if (t < PAN0) return keys(PUSH_BARS, q12(t, PUSH - 0.133) - PUSH);
-  if (t < PAN1) return keys(PAN_BARS, (q12(t, PAN0) - PAN0) / (PAN1 - PAN0));
-  if (t < OUT0) return keys(WALL_BARS, q12(t, PAN1) - PAN1);
+  if (t < PAN1 - 0.3) return keys(PAN_BARS, (q12(t, PAN0) - PAN0) / (PAN1 - PAN0));
+  if (t < OUT0) return keys(WALL_BARS, q12(t, PAN1 - 0.3) - PAN1);
   if (t < OC) return keys(OUT_BARS, q12(t, OUT0) - OUT0);
   return keys(OC_BARS, q12(t, OC) - OC);
 }
@@ -472,7 +474,7 @@ const KICK_BODY =
 // the clippings right of card 2 (reel f182-f198): they fade in where they hang, in 15 fps steps, one after another while
 // the camera creeps, then the camera crosses them
 const PanBoard: React.FC<{ t: number }> = ({ t }) => {
-  if (t < 5.95 || t >= OC) return null;
+  if (t < PAN0 - 0.15 || t >= OC) return null;
   const P = (p: Omit<React.ComponentProps<typeof Photo>, "t">) => <Photo {...p} t={t} steps={3} stepFps={15} />;
   const C = (props: React.ComponentProps<typeof Clipping>) => (
     <div style={{ position: "absolute", inset: 0 }}>
@@ -482,23 +484,23 @@ const PanBoard: React.FC<{ t: number }> = ({ t }) => {
   return (
     <>
       {/* column 1, ~110 board px right of the card */}
-      <P src="" x={590} y={-250} w={372} h={344} rot={-0.8} t0={5.98} seed={71} shadow={0.16} radius={2}>
+      <P src="" x={590} y={-250} w={372} h={344} rot={-0.8} t0={PAN0 - 0.12} seed={71} shadow={0.16} radius={2}>
         <C w={560} h={518} fit={[372, 344]} masthead="THE COASTLINE CHRONICLE" date="LONG BEACH" head="Local teen builds his own VR headset" body={NEWS_BODY} photo="solder.jpg" photoH={170} headSize={40} />
       </P>
-      <P src="bench_wide.jpg" x={585} y={98} w={410} h={243} rot={0.6} t0={6.05} seed={72} />
-      <P src="dk1_smile.jpg" x={605} y={378} w={400} h={232} rot={-0.5} t0={6.12} seed={73} />
+      <P src="bench_wide.jpg" x={585} y={98} w={410} h={243} rot={0.6} t0={PAN0 - 0.05} seed={72} />
+      <P src="dk1_smile.jpg" x={605} y={378} w={400} h={232} rot={-0.5} t0={PAN0 + 0.02} seed={73} />
       {/* column 2, coming in at the frame's edge */}
-      <P src="" x={1030} y={-290} w={300} h={380} rot={0.8} t0={6.18} seed={75} shadow={0.16} radius={2}>
+      <P src="" x={1030} y={-290} w={300} h={380} rot={0.8} t0={PAN0 + 0.08} seed={75} shadow={0.16} radius={2}>
         <C w={420} h={532} fit={[300, 380]} masthead="TECH WEEKLY" date="SEPT. 1, 2012" head="Backers pour $2.4 million into the Rift" body={KICK_BODY} headSize={36} />
       </P>
-      <P src="" x={1075} y={128} w={360} h={471} rot={1.2} t0={6.25} seed={77} shadow={0.14} radius={2}>
+      <P src="" x={1075} y={128} w={360} h={471} rot={1.2} t0={PAN0 + 0.15} seed={77} shadow={0.14} radius={2}>
         <div style={{ position: "absolute", inset: 0, transformOrigin: "0 0", transform: `scale(${360 / 520})` }}>
           <Notebook />
         </div>
       </P>
-      <P src="sketch.jpg" x={1040} y={490} w={420} h={236} rot={0.7} t0={6.31} seed={79} />
+      <P src="sketch.jpg" x={1040} y={490} w={420} h={236} rot={0.7} t0={PAN0 + 0.21} seed={79} />
       {/* low between the columns and the garage wall, so the pan crosses no bare paper; the garage wall's bars hide it */}
-      <P src="wear_dk1.jpg" x={1330} y={430} w={330} h={253} rot={-1} t0={6.3} seed={81} tone="contrast(0.9) brightness(1.05)" />
+      <P src="wear_dk1.jpg" x={1330} y={430} w={330} h={253} rot={-1} t0={PAN0 + 0.2} seed={81} tone="contrast(0.9) brightness(1.05)" />
     </>
   );
 };
@@ -512,7 +514,7 @@ const B4Word: React.FC<{ text: string; t: number; t0: number; font: string; size
       style={{
         display: "inline-block", fontFamily: font, fontSize: size, color, whiteSpace: "pre", opacity: p,
         filter: p > 0 && p < 0.99 ? `blur(${(1 - p) * 5}px)` : undefined, transform: p < 1 ? `translateY(${(1 - p) * 10}px)` : undefined,
-        marginRight: last ? 0 : size * 0.27,
+        marginRight: last ? 0 : size * 0.25,
       }}
     >
       {text}
@@ -520,16 +522,17 @@ const B4Word: React.FC<{ text: string; t: number; t0: number; font: string; size
   );
 };
 const LIGHT_BOX = { l: B4X - 1900, t: B4Y - 1210, w: 3600, h: 2400 };
+const GARAGE_INK = "#4a4542";
 const Finale: React.FC<{ t: number }> = ({ t }) => {
-  if (t < 6.3 || t >= OC) return null;
+  if (t < PAN0 + 0.2 || t >= OC) return null;
   // three soft prints around the statement, floating a little on their own (the reel's last wall), in 12 fps steps
   const P = (p: Omit<React.ComponentProps<typeof Photo>, "t" | "drift" | "t0">) => (
-    <Photo {...p} t={t} t0={6.3} dur={0.001} shadow={0.12} posterize={12} drift={driftFor(p.seed, [4, 10], [0.008, 0.016], 0.2)} />
+    <Photo {...p} t={t} t0={PAN0 + 0.2} dur={0.001} shadow={0.12} posterize={12} drift={driftFor(p.seed, [4, 10], [0.008, 0.016], 0.2)} />
   );
   const light = ramp(t, LIGHT0, LIGHT1, "inOutSine");
   const lightMove = `translate(${(t - LIGHT0) * 26}px, ${(t - LIGHT0) * 9}px) scaleX(-1)`;
   // the window's shadows fall around the statement, faint, and barely touch the type
-  const clearPatch = `radial-gradient(ellipse 760px 300px at ${B4X - LIGHT_BOX.l}px ${B4Y + 25 - LIGHT_BOX.t}px, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.26) 50%, #000 100%)`;
+  const clearPatch = `radial-gradient(ellipse 900px 230px at ${B4X - LIGHT_BOX.l}px ${B4Y - LIGHT_BOX.t}px, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.26) 50%, #000 100%)`;
   const lightLayer = (src: string, blend: React.CSSProperties["mixBlendMode"], o: number) => (
     <div
       style={{
@@ -554,16 +557,12 @@ const Finale: React.FC<{ t: number }> = ({ t }) => {
           {lightLayer("window_light.png", "soft-light", 0.22 * light)}
         </>
       ) : null}
-      {/* the statement, centred: a light line over a bold one, lines left-aligned (reel f300) */}
-      <div style={{ position: "absolute", left: B4X, top: B4Y - 20 - TYPE4 * 0.8635, transform: "translateX(-50%)", lineHeight: 1, whiteSpace: "nowrap" }}>
-        <div style={{ height: LINE4 }}>
-          <B4Word text="in" t={t} t0={6.79} font="PVDisp" size={TYPE4} color="#504b48" />
-          <B4Word text="his" t={t} t0={6.97} font="PVDisp" size={TYPE4} color="#504b48" last />
-        </div>
-        <div>
-          <B4Word text="parents'" t={t} t0={7.07} font="PVBold" size={TYPE4} color="#262321" />
-          <B4Word text="garage" t={t} t0={7.45} font="PVBold" size={TYPE4} color="#262321" last />
-        </div>
+      {/* the statement on one line, centred, in one bold a little lighter than the ink */}
+      <div style={{ position: "absolute", left: B4X, top: B4Y + 36 - TYPE4 * 0.8635, transform: "translateX(-50%)", lineHeight: 1, whiteSpace: "nowrap", letterSpacing: "-0.012em" }}>
+        <B4Word text="in" t={t} t0={WT.in} font="PVBold" size={TYPE4} color={GARAGE_INK} />
+        <B4Word text="his" t={t} t0={WT.his} font="PVBold" size={TYPE4} color={GARAGE_INK} />
+        <B4Word text="parents'" t={t} t0={WT.parents} font="PVBold" size={TYPE4} color={GARAGE_INK} />
+        <B4Word text="garage" t={t} t0={WT.garage} font="PVBold" size={TYPE4} color={GARAGE_INK} last />
       </div>
     </div>
   );
@@ -600,6 +599,10 @@ const OcWord: React.FC<{ text: string; t: number; t0: number; bold?: boolean }> 
     </span>
   );
 };
+const OC_X = 1060; // "Oculus" starts here (its baseline at OC_Y)
+const OC_Y = 505;
+const OC_INDENT = 190; // "Rift" sits a little further right
+const OC_GAP = 190; // baseline to baseline
 const OculusFrame: React.FC<{ t: number }> = ({ t }) => {
   const u = t - OC;
   const rise = 95 * (1 - EASE.outQuad(u / 0.85)) - 22 * u; // the column rises into place, then keeps drifting up
@@ -607,14 +610,14 @@ const OculusFrame: React.FC<{ t: number }> = ({ t }) => {
   const FADED = "grayscale(1) contrast(0.82) brightness(1.12)";
   return (
     <AbsoluteFill style={{ backgroundColor: PAPER }}>
-      {/* big pale shapes, low on the right */}
+      {/* big pale shapes in the corners on the right, clear of the words */}
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0, transform: `translateY(${rise * 0.25}px)`, filter: "blur(1.2px)" }}>
         <g fill="rgba(84,78,74,0.15)">
-          <g transform="translate(1540 905) rotate(-32)">
+          <g transform="translate(1720 1050) rotate(-32) scale(0.8)">
             <path d="M0 -330 L250 10 L95 10 L95 360 L-95 360 L-95 10 L-250 10 Z" />
           </g>
-          <rect x={1730} y={430} width={250} height={250} transform="rotate(18 1855 555)" />
-          <path d="M1690 1110 L1830 830 L1970 1110 Z" />
+          <rect x={1770} y={150} width={230} height={230} transform="rotate(18 1885 265)" />
+          <path d="M1360 1110 L1480 880 L1600 1110 Z" />
         </g>
       </svg>
       {/* the column of photos, cut by the bars */}
@@ -631,13 +634,13 @@ const OculusFrame: React.FC<{ t: number }> = ({ t }) => {
         <XSquares x={478} y={872} s={16} color="#bab4b0" />
         <XSquares x={566} y={168} s={11} color="#c3beba" />
       </div>
-      {/* the words, centre right */}
-      <div style={{ position: "absolute", left: 790, top: 600 - 0.8635 * TYPE5, fontSize: TYPE5, lineHeight: `${LINE5}px`, whiteSpace: "pre", transform: `translateY(${rise * 0.08}px)` }}>
-        <div>
-          <OcWord text="Oculus" t={t} t0={8.33} />
+      {/* the words, big on the right: "Oculus", then "Rift" below it and a little further right */}
+      <div style={{ position: "absolute", inset: 0, fontSize: TYPE5, lineHeight: 1, whiteSpace: "pre", transform: `translateY(${rise * 0.08}px)` }}>
+        <div style={{ position: "absolute", left: OC_X, top: OC_Y - 0.8635 * TYPE5 }}>
+          <OcWord text="Oculus" t={t} t0={WT.Oculus} />
         </div>
-        <div>
-          <OcWord text="Rift" t={t} t0={8.55} bold />
+        <div style={{ position: "absolute", left: OC_X + OC_INDENT, top: OC_Y + OC_GAP - 0.8635 * TYPE5 }}>
+          <OcWord text="Rift" t={t} t0={WT.Rift} bold />
         </div>
       </div>
       {/* the same paper texture as the wall */}
@@ -651,17 +654,17 @@ const OculusFrame: React.FC<{ t: number }> = ({ t }) => {
 // ------------------------------------------------------------------------------------------------ screen-space type
 type Line = { sec: number; words: [string, number][] };
 const LINES: Line[] = [
-  { sec: 1, words: [["His", 0.24]] },
-  { sec: 1, words: [["name", 0.36], ["is", 0.56]] },
-  { sec: 1, words: [["Palmer", 1.02], ["Luckey", 1.18]] },
-  { sec: 2, words: [["At 17", 2.24]] },
-  { sec: 2, words: [["he decides", 2.98]] },
-  { sec: 2, words: [["every VR headset", 3.7]] },
-  { sec: 2, words: [["on the market", 4.47]] },
-  { sec: 2, words: [["sucks", 5.17]] },
-  { sec: 3, words: [["So he", 6.0]] },
-  { sec: 3, words: [["builds", 6.17]] },
-  { sec: 3, words: [["his own", 6.38]] },
+  { sec: 1, words: [["His", WT.His]] },
+  { sec: 1, words: [["name", WT.name], ["is", WT.is]] },
+  { sec: 1, words: [["Palmer", WT.Palmer], ["Luckey", WT.Luckey]] },
+  { sec: 2, words: [["At 17", WT.At17]] },
+  { sec: 2, words: [["he decides", WT.heDecides]] },
+  { sec: 2, words: [["every VR headset", WT.everyVR]] },
+  { sec: 2, words: [["on the market", WT.onTheMarket]] },
+  { sec: 2, words: [["sucks", WT.sucks]] },
+  { sec: 3, words: [["So he", WT.soHe]] },
+  { sec: 3, words: [["builds", WT.builds]] },
+  { sec: 3, words: [["his own", WT.hisOwn]] },
 ];
 const t0Of = (l: Line) => l.words[0][1];
 const SEC1 = LINES.filter((l) => l.sec === 1);
