@@ -1,0 +1,432 @@
+1
+00:00:00,000 --> 00:00:02,760
+ Almost everything in here is deployed in combat right now.
+
+2
+00:00:02,760 --> 00:00:05,880
+ If I were to try and sell to North Korea, I'd be in prison by the end of the week.
+
+3
+00:00:05,880 --> 00:00:07,920
+ That's a difficult question to answer.
+
+4
+00:00:07,920 --> 00:00:13,320
+ Not so much turning car factories and tank factories as designing tanks that can be made by car factories.
+
+5
+00:00:13,320 --> 00:00:15,720
+ Now we need to design missiles that can be made by car factories.
+
+6
+00:00:18,520 --> 00:00:22,720
+ If you do a weekly vlog, so this would be like a look for the people in, like, history.
+
+7
+00:00:22,720 --> 00:00:24,000
+ It's trippy.
+
+8
+00:00:26,000 --> 00:00:31,040
+ Today we are visiting the Endoral Headquarters. Now, if you don't know what Endoral is,
+
+9
+00:00:31,040 --> 00:00:38,240
+ it's a defense, weapons, and tech company started by Palmer Lucky, Trey Stevens.
+
+10
+00:00:38,240 --> 00:00:40,800
+ We love Palmer. We love Trey. We're very good friends.
+
+11
+00:00:40,800 --> 00:00:46,240
+ We're investors in Endoral through anti-fund, and we've always been wanting to come see the headquarters
+
+12
+00:00:46,240 --> 00:00:49,520
+ and get a tour of all the cool things that they're building and working on.
+
+13
+00:00:49,520 --> 00:00:53,920
+ They are definitely on the cutting edge of weapon systems and technology.
+
+14
+00:00:53,920 --> 00:00:59,440
+ Autonomous planes, EMP defense, the list goes on, and we're going to get to see all of it today.
+
+15
+00:01:02,320 --> 00:01:06,240
+ This is about half of the products that we make. The thing you remember is that they're all powered
+
+16
+00:01:06,240 --> 00:01:12,320
+ by the same software brain called Lattice. That's kind of our core product we build,
+
+17
+00:01:12,320 --> 00:01:16,560
+ this brain that makes all of our stuff go, fighter jets and submarines, the missiles,
+
+18
+00:01:16,560 --> 00:01:21,440
+ they're all running that same brain. That's what you guys had to engineer first,
+
+19
+00:01:21,440 --> 00:01:24,080
+ like protocol. That's right. It was the first thing you were working on.
+
+20
+00:01:24,080 --> 00:01:28,720
+ We have more people working on just that brain than we do every other hardware product combined.
+
+21
+00:01:28,720 --> 00:01:33,040
+ This is one of our very first products we build on top of Lattice. This is actually the fifth
+
+22
+00:01:33,040 --> 00:01:39,280
+ generation. This is a Mark V, Endoral Century Tower. It's an autonomous surveillance system that
+
+23
+00:01:39,280 --> 00:01:45,920
+ scans 360 degrees radar, night vision, visible spectrum imaging, signals collection, a variety
+
+24
+00:01:45,920 --> 00:01:51,120
+ of other interesting techniques to build a model of where all the people, animals, vehicles,
+
+25
+00:01:51,120 --> 00:01:56,080
+ drones, aircraft within a few miles of it are, and then it filters everything out that you don't
+
+26
+00:01:56,080 --> 00:01:59,840
+ care about. That's actually the hard part. Detecting things is easy. So these are deployed on bases
+
+27
+00:01:59,840 --> 00:02:03,840
+ all over the world, all over the United States, and covering about 40% of the US southern border
+
+28
+00:02:03,840 --> 00:02:09,680
+ right now. I hope so. I hope so. I think it'll take some time. There are definitely a lot of areas
+
+29
+00:02:09,680 --> 00:02:13,440
+ that could definitely still use awareness of what's going across the border in both directions.
+
+30
+00:02:13,440 --> 00:02:17,760
+ Do you think that actually just gave me that cultural cache? Does it feel like that made you
+
+31
+00:02:18,960 --> 00:02:24,160
+ much more of a mainstream character? Yeah, people were saying that we had the guts to do what's
+
+32
+00:02:24,160 --> 00:02:29,360
+ unpopular, but I would say actually the reality is we had the guts to do what was popular.
+
+33
+00:02:29,360 --> 00:02:33,920
+ Residence with Jake personally, Bill, so our venture part, anti-human right, like backing
+
+34
+00:02:33,920 --> 00:02:37,360
+ folks like yourself who are. Well, so many things that you guys have been backing to,
+
+35
+00:02:37,360 --> 00:02:41,600
+ I'd say it's a similar category, like people would say it's contrarian, and sometimes it truly is.
+
+36
+00:02:41,600 --> 00:02:46,800
+ But other times like, you know, actually, if you talk to 90% of people, they'd actually agree
+
+37
+00:02:46,800 --> 00:02:51,840
+ that this is a good thing. That's how it is with me and boxing as well. There's like so much like
+
+38
+00:02:51,840 --> 00:02:56,480
+ shit talkers, like it's like the 1% that makes everything muddy, but when you actually talk to
+
+39
+00:02:56,480 --> 00:03:02,240
+ the like fans and the fighters and all that stuff, everyone is like pro me and boxing.
+
+40
+00:03:02,240 --> 00:03:06,640
+ Just how it is across, it's how it is all over the place. So this is a Barracuda 100. It is a
+
+41
+00:03:06,640 --> 00:03:11,120
+ roughly Hellfire class missile that can be launched from things that launch Hellfires. The difference
+
+42
+00:03:11,120 --> 00:03:17,520
+ is that it has about 50% more boom and 10 times the range. It uses the same venom engine that we
+
+43
+00:03:17,520 --> 00:03:23,680
+ use in our road runner micro fighters. Did you guys come up with the with the venom engine?
+
+44
+00:03:23,680 --> 00:03:28,240
+ We did. You guys designed it. So the venom engine was designed and built in house, and it's powering
+
+45
+00:03:28,240 --> 00:03:32,880
+ about a half dozen different and rural products at this point. It's about 90% fewer parts than
+
+46
+00:03:32,880 --> 00:03:37,360
+ some of our competitors, and it can be put together by just 10 simple hand tools. So very,
+
+47
+00:03:37,360 --> 00:03:41,360
+ very easy to produce with the manufacturing infrastructure that the United States already has,
+
+48
+00:03:41,360 --> 00:03:45,200
+ actually has at scale. I love the touch on that theme, right? Like I think a lot of people talk
+
+49
+00:03:45,200 --> 00:03:51,520
+ about the asymmetric costs of like Iranian drones or like $20,000 and the interceptors are like
+
+50
+00:03:51,520 --> 00:03:56,720
+ $2 million. I assume that you're solving that problem by just putting on the cost and complex.
+
+51
+00:03:56,720 --> 00:04:00,880
+ What the United States has to do is the same thing that we did during World War II, which is
+
+52
+00:04:00,880 --> 00:04:07,200
+ design weapons that are designed to be manufactured by our existing industrial base. So not so much
+
+53
+00:04:07,200 --> 00:04:12,000
+ turning car factories into tank factories as designing tanks that can be made by car factories.
+
+54
+00:04:12,000 --> 00:04:16,960
+ Now we need to design missiles that can be made by car factories. It's just a different sort of
+
+55
+00:04:16,960 --> 00:04:22,560
+ thinking. And if you don't think that way, then you're going to have missiles that are much
+
+56
+00:04:23,440 --> 00:04:29,840
+ more simple than a Tesla costs 10 times as much. As a US company, do you have to like get approval
+
+57
+00:04:29,840 --> 00:04:35,600
+ from the government to like help other countries? Correct. So there's a few elements there. First
+
+58
+00:04:35,600 --> 00:04:40,000
+ of all, some countries are just illegal to sell to like North Korea. If I were to try and sell to
+
+59
+00:04:40,000 --> 00:04:44,800
+ North Korea and be in prison by the end of the week, there are other ones where the United States
+
+60
+00:04:44,800 --> 00:04:49,680
+ has to want you to sell to them. Like there's ways you can sell the countries that would normally be
+
+61
+00:04:49,680 --> 00:04:53,760
+ no-go if the US government is telling you to do it. In the end of the day, you need approval from
+
+62
+00:04:53,760 --> 00:04:58,880
+ the State Department, the Pentagon, and the general political apparatus in order to sell to other
+
+63
+00:04:58,880 --> 00:05:03,840
+ countries. So and then that's the way it should be. I think that you have to have those decisions be
+
+64
+00:05:03,840 --> 00:05:09,520
+ in the hands of voters and the representatives that they elect. Otherwise, you effectively have
+
+65
+00:05:09,520 --> 00:05:16,080
+ corporations deciding on foreign policy, military policy. They become more powerful than the
+
+66
+00:05:16,080 --> 00:05:20,000
+ President of the United States in that they would be able to choose who the US's allies are
+
+67
+00:05:20,000 --> 00:05:24,160
+ and who they're going to cut off. And that's not a situation that is tenable. So gotta put me in
+
+68
+00:05:24,160 --> 00:05:29,440
+ prison if I sell the wrong thing. This is one of our huge wins. So this is an old wind tunnel model.
+
+69
+00:05:29,440 --> 00:05:33,520
+ So let me don't have to have the full-scale thing in here. You'll see the tape out on the floor.
+
+70
+00:05:33,520 --> 00:05:38,320
+ That's actually the size of the real thing. But this is the fury. The Air Force designation
+
+71
+00:05:38,320 --> 00:05:46,400
+ is the FQ-44. It is the first autonomous fighter jet that the United States is actually deploying,
+
+72
+00:05:46,400 --> 00:05:51,520
+ putting weapons on, sending out there. It's a pretty big deal to have something that is
+
+73
+00:05:51,520 --> 00:05:56,560
+ totally autonomous fighting alongside man fighters. The idea is that they're going to have three,
+
+74
+00:05:56,560 --> 00:06:01,680
+ four, five of these for every man fighter and they're going to be carrying the exact same weapons,
+
+75
+00:06:01,680 --> 00:06:06,240
+ tying all of their sensors together. And these are the things that you can go out there to engage
+
+76
+00:06:06,240 --> 00:06:09,440
+ in tactics you would never put a human into. It seems like it'll be inevitable to have
+
+77
+00:06:09,440 --> 00:06:13,680
+ terminated like experiences with full autonomy. Well we've been at the heart of it since we started
+
+78
+00:06:13,680 --> 00:06:17,360
+ the company. Remember that the name of the company is Andrew L. Industries. And the acronym for that
+
+79
+00:06:17,360 --> 00:06:23,520
+ is AI. So we've been building AI for the military since before. Most people believe AI was even a
+
+80
+00:06:23,520 --> 00:06:27,920
+ thing that was going to leap out of the pages of science fiction and into reality. I knew it was
+
+81
+00:06:27,920 --> 00:06:32,240
+ coming and that's why we started this company. I feel like timelines are accelerating. I feel like
+
+82
+00:06:32,240 --> 00:06:38,480
+ maybe two years ago it would have felt a little bit sci-fi, like 2040. Not like 2030 feels like
+
+83
+00:06:39,360 --> 00:06:42,480
+ right around the corner of Slash. All this stuff is accelerating really quickly.
+
+84
+00:06:42,480 --> 00:06:47,840
+ Almost everything in here is deployed in combat right now. So I guess I'm already living in the
+
+85
+00:06:47,840 --> 00:06:53,600
+ future. I don't have to think about maybe how someday AI will be making these impacts. I
+
+86
+00:06:53,600 --> 00:06:58,960
+ understand what it's doing today. And it's probably beyond what most people imagine. Eagle Eye is a
+
+87
+00:06:58,960 --> 00:07:04,880
+ system that turns soldiers into superheroes. It gives them superhuman vision, superhuman
+
+88
+00:07:04,880 --> 00:07:10,640
+ hearing, the ability to seamlessly command and control large swarms of drones, communicate with
+
+89
+00:07:10,640 --> 00:07:16,880
+ everyone that they need to. And then most importantly it takes your senses and shares them seamlessly
+
+90
+00:07:16,880 --> 00:07:21,440
+ with every other robot and every other person in the mesh and vice versa. So if you can see
+
+91
+00:07:21,440 --> 00:07:26,400
+ something, everyone can see it. If a drone can see something, everyone can see it. So if someone is
+
+92
+00:07:26,400 --> 00:07:32,320
+ behind a hill or behind a building or inside of a warehouse, if anything that you have a sensor
+
+93
+00:07:32,320 --> 00:07:38,240
+ feed coming from in Pilates with, you can feed that and just seamlessly see it in your view.
+
+94
+00:07:38,240 --> 00:07:43,600
+ It's like a 3D call a duty mat. Does any other company have something like this?
+
+95
+00:07:43,600 --> 00:07:48,160
+ As for some I've seen no. Nobody's made anything like this. Most of the other companies are still
+
+96
+00:07:48,160 --> 00:07:54,000
+ trying to figure out how to, for example, build good night vision. And by the way, our thing also
+
+97
+00:07:54,000 --> 00:08:00,560
+ has great night vision. So it's like we're doing that but what we're also doing is bringing in all
+
+98
+00:08:00,560 --> 00:08:06,400
+ of these feeds from all of these other things so that everybody's fighting in one continuous system.
+
+99
+00:08:06,400 --> 00:08:12,400
+ I mean, I know you started like Oculus, right? So like was this kind of the military version of
+
+100
+00:08:12,400 --> 00:08:18,240
+ that like coming to life? You know, there's a lot of people who worked with me at Oculus who are now
+
+101
+00:08:18,240 --> 00:08:25,200
+ working on this with me. So yeah, in fact, we're working with Meta, which purchased Oculus and
+
+102
+00:08:25,200 --> 00:08:30,320
+ part of our deal is that we're actually sharing a lot of the technology that I made before they
+
+103
+00:08:30,320 --> 00:08:35,840
+ acquired my company, stuff that I made there while after they acquired the company. And they are,
+
+104
+00:08:36,400 --> 00:08:40,560
+ they're taking that technology that they've spent billions on and they're actually applying it to
+
+105
+00:08:40,560 --> 00:08:45,840
+ natural security. So I've ended up working with Meta again to take this technology that we developed
+
+106
+00:08:45,840 --> 00:08:51,360
+ together to apply it to problems that I think, in my opinion, are even more important than keep
+
+107
+00:08:51,360 --> 00:08:55,920
+ people entertained. Yeah. They're a favorite child that you have here, all of us. I love all my
+
+108
+00:08:55,920 --> 00:09:07,410
+ children. I love all my all my children.
+

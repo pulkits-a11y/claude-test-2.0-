@@ -1,0 +1,16 @@
+1
+00:00:00,000 --> 00:00:18,200
+ Should we start machining the parts?
+
+2
+00:00:18,200 --> 00:00:29,640
+ Not bad for bunch of ones and zeros.
+
+3
+00:00:29,640 --> 00:00:31,640
+ [SOUND]
+
+4
+00:00:31,640 --> 00:00:39,640
+ [MUSIC]
+

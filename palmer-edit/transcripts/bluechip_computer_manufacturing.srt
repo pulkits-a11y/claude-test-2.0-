@@ -1,0 +1,68 @@
+1
+00:00:00,000 --> 00:00:05,000
+ America built the first electronic computer to win a war.
+
+2
+00:00:05,000 --> 00:00:12,000
+ During World War II, the U.S. Army Ordinance Corps needed a faster way to accurately calculate artillery firing trajectories.
+
+3
+00:00:12,000 --> 00:00:19,000
+ So American engineers built the world's first modern computer, and that breakthrough kicked off an entire industry that changed the world.
+
+4
+00:00:19,000 --> 00:00:25,000
+ Then we gave it away. We outsourced the manufacturing of the technology that we invented.
+
+5
+00:00:25,000 --> 00:00:34,000
+ Now, we depend on other countries, including our greatest strategic adversaries, to make all of the hardware that runs our businesses, powers our economy, and protects our national security.
+
+6
+00:00:34,000 --> 00:00:36,000
+ That's insane.
+
+7
+00:00:36,000 --> 00:00:44,000
+ Any country that can't build its own computers can't secure them. If you don't control your technology, you can't control your future.
+
+8
+00:00:44,000 --> 00:00:50,000
+ 80 years ago, America pioneered modern computing to defend our nation. Now, we're bringing it home.
+
+9
+00:00:50,000 --> 00:00:54,000
+ This is blue chip. American designed, American built.
+
+10
+00:00:54,000 --> 00:00:59,000
+ Other companies might design their computers in the U.S., and it will make them here.
+
+11
+00:00:59,000 --> 00:01:08,000
+ We're making parts out of metals that the U.S. knows how to extract, knows how to refine, knows how to process, and knows how to mill at scale at a reasonable price.
+
+12
+00:01:08,000 --> 00:01:12,000
+ And that goes for the entire laptop. The same thing goes for the battery technology.
+
+13
+00:01:12,000 --> 00:01:17,000
+ We need to design things that survive very, very rough environments.
+
+14
+00:01:17,000 --> 00:01:34,000
+ So what we've designed is a chassis that makes it very, very easy to replace the bottom shell and even the top shell, which you can easily integrate things like solar panels, other soft goods, other service insignias, even things like flat, phased array antennas directly into the laptop itself.
+
+15
+00:01:34,000 --> 00:01:36,000
+ Blue chip is America's comeback.
+
+16
+00:01:36,000 --> 00:01:49,000
+ Andrew is making sure that the machines we depend on every day are machines we can actually manufacture ourselves. This is America's birthright.
+
+17
+00:01:49,000 --> 00:01:53,000
+ It's time to bring silicon back to the valley.
+

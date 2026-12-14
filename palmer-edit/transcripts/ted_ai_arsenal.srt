@@ -1,0 +1,952 @@
+1
+00:00:00,000 --> 00:00:07,200
+ I want you to imagine something.
+
+2
+00:00:07,200 --> 00:00:14,180
+ In the early hours of a massive surprise invasion of Taiwan, China unleashes its full arsenal.
+
+3
+00:00:14,180 --> 00:00:18,640
+ Ballistic missiles rain down on key military installations, neutralizing air bases and
+
+4
+00:00:18,640 --> 00:00:22,200
+ command centers before Taiwan can fire a single shot.
+
+5
+00:00:22,200 --> 00:00:26,580
+ The People's Liberation Army Navy moves in with overwhelming force, deploying amphibious
+
+6
+00:00:26,580 --> 00:00:31,440
+ assault ships and aircraft carriers, while cyber attacks cripple Taiwan's infrastructure
+
+7
+00:00:31,440 --> 00:00:34,340
+ and prevent emergency response.
+
+8
+00:00:34,340 --> 00:00:38,980
+ The Chinese rocket forces long-range missiles shred through our defenses.
+
+9
+00:00:38,980 --> 00:00:43,580
+ Ships, command and control nodes and critical assets are destroyed before they can even
+
+10
+00:00:43,580 --> 00:00:44,580
+ engage.
+
+11
+00:00:44,580 --> 00:00:49,500
+ The United States attempts to respond, but it quickly becomes clear.
+
+12
+00:00:49,500 --> 00:00:51,860
+ We don't have enough.
+
+13
+00:00:51,860 --> 00:00:56,100
+ Not enough weapons, not enough platforms to carry those weapons.
+
+14
+00:00:56,100 --> 00:01:00,820
+ American warships, too slow and too few, sink to the bottom of the Pacific under anti-ship
+
+15
+00:01:00,820 --> 00:01:02,500
+ missile swarms.
+
+16
+00:01:02,500 --> 00:01:10,140
+ Our fighter jets, piloted by brave but outnumbered human pilots, are shot down one by one.
+
+17
+00:01:10,140 --> 00:01:15,540
+ The United States exhausts its shallow arsenal of precision munitions in a mere eight days.
+
+18
+00:01:15,540 --> 00:01:19,580
+ Taiwan falls within weeks, and the world wakes up to a new reality.
+
+19
+00:01:19,580 --> 00:01:25,680
+ One where the world's dominant power is no longer a democracy.
+
+20
+00:01:25,680 --> 00:01:28,840
+ This is the war U.S. military analysts fear most.
+
+21
+00:01:28,840 --> 00:01:32,340
+ Not just because of outdated technology or slow decision-making, but because our lack
+
+22
+00:01:32,340 --> 00:01:37,180
+ of capacity, our sheer shortage of tools and platforms, means we can't even get into
+
+23
+00:01:37,180 --> 00:01:39,060
+ the fight.
+
+24
+00:01:39,060 --> 00:01:43,380
+ When China invades Taiwan, the consequences will be global.
+
+25
+00:01:43,380 --> 00:01:47,300
+ Taiwan is the undisputed epicenter of the world's chip supply, producing over 90 percent of
+
+26
+00:01:47,300 --> 00:01:52,620
+ most advanced semiconductors, the high-performance chips to power today's AI, GPOs, robotics.
+
+27
+00:01:52,620 --> 00:01:57,300
+ These are also the chips that power your phones, computers, cars, and medical devices.
+
+28
+00:01:57,300 --> 00:02:02,420
+ If those factories are seized or destroyed, the global economy will crash overnight, tens
+
+29
+00:02:02,420 --> 00:02:08,220
+ of trillions of dollars in losses, supply chains and chaos, the worst economic depression
+
+30
+00:02:08,220 --> 00:02:09,220
+ in a century.
+
+31
+00:02:09,220 --> 00:02:13,860
+ In the dangers more than economic, it's ideological.
+
+32
+00:02:13,860 --> 00:02:18,180
+ China is an autocracy, and a world where China dictates the terms of international order is
+
+33
+00:02:18,180 --> 00:02:23,540
+ a world where individual freedoms erode, authoritarianism spreads, and smaller nations are forced
+
+34
+00:02:23,540 --> 00:02:24,540
+ into submission.
+
+35
+00:02:24,540 --> 00:02:28,940
+ And before anyone shrugs this off as the plot of Michael Bay's latest movie, we've seen
+
+36
+00:02:28,940 --> 00:02:30,140
+ this film before.
+
+37
+00:02:30,140 --> 00:02:31,620
+ Just ask Ukraine.
+
+38
+00:02:31,620 --> 00:02:35,220
+ At this point, you might be wondering why a guy in a Hawaiian shirt and flip-flops is
+
+39
+00:02:35,220 --> 00:02:38,620
+ up here talking about potential World War III.
+
+40
+00:02:38,620 --> 00:02:39,620
+ My name is Palmer Lucky.
+
+41
+00:02:39,620 --> 00:02:41,540
+ I'm an inventor and an entrepreneur.
+
+42
+00:02:41,540 --> 00:02:45,580
+ When I was 19 years old, I founded Oculus VR while I was living in a camper trailer and
+
+43
+00:02:45,580 --> 00:02:48,060
+ then brought virtual reality to the masses.
+
+44
+00:02:48,060 --> 00:02:52,300
+ Years later, I was fired from Facebook after donating $9,000 to the wrong political candidate,
+
+45
+00:02:52,300 --> 00:02:58,620
+ and that left me with a choice, either fade into irrelevance in islands or build something
+
+46
+00:02:58,620 --> 00:03:00,540
+ that actually mattered.
+
+47
+00:03:00,540 --> 00:03:04,140
+ I wanted to solve a problem that was being ignored, one that would shape the future of
+
+48
+00:03:04,140 --> 00:03:07,060
+ this country and the world.
+
+49
+00:03:07,060 --> 00:03:11,340
+ Despite the incredible technological progress happening all around us, our defense sector
+
+50
+00:03:11,340 --> 00:03:13,260
+ was stuck in the past.
+
+51
+00:03:13,260 --> 00:03:18,820
+ The biggest defense contractors had stopped innovating as fast as they had before, prioritizing
+
+52
+00:03:18,820 --> 00:03:26,500
+ shareholder dividends over advanced capability, prioritizing bureaucracy over breakthroughs.
+
+53
+00:03:26,500 --> 00:03:30,140
+ Silicon Valley, which was home to many of our top engineers and scientists, had turned
+
+54
+00:03:30,140 --> 00:03:36,140
+ its back on defense and the military at large, betting on China as the only economy or government-worth
+
+55
+00:03:36,140 --> 00:03:37,940
+ pandering to.
+
+56
+00:03:37,940 --> 00:03:42,140
+ Our company, the ones partnered with the military, had decided that national security was someone
+
+57
+00:03:42,140 --> 00:03:43,940
+ else's problem.
+
+58
+00:03:43,940 --> 00:03:45,420
+ The result?
+
+59
+00:03:45,420 --> 00:03:49,380
+ Your Tesla has better AI than any U.S. aircraft.
+
+60
+00:03:49,380 --> 00:03:52,860
+ Your Roomba has better autonomy than most of the Pentagon's weapons systems, and your
+
+61
+00:03:52,860 --> 00:03:58,860
+ Snapchat filters rely on better computer vision than our most advanced military sensors.
+
+62
+00:03:58,860 --> 00:04:03,620
+ Now, I knew that if both the smartest minds in technology and the biggest players in
+
+63
+00:04:03,620 --> 00:04:09,140
+ defense, both deprioritized innovation, the United States would forever lose its ability
+
+64
+00:04:09,140 --> 00:04:10,820
+ to protect our way of life.
+
+65
+00:04:10,820 --> 00:04:16,380
+ It was so few willing to solve that problem, I decided that I would try my best.
+
+66
+00:04:16,380 --> 00:04:20,300
+ So I founded a company called Andrewl, not a defense contractor, but a defense product
+
+67
+00:04:20,300 --> 00:04:21,460
+ company.
+
+68
+00:04:21,460 --> 00:04:26,580
+ We spend our own money building defense products that work rather than asking taxpayers to
+
+69
+00:04:26,580 --> 00:04:28,140
+ foot the bill.
+
+70
+00:04:28,140 --> 00:04:33,700
+ The result is that we move much faster and at lower cost than most traditional primes.
+
+71
+00:04:33,700 --> 00:04:37,660
+ Our first pitch deck to our investors, who are very aligned with us, set it plainly.
+
+72
+00:04:37,660 --> 00:04:42,940
+ We will save taxpayers hundreds of billions of dollars a year by making tens of billions
+
+73
+00:04:42,940 --> 00:04:45,100
+ of dollars a year.
+
+74
+00:04:45,100 --> 00:04:51,380
+ Now while we make dozens of different hardware products, our core system is a piece of software,
+
+75
+00:04:51,380 --> 00:04:56,260
+ an AI platform called LADUS, that lets us deploy millions of weapons without risking
+
+76
+00:04:56,260 --> 00:04:58,140
+ millions of lives.
+
+77
+00:04:58,140 --> 00:05:01,500
+ It also allows us to make updates to those weapons at the speed of code, ensuring we
+
+78
+00:05:01,500 --> 00:05:06,900
+ always stay one step ahead of emerging and reactive threats.
+
+79
+00:05:06,900 --> 00:05:11,460
+ Another big difference is that we design hardware for mass production using existing infrastructure
+
+80
+00:05:11,460 --> 00:05:13,420
+ and industrial base.
+
+81
+00:05:13,420 --> 00:05:19,220
+ Unlike traditional contractors, we build, test, and deploy our products in months, not years.
+
+82
+00:05:19,220 --> 00:05:22,140
+ That approach has allowed us in less than eight years to build autonomous fighter jets
+
+83
+00:05:22,140 --> 00:05:25,780
+ for the United States Air Force, school bus sized autonomous submarines for the Australian
+
+84
+00:05:25,780 --> 00:05:29,860
+ Navy, and augmented reality headsets that give every one of our superheroes superpowers
+
+85
+00:05:29,860 --> 00:05:31,260
+ to name just a few.
+
+86
+00:05:31,260 --> 00:05:35,380
+ We also built counter drone technology, like Roadrunner here, which is a twin turbojet
+
+87
+00:05:35,380 --> 00:05:40,460
+ powered reusable counter drone interceptor that we took from napkin sketch to real world
+
+88
+00:05:40,460 --> 00:05:47,540
+ combat validated capability in less than 24 months, and we did it using our own money.
+
+89
+00:05:47,540 --> 00:05:51,100
+ Now coming from a guy who builds weapons for our living, what I'm about to say next might
+
+90
+00:05:51,100 --> 00:05:56,820
+ sound counterintuitive to you, at our core, we're about fostering peace.
+
+91
+00:05:56,820 --> 00:06:01,020
+ We deter conflict by making sure our adversaries know they can't compete.
+
+92
+00:06:01,020 --> 00:06:04,620
+ Putin invaded Ukraine because he believed that he could win.
+
+93
+00:06:04,620 --> 00:06:08,260
+ Countries only go to war when they disagree as to who the victor will be.
+
+94
+00:06:08,260 --> 00:06:14,300
+ That's what deterrence is all about, not savor rattling, making aggression so costly that
+
+95
+00:06:14,300 --> 00:06:17,020
+ adversaries don't try in the first place.
+
+96
+00:06:17,020 --> 00:06:19,540
+ So how do we do that?
+
+97
+00:06:19,540 --> 00:06:24,660
+ For centuries military power was derived by size, more troops, more tanks, more firepower.
+
+98
+00:06:24,660 --> 00:06:29,260
+ But over the last few decades, the defense industry has spent far too long handcrafting
+
+99
+00:06:29,260 --> 00:06:32,660
+ exquisite, almost impossible to build weapons.
+
+100
+00:06:32,660 --> 00:06:36,740
+ Meanwhile China has studied how we fight, and they've invested in the technologies and
+
+101
+00:06:36,740 --> 00:06:39,860
+ the mass that counter our specific strategies.
+
+102
+00:06:39,860 --> 00:06:46,180
+ Today, China has the world's largest navy, with 232 times the shipbuilding capacity of
+
+103
+00:06:46,180 --> 00:06:47,420
+ the United States.
+
+104
+00:06:47,420 --> 00:06:52,180
+ The world's largest Coast Guard, the world's largest standing ground force, and the world's
+
+105
+00:06:52,180 --> 00:06:56,300
+ largest missile arsenal, with production capacity growing every single day.
+
+106
+00:06:56,300 --> 00:07:02,300
+ We'll never meet China's numerical advantage through traditional means, nor should we try.
+
+107
+00:07:02,300 --> 00:07:05,940
+ What we need is it more of these same systems.
+
+108
+00:07:05,940 --> 00:07:08,500
+ We need fundamentally different capabilities.
+
+109
+00:07:08,500 --> 00:07:12,700
+ We need autonomous systems that can augment our existing manned fleets.
+
+110
+00:07:12,700 --> 00:07:17,300
+ We need intelligent platforms that can operate in contested environments where human piloted
+
+111
+00:07:17,300 --> 00:07:20,220
+ systems simply could not.
+
+112
+00:07:20,220 --> 00:07:26,060
+ We need weapons that can be produced at scale, deployed rapidly, and updated continuously.
+
+113
+00:07:26,060 --> 00:07:29,060
+ Mass production matters.
+
+114
+00:07:29,060 --> 00:07:34,100
+ In a conflict where our capacity is our greatest vulnerability, what we really need is a production
+
+115
+00:07:34,100 --> 00:07:40,100
+ model that mirrors the best of our commercial sector, fast, scalable, and resilient.
+
+116
+00:07:40,100 --> 00:07:42,500
+ We know how to win like this.
+
+117
+00:07:42,500 --> 00:07:46,100
+ We rallied our industrial base during World War II to mass produce weapons at an unprecedented
+
+118
+00:07:46,100 --> 00:07:47,100
+ scale.
+
+119
+00:07:47,100 --> 00:07:48,100
+ It's how we won.
+
+120
+00:07:48,100 --> 00:07:55,140
+ The Ford Motor Company, for example, produced one B24 bomber every 63 minutes.
+
+121
+00:07:55,140 --> 00:08:01,260
+ To actually achieve the benefits of these mass-produced systems, we need them to be smarter.
+
+122
+00:08:01,260 --> 00:08:03,100
+ This is where AI comes in.
+
+123
+00:08:03,100 --> 00:08:08,300
+ AI is the only possible way we can keep up with China's numerical advantage.
+
+124
+00:08:08,300 --> 00:08:11,820
+ We don't want to throw millions of people into the fight like they do.
+
+125
+00:08:11,820 --> 00:08:16,220
+ We can't do it, and we shouldn't do it.
+
+126
+00:08:16,220 --> 00:08:20,780
+ AI software allows us to build a different kind of force, one that isn't limited by cost
+
+127
+00:08:20,780 --> 00:08:26,660
+ or complexity or population or manpower, but instead by adaptability, scale, and speed
+
+128
+00:08:26,660 --> 00:08:27,660
+ of manufacturing.
+
+129
+00:08:27,660 --> 00:08:33,220
+ Now, the ethical implications of AI and warfare are serious, but here's the truth.
+
+130
+00:08:33,220 --> 00:08:37,900
+ If the United States doesn't lead in this space, authoritarian regimes will, and they
+
+131
+00:08:37,900 --> 00:08:43,340
+ won't be concerned with our ethical norms, AI enhances decision-making, it increases precision,
+
+132
+00:08:43,340 --> 00:08:49,180
+ it reduces collateral damage, hopefully can limit some conflicts altogether.
+
+133
+00:08:49,180 --> 00:08:54,620
+ The good news is that US and our allies have the technology, human capital, and expertise
+
+134
+00:08:54,620 --> 00:08:58,980
+ to mass produce these new kinds of autonomous systems and launch a new golden age of defense
+
+135
+00:08:58,980 --> 00:09:01,220
+ production.
+
+136
+00:09:01,220 --> 00:09:07,020
+ With all that information in mind, let's go back to Taiwan, but imagine a different scenario.
+
+137
+00:09:07,020 --> 00:09:08,740
+ The attack might begin the same way.
+
+138
+00:09:08,740 --> 00:09:12,900
+ Chinese missiles streak towards Taiwan, but this time, the response is instant.
+
+139
+00:09:12,900 --> 00:09:16,620
+ A fleet of AI-driven autonomous drones already stationed in the region by allies launched
+
+140
+00:09:16,620 --> 00:09:18,340
+ within seconds.
+
+141
+00:09:18,340 --> 00:09:22,060
+ Swarming together in coordinated attacks, they intercept incoming Chinese bombers and
+
+142
+00:09:22,060 --> 00:09:25,860
+ cruise missiles before they ever reach Taiwan.
+
+143
+00:09:25,860 --> 00:09:30,100
+ In the Pacific, a distributed force of unmanned submarines, stealthy drone warships, an autonomous
+
+144
+00:09:30,100 --> 00:09:35,220
+ aircraft that work alongside manned systems strike from unpredictable locations.
+
+145
+00:09:35,220 --> 00:09:40,500
+ Our AI-piloted fighter swarms engage Chinese aircraft in dogfights, responding faster than
+
+146
+00:09:40,500 --> 00:09:43,260
+ any human possibly could.
+
+147
+00:09:43,260 --> 00:09:47,540
+ On the ground, robotic sentries and AI-assisted long-range fires halt China's amphibious
+
+148
+00:09:47,540 --> 00:09:52,620
+ assault before a single Chinese boot reaches Taiwan's shores.
+
+149
+00:09:52,620 --> 00:09:57,660
+ By deploying autonomous systems at scale, this type of autonomous system, we've proved
+
+150
+00:09:57,660 --> 00:10:02,940
+ to our adversaries that we have the capacity to win.
+
+151
+00:10:02,940 --> 00:10:05,660
+ That is how we reclaim our deterrence.
+
+152
+00:10:05,660 --> 00:10:11,660
+ To do so, we just have to stand with our allies across the world, united by the shared values
+
+153
+00:10:11,660 --> 00:10:15,740
+ and common resolve that we've shared for the better part of a century.
+
+154
+00:10:15,740 --> 00:10:20,780
+ Our defenders, the men and the women who volunteer to risk our lives, deserve technology that
+
+155
+00:10:20,780 --> 00:10:24,220
+ makes them stronger, faster, and safer.
+
+156
+00:10:24,220 --> 00:10:29,260
+ Anything less is a betrayal, because that technology is available today.
+
+157
+00:10:29,260 --> 00:10:32,100
+ This is how we prevent a repeat of Pearl Harbor.
+
+158
+00:10:32,100 --> 00:10:36,740
+ We could be the second greatest generation by rethinking warfare altogether.
+
+159
+00:10:36,740 --> 00:10:40,420
+ Thank you.
+
+160
+00:10:40,420 --> 00:10:46,900
+ Thank you, Palmer.
+
+161
+00:10:46,900 --> 00:10:50,540
+ You painted a very vivid picture of the future of warfare and deterrence.
+
+162
+00:10:50,540 --> 00:10:53,140
+ I want to ask you a couple of questions.
+
+163
+00:10:53,140 --> 00:10:59,260
+ I think one that's on a lot of people's minds is autonomy in the military kill chain.
+
+164
+00:10:59,260 --> 00:11:04,100
+ The rise of AI, are we contending with fundamentally a new set of questions here, because some
+
+165
+00:11:04,100 --> 00:11:09,020
+ advocate that we should build autonomous systems or kill our robots at all?
+
+166
+00:11:09,020 --> 00:11:10,100
+ What's your take on that?
+
+167
+00:11:10,100 --> 00:11:13,220
+ I love killer robots.
+
+168
+00:11:13,220 --> 00:11:17,220
+ The thing that people have to remember is that this idea of humans building tools that
+
+169
+00:11:17,220 --> 00:11:23,260
+ divorce the design of the tool from when the decision is made to enact violence, it's
+
+170
+00:11:23,260 --> 00:11:24,260
+ not something new.
+
+171
+00:11:24,260 --> 00:11:29,700
+ Doing it for thousands of years, pit traps, spike traps, a huge variety of weapons, even
+
+172
+00:11:29,700 --> 00:11:34,860
+ into the modern era, think about anti-ship minds, even purely defensive tools that are
+
+173
+00:11:34,860 --> 00:11:37,940
+ fundamentally autonomous.
+
+174
+00:11:37,940 --> 00:11:40,780
+ Whether or not you use AI is a very modern problem.
+
+175
+00:11:40,780 --> 00:11:44,100
+ It's one that people who haven't usually examined the problem fall into this trap, and there's
+
+176
+00:11:44,100 --> 00:11:47,940
+ people who say things that sound pretty good, like, "Well, you should never allow a robot
+
+177
+00:11:47,940 --> 00:11:48,940
+ to pull the trigger.
+
+178
+00:11:48,940 --> 00:11:51,460
+ You should never allow AI to decide who lives and who dies."
+
+179
+00:11:51,460 --> 00:11:53,020
+ I've looked at it in a different way.
+
+180
+00:11:53,020 --> 00:11:58,620
+ I think that the ethics of warfare are so fraught, and the decisions so difficult, that
+
+181
+00:11:58,620 --> 00:12:02,620
+ artificially box yourself in and refuse to use sets of technology that could lead to
+
+182
+00:12:02,620 --> 00:12:06,020
+ better results, is an application of responsibility.
+
+183
+00:12:06,020 --> 00:12:12,180
+ There's no moral high ground in saying, "I refuse to use AI because I don't want minds
+
+184
+00:12:12,180 --> 00:12:17,540
+ to be able to tell the difference between a school bus full of children and Russian armor."
+
+185
+00:12:17,540 --> 00:12:19,500
+ There's a thousand problems like this.
+
+186
+00:12:19,500 --> 00:12:24,940
+ The right way to look at this is, problem by problem, is this ethical?
+
+187
+00:12:24,940 --> 00:12:28,460
+ Are people taking responsibility for this use of force?
+
+188
+00:12:28,460 --> 00:12:33,100
+ It's not to write off an entire category of technology, and in doing so, tie our hands
+
+189
+00:12:33,100 --> 00:12:35,820
+ behind our backs, and hope we can still win.
+
+190
+00:12:35,820 --> 00:12:42,260
+ I can't abide by that.
+
+191
+00:12:42,260 --> 00:12:43,260
+ You're right.
+
+192
+00:12:43,260 --> 00:12:46,700
+ If the information is available to you, why not create systems that actually take advantage
+
+193
+00:12:46,700 --> 00:12:51,220
+ of it, if you blind yourself to it, the result could be far more catastrophic.
+
+194
+00:12:51,220 --> 00:12:54,580
+ Precisely, and people say things, usually non-technical people, like why not just make
+
+195
+00:12:54,580 --> 00:12:58,900
+ it all remote control, and they don't recognize the scale of these conflicts we're talking
+
+196
+00:12:58,900 --> 00:12:59,900
+ about.
+
+197
+00:12:59,900 --> 00:13:02,980
+ They don't lend themselves to a one-to-one ratio of people to systems.
+
+198
+00:13:02,980 --> 00:13:06,220
+ To say nothing of the fact that if you're a remotely piloted system, all you have to
+
+199
+00:13:06,220 --> 00:13:09,020
+ do is break the remote part, and everything falls apart.
+
+200
+00:13:09,020 --> 00:13:12,780
+ There's no moral high ground either, and saying, "All you have to do is figure out how to jam
+
+201
+00:13:12,780 --> 00:13:13,780
+ us, and you win."
+
+202
+00:13:13,780 --> 00:13:19,860
+ It sounds like a lot of defense systems that exist today have this type of autonomous mode.
+
+203
+00:13:19,860 --> 00:13:20,860
+ This is another point.
+
+204
+00:13:20,860 --> 00:13:24,620
+ It's usually not one that I make on a stage, but I'll get confronted by journalists who
+
+205
+00:13:24,620 --> 00:13:29,620
+ say, "Oh, well, we shouldn't open Pandora's Box," and my point to them is the Pandora's
+
+206
+00:13:29,620 --> 00:13:33,540
+ Box was open a long time ago with anti-radiation meagle missiles that seek out surface-air
+
+207
+00:13:33,540 --> 00:13:34,540
+ missile launchers.
+
+208
+00:13:34,540 --> 00:13:36,660
+ We've been using them since pre-Vietnam era.
+
+209
+00:13:36,660 --> 00:13:41,020
+ Our destroyers, Aegis systems are capable of locking on and firing on targets totally
+
+210
+00:13:41,020 --> 00:13:44,380
+ autonomously, almost all of our ships are protected by close-in weapons systems that
+
+211
+00:13:44,380 --> 00:13:49,420
+ shoot down incoming mortars, incoming missiles, incoming drones.
+
+212
+00:13:49,420 --> 00:13:56,620
+ We've been in this world of systems that act out our will autonomously for decades, and
+
+213
+00:13:56,620 --> 00:14:01,140
+ so the point I would make to people is you're not asking to not open Pandora's Box.
+
+214
+00:14:01,140 --> 00:14:06,740
+ You're asking to shove it back in and close it again, and the whole point of the allegories
+
+215
+00:14:06,740 --> 00:14:10,780
+ that such cannot be done, and so that's the way that I look at it.
+
+216
+00:14:10,780 --> 00:14:13,820
+ I've got to ask you one more question going back to your roots.
+
+217
+00:14:13,820 --> 00:14:18,340
+ Many folks were obviously introduced to VR because of Oculus, and in a twist of fate,
+
+218
+00:14:18,340 --> 00:14:23,100
+ Andruil recently took over the IVAS program, essentially building ARVR headsets for the
+
+219
+00:14:23,100 --> 00:14:24,100
+ US Army.
+
+220
+00:14:24,100 --> 00:14:26,500
+ What's your vision for the program, and what does that feel like?
+
+221
+00:14:26,500 --> 00:14:29,780
+ We need all of our robots and all of our people to be getting the right information at the
+
+222
+00:14:29,780 --> 00:14:30,780
+ right time.
+
+223
+00:14:30,780 --> 00:14:32,860
+ That means they need a common view of the battlefield.
+
+224
+00:14:32,860 --> 00:14:36,380
+ The way that you can present that view to a human is very different from the way that
+
+225
+00:14:36,380 --> 00:14:37,620
+ you present it to a robot.
+
+226
+00:14:37,620 --> 00:14:38,620
+ Robots are great.
+
+227
+00:14:38,620 --> 00:14:43,700
+ They're very high in I/O. They have very low error rates in connectivity.
+
+228
+00:14:43,700 --> 00:14:47,020
+ People, we have to try to figure out how to strap stuff on to our appendages, like our
+
+229
+00:14:47,020 --> 00:14:51,500
+ hands and our eyes and our ears, and present information in a way that allows us to collaboratively
+
+230
+00:14:51,500 --> 00:14:52,700
+ work with these types of tools.
+
+231
+00:14:52,700 --> 00:14:56,380
+ So, superhuman vision augmentation systems like better night vision, thermal vision,
+
+232
+00:14:56,380 --> 00:15:00,340
+ ultraviolet vision, hyperspectro vision, those are the things that people focus on when they
+
+233
+00:15:00,340 --> 00:15:04,460
+ look at IVAS, but there's a whole other layer which is that we need to be able to see the
+
+234
+00:15:04,460 --> 00:15:08,580
+ world the same way that robots do if we're going to work closely alongside them on such
+
+235
+00:15:08,580 --> 00:15:09,580
+ high-stakes problems.
+
+236
+00:15:09,580 --> 00:15:10,580
+ I love it.
+
+237
+00:15:10,580 --> 00:15:11,860
+ Human plus machine intelligence.
+
+238
+00:15:11,860 --> 00:15:12,860
+ Super human.
+

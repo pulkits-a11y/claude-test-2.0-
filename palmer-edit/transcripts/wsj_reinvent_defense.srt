@@ -1,0 +1,740 @@
+1
+00:00:00,000 --> 00:00:02,360
+ [MUSIC PLAYING]
+
+2
+00:00:02,360 --> 00:00:04,360
+ In November, the defense startup,
+
+3
+00:00:04,360 --> 00:00:07,840
+ Andrew L. Industries, released its latest autonomous weapons
+
+4
+00:00:07,840 --> 00:00:10,440
+ systems, Roadrunner and Roadrunner M.
+
+5
+00:00:10,440 --> 00:00:13,940
+ [MUSIC PLAYING]
+
+6
+00:00:13,940 --> 00:00:17,320
+ The Roadrunners join Andrew's suite of AI-powered unmanned
+
+7
+00:00:17,320 --> 00:00:19,720
+ products that are shaking up the defense industry.
+
+8
+00:00:22,720 --> 00:00:26,400
+ Since it was launched in 2017, Andrew L. has found success
+
+9
+00:00:26,400 --> 00:00:28,440
+ as a Defense Department contractor,
+
+10
+00:00:28,440 --> 00:00:32,520
+ selling autonomous vehicles and the software that powers them.
+
+11
+00:00:32,520 --> 00:00:34,960
+ Today, the startups' technology is being used
+
+12
+00:00:34,960 --> 00:00:37,480
+ across multiple branches of the US military,
+
+13
+00:00:37,480 --> 00:00:41,000
+ and in both the Ukraine Russia and Israel Gaza conflicts.
+
+14
+00:00:41,000 --> 00:00:45,120
+ The company was recently valued at $8.48 billion.
+
+15
+00:00:45,120 --> 00:00:48,400
+ Andrew was created to help build a new type of military
+
+16
+00:00:48,400 --> 00:00:50,840
+ to meet the demands of a changing battlefield.
+
+17
+00:00:50,840 --> 00:00:53,240
+ We are in a position where, over the last decades,
+
+18
+00:00:53,240 --> 00:00:54,920
+ we have built the wrong things.
+
+19
+00:00:54,920 --> 00:00:57,080
+ We need a different kind of US military
+
+20
+00:00:57,080 --> 00:00:59,000
+ and a different approach to military power.
+
+21
+00:00:59,000 --> 00:01:01,320
+ Andrew, I think, is a healthy revolution
+
+22
+00:01:01,320 --> 00:01:05,160
+ for the defense industry.
+
+23
+00:01:05,160 --> 00:01:06,480
+ So this is fury.
+
+24
+00:01:06,480 --> 00:01:08,360
+ It's an unmanned combat aircraft that
+
+25
+00:01:08,360 --> 00:01:11,880
+ is able to work in collaboration with manned fighters,
+
+26
+00:01:11,880 --> 00:01:14,320
+ with other manned aircraft, to hugely push out
+
+27
+00:01:14,320 --> 00:01:16,000
+ the range that we can engage targets at,
+
+28
+00:01:16,000 --> 00:01:18,120
+ without putting people at risk.
+
+29
+00:01:18,120 --> 00:01:19,520
+ That's kind of one of the coolest things
+
+30
+00:01:19,520 --> 00:01:21,280
+ about autonomous systems, not necessarily the fact
+
+31
+00:01:21,280 --> 00:01:24,080
+ that they can think faster or do better than a person,
+
+32
+00:01:24,080 --> 00:01:26,320
+ but they can also just throw away their lives.
+
+33
+00:01:26,320 --> 00:01:29,600
+ Andrew's founder, Palmer Lucky, is among the more polarizing
+
+34
+00:01:29,600 --> 00:01:31,480
+ figures in the tech industry.
+
+35
+00:01:31,480 --> 00:01:34,280
+ My name is Palmer Lucky, and I'm a virtual reality enthusiast
+
+36
+00:01:34,280 --> 00:01:35,600
+ and the designer of the rep.
+
+37
+00:01:35,600 --> 00:01:38,720
+ Lucky first found success when his virtual reality company
+
+38
+00:01:38,720 --> 00:01:42,720
+ Oculus was acquired by Facebook for more than $2 billion.
+
+39
+00:01:42,720 --> 00:01:46,080
+ But in 2017, Lucky was ousted from Facebook
+
+40
+00:01:46,080 --> 00:01:49,280
+ after a tumultuous tenure.
+
+41
+00:01:49,280 --> 00:01:51,640
+ Let me just show you very quickly what our software looks
+
+42
+00:01:51,640 --> 00:01:51,840
+ like.
+
+43
+00:01:51,840 --> 00:01:53,720
+ This is an example of what we think.
+
+44
+00:01:53,720 --> 00:01:55,400
+ It's a pretty intuitive interface.
+
+45
+00:01:55,400 --> 00:01:57,800
+ The foundation of Andrew is Lattice,
+
+46
+00:01:57,800 --> 00:02:01,200
+ a software platform that serves as a command center of sorts,
+
+47
+00:02:01,200 --> 00:02:04,720
+ allowing a single human operator to control and coordinate
+
+48
+00:02:04,720 --> 00:02:07,520
+ multiple autonomous robots, be they a drone,
+
+49
+00:02:07,520 --> 00:02:09,440
+ a sub, or a mobile century.
+
+50
+00:02:09,440 --> 00:02:11,000
+ What you're going to see at the bottom
+
+51
+00:02:11,000 --> 00:02:13,160
+ is essentially all the different assets that
+
+52
+00:02:13,160 --> 00:02:14,080
+ are a part of the team.
+
+53
+00:02:14,080 --> 00:02:16,120
+ And then you're going to see a graphical display that
+
+54
+00:02:16,120 --> 00:02:18,040
+ looks very similar to a lot of the software that we
+
+55
+00:02:18,040 --> 00:02:21,000
+ might use in everyday life, where there's a map
+
+56
+00:02:21,000 --> 00:02:21,760
+ in the background.
+
+57
+00:02:21,760 --> 00:02:24,680
+ You're going to see multiple vehicles on that software.
+
+58
+00:02:24,680 --> 00:02:27,040
+ In each of them, you kind of know what role they're playing.
+
+59
+00:02:27,040 --> 00:02:29,240
+ Engineers are designing our software,
+
+60
+00:02:29,240 --> 00:02:32,320
+ much like the people who design the kinds of software that
+
+61
+00:02:32,320 --> 00:02:34,000
+ goes on our cell phones or on an iPad.
+
+62
+00:02:34,000 --> 00:02:37,200
+ It's meant to be very, very user-friendly.
+
+63
+00:02:37,200 --> 00:02:40,160
+ Hardware-focused defense companies,
+
+64
+00:02:40,160 --> 00:02:41,800
+ that hasn't been the approach.
+
+65
+00:02:41,800 --> 00:02:44,920
+ The US military likes to buy things.
+
+66
+00:02:44,920 --> 00:02:48,720
+ The whole contract mechanism is set up to buy things.
+
+67
+00:02:48,720 --> 00:02:52,200
+ And just now, I think, generationally, culturally,
+
+68
+00:02:52,200 --> 00:02:53,880
+ they're starting to catch up to the idea
+
+69
+00:02:53,880 --> 00:02:57,480
+ that a software package can be just as powerful as the thing
+
+70
+00:02:57,480 --> 00:02:58,400
+ that it comes in.
+
+71
+00:02:58,400 --> 00:03:01,320
+ But Angels Tech isn't the only thing that sets it apart.
+
+72
+00:03:01,320 --> 00:03:03,920
+ The startup is also pursuing a business model
+
+73
+00:03:03,920 --> 00:03:06,600
+ that borrows a lot of inspiration from the tech world.
+
+74
+00:03:06,600 --> 00:03:09,360
+ The way that the traditional defense,
+
+75
+00:03:09,360 --> 00:03:11,520
+ really large defense companies, are set up.
+
+76
+00:03:11,520 --> 00:03:13,480
+ When they take risk, the market actually
+
+77
+00:03:13,480 --> 00:03:16,240
+ frowns upon that risk being taken.
+
+78
+00:03:16,240 --> 00:03:18,480
+ We are designed completely differently as a company.
+
+79
+00:03:18,480 --> 00:03:20,600
+ We are designed like a high-tech company.
+
+80
+00:03:20,600 --> 00:03:24,600
+ The set of investors that we have, and ultimately,
+
+81
+00:03:24,600 --> 00:03:27,480
+ hopefully, when we're a public company,
+
+82
+00:03:27,480 --> 00:03:29,840
+ it is expected that we take risk on.
+
+83
+00:03:29,840 --> 00:03:32,560
+ Andrew says it's taking bigger risks,
+
+84
+00:03:32,560 --> 00:03:34,600
+ because it's betting that the way we fight wars
+
+85
+00:03:34,600 --> 00:03:35,920
+ is changing rapidly.
+
+86
+00:03:35,920 --> 00:03:38,200
+ What we're dealing with right now is a disruption created
+
+87
+00:03:38,200 --> 00:03:41,480
+ by technology, created by the threats that we're facing.
+
+88
+00:03:41,480 --> 00:03:44,280
+ Andrew's chief strategy officer, Christian Bros,
+
+89
+00:03:44,280 --> 00:03:46,920
+ likens this alternative to the moneyball system,
+
+90
+00:03:46,920 --> 00:03:49,760
+ described in Michael Lewis' book of the same name.
+
+91
+00:03:49,760 --> 00:03:52,040
+ You guys are talking the same old nonsense.
+
+92
+00:03:52,040 --> 00:03:53,880
+ We got to think differently.
+
+93
+00:03:53,880 --> 00:03:55,840
+ In moneyball, the Oakland A's attempt
+
+94
+00:03:55,840 --> 00:03:58,240
+ to put together a baseball club on a budget
+
+95
+00:03:58,240 --> 00:04:00,920
+ by employing computer-generated analysis
+
+96
+00:04:00,920 --> 00:04:02,280
+ to draft its players.
+
+97
+00:04:02,280 --> 00:04:04,040
+ Similar to baseball, you have to come up
+
+98
+00:04:04,040 --> 00:04:06,320
+ with a strategy that is low cost that's
+
+99
+00:04:06,320 --> 00:04:11,560
+ going to allow you to build an affordable, scalable approach
+
+100
+00:04:11,560 --> 00:04:12,760
+ that's going to be successful.
+
+101
+00:04:12,760 --> 00:04:15,200
+ For military terms, it's not relying
+
+102
+00:04:15,200 --> 00:04:18,440
+ upon traditional military systems that
+
+103
+00:04:18,440 --> 00:04:21,160
+ come in very small quantities that are rather large,
+
+104
+00:04:21,160 --> 00:04:23,840
+ very expensive, very exquisite, hard to produce,
+
+105
+00:04:23,840 --> 00:04:27,200
+ hard to replace, very manned, going the opposite direction.
+
+106
+00:04:27,200 --> 00:04:30,240
+ And relying on larger and larger quantities
+
+107
+00:04:30,240 --> 00:04:34,120
+ of smaller, lower cost, more autonomous military systems
+
+108
+00:04:34,120 --> 00:04:35,520
+ that you can produce very quickly,
+
+109
+00:04:35,520 --> 00:04:37,280
+ you can replace very quickly.
+
+110
+00:04:37,280 --> 00:04:40,480
+ Andrew, I think, recognized that there was a gap
+
+111
+00:04:40,480 --> 00:04:42,360
+ in what some of the big primes were doing
+
+112
+00:04:42,360 --> 00:04:44,400
+ and sought to fill that gap.
+
+113
+00:04:44,400 --> 00:04:46,640
+ Thinking differently about defense is something
+
+114
+00:04:46,640 --> 00:04:49,040
+ that's hard to do if you've been very successful working
+
+115
+00:04:49,040 --> 00:04:51,680
+ in your particular way of thinking about defense.
+
+116
+00:04:51,680 --> 00:04:53,440
+ That's part of why Andrew is so interesting
+
+117
+00:04:53,440 --> 00:04:55,160
+ as an alternative mechanism.
+
+118
+00:04:55,160 --> 00:04:58,360
+ Since the end of the Cold War, America's defense industry
+
+119
+00:04:58,360 --> 00:05:00,520
+ has undergone considerable consolidation.
+
+120
+00:05:00,520 --> 00:05:04,560
+ In the 1990s, the US relied on 51 primary contractors.
+
+121
+00:05:04,560 --> 00:05:08,480
+ Today, that number is just five, Lockheed Martin, Boeing,
+
+122
+00:05:08,480 --> 00:05:12,800
+ RTX Corporation, Northrop Grumman, and General Dynamics.
+
+123
+00:05:12,800 --> 00:05:16,620
+ According to a 2022 DOD report, fewer contractors
+
+124
+00:05:16,620 --> 00:05:20,280
+ has stifled innovation and undermined price competition.
+
+125
+00:05:20,280 --> 00:05:23,120
+ We live in a world where 80% of weapons procurement
+
+126
+00:05:23,120 --> 00:05:25,000
+ goes to just five companies.
+
+127
+00:05:25,000 --> 00:05:28,120
+ One of the biggest issues is cost plus contracts,
+
+128
+00:05:28,120 --> 00:05:30,700
+ meaning they're paid for time, materials, workforce,
+
+129
+00:05:30,700 --> 00:05:32,600
+ and then a fixed percentage of profit on top.
+
+130
+00:05:32,600 --> 00:05:36,600
+ Because that profit is a plus, a lot of vendors
+
+131
+00:05:36,600 --> 00:05:38,360
+ are incentivized for the cost portion
+
+132
+00:05:38,360 --> 00:05:40,120
+ to be as large as possible as well.
+
+133
+00:05:40,120 --> 00:05:42,560
+ They can often make more money when something takes longer
+
+134
+00:05:42,560 --> 00:05:43,480
+ than it was supposed to.
+
+135
+00:05:43,480 --> 00:05:45,480
+ They can often make more money when they sell a solution
+
+136
+00:05:45,480 --> 00:05:48,000
+ that's more expensive, rather than a solution
+
+137
+00:05:48,000 --> 00:05:49,480
+ that's less expensive.
+
+138
+00:05:49,480 --> 00:05:51,600
+ And this wouldn't be a huge problem
+
+139
+00:05:51,600 --> 00:05:53,200
+ if there was real competition.
+
+140
+00:05:53,200 --> 00:05:56,120
+ - Andrew is carving out an alternative pathway
+
+141
+00:05:56,120 --> 00:05:59,400
+ to secure DOD contracts by buying up smaller startups
+
+142
+00:05:59,400 --> 00:06:01,680
+ and small to medium-sized businesses.
+
+143
+00:06:01,680 --> 00:06:03,240
+ - So when Andrew looks at buying companies,
+
+144
+00:06:03,240 --> 00:06:05,000
+ we typically want to buy companies
+
+145
+00:06:05,000 --> 00:06:07,240
+ that are quite far along building something
+
+146
+00:06:07,240 --> 00:06:10,760
+ that is differentiated, that is far ahead of what we have,
+
+147
+00:06:10,760 --> 00:06:12,720
+ and that would be difficult for us to catch up with.
+
+148
+00:06:12,720 --> 00:06:14,000
+ And so what it really comes down to is,
+
+149
+00:06:14,000 --> 00:06:17,320
+ do they have something that will become much more valuable
+
+150
+00:06:17,320 --> 00:06:20,200
+ when paired with our core product, which is Lattice AI?
+
+151
+00:06:20,200 --> 00:06:23,040
+ Can autonomy make this thing that they're making
+
+152
+00:06:23,040 --> 00:06:24,880
+ into a much more powerful product?
+
+153
+00:06:24,880 --> 00:06:28,440
+ And that's been the basis of all of our acquisitions so far.
+
+154
+00:06:28,440 --> 00:06:31,600
+ - Today, defense contractors produce small numbers
+
+155
+00:06:31,600 --> 00:06:34,080
+ of large, expensive, heavily manned,
+
+156
+00:06:34,080 --> 00:06:36,120
+ hard to produce weapon systems.
+
+157
+00:06:36,120 --> 00:06:38,120
+ The so-called moneyball military,
+
+158
+00:06:38,120 --> 00:06:40,080
+ that companies like Andrew are working toward,
+
+159
+00:06:40,080 --> 00:06:41,640
+ will be made up of large numbers
+
+160
+00:06:41,640 --> 00:06:44,760
+ of smaller, lower-cost autonomous systems.
+
+161
+00:06:44,760 --> 00:06:46,800
+ - I don't think that Andrew will ever be able
+
+162
+00:06:46,800 --> 00:06:51,080
+ to completely replace one of the prime contractors.
+
+163
+00:06:51,080 --> 00:06:55,240
+ What they do is very specific and very well-honed.
+
+164
+00:06:55,240 --> 00:06:57,960
+ We, unfortunately, are in a very uncertain world
+
+165
+00:06:57,960 --> 00:07:00,880
+ where great power competition is a potential,
+
+166
+00:07:00,880 --> 00:07:02,280
+ what's happening right now,
+
+167
+00:07:02,280 --> 00:07:04,360
+ and that great power conflict is a potential
+
+168
+00:07:04,360 --> 00:07:06,000
+ that we all have to deal with.
+
+169
+00:07:06,000 --> 00:07:07,760
+ And in that kind of world,
+
+170
+00:07:07,760 --> 00:07:09,760
+ the prime contractor is gonna be necessary
+
+171
+00:07:09,760 --> 00:07:11,880
+ to build those huge defense systems.
+
+172
+00:07:11,880 --> 00:07:14,040
+ - The large primes are struggling
+
+173
+00:07:14,040 --> 00:07:15,240
+ to do things the way Andrew does
+
+174
+00:07:15,240 --> 00:07:16,800
+ because they're publicly traded companies
+
+175
+00:07:16,800 --> 00:07:18,520
+ with an existing investor class
+
+176
+00:07:18,520 --> 00:07:21,160
+ that invested in them to be a certain type of company.
+
+177
+00:07:21,160 --> 00:07:22,800
+ At the same time, I hope they do get there.
+
+178
+00:07:22,800 --> 00:07:24,960
+ I think that maybe they're not gonna get quite
+
+179
+00:07:24,960 --> 00:07:26,240
+ to where Andrew is,
+
+180
+00:07:26,240 --> 00:07:28,120
+ but I think that we could get to a future
+
+181
+00:07:28,120 --> 00:07:30,120
+ where defense companies are spending more
+
+182
+00:07:30,120 --> 00:07:32,920
+ on developing their own products than the government is.
+
+183
+00:07:32,920 --> 00:07:34,320
+ I think that's a positive world.
+
+184
+00:07:34,320 --> 00:07:36,900
+ (upbeat music)
+
+185
+00:07:39,760 --> 00:07:42,340
+ (upbeat music)
+

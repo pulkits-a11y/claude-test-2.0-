@@ -1,0 +1,792 @@
+1
+00:00:00,000 --> 00:00:07,160
+ By now, we've all heard about Elon Musk's efforts to reshape the U.S. government.
+
+2
+00:00:07,160 --> 00:00:12,440
+ But tonight we'll introduce you to another tech billionaire, one who set his sights on
+
+3
+00:00:12,440 --> 00:00:17,120
+ radically changing the way the Pentagon buys and uses weapons.
+
+4
+00:00:17,120 --> 00:00:23,720
+ His name is Palmer Lucky, and he's the founder of Andrew, a California defense products company.
+
+5
+00:00:23,720 --> 00:00:29,840
+ Lucky says for too long, the U.S. military has relied on overpriced and outdated technology.
+
+6
+00:00:29,840 --> 00:00:35,620
+ He argues that Tesla has better AI than any U.S. aircraft, and a Roomba vacuum has better
+
+7
+00:00:35,620 --> 00:00:39,680
+ autonomy than most of the Pentagon's weapons systems.
+
+8
+00:00:39,680 --> 00:00:45,880
+ So Andrew is making a line of autonomous weapons that operate using artificial intelligence.
+
+9
+00:00:45,880 --> 00:00:47,840
+ No human required.
+
+10
+00:00:47,840 --> 00:00:52,500
+ Some international groups have called those types of weapons killer robots, but Palmer
+
+11
+00:00:52,500 --> 00:00:57,460
+ Lucky says it is the future of warfare.
+
+12
+00:00:57,460 --> 00:01:02,700
+ The story will continue in a moment.
+
+13
+00:01:02,700 --> 00:01:07,060
+ I've always said that we need to transition from being the world police to being the world
+
+14
+00:01:07,060 --> 00:01:08,060
+ gun store.
+
+15
+00:01:08,060 --> 00:01:09,720
+ Do we want to be the world's gun store?
+
+16
+00:01:09,720 --> 00:01:10,720
+ I think so.
+
+17
+00:01:10,720 --> 00:01:11,720
+ I think we have to.
+
+18
+00:01:11,720 --> 00:01:13,220
+ Says the guy who sells weapons.
+
+19
+00:01:13,220 --> 00:01:18,080
+ See, I agree it sounds self-fulfilling, but yet, remember, I also got into this industry
+
+20
+00:01:18,080 --> 00:01:19,720
+ because I believe that.
+
+21
+00:01:19,720 --> 00:01:24,000
+ Palmer Lucky isn't your typical defense industry executive.
+
+22
+00:01:24,000 --> 00:01:29,520
+ His daily uniform, flip-flops in a Hawaiian shirt, is more suited for Margaritaville than
+
+23
+00:01:29,520 --> 00:01:30,720
+ the military.
+
+24
+00:01:30,720 --> 00:01:36,900
+ But the 32-year-old billionaire is the founder of Andrew, whose line of American-made autonomous
+
+25
+00:01:36,900 --> 00:01:42,360
+ weapons looks like it came straight out of a sci-fi movie, and whose slick marketing
+
+26
+00:01:42,360 --> 00:01:46,360
+ videos wouldn't be out of place in one.
+
+27
+00:01:46,360 --> 00:01:53,600
+ There's the Roadrunner, a twin turbo-jet-powered drone interceptor that can take off, identify,
+
+28
+00:01:53,600 --> 00:01:56,920
+ and strike.
+
+29
+00:01:56,920 --> 00:02:02,160
+ If it doesn't find a target, it can land and try again.
+
+30
+00:02:02,160 --> 00:02:08,200
+ Andrew also makes headsets, which allow soldiers to see 360 degrees in combat.
+
+31
+00:02:08,200 --> 00:02:09,200
+ And there's this.
+
+32
+00:02:09,200 --> 00:02:15,960
+ It's an electromagnetic warfare system that can be programmed to jam enemy systems, knocking
+
+33
+00:02:15,960 --> 00:02:17,520
+ out drone swarms.
+
+34
+00:02:17,520 --> 00:02:20,640
+ It's not some futuristic fantasy.
+
+35
+00:02:20,640 --> 00:02:26,080
+ Several systems are already being used by the U.S. military and in the war in Ukraine.
+
+36
+00:02:26,080 --> 00:02:31,760
+ We shouldn't be sending our people to stand in other countries, putting our men and women,
+
+37
+00:02:31,760 --> 00:02:36,080
+ our sons and daughters, at risk for the sovereignty of other nations.
+
+38
+00:02:36,080 --> 00:02:40,840
+ So you'd rather have an American-made product in their hands than our soldiers over there?
+
+39
+00:02:40,840 --> 00:02:41,840
+ Absolutely.
+
+40
+00:02:41,840 --> 00:02:42,840
+ Every time.
+
+41
+00:02:42,840 --> 00:02:45,160
+ And I think that that's one of the reasons that autonomy is so powerful.
+
+42
+00:02:45,160 --> 00:02:47,640
+ Right now, there's so many weapons systems that require manning.
+
+43
+00:02:47,640 --> 00:02:53,720
+ And if I can have one guy, Commanding and Controlling 100 aircraft, that's a lot easier
+
+44
+00:02:53,720 --> 00:02:57,240
+ than having to have a pilot in every single one, and it puts a lot fewer American lives
+
+45
+00:02:57,240 --> 00:03:00,320
+ at risk.
+
+46
+00:03:00,320 --> 00:03:04,360
+ To be clear, autonomy does not mean remote-controlled.
+
+47
+00:03:04,360 --> 00:03:10,200
+ Once an autonomous weapon is programmed and given a task, it can use artificial intelligence
+
+48
+00:03:10,200 --> 00:03:18,040
+ for surveillance or to identify, select and engage targets.
+
+49
+00:03:18,040 --> 00:03:22,280
+ No operator needed.
+
+50
+00:03:22,280 --> 00:03:23,840
+ It's a scary idea to some people.
+
+51
+00:03:23,840 --> 00:03:26,000
+ It's a scary idea, but I mean, that's the world we live in.
+
+52
+00:03:26,000 --> 00:03:30,640
+ I'd say it's a lot scarier, for example, to imagine a weapons system that doesn't have
+
+53
+00:03:30,640 --> 00:03:32,720
+ any level of intelligence at all.
+
+54
+00:03:32,720 --> 00:03:35,520
+ There's no moral high ground to making a landmine that can't tell the difference between a school
+
+55
+00:03:35,520 --> 00:03:37,320
+ bus full of children and Russian armor.
+
+56
+00:03:37,320 --> 00:03:40,160
+ It's not a question between smart weapons and no weapons.
+
+57
+00:03:40,160 --> 00:03:42,880
+ It's a question between smart weapons and dumb weapons.
+
+58
+00:03:42,880 --> 00:03:48,640
+ Lucky showed us how those so-called smart weapons can be synchronized on Andrew's AI
+
+59
+00:03:48,640 --> 00:03:49,640
+ platform.
+
+60
+00:03:49,640 --> 00:03:50,880
+ It's called Lattice.
+
+61
+00:03:50,880 --> 00:03:56,880
+ Lattice collects data from various sensors and sources, including satellites, drones,
+
+62
+00:03:56,880 --> 00:04:05,040
+ radar, and cameras, allowing, he says, the AI to analyze, move assets, and execute missions
+
+63
+00:04:05,040 --> 00:04:06,880
+ faster than a human.
+
+64
+00:04:06,880 --> 00:04:12,320
+ If you were having to require the human operator to actually map every single action and say,
+
+65
+00:04:12,320 --> 00:04:13,320
+ "Hey, do this.
+
+66
+00:04:13,320 --> 00:04:16,840
+ If that, then this," it would take so long to manage it that you would be better off
+
+67
+00:04:16,840 --> 00:04:22,240
+ just remotely piloting and if it's the AI on board all these weapons, that makes it possible
+
+68
+00:04:22,240 --> 00:04:23,440
+ to make it so easy.
+
+69
+00:04:23,440 --> 00:04:26,680
+ There are lots of people who go, "Oh, AI, I don't know, I don't trust it.
+
+70
+00:04:26,680 --> 00:04:28,200
+ It's going to go rogue."
+
+71
+00:04:28,200 --> 00:04:34,200
+ I would say that it is something to be aware of, but in the grand scheme of things, things
+
+72
+00:04:34,200 --> 00:04:38,240
+ to be afraid of, there's things that I'm much more terrified of and I'm a lot more worried
+
+73
+00:04:38,240 --> 00:04:44,520
+ about evil people with mediocre advances in technology than AI deciding that it's going
+
+74
+00:04:44,520 --> 00:04:45,720
+ to wipe us all out.
+
+75
+00:04:45,720 --> 00:04:51,160
+ Lucky says all Andrew's weapons have a kill switch that allow a human operator to intervene
+
+76
+00:04:51,160 --> 00:04:56,520
+ if needed, but the Secretary General of the United Nations has called legal autonomous
+
+77
+00:04:56,520 --> 00:05:06,280
+ weapons, quote, "politically unacceptable and morally repugnant."
+
+78
+00:05:06,280 --> 00:05:11,280
+ I usually don't bother because if I am an argue with them, I usually poke it.
+
+79
+00:05:11,280 --> 00:05:16,360
+ I'm like, "Okay, so do you think that NATO should be armed with squirt guns or slingshots?
+
+80
+00:05:16,360 --> 00:05:18,080
+ How about sternly worded letters?
+
+81
+00:05:18,080 --> 00:05:19,080
+ Would you like that?
+
+82
+00:05:19,080 --> 00:05:22,360
+ Would you like it if NATO just thinks you have a bunch of guys sitting at typewriters,
+
+83
+00:05:22,360 --> 00:05:27,160
+ a thousand monkeys, writing letters to Vladimir Putin, begging him to not invade Ukraine?"
+
+84
+00:05:27,160 --> 00:05:32,520
+ Our entire society exists because of a credible backstop of violence threatened by the United
+
+85
+00:05:32,520 --> 00:05:36,400
+ States and our allies all over the world, and thank goodness for it.
+
+86
+00:05:36,400 --> 00:05:42,520
+ It might sound flip, but part of Palmer Lucky's philosophy is that autonomous weapons ultimately
+
+87
+00:05:42,520 --> 00:05:46,440
+ promote peace by scaring adversaries away.
+
+88
+00:05:46,440 --> 00:05:52,400
+ My position has been that the United States needs to arm our allies and partners around
+
+89
+00:05:52,400 --> 00:05:57,240
+ the world so that they can be prickly porcupines that nobody wants to step on, nobody wants
+
+90
+00:05:57,240 --> 00:05:59,040
+ to bite them.
+
+91
+00:05:59,040 --> 00:06:03,920
+ In your mind, is it enough just to have all these things as deterrents or do they have
+
+92
+00:06:03,920 --> 00:06:05,720
+ to be deployed and used?
+
+93
+00:06:05,720 --> 00:06:08,080
+ They have to believe that you can use them.
+
+94
+00:06:08,080 --> 00:06:13,360
+ By the end of this year, Andrew says it will have secured more than $6 billion in government
+
+95
+00:06:13,360 --> 00:06:15,480
+ contracts worldwide.
+
+96
+00:06:15,480 --> 00:06:20,960
+ And you first came into this space in a tech guy in a Hawaiian shirt and you're walking
+
+97
+00:06:20,960 --> 00:06:21,960
+ into the Pentagon.
+
+98
+00:06:21,960 --> 00:06:25,680
+ It might be in flip-flops, I don't know.
+
+99
+00:06:25,680 --> 00:06:27,560
+ Were you welcomed with open arms?
+
+100
+00:06:27,560 --> 00:06:30,840
+ There were a very small number of people who welcomed me with open arms, and everyone
+
+101
+00:06:30,840 --> 00:06:32,360
+ else thought that I was nuts.
+
+102
+00:06:32,360 --> 00:06:37,400
+ Nuts, because there hasn't been a new company in the defense industry in a significant way
+
+103
+00:06:37,400 --> 00:06:39,400
+ since the end of the Cold War.
+
+104
+00:06:39,400 --> 00:06:45,800
+ For decades, five defense contractors called the primes have dominated the industry.
+
+105
+00:06:45,800 --> 00:06:49,280
+ Typically, the primes present an idea to the Pentagon.
+
+106
+00:06:49,280 --> 00:06:54,240
+ If the Pentagon buys it, the government pays for the company to develop it, even if it's
+
+107
+00:06:54,240 --> 00:06:56,600
+ late or goes over budget.
+
+108
+00:06:56,600 --> 00:07:01,040
+ Lucky started, Andrew, to flip that procurement structure on its head.
+
+109
+00:07:01,040 --> 00:07:07,440
+ The idea behind Andrew was to build not a defense contractor, but a defense product
+
+110
+00:07:07,440 --> 00:07:08,440
+ company.
+
+111
+00:07:08,440 --> 00:07:10,160
+ What's the difference?
+
+112
+00:07:10,160 --> 00:07:14,200
+ Contractors, in general, are paid to do work, whether or not it succeeds.
+
+113
+00:07:14,200 --> 00:07:16,680
+ A product company has a very different mentality.
+
+114
+00:07:16,680 --> 00:07:18,160
+ You're putting in your own money.
+
+115
+00:07:18,160 --> 00:07:19,620
+ You're putting in your own time.
+
+116
+00:07:19,620 --> 00:07:24,480
+ My vision was to build a company that would show up, not with a power point, describing
+
+117
+00:07:24,480 --> 00:07:29,000
+ how taxpayers are going to pay all my bills, but with a working product where all the risk
+
+118
+00:07:29,000 --> 00:07:30,200
+ has been baked out.
+
+119
+00:07:30,200 --> 00:07:34,640
+ It will work for enough things that you can save our country hundreds of billions of dollars
+
+120
+00:07:34,640 --> 00:07:35,640
+ a year.
+
+121
+00:07:35,640 --> 00:07:39,680
+ I did not surprise you that Palmer Lucky's father was a car salesman.
+
+122
+00:07:39,680 --> 00:07:44,280
+ His mother took on the role of homeschooling him and his three sisters.
+
+123
+00:07:44,280 --> 00:07:49,400
+ Lucky says he was fascinated by electronics and spent a lot of time tinkering in his parents'
+
+124
+00:07:49,400 --> 00:07:52,200
+ garage in Long Beach, California.
+
+125
+00:07:52,200 --> 00:07:58,120
+ By age 19, his tinkering turned into Oculus, the virtual reality company.
+
+126
+00:07:58,120 --> 00:08:04,960
+ And at 21, Palmer Lucky fulfilled every young founder's dream when he sold Oculus to Facebook
+
+127
+00:08:04,960 --> 00:08:07,000
+ for two billion dollars.
+
+128
+00:08:07,000 --> 00:08:13,080
+ The Wonder Kid graced the covers of magazines, but two years later, he was fired from Facebook.
+
+129
+00:08:13,080 --> 00:08:14,400
+ Why did you get fired?
+
+130
+00:08:14,400 --> 00:08:19,320
+ Well, you know, everyone's got a different story, but it boils down to I gave $9,000
+
+131
+00:08:19,320 --> 00:08:24,120
+ to a political group that was for Donald Trump and against Hillary Clinton.
+
+132
+00:08:24,120 --> 00:08:30,280
+ To be a Trump supporter in 2016, this was at the height of the election in sanity and
+
+133
+00:08:30,280 --> 00:08:32,200
+ derangement in Silicon Valley.
+
+134
+00:08:32,200 --> 00:08:37,320
+ And so I think that a lot of people thought back then that you could just fire a Trump
+
+135
+00:08:37,320 --> 00:08:38,320
+ supporter.
+
+136
+00:08:38,320 --> 00:08:43,800
+ Facebook founder Mark Zuckerberg has denied that Lucky was fired for his political views.
+
+137
+00:08:43,800 --> 00:08:48,400
+ What do you think now when you see those tech leaders Mark Zuckerberg lined up behind President
+
+138
+00:08:48,400 --> 00:08:50,200
+ Trump now at his inauguration?
+
+139
+00:08:50,200 --> 00:08:53,480
+ I am inclined to let every single one of them get away with it.
+
+140
+00:08:53,480 --> 00:08:54,480
+ Look.
+
+141
+00:08:54,480 --> 00:08:55,920
+ What do you mean get away with it?
+
+142
+00:08:55,920 --> 00:09:00,400
+ Coming around to a point of view that is more aligned with the American people broadly,
+
+143
+00:09:00,400 --> 00:09:01,680
+ I think is good for the country.
+
+144
+00:09:01,680 --> 00:09:08,880
+ I think it is not good for you to have techno-corpo elites that are radically out of step with
+
+145
+00:09:08,880 --> 00:09:10,600
+ where the American people are.
+
+146
+00:09:10,600 --> 00:09:15,560
+ In 2017, Lucky says he left Silicon Valley with hundreds of millions of dollars in the
+
+147
+00:09:15,560 --> 00:09:17,800
+ bank and a chip on his shoulder.
+
+148
+00:09:17,800 --> 00:09:22,120
+ I was fired at the height of my career.
+
+149
+00:09:22,120 --> 00:09:26,320
+ My gears were ground, and I really wanted to prove that I was somebody, that I was not
+
+150
+00:09:26,320 --> 00:09:31,080
+ a one-hit wonder, and that I still had it in me to do big things.
+
+151
+00:09:31,080 --> 00:09:36,200
+ He says he thought about starting companies to combat obesity or fix the prison system,
+
+152
+00:09:36,200 --> 00:09:39,720
+ but ultimately decided to break in to the defense industry.
+
+153
+00:09:39,720 --> 00:09:43,840
+ Have you run into any people who don't take you seriously because you were never in the
+
+154
+00:09:43,840 --> 00:09:45,640
+ military?
+
+155
+00:09:45,640 --> 00:09:47,200
+ I don't think so.
+
+156
+00:09:47,200 --> 00:09:50,920
+ I think I owe that to the James Bond franchise.
+
+157
+00:09:50,920 --> 00:09:56,680
+ Everyone in the military has seen James Bond movies, and they all like you, right?
+
+158
+00:09:56,680 --> 00:09:58,440
+ I'm the wacky gadget man.
+
+159
+00:09:58,440 --> 00:10:02,140
+ I'm the guy who types on the computer and pushes up my glasses and then gives them a
+
+160
+00:10:02,140 --> 00:10:04,800
+ strange thing to help them accomplish their mission.
+
+161
+00:10:04,800 --> 00:10:11,640
+ And this is his laboratory, Andrew's 640,000-square-foot headquarters in Costa Mesa, California.
+
+162
+00:10:11,640 --> 00:10:17,280
+ It's a mix of high-tech carpentry and robotic engineering.
+
+163
+00:10:17,280 --> 00:10:21,720
+ A sign on the floor pokes fun at the boss' shoe choice.
+
+164
+00:10:21,720 --> 00:10:24,800
+ But Lucky wanted to show us something off-campus.
+
+165
+00:10:24,800 --> 00:10:29,520
+ We hopped in his 1985 Humvee.
+
+166
+00:10:29,520 --> 00:10:36,280
+ The billionaire told us he also owns a decommissioned Blackhawk helicopter, a 48-cruise submarine,
+
+167
+00:10:36,280 --> 00:10:39,080
+ and a Navy speedboat.
+
+168
+00:10:39,080 --> 00:10:44,000
+ In Dana Point, we took a ride 15 minutes off the coast to see the largest weapon in
+
+169
+00:10:44,000 --> 00:10:45,480
+ Andrew's arsenal.
+
+170
+00:10:45,480 --> 00:10:48,800
+ This submarine, it's called the Dive XL.
+
+171
+00:10:48,800 --> 00:11:15,640
+ It's about the size of a school bus and works autonomously.
+
+172
+00:11:15,640 --> 00:11:20,880
+ Andrew says the Dive XL can travel 1,000 miles fully submerged.
+
+173
+00:11:20,880 --> 00:11:29,080
+ Australia has already invested $58 million in the subs to help defend its seas from China.
+
+174
+00:11:29,080 --> 00:11:35,000
+ But Andrew's most anticipated weapon has been closely guarded until this month.
+
+175
+00:11:35,000 --> 00:11:41,920
+ Hidden inside this hangar, Andrew's unmanned fighter jet called Fury.
+
+176
+00:11:41,920 --> 00:11:46,920
+ There is no cockpit or stick or rudder because there's no pilot.
+
+177
+00:11:46,920 --> 00:11:52,040
+ The idea is that you're building a robotic fighter jet that is, you know, flying with
+
+178
+00:11:52,040 --> 00:11:56,840
+ man-fighters and is doing what you ask it to do, recommending things that be done, taking
+
+179
+00:11:56,840 --> 00:11:59,680
+ risks that you don't want human pilots to take.
+
+180
+00:11:59,680 --> 00:12:03,280
+ Fury represents a big turning point for the company.
+
+181
+00:12:03,280 --> 00:12:08,640
+ Andrew was viewed by some inside the defense industry as a tech-bro startup until it beat
+
+182
+00:12:08,640 --> 00:12:14,320
+ out several of the prime defense contractors to make an unmanned fighter jet for the Air
+
+183
+00:12:14,320 --> 00:12:15,320
+ Force.
+
+184
+00:12:15,320 --> 00:12:18,960
+ Fury is scheduled to take its first test flight this summer.
+
+185
+00:12:18,960 --> 00:12:25,440
+ If selected by the Pentagon, it, like all Andrew products, will be produced in the US.
+
+186
+00:12:25,440 --> 00:12:29,000
+ The war games say we're going to run out of munitions in eight days in a fight with China.
+
+187
+00:12:29,000 --> 00:12:32,880
+ If we have to fight Iran and China and Russia all at the same time, we are screwed.
+
+188
+00:12:32,880 --> 00:12:34,480
+ We go to war, right?
+
+189
+00:12:34,480 --> 00:12:40,080
+ Your version of what Andrew's place is in a conflict.
+
+190
+00:12:40,080 --> 00:12:41,280
+ How do you view it?
+
+191
+00:12:41,280 --> 00:12:45,720
+ I think what we're going to be doing is first connecting a lot of these systems that otherwise
+
+192
+00:12:45,720 --> 00:12:47,160
+ would not have been talking to one another.
+
+193
+00:12:47,160 --> 00:12:51,000
+ We're going to be making large numbers of cruise missiles, large numbers of fighter
+
+194
+00:12:51,000 --> 00:12:54,400
+ jets, large numbers of surface and subsurface systems.
+
+195
+00:12:54,400 --> 00:12:58,320
+ I guess I would hope that Andrew is making most of the stuff that's being used on day
+
+196
+00:12:58,320 --> 00:13:01,080
+ 9, day 10, day 11, day 100.
+
+197
+00:13:01,080 --> 00:13:05,040
+ I think a lot of that is going to be coming out of our factories after everything else
+
+198
+00:13:05,040 --> 00:13:05,600
+ is run dry.
+
