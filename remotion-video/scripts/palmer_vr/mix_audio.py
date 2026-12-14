@@ -2,7 +2,7 @@
 first card clicks through.
 
 The cuts (CUTS, seconds of vo.wav) fall in silence, each edge faded over 12 ms: most of the pause between "Palmer
-Luckey." and "At 17" (the speech ends ~1.72 s, "At" starts ~2.29 s), and part of the silence between "sucks" and "so".
+Luckey." and "At 17" ("Luckey" fades out by ~1.80 s, "At" starts at 2.29 s), and part of the silence between "sucks" and "so".
 The composition's length (camera.json "times" DUR) is vo.wav's 9.5 s less the cuts; the script checks it.
 
 The click is Epidemic Sound's "Communications, Camera, Digital SLR, Sony Alpha, Take Photo, Shutter Click Only" (kept
@@ -31,7 +31,7 @@ def load(path):
 
 
 CAM = json.load(open(os.path.join(ROOT, "src/PalmerVR/camera.json")))
-CUTS = [(1.78, 2.22), (5.80, 5.96)]
+CUTS = [(1.83, 2.25), (5.82, 5.98)]
 
 
 def cut(x):

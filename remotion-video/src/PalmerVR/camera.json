@@ -1,23 +1,23 @@
 {
   "_doc": "PalmerVR's camera and timing, in seconds of the piece (0 = VO 22.75 s, on the voiceover with its long pause after 'Luckey' cut: scripts/palmer_vr/mix_audio.py), board px (both hero cards sit at 0,0, 550x688 at zoom 1). 'times' are the moments every script shares (the pull-back, the push, the pan's landing on 'garage', the garage wall blurring out, the cut to the Oculus frame, the length); 'clicks' the portrait flips (60 fps frames: the first, the step, how many); 'words' when each line or word comes in, on the voice. Each camera channel starts at base and runs its segments in order: [t0, t1, to, ease] eases to `to`; ['set', t, v] jumps; ['table', t0, t1, to, [[u, p], ...]] follows a measured curve, p = progress from the value at t0 to `to` at u = (t - t0) / (t1 - t0), interpolated monotone-cubic (PCHIP). Zoom runs in log space. Curves measured on the reel at 1440 px: the slow zoom-in of the first card (+3%/s, linear) and of the collage (+2%/s), the pull-back to the collage (eased over 0.45 s; rendered at the reel's 15 fps with its double-exposure blur), a gentle push into card 2 (the reel's S-curve, +8%), the pan (the reel's x curve, slight climb and zoom 'breathing': a creep while the clippings next to card 2 fade in, the fast move, a soft landing on the garage wall as he says 'garage'), and the garage wall's push-in (reel f284-f304, +10.5%). scripts/palmer_vr/render.py reads the same keys to size the motion blur and the 15 fps steps. From times.OC the Oculus frame is drawn in screen space.",
-  "times": {"PULL": 1.8, "PULL_END": 2.25, "PUSH": 5.16, "PUSH_END": 5.52, "PAN1": 6.85, "OUT0": 7.35, "OC": 7.55, "DUR": 8.9},
+  "times": {"PULL": 1.82, "PULL_END": 2.27, "PUSH": 5.3, "PUSH_END": 5.66, "PAN1": 6.87, "OUT0": 7.37, "OC": 7.57, "DUR": 8.92},
   "clicks": {"frame60": 50, "every60": 5, "n": 10},
-  "words": {"His": 0.24, "name": 0.36, "is": 0.56, "Palmer": 1.02, "Luckey": 1.18, "At17": 1.8, "heDecides": 2.54, "everyVR": 3.26, "onTheMarket": 4.03, "sucks": 4.73, "soHe": 5.4, "builds": 5.57, "hisOwn": 5.78, "in": 6.19, "his": 6.37, "parents": 6.47, "garage": 6.85, "Oculus": 7.73, "Rift": 7.95},
+  "words": {"His": 0.24, "name": 0.36, "is": 0.56, "Palmer": 1.02, "Luckey": 1.18, "At17": 1.82, "heDecides": 2.62, "everyVR": 3.28, "onTheMarket": 4.26, "sucks": 4.76, "soHe": 5.4, "builds": 5.68, "hisOwn": 5.9, "in": 6.19, "his": 6.32, "parents": 6.56, "garage": 6.87, "Oculus": 7.72, "Rift": 7.92},
   "base": { "z": 0.943, "x": 0, "y": -60 },
   "z": [
-    [0.367, 1.8, 0.9837, "linear"],
-    [1.8, 2.25, 0.759, "outCubic"],
-    [2.25, 5.16, 0.8047, "linear"],
-    ["table", 5.16, 5.52, 0.87, [[0, 0], [0.111, 0.077], [0.222, 0.233], [0.333, 0.635], [0.444, 0.85], [0.556, 0.925], [0.667, 0.968], [0.778, 0.986], [0.889, 0.997], [1, 1]]],
-    ["table", 5.52, 6.85, 0.905, [[0, 0], [0.2, -0.36], [0.35, -0.644], [0.45, -0.565], [0.55, -0.051], [0.62, 0.752], [0.7, 1.29], [0.78, 1.482], [0.86, 1.12], [1, 1]]],
-    ["table", 6.85, 7.55, 1.0, [[0, 0], [0.1, 0.0], [0.2, 0.25], [0.3, 0.457], [0.5, 0.799], [0.7, 0.925], [0.9, 0.98], [1, 1]]]
+    [0.367, 1.82, 0.9843, "linear"],
+    [1.82, 2.27, 0.759, "outCubic"],
+    [2.27, 5.3, 0.8067, "linear"],
+    ["table", 5.3, 5.66, 0.87, [[0, 0], [0.111, 0.077], [0.222, 0.233], [0.333, 0.635], [0.444, 0.85], [0.556, 0.925], [0.667, 0.968], [0.778, 0.986], [0.889, 0.997], [1, 1]]],
+    ["table", 5.66, 6.87, 0.905, [[0, 0], [0.2, -0.36], [0.35, -0.644], [0.45, -0.565], [0.55, -0.051], [0.62, 0.752], [0.7, 1.29], [0.78, 1.482], [0.86, 1.12], [1, 1]]],
+    ["table", 6.87, 7.57, 1.0, [[0, 0], [0.1, 0.0], [0.2, 0.25], [0.3, 0.457], [0.5, 0.799], [0.7, 0.925], [0.9, 0.98], [1, 1]]]
   ],
   "x": [
-    ["table", 5.16, 5.52, -92, [[0, 0], [0.111, 0.077], [0.222, 0.233], [0.333, 0.635], [0.444, 0.85], [0.556, 0.925], [0.667, 0.968], [0.778, 0.986], [0.889, 0.997], [1, 1]]],
-    ["table", 5.52, 6.85, 2250, [[0, 0], [0.048, 0.002], [0.097, 0.0077], [0.145, 0.0175], [0.194, 0.0327], [0.242, 0.055], [0.29, 0.0872], [0.339, 0.1339], [0.387, 0.2038], [0.435, 0.3136], [0.484, 0.4874], [0.532, 0.6703], [0.581, 0.787], [0.629, 0.8578], [0.677, 0.9039], [0.726, 0.9357], [0.774, 0.9572], [0.823, 0.9778], [0.871, 0.9886], [0.919, 0.9963], [0.968, 0.9996], [1, 1]]]
+    ["table", 5.3, 5.66, -92, [[0, 0], [0.111, 0.077], [0.222, 0.233], [0.333, 0.635], [0.444, 0.85], [0.556, 0.925], [0.667, 0.968], [0.778, 0.986], [0.889, 0.997], [1, 1]]],
+    ["table", 5.66, 6.87, 2250, [[0, 0], [0.048, 0.002], [0.097, 0.0077], [0.145, 0.0175], [0.194, 0.0327], [0.242, 0.055], [0.29, 0.0872], [0.339, 0.1339], [0.387, 0.2038], [0.435, 0.3136], [0.484, 0.4874], [0.532, 0.6703], [0.581, 0.787], [0.629, 0.8578], [0.677, 0.9039], [0.726, 0.9357], [0.774, 0.9572], [0.823, 0.9778], [0.871, 0.9886], [0.919, 0.9963], [0.968, 0.9996], [1, 1]]]
   ],
   "y": [
     [0.067, 1.3, 0, "outCubic"],
-    ["table", 5.52, 6.85, -103, [[0, 0], [0.048, 0.0049], [0.097, 0.0124], [0.145, 0.0251], [0.194, 0.0426], [0.242, 0.0673], [0.29, 0.1025], [0.339, 0.1512], [0.387, 0.2259], [0.435, 0.3366], [0.484, 0.5197], [0.532, 0.7141], [0.581, 0.842], [0.629, 0.8813], [0.677, 0.9298], [0.726, 0.9663], [0.774, 0.9857], [0.823, 0.992], [0.871, 0.9972], [0.919, 0.9974], [0.968, 0.9989], [1, 1]]]
+    ["table", 5.66, 6.87, -103, [[0, 0], [0.048, 0.0049], [0.097, 0.0124], [0.145, 0.0251], [0.194, 0.0426], [0.242, 0.0673], [0.29, 0.1025], [0.339, 0.1512], [0.387, 0.2259], [0.435, 0.3366], [0.484, 0.5197], [0.532, 0.7141], [0.581, 0.842], [0.629, 0.8813], [0.677, 0.9298], [0.726, 0.9663], [0.774, 0.9857], [0.823, 0.992], [0.871, 0.9972], [0.919, 0.9974], [0.968, 0.9989], [1, 1]]]
   ]
 }
