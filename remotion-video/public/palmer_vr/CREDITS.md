@@ -1,0 +1,35 @@
+# PalmerVR assets: sources and licences
+
+Built by `scripts/palmer_vr/prep_assets.py` (see its header for how to rebuild them).
+
+## From the user's Drive (palmer-edit, see `palmer-edit/CATALOGUE.md`)
+
+- `card1.jpg`, `card1_cut.png`: the official headshot (`photos/closeups/01`), matted with ISNet (Apache-2.0).
+- `card2.jpg`, `bench_wide.jpg`, `wear_dk1.jpg`: frames of `60min_autonomous_weapons.mp4`.
+- `dk1_smile.jpg`, `dk1_on.jpg`, `desk.jpg`, `dk1_macro.jpg`: frames of `circuit_war_king.mp4`.
+- `sketch.jpg`, `solder.jpg`: frames of `wsj_reinvent_defense.mp4`.
+- `forehead.jpg`, `wear_dk1_b.jpg`: Drive photos (`closeups/07`, `final_palmer/46`).
+- `vo.wav`: 22.75 to 32.25 s of the Palmer voiceover.
+
+## Wikimedia Commons
+
+| File | Source | Author | Licence |
+|---|---|---|---|
+| `dk1_front.jpg` | Oculus_Rift_-_Developer_Version_-_Front.jpg | Sebastian Stabinger | CC BY 3.0 (credit required) |
+| `vb_set.jpg` | Virtual-Boy-Set.png | Evan-Amos | Public domain |
+| `vb_visor.jpg` | Nintendo-Virtual-Boy-Visor-FL.jpg | Evan-Amos | Public domain |
+| `vb_leds.jpg` | Nintendo-Virtual-Boy-Eye-LEDs.jpg | Evan-Amos | Public domain |
+| `vb_ctrl.jpg` | Virtual-Boy-wController.jpg | Evan-Amos | Public domain |
+| `famicom3d.jpg`, `famicom_b.jpg` | Famicom-3D-System.jpg | Evan-Amos | Public domain |
+| `nasa_view.jpg` | AC89-0437-20_a.jpeg | NASA | Public domain |
+| `vr_helm.jpg`, `vr_helm_b.jpg` | VR-Helm.jpg | US Army | Public domain |
+
+## Made here
+
+- `window_light.png`, `window_mul.jpg`: a generated window-light pattern.
+- `paper_mul.jpg`: the repo's `public/dist/tex/paper_wide.jpg`, normalised.
+- Clippings, notebook and slate are drawn in the composition. The mastheads are fictional and the facts are real.
+
+## Fonts
+
+Inter Display Regular, Inter Regular, Inter Bold (`fonts/`): SIL Open Font License 1.1 (`fonts/Inter-OFL.txt`).

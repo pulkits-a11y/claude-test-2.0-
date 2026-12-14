@@ -1,0 +1,27 @@
+{
+  "_doc": "PalmerVR camera, in seconds of the piece (0 = VO 22.75 s). Board px; both hero cards sit at (0,0), 550x688 at zoom 1. Each channel starts at base; a segment [t0, t1, to, ease] moves it to `to`, a ['set', t, v] jumps (hidden under the defocus swap). Zoom moves in log space. Zooms are the reel's, measured against its visible picture (its letterbox moves): card 1 = 61% of the frame height, card in the collage = 50%, card 2 = 81%, the last wall's type 114 px. The camera holds still through the opening (the cut-out's own snap into the card is in index.tsx); the pan lands at 7.75 s so the last wall's words arrive on a settled camera, and the push-in is the reel's f282-f300 (+11%). scripts/palmer_vr/render.py reads the same keys to size the motion blur.",
+  "base": { "z": 0.943, "x": 0, "y": -30 },
+  "z": [
+    [0.37, 2.18, 0.978, "inOutSine"],
+    [2.18, 2.4, 0.759, "inOutCubic"],
+    [2.4, 5.7, 0.815, "inOutSine"],
+    [5.7, 6.125, 1.39, "inCubic"],
+    ["set", 6.125, 1.247],
+    [6.125, 6.45, 1.272, "outCubic"],
+    [6.45, 6.55, 1.274, "inOutSine"],
+    [6.55, 7.75, 0.99, "inOutCubic"],
+    [7.75, 8.35, 0.996, "inOutSine"],
+    [8.35, 9.0, 1.107, "inOutSine"],
+    [9.0, 9.5, 1.112, "outSine"]
+  ],
+  "x": [
+    [5.7, 6.125, -46, "inCubic"],
+    ["set", 6.125, -51.3],
+    [6.125, 6.45, -50.3, "outCubic"],
+    [6.55, 7.75, 4250, "inOutCubic"]
+  ],
+  "y": [
+    [0.37, 1.25, 0, "inOutSine"],
+    [6.55, 7.75, -40, "inOutCubic"]
+  ]
+}
