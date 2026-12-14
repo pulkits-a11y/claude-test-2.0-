@@ -10,6 +10,7 @@ import { BuffettFlow, FLOW_FRAMES } from "./BuffettFlow";
 import { BuffettOracle2, OR_FRAMES } from "./BuffettOracle2";
 import { BuffettOracle3, O3_FRAMES } from "./BuffettOracle3";
 import { PalmerVR, PV_FRAMES } from "./PalmerVR";
+import { PalmerOpen, PO_FRAMES } from "./PalmerOpen";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -83,6 +84,7 @@ export const RemotionRoot: React.FC = () => {
       {/* BuffettOracle's voiceover with two reels' openings: glowing title card, red "greatest" and typed words, BBC cutout, BuffettOracle2's collage, the "If I died tonight" meeting. 1920x1080, 30 fps, 8.53 s */}
       <Composition id="BuffettOracle3" component={BuffettOracle3} durationInFrames={O3_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ withAudio: true }} />
       <Composition id="PalmerVR" component={PalmerVR} durationInFrames={PV_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ withAudio: true, subOffset: 0 }} />
+      <Composition id="PalmerOpen" component={PalmerOpen} durationInFrames={PO_FRAMES} fps={60} width={1920} height={1080} defaultProps={{ withAudio: true }} />
     </>
   );
 };

@@ -197,6 +197,13 @@ Collapsing building, storm clouds, CIA seal + HUD map, surveillance camera, CIA 
 
 ## Palmer talking / interviews
 
+### orgn_competing.mp4 (60.1s, 1916x1078, 30fps) — "Video by orgn.media [0-60s]": an edit of the SEAN RYAN SHOW interview (yellow shirt, dark bar set, red V logo) with white kinetic captions and company logos burned in on the right (from x≈1074 px)
+- 0:00.15–0:03.92 "we were competing against Northrop Grumman, Lockheed Martin, and Boeing." ★★ (logos appear on each name)
+- 0:03.94–0:06.4 second angle (teal backdrop): "So it's us, toe to toe with the big guys."
+- 0:06.48–0:08.55 "And guess what? We beat all of them." ★★ (its own music drop comes in at 0:08.17, under "them"; the picture cuts to an inverted flash, then the Fury hangar at 0:08.33)
+- 0:15.3–0:23.5 "…the CEO of one of those companies had been going around telling people that Anduril had a 0% chance of being selected"; 0:25–0:52 Bloomberg Tech, Anduril HQ, Fury, YFQ-44A b-roll with captions ("you could have won if you'd spent your own money…", "abuse your young person privilege", "when you get the money is where you find out what someone's true nature is")
+
+
 ### rogan_deadliest_weapon.mp4 (4:00, 1920x1080) — JRE clip, YouTube-edited with meme inserts. Palmer: long hair, goatee, BROWN/GOLD jacket over floral shirt, headphones, red curtain. Topic: "their most powerful weapon is propaganda" — Russian heli pilot with dress uniform + 50 condoms.
 - Palmer close shots: 0:00 (5s), 0:19.8 (6s), 0:31.2 (10s), 0:42.5 (9s), 0:57.8, 1:08, 1:15.5 (12.7s), 1:33 (waving), 1:53, 2:06.6 (10s), 2:21.9 (7s), 2:53.9 (24s), 3:19.9 (13s), 3:36, 3:50
 - Joe Rogan reaction shots: 2:05.7, 2:28.9, 2:30.3, 2:32.5, 2:39.8, 2:42.7, 2:46
