@@ -1,9 +1,10 @@
-"""Render PalmerVR with real motion blur and the voiceover.
+"""Render PalmerVR with real motion blur and its sound (public/palmer_vr/audio/mix.wav: the voiceover and the clicks).
 
 Every output frame is the average of exact sub-frames across the reel's exposure, ~1/68 s (16-bit average in ffmpeg,
 so the flat paper does not band). The number of sub-frames follows the camera's on-screen speed (src/PalmerVR/camera.json):
-one on the slow drifts, more on fast moves. Where the reel drops to 15 fps (the pull-back, the push and the pan) each
-1/15 s step is drawn once as the reel draws it, a double exposure, and held.
+one on the slow drifts, more on fast moves. Where the reel drops to 15 fps (the opening, the pull-back, the push and the
+pan, and the Oculus frame) each 1/15 s step is drawn once as the reel draws it, a double exposure when the camera moves,
+and held. The bars, the flicker and the drifts move in 12 fps steps in the composition itself.
 The composition is 30 fps; at --fps 60 every composition frame f is drawn at f and f + 0.5.
 
 usage (from remotion-video/):
@@ -124,7 +125,7 @@ def blur_len(t):
 # exposure: two crisp positions. In these windows every 1/15 s step (counted from the window's start, so a transition
 # lands on a step) is drawn once, two sub-frames EXPO apart when the camera moves, and held; elsewhere frames are
 # continuous with a 1/68 s shutter. EXPO is set so the doubling at our pan's peak matches the reel's (~60 px).
-STEPPED = [(2.24, 2.76), (5.74, 7.34)]
+STEPPED = [(2 / 30, 11 / 30), (2.24, 2.76), (5.74, 7.45), (8.15, 9.5)]
 STEP, EXPO = 1 / 15, 1 / 140
 
 def step_of(t):
@@ -136,16 +137,31 @@ def step_of(t):
 def step_start(st):
     return STEPPED[st[0]][0] + st[1] * STEP
 
-PUSH = 5.74
-DEFOCUS = [(0, 0), (0.067, 1.5), (0.133, 3.5), (0.2, 5), (0.27, 5), (0.4, 4), (0.53, 4), (0.6, 3.5), (0.67, 2.5), (0.73, 1.2), (0.8, 0)]
+# the composition's whole-frame blur (sceneBlur() in src/PalmerVR/index.tsx, px): banding hides under it, so fewer
+# samples are needed
+T_CUT, T_CARD, PUSH, OUT0, OC = 2 / 30, 11 / 30, 5.74, 7.95, 8.15
+OPEN_BLUR = [(T_CUT, 2), (4 / 30, 2.5), (6 / 30, 3.5), (8 / 30, 4.5)]
+DEFOCUS = [(0, 0), (0.067, 3), (0.133, 6.5), (0.2, 9.3), (0.267, 8.5), (0.333, 6.8), (0.4, 5.5), (0.5, 4.8), (0.567, 3.8), (0.633, 2.2), (0.7, 0)]
+OUT_BLUR = [(0, 0), (0.05, 3.5), (0.1, 8.5), (0.2, 11)]
+IN_BLUR = [(0, 11), (0.2, 10.5), (0.267, 6), (0.3, 3), (0.333, 1.2), (0.367, 0)]
 
-def defocus(t):  # same keys as the composition (px): banding hides under it, so fewer samples are needed
-    u = t - PUSH
-    if u <= 0 or u >= DEFOCUS[-1][0]:
-        return 0.0
-    for (ua, va), (ub, vb) in zip(DEFOCUS, DEFOCUS[1:]):
-        if u < ub:
-            return va + (vb - va) * (u - ua) / (ub - ua)
+def keys(k, t):
+    if t <= k[0][0]:
+        return k[0][1]
+    for (ua, va), (ub, vb) in zip(k, k[1:]):
+        if t < ub:
+            return va + (vb - va) * (t - ua) / (ub - ua)
+    return k[-1][1]
+
+def defocus(t):
+    if T_CUT <= t < T_CARD:
+        return keys(OPEN_BLUR, t)
+    if PUSH <= t < PUSH + 0.7:
+        return keys(DEFOCUS, t - PUSH)
+    if OUT0 <= t < OC:
+        return keys(OUT_BLUR, t - OUT0)
+    if OC <= t < OC + 0.367:
+        return keys(IN_BLUR, t - OC)
     return 0.0
 
 def samples(k):
@@ -244,7 +260,7 @@ if not a.frames:
     crf = a.crf if a.crf is not None else (12 if a.fps == 60 else 14)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(a.fps), "-i", os.path.join(work, "seq", "k%04d.png"),
-                    "-i", os.path.join(ROOT, "public/palmer_vr/vo.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow",
+                    "-i", os.path.join(ROOT, "public/palmer_vr/audio/mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow",
                     "-crf", str(crf), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", "-shortest", a.out], check=True)
     print("wrote", a.out)
 if not a.keep:

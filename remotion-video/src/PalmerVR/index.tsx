@@ -5,20 +5,22 @@ import cam from "./camera.json";
 // "His name is Palmer Luckey. At 17, he decides every VR headset on the market sucks, so he builds his own in his
 // parents' garage, Oculus Rift."  (VO 22.75-32.25 s of palmer_luckey_vo.mp3)
 // Rebuilt on the opening of reel Dg0Usm4uyAT (mosycreate, "Do you know this man?"), measured frame by frame at 1440 px:
-//   f2-f11   a cut-out at 1.2x drifts up, a grey band opens behind his chest (f6), the cut-out shrinks 3.4% and is cropped
-//            to the card with his hair over its top (f9), then the card photo (f11); words fade up from a blur, sliding
-//            left ~13 px, one at a time
-//   card 1   the whole picture zooms in slowly (+3%/s, linear) while the type keeps its pixel size and rides the card's
-//            edge; here the portrait clicks through Palmer over the years
-//   f56-f66  the new line snaps in, the old ones jump up as grey ghosts, the card steps back twice (f57, f60) with no blur,
-//            the collage fades in sharp over ~0.2 s
-//   collage  lines snap in and the block re-centres in the same frame; the picture keeps zooming (+3%/s) while each
-//            photo drifts up at its own constant speed (parallax, not a wobble)
-//   f134-f157 an S-curve push into the card (x1.36) under a light defocus; the old type stays put and is covered by the
-//            card; Tesla dissolves into Einstein (f142-f153); the new lines fade up from a blur
-//   f158-f282 the pan: a slow creep, a peak at the middle, a long soft landing, climbing slightly, the zoom breathing
-//            (-3% then +4%); the last wall's words fade up one by one as it lands
-//   f284-f304 a push-in of +11% on the whole wall, type included, as the window light comes in
+//   f0-f11    white paper, then a soft cut-out at 1.2x drifting up in 15 fps steps; a grey band opens behind his chest
+//             (f6), the cut-out shrinks 3.4% and is cropped to the card (f9), then the card photo, sharp (f11); black
+//             bars of 14 px (f0), 30 px (f5) and 60 px (f11)
+//   card 1    the picture zooms in slowly (+3%/s) while the type keeps its pixel size and rides the card's edge; here
+//             the portrait clicks through ten photos of Palmer (2014-2026), a shutter click on each (audio/mix.wav)
+//   f53-f68   the bars grow to 108 px in 12 fps steps; the new line comes in, the old ones jump up as grey ghosts, the
+//             card steps back (15 fps), the collage comes in three steps (0.41 and soft, 0.81, 1)
+//   collage   lines come in 12 fps steps (fading up from a blur, the block rising with them); the picture keeps
+//             zooming while each photo drifts up at its own speed in 12 fps steps (a faint shake)
+//   f134-f157 a push into card 2 under a heavy defocus, the bars growing to 160 px; Tesla dissolves into Einstein
+//   f158-f282 the pan: a slow creep while the clippings fade in next to the card, then the fast move (15 fps, double
+//             exposures) as the bars open to nothing, and a long soft landing on the garage wall
+//   f282-f306 the wall pushes in +11% as the bars close to 147 px
+//   f360-f378 the wall blurs out; a cut to the next frame, blurred, sharpening as its photo column rises: here "Oculus
+//             Rift" gets that frame of its own, laid out like the reel's "It's not about" (f398)
+// Throughout: a faint brightness flicker in 12 fps steps, the reel's grain and softness.
 // Type: Inter Display Regular + Inter Bold (newest line bold), paper #d4cdca, ink #38322f.
 export const PV_FPS = 30;
 export const PV_DUR = 9.5;
@@ -35,29 +37,36 @@ const TYPE2 = 69.5; // collage: cap 50.5 px, 91
 const LINE2 = 91;
 const LINE3 = 100; // card 2 (reel 67 px at 960)
 const TYPE3 = 80; // cap 58 px (reel 39 px at 960)
-const TYPE4 = 103; // the last wall, inside its group (114 px on screen after the push)
+const TYPE4 = 103; // the garage wall, inside its group (114 px on screen after the push-in)
+const LINE4 = 117.5;
+const TYPE5 = 92; // the Oculus frame
+const LINE5 = 103;
 const CARD_W = 550;
 const CARD_H = 688;
 
 // ------------------------------------------------------------------------------------------------ timing (seconds)
-// (camera.json holds the same moments for the camera)
+// (camera.json holds the same moments for the camera; scripts/palmer_vr/render.py the 15 fps windows)
 const T_CUT = 2 / 30; // reel f2: the cut-out appears
 const T_BAND = 6 / 30; // f6: the grey band behind his chest
 const T_CLIP = 9 / 30; // f9: the cut-out shrinks 3.4% and is cropped to the card; the backdrop fills down
 const T_CARD = 11 / 30; // f11: the card photo
-const CLICKS = [1.04, 1.2, 1.36, 1.52, 1.68, 1.84]; // the portrait clicks through the years on "Palmer Luckey"
-const CLICK_END = 2.0; // back to the official headshot
-const PULL = 2.24; // "At 17," snaps in (reel f56) and the pull-back starts (eased over 0.45 s, rendered at 15 fps)
+const CLICKS = Array.from({ length: 10 }, (_, i) => (31 + 3 * i) / 30); // ten portraits, 0.1 s each, on "Palmer Luckey"
+const CLICK_END = 61 / 30; // back to the official headshot
+const PULL = 2.24; // "At 17" comes in (reel f56) and the pull-back starts (eased over 0.45 s, rendered at 15 fps)
 const STEP1 = PULL + 1 / 30; // the brackets turn into crop marks
 const PULL_END = 2.69; // the collage framing
-const COLLAGE_IN = 2.3; // the collage fades in from a blur over 0.45 s
+const COLLAGE_IN = PULL + 4 / 30; // reel f60: the collage's first step
 const PUSH = 5.74; // the push into card 2 (reel f134)
 const PUSH_END = PUSH + 0.36; // card 2 settled
-const B4X = 2700; // the last wall (the camera's end point in camera.json)
-const B4Y = -122;
-const K4 = 1.104; // the last wall's group scale (designed at zoom 1.107, seen at 1.0044 after the push)
-const LIGHT0 = 8.45; // window light comes in (reel f276-f288), faint
-const LIGHT1 = 8.95;
+const PAN0 = PUSH_END; // the pan (camera.json)
+const PAN1 = 7.45; // it lands on the garage wall as he says "garage"
+const B4X = 2250; // the garage wall (the pan's end point in camera.json)
+const B4Y = -103;
+const K4 = 1.104; // the garage wall's group scale (designed at zoom 1.0, after the push-in)
+const LIGHT0 = 7.3; // window light on the garage wall, faint
+const LIGHT1 = 7.9;
+const OUT0 = 7.95; // the garage wall blurs out (reel f360)
+const OC = 8.15; // cut to the Oculus frame (reel f367)
 
 const FONTS: [string, string, string, string][] = [
   ["PVDisp", "palmer_vr/fonts/InterDisplay-Regular.otf", "400", "normal"],
@@ -105,6 +114,10 @@ const hash = (n: number) => {
   const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
   return x - Math.floor(x);
 };
+// the reel's low frame rate: a progress that moves in n equal steps of 1/fps from t0 (the first step lands on t0)
+const stepped = (t: number, t0: number, n: number, fps = 12) => (t < t0 ? 0 : Math.min(1, (Math.floor((t - t0) * fps + 1e-6) + 1) / n));
+// t held on a 12 fps grid that starts at t0 (the reel's bars and drifts move on twos and threes)
+const q12 = (t: number, t0: number) => t0 + Math.floor((t - t0) * 12 + 1e-6) / 12;
 // monotone cubic (PCHIP) through measured points [[u, v], ...]
 function pchip(pts: number[][], u: number) {
   const n = pts.length;
@@ -191,32 +204,75 @@ const cardRect = (c: Cam) => {
   return { cx: p.x, cy: p.y, l: p.x - w / 2, r: p.x + w / 2, t: p.y - h / 2, b: p.y + h / 2, w, h };
 };
 
-// the push's defocus (screen px; reel f136-f158, measured on the card's edge, less the zoom's own motion blur)
-const DEFOCUS = [[0, 0], [0.067, 1.5], [0.133, 3.5], [0.2, 5], [0.27, 5], [0.4, 4], [0.53, 4], [0.6, 3.5], [0.67, 2.5], [0.73, 1.2], [0.8, 0]];
-const defocus = (t: number) => (t < PUSH || t > PUSH + 0.8 ? 0 : keys(DEFOCUS, t - PUSH));
+// ------------------------------------------------------------------------------------------------ the reel's finish
+// whole-frame blur (screen px; scripts/palmer_vr/render.py mirrors these keys):
+//   the opening's soft frames (reel f2-f10, softest f8-f10), sharp with the card photo (f11)
+const OPEN_BLUR = [[T_CUT, 2], [4 / 30, 2.5], [6 / 30, 3.5], [8 / 30, 4.5]];
+//   the push's defocus (reel f136-f157 on the card's edge: sigma ~7 px at 1440 at f140, 3-4 px through the dissolve)
+const DEFOCUS = [[0, 0], [0.067, 3], [0.133, 6.5], [0.2, 9.3], [0.267, 8.5], [0.333, 6.8], [0.4, 5.5], [0.5, 4.8], [0.567, 3.8], [0.633, 2.2], [0.7, 0]];
+//   the garage wall blurring out (reel f360-f366) and the Oculus frame sharpening (f367-f378)
+const OUT_BLUR = [[0, 0], [0.05, 3.5], [0.1, 8.5], [0.2, 11]];
+const IN_BLUR = [[0, 11], [0.2, 10.5], [0.267, 6], [0.3, 3], [0.333, 1.2], [0.367, 0]];
+function sceneBlur(t: number) {
+  if (t >= T_CUT && t < T_CARD) return keys(OPEN_BLUR, t);
+  if (t >= PUSH && t < PUSH + 0.7) return keys(DEFOCUS, t - PUSH);
+  if (t >= OUT0 && t < OC) return keys(OUT_BLUR, t - OUT0);
+  if (t >= OC && t < OC + 0.367) return keys(IN_BLUR, t - OC);
+  return 0;
+}
 // Einstein's share of the dissolve, reel f142-f153 (0.13, 0.45, 0.49, 0.81, 0.9, 1)
 const DISSOLVE = [[0.24, 0], [0.267, 0.13], [0.333, 0.45], [0.4, 0.49], [0.433, 0.8], [0.533, 0.9], [0.6, 0.93], [0.633, 1]];
 const dissolve = (t: number) => clamp(pchip(DISSOLVE, t - PUSH));
+// the paper's brightness wanders ~1% and holds for two or three frames (reel: 12 fps steps), and the whole picture
+// wiggles by under half a pixel on the same steps
+function flicker(t: number) {
+  const k = Math.floor(t * 12 + 1e-6);
+  const q = k / 12;
+  return 0.015 * (0.7 * Math.sin(2 * Math.PI * 2.3 * q + 1.1) + 0.5 * Math.sin(2 * Math.PI * 3.7 * q + 0.4) + 0.6 * (hash(k * 7.31 + 3) - 0.5));
+}
+// the black bars (px each, top and bottom, of 1080), measured per frame on the reel; they move in 12 fps steps
+const PULL_BARS = [[-0.1, 62], [-0.033, 65], [0.067, 74], [0.133, 98], [0.233, 105], [0.3, 107], [0.4, 108]]; // reel f53-f68
+const PUSH_BARS = [[-0.133, 109], [0, 110], [0.083, 118], [0.167, 135], [0.25, 150], [0.333, 157], [0.36, 158]]; // f130-f158
+const PAN_BARS = [[0, 158], [0.1, 157], [0.18, 153], [0.26, 145], [0.3, 138], [0.34, 128], [0.38, 113], [0.42, 90], [0.46, 57], [0.5, 29], [0.54, 11], [0.565, 4], [0.58, 0]]; // f158-f230 by pan progress
+const WALL_BARS = [[0, 0], [0.033, 20], [0.1, 62], [0.183, 103], [0.25, 124], [0.333, 135], [0.417, 142], [0.5, 147]]; // f282-f306
+const OUT_BARS = [[0, 147], [0.083, 139], [0.167, 128]]; // f323-f328
+const OC_BARS = [[0, 87], [0.167, 94], [0.35, 98]]; // f368-f398
+function bars(t: number) {
+  if (t < 5 / 30) return 14;
+  if (t < T_CARD) return 30;
+  if (t < PULL - 0.1) return 60;
+  if (t < PUSH - 0.133) return keys(PULL_BARS, q12(t, PULL - 0.1) - PULL);
+  if (t < PAN0) return keys(PUSH_BARS, q12(t, PUSH - 0.133) - PUSH);
+  if (t < PAN1) return keys(PAN_BARS, (q12(t, PAN0) - PAN0) / (PAN1 - PAN0));
+  if (t < OUT0) return keys(WALL_BARS, q12(t, PAN1) - PAN1);
+  if (t < OC) return keys(OUT_BARS, q12(t, OUT0) - OUT0);
+  return keys(OC_BARS, q12(t, OC) - OC);
+}
 
 // ------------------------------------------------------------------------------------------------ board pieces
-// A print on the wall. The reel's photos never wobble: each drifts at its own constant speed (px/s, deg/s, scale/s).
+// A print on the wall: it fades in (eased, or in steps like the reel's), and may drift at its own constant speed (px/s,
+// deg/s, scale/s), its position held in steps of 1/posterize s with a faint jitter (the reel's collage moves at 12 fps).
 const Photo: React.FC<{
   src: string; x: number; y: number; w: number; h: number; rot?: number; t: number; t0: number; seed: number;
-  drift?: [number, number, number, number]; fadeOut?: [number, number]; blur?: number; radius?: number; shadow?: number; dur?: number; tone?: string; children?: React.ReactNode;
-}> = ({ src, x, y, w, h, rot = 0, t, t0, seed, drift, fadeOut, blur = 0, radius = 7, shadow = 0.22, dur = 0.28, tone, children }) => {
+  drift?: [number, number, number, number]; fadeOut?: [number, number]; blur?: number; radius?: number; shadow?: number; dur?: number;
+  steps?: number; stepFps?: number; posterize?: number; tone?: string; children?: React.ReactNode;
+}> = ({ src, x, y, w, h, rot = 0, t, t0, seed, drift, fadeOut, blur = 0, radius = 7, shadow = 0.22, dur = 0.28, steps, stepFps = 15, posterize, tone, children }) => {
   if (t < t0) return null;
-  const a = EASE.outQuad((t - t0) / dur);
+  const a = steps ? stepped(t, t0, steps, stepFps) : EASE.outQuad((t - t0) / dur);
   const out = fadeOut ? 1 - ramp(t, fadeOut[0], fadeOut[1], "inQuad") : 1;
   const o = a * out;
   if (o <= 0.001) return null;
-  const [vx, vy, vr, vs] = drift ?? [(hash(seed * 1.7) - 0.5) * 4, -2 * hash(seed * 2.3), (hash(seed * 3.1) - 0.5) * 0.1, 0.003 * hash(seed * 4.7)];
-  const dt = t - t0;
-  const b = blur + (1 - a) * 5;
+  const [vx, vy, vr, vs] = drift ?? [0, 0, 0, 0];
+  const k = posterize ? Math.floor((t - t0) * posterize + 1e-6) : 0;
+  const dt = posterize ? k / posterize : t - t0;
+  const jx = posterize ? (hash(seed * 13.7 + k * 1.31) - 0.5) * 1.2 : 0;
+  const jy = posterize ? (hash(seed * 5.3 + k * 2.17) - 0.5) * 1.2 : 0;
+  const b = blur + (1 - a) * (steps ? 4 : 5);
   return (
     <div
       style={{
         position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h, opacity: o,
-        transform: `translate(${vx * dt}px, ${vy * dt}px) rotate(${rot + vr * dt}deg) scale(${(1 + vs * dt) * (1 + (1 - a) * 0.035)})`,
+        transform: `translate(${vx * dt + jx}px, ${vy * dt + jy}px) rotate(${rot + vr * dt}deg) scale(${(1 + vs * dt) * (1 + (1 - a) * 0.035)})`,
         filter: b > 0.05 ? `blur(${b}px)` : undefined,
         borderRadius: radius, overflow: "hidden",
         boxShadow: `0 ${8 + shadow * 10}px ${22 + shadow * 20}px rgba(48,36,30,${shadow})`,
@@ -274,10 +330,7 @@ const Card1: React.FC<{ t: number }> = ({ t }) => {
         <div style={{ position: "absolute", inset: 0, clipPath: t >= T_CLIP ? "inset(-60% 0 0 0)" : undefined }}>
           <Img
             src={staticFile("palmer_vr/img/card1_cut.png")}
-            style={{
-              position: "absolute", inset: 0, width: "100%", height: "100%", transformOrigin: FACE, transform: `scale(${t < T_CLIP ? 1.2 : 1.159})`,
-              filter: t < T_CUT + 1 / 30 ? "blur(1.6px)" : undefined,
-            }}
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transformOrigin: FACE, transform: `scale(${t < T_CLIP ? 1.2 : 1.159})` }}
           />
         </div>
       ) : null}
@@ -316,18 +369,25 @@ const COLLAGE: [string, number, number, number, number][] = [
   // right, below the type
   ["vr_helm.jpg", 1180, 450, 413, 755],
 ];
+// the collage comes in three steps (reel f60: 0.41 and soft, f63: 0.81, f66: 1 and sharp)
+const COLLAGE_STEPS: [number, number, number][] = [[0, 0.41, 5], [0.1, 0.81, 2], [0.2, 1, 0]];
 const Collage: React.FC<{ t: number }> = ({ t }) => {
   if (t < COLLAGE_IN || t > PUSH + 0.4) return null;
-  // all at once, from a blur (reel f60 0.41 soft, f63 0.81, f66 1.0), slowed to 0.45 s; out under the push's blur
-  const p = ramp(t, COLLAGE_IN, COLLAGE_IN + 0.45, "outQuad");
-  const o = p * (1 - ramp(t, PUSH + 0.07, PUSH + 0.3));
+  let o = 0;
+  let b = 0;
+  for (const [dt, oo, bb] of COLLAGE_STEPS) {
+    if (t >= COLLAGE_IN + dt - 1e-6) {
+      o = oo;
+      b = bb;
+    }
+  }
+  o *= 1 - ramp(t, PUSH + 0.07, PUSH + 0.3); // out under the push's blur
   if (o <= 0.002) return null;
-  const b = 6 * (1 - p);
   return (
     <div style={{ position: "absolute", left: 0, top: 0, opacity: o, filter: b > 0.05 ? `blur(${b}px)` : undefined }}>
       {COLLAGE.map(([src, x, y, w, h], i) => (
-        // each photo rises slowly at its own speed (14-26 board px/s) and grows a touch: parallax, never a wobble
-        <Photo key={i} src={src} x={x} y={y} w={w} h={h} t={t} t0={COLLAGE_IN} dur={0.001} seed={40 + i} drift={driftFor(40 + i, [14, 26], [0, 0.004], 0.2, 4)} blur={0.7} tone="contrast(0.78) brightness(1.1)" />
+        // each photo rises slowly at its own speed (9-17 board px/s), held in 12 fps steps: parallax and a faint shake
+        <Photo key={i} src={src} x={x} y={y} w={w} h={h} t={t} t0={COLLAGE_IN} dur={0.001} seed={40 + i} drift={driftFor(40 + i, [9, 17], [0, 0.003], 0.15, 3)} posterize={12} blur={0.7} tone="contrast(0.78) brightness(1.1)" />
       ))}
     </div>
   );
@@ -409,10 +469,11 @@ const NEWS_BODY =
 const KICK_BODY =
   "More than 9,500 backers pledged $2,437,429 for the Oculus Rift developer kit, a $300 headset with a 110-degree field of view, built from off-the-shelf parts and a single screen split between the eyes.";
 
-// the wall the camera crosses (reel f175-f240): two columns of clippings and photos, then bare paper before the last wall
+// the clippings right of card 2 (reel f182-f198): they fade in where they hang, in 15 fps steps, one after another while
+// the camera creeps, then the camera crosses them
 const PanBoard: React.FC<{ t: number }> = ({ t }) => {
-  if (t < 5.9 || t > 7.7) return null;
-  const P = (p: Omit<React.ComponentProps<typeof Photo>, "t" | "drift">) => <Photo {...p} t={t} drift={driftFor(p.seed, [0, 4], [0, 0.004], 0.1, 3)} />;
+  if (t < 5.95 || t >= OC) return null;
+  const P = (p: Omit<React.ComponentProps<typeof Photo>, "t">) => <Photo {...p} t={t} steps={3} stepFps={15} />;
   const C = (props: React.ComponentProps<typeof Clipping>) => (
     <div style={{ position: "absolute", inset: 0 }}>
       <Clipping {...props} />
@@ -420,50 +481,55 @@ const PanBoard: React.FC<{ t: number }> = ({ t }) => {
   );
   return (
     <>
-      <P src="" x={1000} y={-300} w={372} h={344} rot={-0.8} t0={5.95} seed={71} shadow={0.16} radius={2}>
+      {/* column 1, ~110 board px right of the card */}
+      <P src="" x={590} y={-250} w={372} h={344} rot={-0.8} t0={5.98} seed={71} shadow={0.16} radius={2}>
         <C w={560} h={518} fit={[372, 344]} masthead="THE COASTLINE CHRONICLE" date="LONG BEACH" head="Local teen builds his own VR headset" body={NEWS_BODY} photo="solder.jpg" photoH={170} headSize={40} />
       </P>
-      <P src="bench_wide.jpg" x={980} y={60} w={447} h={351} rot={0.6} t0={5.97} seed={72} />
-      <P src="dk1_smile.jpg" x={1030} y={430} w={420} h={235} rot={-0.5} t0={5.99} seed={73} />
-      <P src="" x={1330} y={-330} w={300} h={380} rot={0.8} t0={6.01} seed={75} shadow={0.16} radius={2}>
+      <P src="bench_wide.jpg" x={585} y={98} w={410} h={243} rot={0.6} t0={6.05} seed={72} />
+      <P src="dk1_smile.jpg" x={605} y={378} w={400} h={232} rot={-0.5} t0={6.12} seed={73} />
+      {/* column 2, coming in at the frame's edge */}
+      <P src="" x={1030} y={-290} w={300} h={380} rot={0.8} t0={6.18} seed={75} shadow={0.16} radius={2}>
         <C w={420} h={532} fit={[300, 380]} masthead="TECH WEEKLY" date="SEPT. 1, 2012" head="Backers pour $2.4 million into the Rift" body={KICK_BODY} headSize={36} />
       </P>
-      <P src="" x={1450} y={90} w={520} h={680} rot={1.2} t0={6.03} seed={77} shadow={0.14} radius={2}>
-        <div style={{ position: "absolute", inset: 0 }}>
+      <P src="" x={1075} y={128} w={360} h={471} rot={1.2} t0={6.25} seed={77} shadow={0.14} radius={2}>
+        <div style={{ position: "absolute", inset: 0, transformOrigin: "0 0", transform: `scale(${360 / 520})` }}>
           <Notebook />
         </div>
       </P>
-      <P src="sketch.jpg" x={1350} y={520} w={420} h={236} rot={0.7} t0={6.05} seed={79} />
+      <P src="sketch.jpg" x={1040} y={490} w={420} h={236} rot={0.7} t0={6.31} seed={79} />
+      {/* low between the columns and the garage wall, so the pan crosses no bare paper; the garage wall's bars hide it */}
+      <P src="wear_dk1.jpg" x={1330} y={430} w={330} h={253} rot={-1} t0={6.3} seed={81} tone="contrast(0.9) brightness(1.05)" />
     </>
   );
 };
 
-// ------------------------------------------------------------------------------------------------ the last wall (B4)
+// ------------------------------------------------------------------------------------------------ the garage wall
 const B4Word: React.FC<{ text: string; t: number; t0: number; font: string; size: number; color: string; last?: boolean }> = ({ text, t, t0, font, size, color, last }) => {
-  // reel f256-f282: each word fades up in place over ~3 frames
-  const p = t < t0 ? 0 : EASE.outQuad((t - t0) / 0.1);
+  // each word fades up from a blur in three 15 fps steps, rising a little
+  const p = stepped(t, t0, 3, 15);
   return (
     <span
       style={{
         display: "inline-block", fontFamily: font, fontSize: size, color, whiteSpace: "pre", opacity: p,
-        filter: p > 0 && p < 0.99 ? `blur(${(1 - p) * 2}px)` : undefined, marginRight: last ? 0 : size * 0.27,
+        filter: p > 0 && p < 0.99 ? `blur(${(1 - p) * 5}px)` : undefined, transform: p < 1 ? `translateY(${(1 - p) * 10}px)` : undefined,
+        marginRight: last ? 0 : size * 0.27,
       }}
     >
       {text}
     </span>
   );
 };
-const B4_TEXT_CY = B4Y - 62; // the statement's block centre (line 1's cap top to line 2's baseline)
 const LIGHT_BOX = { l: B4X - 1900, t: B4Y - 1210, w: 3600, h: 2400 };
 const Finale: React.FC<{ t: number }> = ({ t }) => {
-  if (t < 6.5) return null;
-  // the reel's last-wall photos float a little on their own (+2%/s growth against the type, a slow rise)
-  const P = (p: Omit<React.ComponentProps<typeof Photo>, "t" | "drift">) => <Photo {...p} t={t} dur={0.4} shadow={0.12} drift={driftFor(p.seed, [4, 12], [0.012, 0.022], 0.2)} />;
+  if (t < 6.3 || t >= OC) return null;
+  // three soft prints around the statement, floating a little on their own (the reel's last wall), in 12 fps steps
+  const P = (p: Omit<React.ComponentProps<typeof Photo>, "t" | "drift" | "t0">) => (
+    <Photo {...p} t={t} t0={6.3} dur={0.001} shadow={0.12} posterize={12} drift={driftFor(p.seed, [4, 10], [0.008, 0.016], 0.2)} />
+  );
   const light = ramp(t, LIGHT0, LIGHT1, "inOutSine");
-  const words: [string, number][] = [["in", 6.82], ["his", 6.97], ["parents'", 7.07], ["garage", 7.45]]; // on the voice
   const lightMove = `translate(${(t - LIGHT0) * 26}px, ${(t - LIGHT0) * 9}px) scaleX(-1)`;
-  // the reel's statement sits in the light: the window's shadows fall around it, faint, and barely touch the type
-  const clearPatch = `radial-gradient(ellipse 820px 330px at ${B4X - LIGHT_BOX.l}px ${B4_TEXT_CY - LIGHT_BOX.t}px, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.26) 50%, #000 100%)`;
+  // the window's shadows fall around the statement, faint, and barely touch the type
+  const clearPatch = `radial-gradient(ellipse 760px 300px at ${B4X - LIGHT_BOX.l}px ${B4Y + 25 - LIGHT_BOX.t}px, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.26) 50%, #000 100%)`;
   const lightLayer = (src: string, blend: React.CSSProperties["mixBlendMode"], o: number) => (
     <div
       style={{
@@ -477,39 +543,108 @@ const Finale: React.FC<{ t: number }> = ({ t }) => {
   const TONE = "contrast(0.88) brightness(1.07)";
   return (
     <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: `${B4X}px ${B4Y}px`, transform: `scale(${K4})` }}>
-      {/* soft photos framing the statement like the reel's f300 wall: two along the top edge, the slate right of the
-          first line, a light clipping bottom-left, a photo bottom-right, none touching the type */}
-      <P src="dk1_on.jpg" x={B4X - 604} y={B4Y - 392} w={468} h={272} rot={-2.5} t0={6.65} seed={91} blur={4.5} tone={TONE} />
-      <P src="desk.jpg" x={B4X - 72} y={B4Y - 431} w={432} h={250} rot={1.5} t0={6.5} seed={92} blur={4.5} tone={TONE} />
-      <P src="" x={B4X + 649} y={B4Y - 302} w={396} h={221} rot={2.5} t0={6.6} seed={93} blur={2.2} radius={4}>
+      <P src="desk.jpg" x={B4X - 610} y={B4Y - 372} w={430} h={250} rot={-2.2} seed={91} blur={4} tone={TONE} />
+      <P src="" x={B4X + 640} y={B4Y - 300} w={396} h={221} rot={2.5} seed={93} blur={2.2} radius={4}>
         <Chalkboard size={80} />
       </P>
-      <P src="" x={B4X - 455} y={B4Y + 329} w={595} h={396} rot={-1} t0={6.45} seed={96} blur={2} radius={2}>
-        <div style={{ position: "absolute", inset: 0 }}>
-          <Clipping w={760} h={506} fit={[595, 396]} masthead="TECH WEEKLY" date="AUG. 1, 2012" head="Oculus Rift: step into the game" body={KICK_BODY} photo="dk1_front.jpg" photoH={236} photoPos="88% 80%" photoZoom={1.5} headSize={40} />
-        </div>
-      </P>
-      <P src="wear_dk1.jpg" x={B4X + 446} y={B4Y + 306} w={540} h={414} rot={2} t0={6.55} seed={95} blur={3} tone={TONE} />
-      {/* window light falling across the wall: faint, and kept off the statement */}
+      <P src="dk1_macro.jpg" x={B4X + 470} y={B4Y + 320} w={520} h={302} rot={1.8} seed={95} blur={3} tone={TONE} />
       {light > 0.001 ? (
         <>
-          {lightLayer("window_mul.jpg", "multiply", 0.5 * light)}
-          {lightLayer("window_light.png", "soft-light", 0.25 * light)}
+          {lightLayer("window_mul.jpg", "multiply", 0.45 * light)}
+          {lightLayer("window_light.png", "soft-light", 0.22 * light)}
         </>
       ) : null}
-      {/* the statement, centred on the wall: a light line over a bold one, lines left-aligned (reel f300) */}
-      <div style={{ position: "absolute", left: B4X, top: B4Y - 84 - TYPE4 * 0.8635, transform: "translateX(-50%)", lineHeight: 1, whiteSpace: "nowrap" }}>
-        <div style={{ height: 117.5 }}>
-          {words.map(([w, t0], i) => (
-            <B4Word key={w} text={w} t={t} t0={t0} font="PVDisp" size={TYPE4} color="#504b48" last={i === words.length - 1} />
-          ))}
+      {/* the statement, centred: a light line over a bold one, lines left-aligned (reel f300) */}
+      <div style={{ position: "absolute", left: B4X, top: B4Y - 20 - TYPE4 * 0.8635, transform: "translateX(-50%)", lineHeight: 1, whiteSpace: "nowrap" }}>
+        <div style={{ height: LINE4 }}>
+          <B4Word text="in" t={t} t0={6.79} font="PVDisp" size={TYPE4} color="#504b48" />
+          <B4Word text="his" t={t} t0={6.97} font="PVDisp" size={TYPE4} color="#504b48" last />
         </div>
         <div>
-          <B4Word text="Oculus" t={t} t0={8.33} font="PVBold" size={TYPE4} color="#262321" />
-          <B4Word text="Rift" t={t} t0={8.55} font="PVBold" size={TYPE4} color="#262321" last />
+          <B4Word text="parents'" t={t} t0={7.07} font="PVBold" size={TYPE4} color="#262321" />
+          <B4Word text="garage" t={t} t0={7.45} font="PVBold" size={TYPE4} color="#262321" last />
         </div>
       </div>
     </div>
+  );
+};
+
+// ------------------------------------------------------------------------------------------------ the Oculus frame
+// Laid out like the reel's "It's not about" frame (f398): a column of photos on the left cut by the bars, a small arrow
+// and a few square marks beside it, the words centre right, big pale shapes low on the right. It arrives blurred and
+// sharpens while the column rises into place (f367-f378), then keeps drifting up.
+const ScreenPhoto: React.FC<{ src: string; x: number; y: number; w: number; h: number; pos?: string; tone?: string }> = ({ src, x, y, w, h, pos, tone }) => (
+  <div style={{ position: "absolute", left: x, top: y, width: w, height: h, overflow: "hidden", boxShadow: "0 10px 26px rgba(48,36,30,0.18)" }}>
+    <Img src={staticFile(`palmer_vr/img/${src}`)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, display: "block", filter: tone }} />
+    <div style={{ position: "absolute", inset: 0, boxShadow: "inset 0 0 0 2px rgba(236,229,222,0.35), inset 0 0 22px rgba(40,30,24,0.16)" }} />
+  </div>
+);
+const XSquares: React.FC<{ x: number; y: number; s: number; color: string }> = ({ x, y, s, color }) => (
+  <div style={{ position: "absolute", left: x, top: y, width: 3 * s, height: 3 * s, filter: "blur(0.6px)" }}>
+    {[[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]].map(([i, j], k) => (
+      <div key={k} style={{ position: "absolute", left: i * s, top: j * s, width: s, height: s, background: color }} />
+    ))}
+  </div>
+);
+const OcWord: React.FC<{ text: string; t: number; t0: number; bold?: boolean }> = ({ text, t, t0, bold }) => {
+  const p = stepped(t, t0, 3, 15);
+  return (
+    <span
+      style={{
+        display: "inline-block", opacity: p, filter: p > 0 && p < 0.99 ? `blur(${(1 - p) * 6}px)` : undefined,
+        transform: p < 1 ? `translateY(${(1 - p) * 10}px)` : undefined, fontFamily: bold ? "PVBold" : "PVDisp", color: bold ? "#1f1c1b" : "#5a5552",
+        letterSpacing: bold ? "-0.012em" : "-0.006em",
+      }}
+    >
+      {text}
+    </span>
+  );
+};
+const OculusFrame: React.FC<{ t: number }> = ({ t }) => {
+  const u = t - OC;
+  const rise = 95 * (1 - EASE.outQuad(u / 0.85)) - 22 * u; // the column rises into place, then keeps drifting up
+  const PHOTO_TONE = "grayscale(1) contrast(1.06)";
+  const FADED = "grayscale(1) contrast(0.82) brightness(1.12)";
+  return (
+    <AbsoluteFill style={{ backgroundColor: PAPER }}>
+      {/* big pale shapes, low on the right */}
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0, transform: `translateY(${rise * 0.25}px)`, filter: "blur(1.2px)" }}>
+        <g fill="rgba(84,78,74,0.15)">
+          <g transform="translate(1540 905) rotate(-32)">
+            <path d="M0 -330 L250 10 L95 10 L95 360 L-95 360 L-95 10 L-250 10 Z" />
+          </g>
+          <rect x={1730} y={430} width={250} height={250} transform="rotate(18 1855 555)" />
+          <path d="M1690 1110 L1830 830 L1970 1110 Z" />
+        </g>
+      </svg>
+      {/* the column of photos, cut by the bars */}
+      <div style={{ position: "absolute", inset: 0, transform: `translateY(${rise}px)` }}>
+        <ScreenPhoto src="forehead.jpg" x={-30} y={-145} w={470} h={361} pos="50% 62%" tone={FADED} />
+        <ScreenPhoto src="dk1_front.jpg" x={-40} y={290} w={600} h={414} tone={PHOTO_TONE} />
+        <ScreenPhoto src="wear_dk1_b.jpg" x={-20} y={760} w={460} h={368} pos="50% 30%" tone={FADED} />
+      </div>
+      {/* a small arrow and square marks beside it */}
+      <div style={{ position: "absolute", inset: 0, transform: `translateY(${rise * 0.55}px)` }}>
+        <svg width={80} height={86} viewBox="0 0 80 86" style={{ position: "absolute", left: 628, top: 452, transform: "rotate(-8deg)", filter: "blur(0.7px)", opacity: 0.8 }}>
+          <path d="M40 2 L76 40 L53 40 L53 84 L27 84 L27 40 L4 40 Z" fill="#8d8885" />
+        </svg>
+        <XSquares x={478} y={872} s={16} color="#bab4b0" />
+        <XSquares x={566} y={168} s={11} color="#c3beba" />
+      </div>
+      {/* the words, centre right */}
+      <div style={{ position: "absolute", left: 790, top: 600 - 0.8635 * TYPE5, fontSize: TYPE5, lineHeight: `${LINE5}px`, whiteSpace: "pre", transform: `translateY(${rise * 0.08}px)` }}>
+        <div>
+          <OcWord text="Oculus" t={t} t0={8.33} />
+        </div>
+        <div>
+          <OcWord text="Rift" t={t} t0={8.55} bold />
+        </div>
+      </div>
+      {/* the same paper texture as the wall */}
+      <AbsoluteFill style={{ mixBlendMode: "multiply", opacity: 0.9 }}>
+        <Img src={staticFile("palmer_vr/img/paper_mul.jpg")} style={{ position: "absolute", left: -300, top: -60, width: 4267, height: 1200 }} />
+      </AbsoluteFill>
+    </AbsoluteFill>
   );
 };
 
@@ -518,15 +653,15 @@ type Line = { sec: number; words: [string, number][] };
 const LINES: Line[] = [
   { sec: 1, words: [["His", 0.24]] },
   { sec: 1, words: [["name", 0.36], ["is", 0.56]] },
-  { sec: 1, words: [["Palmer", 1.02], ["Luckey.", 1.18]] },
-  { sec: 2, words: [["At 17,", 2.24]] },
+  { sec: 1, words: [["Palmer", 1.02], ["Luckey", 1.18]] },
+  { sec: 2, words: [["At 17", 2.24]] },
   { sec: 2, words: [["he decides", 2.98]] },
   { sec: 2, words: [["every VR headset", 3.7]] },
   { sec: 2, words: [["on the market", 4.47]] },
-  { sec: 2, words: [["sucks.", 5.17]] },
+  { sec: 2, words: [["sucks", 5.17]] },
   { sec: 3, words: [["So he", 6.0]] },
   { sec: 3, words: [["builds", 6.17]] },
-  { sec: 3, words: [["his own.", 6.38]] },
+  { sec: 3, words: [["his own", 6.38]] },
 ];
 const t0Of = (l: Line) => l.words[0][1];
 const SEC1 = LINES.filter((l) => l.sec === 1);
@@ -539,16 +674,20 @@ const shown2 = (t: number) => SEC2.filter((l) => t0Of(l) <= t).length;
 const sec2Off = (k: number, j: number) => (j - (k - 1) / 2) * LINE2 + LIFT2[Math.min(k, LIFT2.length) - 1];
 
 type Style = { opacity: number; blur: number; dx: number; dy: number };
-// how a word arrives, per section (reel): card 1 fades up from a blur sliding left ~13 px over 4 frames; the collage's
-// lines snap in within a frame; card 2's fade up from a blur over ~4-5 frames
+// how a word comes in, at the reel's low frame rate: card 1's fade up from a blur sliding left (two 12 fps steps); the
+// collage's fade up from a blur while the block rises (three 12 fps steps); card 2's fade up from a blur, rising
+// (three 15 fps steps)
 function arrive(sec: number, t: number, t0: number): Style {
   if (sec === 1) {
-    const p = EASE.outQuad((t - t0) / 0.133);
-    return { opacity: p, blur: (1 - p) * 4, dx: (1 - p) * 13, dy: 0 };
+    const p = stepped(t, t0, 2, 12);
+    return { opacity: p, blur: (1 - p) * 5, dx: (1 - p) * 14, dy: 0 };
   }
-  if (sec === 2) return { opacity: t >= t0 ? 1 : 0, blur: 0, dx: 0, dy: 0 };
-  const p = EASE.outQuad((t - t0) / 0.15);
-  return { opacity: p, blur: (1 - p) * 5, dx: 0, dy: 0 };
+  if (sec === 2) {
+    const p = stepped(t, t0, 3, 12);
+    return { opacity: p, blur: (1 - p) * 6, dx: 0, dy: 0 };
+  }
+  const p = stepped(t, t0, 3, 15);
+  return { opacity: p, blur: (1 - p) * 6, dx: 0, dy: (1 - p) * 12 };
 }
 
 const TextLine: React.FC<{ words: [string, number][]; t: number; sec: number; x: number; y: number; size: number; bold: boolean; align: "left" | "right"; opacity?: number; color?: string }> = ({ words, t, sec, x, y, size, bold, align, opacity = 1, color }) => (
@@ -577,8 +716,15 @@ const TypeLayer: React.FC<{ t: number; c: Cam; secs: number[] }> = ({ t, c, secs
   const r = cardRect(c);
   // the collage type keeps its place through the pull-back's steps and through the push (where the card covers it)
   const r2 = t < PULL_END ? cardRect(camera(PULL_END)) : t >= PUSH ? cardRect(camera(PUSH)) : r;
-  const k2 = shown2(t);
-  const anchor2 = (j: number) => r2.cy - 41.5 + sec2Off(Math.max(1, k2), j);
+  const k2 = Math.max(1, shown2(t));
+  // the block rises with each new line in the same steps as the line comes in; the new line rises 18 px into its place
+  const p2 = stepped(t, t0Of(SEC2[k2 - 1]), 3, 12);
+  const off2 = (j: number) => {
+    const target = sec2Off(k2, j);
+    if (j === k2 - 1) return target + (1 - p2) * 18;
+    return k2 >= 2 ? lerp(sec2Off(k2 - 1, j), target, p2) : target;
+  };
+  const anchor2 = (j: number) => r2.cy - 41.5 + off2(j);
   if (secs.includes(1)) {
     if (t < PULL) {
       // card 1: anchored to the card's right edge, in screen px (the type keeps its size while the picture zooms)
@@ -606,8 +752,8 @@ const TypeLayer: React.FC<{ t: number; c: Cam; secs: number[] }> = ({ t, c, secs
     });
   }
   if (secs.includes(3) && t >= t0Of(SEC3[0])) {
-    // card 2: right-aligned 9 px left of the card, the block centred 151 px below its centre (reel f170), placed where the card settles (reel f143: the words arrive while
-    // the card is still growing), then riding with it
+    // card 2: right-aligned 9 px left of the card, the block centred 151 px below its centre (reel f170), placed where
+    // the card settles (reel f143: the words arrive while the card is still growing), then riding with it
     const r3 = t < PUSH_END ? cardRect(camera(PUSH_END)) : r;
     const shown3 = SEC3.filter((l) => t0Of(l) <= t).length;
     SEC3.forEach((ln, j) => {
@@ -693,13 +839,28 @@ const Board: React.FC<{ c: Cam; children: React.ReactNode }> = ({ c, children })
   <AbsoluteFill style={{ transformOrigin: "0 0", transform: `translate(${W / 2}px, ${H / 2}px) scale(${c.z}) translate(${-c.x}px, ${-c.y}px)` }}>{children}</AbsoluteFill>
 );
 
+const wiggle = (t: number) => {
+  const k = Math.floor(t * 12 + 1e-6);
+  return `translate(${((hash(k * 3.7 + 11) - 0.5) * 0.8).toFixed(3)}px, ${((hash(k * 5.1 + 17) - 0.5) * 0.8).toFixed(3)}px)`;
+};
+
 const Scene: React.FC<{ t: number }> = ({ t }) => {
+  const blur = sceneBlur(t);
+  const fl = flicker(t);
+  const filter = [blur > 0.05 ? `blur(${blur}px)` : "", `brightness(${(1 + fl).toFixed(4)})`].join(" ").trim();
+  const transform = wiggle(t);
+  if (t >= OC) {
+    return (
+      <AbsoluteFill style={{ backgroundColor: PAPER, filter, transform }}>
+        <OculusFrame t={t} />
+      </AbsoluteFill>
+    );
+  }
   const c = camera(t);
-  const blur = defocus(t);
   const texO = ramp(t, 0.12, 0.45);
   return (
-    <AbsoluteFill style={{ backgroundColor: paperColour(t), filter: blur > 0.05 ? `blur(${blur}px)` : undefined }}>
-      {/* the wall: paper, collage, clippings, the last wall */}
+    <AbsoluteFill style={{ backgroundColor: paperColour(t), filter, transform }}>
+      {/* the wall: paper, collage, clippings, the garage wall */}
       <Board c={c}>
         <div style={{ position: "absolute", left: -2400, top: -1700, width: 10600, height: 3400, backgroundColor: paperColour(t) }} />
         <Collage t={t} />
@@ -728,7 +889,8 @@ const Scene: React.FC<{ t: number }> = ({ t }) => {
 export const PalmerVR: React.FC<{ subOffset?: number; withAudio?: boolean }> = ({ subOffset = 0, withAudio = true }) => {
   const frame = useCurrentFrame();
   const t = (frame + subOffset) / PV_FPS;
-  const vig = 0.2 * ramp(t, LIGHT0, LIGHT1, "inOutSine");
+  const vig = t < OC ? 0.2 * ramp(t, LIGHT0, LIGHT1, "inOutSine") : 0;
+  const bar = bars(t);
   return (
     <AbsoluteFill style={{ backgroundColor: PAPER }}>
       <Scene t={t} />
@@ -736,7 +898,14 @@ export const PalmerVR: React.FC<{ subOffset?: number; withAudio?: boolean }> = (
       <AbsoluteFill style={{ backdropFilter: "blur(9px)", WebkitBackdropFilter: "blur(9px)", opacity: 0.2 }} />
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 78% 70% at 50% 50%, rgba(0,0,0,0) 50%, rgba(46,36,32,${vig}) 100%)` }} />
       <Grain f={Math.round((frame + subOffset) * 2)} />
-      {withAudio ? <Audio src={staticFile("palmer_vr/vo.wav")} /> : null}
+      {/* the reel's letterbox: black bars that grow and shrink with each beat */}
+      {bar > 0 ? (
+        <>
+          <div style={{ position: "absolute", left: 0, top: 0, width: W, height: bar, backgroundColor: "#000" }} />
+          <div style={{ position: "absolute", left: 0, top: H - bar, width: W, height: bar, backgroundColor: "#000" }} />
+        </>
+      ) : null}
+      {withAudio ? <Audio src={staticFile("palmer_vr/audio/mix.wav")} /> : null}
     </AbsoluteFill>
   );
 };

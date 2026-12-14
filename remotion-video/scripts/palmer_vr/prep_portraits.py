@@ -6,7 +6,7 @@ card), so only he changes from photo to photo.
 usage (from remotion-video/):
   python3 -I scripts/palmer_vr/prep_portraits.py <palmer-edit dir> <isnet-general-use.onnx> <face_detection_yunet_2023mar.onnx>
     the YuNet model (MIT) is OpenCV Zoo's, also on Hugging Face (opencv/face_detection_yunet)
-writes public/palmer_vr/img/portrait_1.jpg ... portrait_6.jpg (1100 x 1375, like card1.jpg)
+writes public/palmer_vr/img/portrait_1.jpg ... portrait_10.jpg (1100 x 1375, like card1.jpg)
 """
 import os, sys
 import numpy as np, cv2
@@ -23,8 +23,12 @@ PICKS = [
     "closeups/07_Palmer_Luckey_Oculus_era_smiling_with_Rift_on_forehead.jpg",
     "closeups/02_Palmer_Luckey_Oculus_era_holding_Touch_looking_at_camera.jpg",
     "closeups/06_Palmer_Luckey_Web_Summit_2015_closeup_light_blue_shirt.jpg",
+    "closeups/08_Palmer_Luckey_Web_Summit_2018_Hawaiian_shirt_closeup.jpg",
     "closeups/09_Palmer_Luckey_Web_Summit_2018_red_Hawaiian_shirt_closeup.jpg",
+    "final_palmer/10_luckey_Palmer_Luckey_Web_Summit_2018_profile_closeup.jpg",
+    "final_palmer/16_luckey_Palmer_Luckey_Collision_2019_closeup.jpg",
     "closeups/03_Palmer_Luckey_CES_2026_closeup_Hawaiian_shirt.jpg",
+    "closeups/10_Palmer_Luckey_CES_2026_seated_closeup.jpg",
 ]
 
 def luma(img):

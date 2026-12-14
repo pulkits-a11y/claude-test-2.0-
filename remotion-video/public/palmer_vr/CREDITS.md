@@ -9,8 +9,9 @@ Built by `scripts/palmer_vr/prep_assets.py` (see its header for how to rebuild t
 - `dk1_smile.jpg`, `dk1_on.jpg`, `desk.jpg`, `dk1_macro.jpg`: frames of `circuit_war_king.mp4`.
 - `sketch.jpg`, `solder.jpg`: frames of `wsj_reinvent_defense.mp4`.
 - `forehead.jpg`, `wear_dk1_b.jpg`: Drive photos (`closeups/07`, `final_palmer/46`).
-- `portrait_1.jpg` … `portrait_6.jpg` (card 1's "click" portraits, `scripts/palmer_vr/prep_portraits.py`): Drive photos `closeups/05` (SVVR 2014), `07` (Oculus era, Rift on his forehead), `02` (Oculus era, blazer), `06` (Web Summit 2015), `09` (Web Summit 2018), `03` (CES 2026), matted with ISNet onto card 1's backdrop and aligned by their eyes with OpenCV's YuNet face detector (MIT, used as a tool, not shipped).
+- `portrait_1.jpg` … `portrait_10.jpg` (card 1's "click" portraits, `scripts/palmer_vr/prep_portraits.py`): Drive photos `closeups/05` (SVVR 2014), `closeups/07` (Oculus era, Rift on his forehead), `closeups/02` (Oculus era, holding Touch), `closeups/06` (Web Summit 2015), `closeups/08` and `closeups/09` (Web Summit 2018), `final_palmer/10` (Web Summit 2018, profile), `final_palmer/16` (Collision 2019), `closeups/03` and `closeups/10` (CES 2026), matted with ISNet onto card 1's backdrop and aligned by their eyes with OpenCV's YuNet face detector (MIT, used as a tool, not shipped).
 - `vo.wav`: 22.75 to 32.25 s of the Palmer voiceover.
+- `audio/mix.wav` (`scripts/palmer_vr/mix_audio.py`): `vo.wav` with a shutter click on each portrait. The click is Epidemic Sound's "Camera, Digital SLR, Sony Alpha, Take Photo, Shutter Click Only" (licensed through the user's Epidemic account; the effect file itself is not committed).
 
 ## Wikimedia Commons
 
