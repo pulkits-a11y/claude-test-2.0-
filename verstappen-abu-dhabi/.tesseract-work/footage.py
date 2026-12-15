@@ -10,6 +10,7 @@ from lib import Batch, rng, ms, xf, W, H
 ROOT = "/home/user/claude-test-2.0-/verstappen-abu-dhabi"
 TSRCT = os.path.expanduser("~/.local/share/Tesseract/bin/tsrct")
 HANDLE = 0.5
+CRF = 18
 
 
 def probe(path):
@@ -25,11 +26,12 @@ def make_select(shot):
     srcdur = (shot["f1"] - shot["f0"]) / 30 * shot.get("rate", 1.0)
     start = max(0.0, shot["in"] - HANDLE)
     shot["handle"] = shot["in"] - start
-    out = os.path.join(ROOT, "selects", f"{shot['id'].replace('.', '_')}_{shot['src']}.mp4")
+    tag = f"_{shot['in']:.2f}" if shot["id"].startswith("v3_") else ""   # v3: the in-point is in the name, so a changed in-point never reuses a stale select
+    out = os.path.join(ROOT, "selects", f"{shot['id'].replace('.', '_')}_{shot['src']}{tag}.mp4")
     if not os.path.exists(out):
         subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.3f}", "-i", src,
                                "-t", f"{srcdur + shot['handle'] + HANDLE:.3f}", "-c:v", "libx264",
-                               "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-an", out])
+                               "-crf", str(CRF), "-preset", "medium", "-pix_fmt", "yuv420p", "-an", out])
     shot["select"] = out
     shot["w"], shot["h"] = probe(out)
     return out
