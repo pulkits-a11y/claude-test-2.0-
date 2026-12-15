@@ -11,8 +11,11 @@ import cam from "./camera.json";
 // The board is rebuilt on the opening of reel Dg0Usm4uyAT (mosycreate, "Do you know this man?"), measured frame by frame
 // at 1440 px; its own timeline (camera.json) starts at the reel's f53, the piece's at v12's first frame:
 //   f53-f68   the bars grow to 108 px in 12 fps steps; "At 17" comes in, the card steps back (15 fps) while its
-//             portrait clicks through ten photos of Palmer (2014-2026) on the steps, a shutter click on each
-//             (audio/mix.wav), then the official headshot again; the collage comes in three steps (0.41 and soft, 0.81, 1)
+//             portrait clicks through six front-facing photos of Palmer, each a different look (2014-2026 and a studio
+//             portrait), 0.2 s each with a shutter click (audio/mix.wav), then the official headshot again; the
+//             collage comes in three steps
+//   option    with camera.json "gather".on: "every VR headset on the market" flies six of the collage's headsets one by
+//             one onto a pile on the card (15 fps steps, a paper drop as each lands); "sucks" draws a red marker X
 //   collage   lines come in 12 fps steps (fading up from a blur, the block rising with them); the picture keeps
 //             zooming while each photo drifts up at its own speed in 12 fps steps (a faint shake)
 //   f134-f157 a push into card 2 under a heavy defocus, the bars growing to 160 px; Tesla dissolves into Einstein
@@ -50,9 +53,11 @@ const TM = cam.times;
 const WT = cam.words; // when each line or word comes in, on the (cut) voiceover
 const CUT = TM.CUT; // the board's time at the cut from v12 (a white flash until PULL)
 const SHIFT = CUT - V12.len;
-// ten portraits on the pull-back's 15 fps steps from "At 17", then back to the official headshot
-const CLICKS = Array.from({ length: cam.clicks.n }, (_, i) => cam.clicks.t0 + i * cam.clicks.every);
-const CLICK_END = cam.clicks.t0 + cam.clicks.n * cam.clicks.every;
+// six front-facing portraits from "At 17", each a different look (the first ones on the pull-back's 15 fps steps), then
+// the official headshot
+const PICK = cam.clicks.pick;
+const CLICKS = PICK.map((_, i) => cam.clicks.t0 + i * cam.clicks.every);
+const CLICK_END = cam.clicks.t0 + PICK.length * cam.clicks.every;
 const PULL = TM.PULL; // "At 17" comes in (reel f56) and the pull-back starts (eased over 0.45 s, rendered at 15 fps)
 const STEP1 = PULL + 1 / 30; // the brackets turn into crop marks
 const PULL_END = TM.PULL_END; // the collage framing
@@ -309,7 +314,7 @@ function cardPhoto(t: number) {
   if (t < CLICKS[0] || t >= CLICK_END) return "card1.jpg";
   let i = 0;
   while (i < CLICKS.length - 1 && t >= CLICKS[i + 1]) i++;
-  return `portrait_${i + 1}.jpg`;
+  return `portrait_${PICK[i]}.jpg`;
 }
 const Card1: React.FC<{ t: number }> = ({ t }) => {
   if (t > PUSH + 0.65) return null;
@@ -353,6 +358,36 @@ const COLLAGE: [string, number, number, number, number][] = [
 ];
 // the collage comes in three steps (reel f60: 0.41 and soft, f63: 0.81, f66: 1 and sharp)
 const COLLAGE_STEPS: [number, number, number][] = [[0, 0.41, 5], [0.1, 0.81, 2], [0.2, 1, 0]];
+const COLLAGE_TONE = "contrast(0.78) brightness(1.1)";
+const collageDrift = (i: number) => driftFor(40 + i, [9, 17], [0, 0.003], 0.15, 3);
+// "every VR headset on the market": these collage photos (in the order they fly) land on a pile over the card's lower
+// half, his face clear above it: [collage index, x, y, scale, rotation] on the board, the card at 0,0
+const PILE: [number, number, number, number, number][] = [
+  [3, -110, 190, 0.56, -7],
+  [1, 60, 110, 0.6, 5],
+  [5, 120, 255, 0.52, 9],
+  [0, -130, 260, 0.58, -4],
+  [6, -10, 180, 0.6, -6],
+  [4, 30, 290, 0.6, 3],
+];
+const G = cam.gather;
+const gatherT = (i: number) => {
+  const k = PILE.findIndex((p) => p[0] === i);
+  return !G.on || k < 0 ? Infinity : G.t[k];
+};
+// where a collage photo sits at t: its slow rise held in 12 fps steps with a faint jitter (as Photo draws it)
+function collagePose(i: number, t: number) {
+  const [vx, vy, vr, vs] = collageDrift(i);
+  const k = Math.floor((t - COLLAGE_IN) * 12 + 1e-6);
+  const dt = k / 12;
+  const seed = 40 + i;
+  return {
+    dx: vx * dt + (hash(seed * 13.7 + k * 1.31) - 0.5) * 1.2,
+    dy: vy * dt + (hash(seed * 5.3 + k * 2.17) - 0.5) * 1.2,
+    rot: vr * dt,
+    scale: 1 + vs * dt,
+  };
+}
 const Collage: React.FC<{ t: number }> = ({ t }) => {
   if (t < COLLAGE_IN || t > PUSH + 0.4) return null;
   let o = 0;
@@ -367,11 +402,79 @@ const Collage: React.FC<{ t: number }> = ({ t }) => {
   if (o <= 0.002) return null;
   return (
     <div style={{ position: "absolute", left: 0, top: 0, opacity: o, filter: b > 0.05 ? `blur(${b}px)` : undefined }}>
-      {COLLAGE.map(([src, x, y, w, h], i) => (
-        // each photo rises slowly at its own speed (9-17 board px/s), held in 12 fps steps: parallax and a faint shake
-        <Photo key={i} src={src} x={x} y={y} w={w} h={h} t={t} t0={COLLAGE_IN} dur={0.001} seed={40 + i} drift={driftFor(40 + i, [9, 17], [0, 0.003], 0.15, 3)} posterize={12} blur={0.7} tone="contrast(0.78) brightness(1.1)" />
-      ))}
+      {COLLAGE.map(([src, x, y, w, h], i) =>
+        // each photo rises slowly at its own speed (9-17 board px/s), held in 12 fps steps: parallax and a faint shake;
+        // a photo that flies to the pile leaves the collage (Pile draws it from then on)
+        t >= gatherT(i) ? null : (
+          <Photo key={i} src={src} x={x} y={y} w={w} h={h} t={t} t0={COLLAGE_IN} dur={0.001} seed={40 + i} drift={collageDrift(i)} posterize={12} blur={0.7} tone={COLLAGE_TONE} />
+        ),
+      )}
     </div>
+  );
+};
+
+// "every VR headset on the market sucks": the collage's headsets fly onto the card one by one, then a red X
+const Pile: React.FC<{ t: number }> = ({ t }) => {
+  if (!G.on || t < G.t[0] || t > PUSH + 0.4) return null;
+  const fade = 1 - ramp(t, PUSH + 0.07, PUSH + 0.3); // out under the push's blur, with the collage
+  if (fade <= 0.002) return null;
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, opacity: fade }}>
+      {PILE.map(([i, px, py, ps, pr], k) => {
+        const t0 = G.t[k];
+        if (t < t0) return null;
+        const [src, x, y, w, h] = COLLAGE[i];
+        const from = collagePose(i, t0);
+        // 15 fps steps along an eased path; the last step settles from 3.5% large
+        const step = Math.min(G.steps.length - 1, Math.floor((t - t0) * 15 + 1e-6));
+        const p = G.steps[step];
+        const flying = p < 1;
+        const landing = step === G.steps.length - 2;
+        const cx = lerp(x + from.dx, px, p);
+        const cy = lerp(y + from.dy, py, p);
+        const sc = lerp(from.scale, ps, p) * (1 + 0.08 * Math.sin(Math.PI * p)) * (landing ? 1.035 : 1);
+        const rot = lerp(from.rot, pr, p);
+        const sh = flying ? 0.38 : 0.3;
+        return (
+          <div
+            key={k}
+            style={{
+              position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h, transform: `rotate(${rot}deg) scale(${sc})`,
+              filter: `blur(${flying ? 2.6 : 0.7}px)`, borderRadius: 7, overflow: "hidden",
+              boxShadow: `0 ${8 + sh * 14}px ${22 + sh * 26}px rgba(48,36,30,${sh})`,
+            }}
+          >
+            <Img src={staticFile(`palmer_vr/img/${src}`)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", filter: COLLAGE_TONE }} />
+            <div style={{ position: "absolute", inset: 0, borderRadius: 7, boxShadow: "inset 0 0 0 3px rgba(236,229,222,0.55), inset 0 0 26px rgba(40,30,24,0.20)" }} />
+          </div>
+        );
+      })}
+      <MarkerX t={t} />
+    </div>
+  );
+};
+
+// a red marker X across the pile on "sucks", each stroke drawn on in two 15 fps steps; ink multiplies into the prints
+const X_STROKES = [
+  "M -265 30 C -120 140, 60 300, 268 452",
+  "M 250 22 C 120 160, -40 300, -248 470",
+];
+const MarkerX: React.FC<{ t: number }> = ({ t }) => {
+  if (t < G.x[0]) return null;
+  return (
+    <svg width={800} height={700} viewBox="-400 -150 800 700" style={{ position: "absolute", left: -400, top: -150, overflow: "visible", mixBlendMode: "multiply" }}>
+      {X_STROKES.map((d, k) => {
+        if (t < G.x[k]) return null;
+        const p = Math.min(1, (Math.floor((t - G.x[k]) * 15 + 1e-6) + 1) * 0.55);
+        return (
+          <g key={k} fill="none" strokeLinecap="round" strokeLinejoin="round">
+            {/* the marker's body and a drier edge beside it */}
+            <path d={d} pathLength={1} stroke="#c3261f" strokeWidth={30} strokeDasharray="1 1" strokeDashoffset={1 - p} opacity={0.88} />
+            <path d={d} pathLength={1} stroke="#a81c17" strokeWidth={9} strokeDasharray="1 1" strokeDashoffset={1 - p} opacity={0.55} transform="translate(6 -4)" />
+          </g>
+        );
+      })}
+    </svg>
   );
 };
 
@@ -809,6 +912,7 @@ const Scene: React.FC<{ t: number }> = ({ t }) => {
       <TypeLayer t={t} c={c} secs={[2]} />
       <Board c={c}>
         <Card1 t={t} />
+        <Pile t={t} />
         <Card2 t={t} />
       </Board>
       {/* the paper's own texture over the whole wall, photos and cards included (moves with the wall) */}

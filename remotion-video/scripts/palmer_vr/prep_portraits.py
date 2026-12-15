@@ -6,7 +6,8 @@ card), so only he changes from photo to photo.
 usage (from remotion-video/):
   python3 -I scripts/palmer_vr/prep_portraits.py <palmer-edit dir> <isnet-general-use.onnx> <face_detection_yunet_2023mar.onnx>
     the YuNet model (MIT) is OpenCV Zoo's, also on Hugging Face (opencv/face_detection_yunet)
-writes public/palmer_vr/img/portrait_1.jpg ... portrait_10.jpg (1100 x 1375, like card1.jpg)
+writes public/palmer_vr/img/portrait_1.jpg ... portrait_11.jpg (1100 x 1375, like card1.jpg); camera.json "clicks"
+"pick" says which the card shows
 """
 import os, sys
 import numpy as np, cv2
@@ -17,7 +18,7 @@ OUT = os.path.join(ROOT, "public/palmer_vr/img")
 PE, ISNET, YUNET = sys.argv[1:4]
 CW, CH = 1100, 1375
 
-# in order (2014 -> 2026); the card returns to the official headshot (card1.jpg) after the last one
+# 2014 -> 2026, then the user's studio portrait; the card returns to the official headshot (card1.jpg) after the picks
 PICKS = [
     "closeups/05_Palmer_Luckey_SVVR_2014_closeup_with_microphone.jpg",
     "closeups/07_Palmer_Luckey_Oculus_era_smiling_with_Rift_on_forehead.jpg",
@@ -29,6 +30,8 @@ PICKS = [
     "final_palmer/16_luckey_Palmer_Luckey_Collision_2019_closeup.jpg",
     "closeups/03_Palmer_Luckey_CES_2026_closeup_Hawaiian_shirt.jpg",
     "closeups/10_Palmer_Luckey_CES_2026_seated_closeup.jpg",
+    # added in v7: a studio portrait the user supplied in chat (tan jacket, blue backdrop), saved under photos/user/
+    "user/01_Palmer_Luckey_studio_portrait_tan_jacket.png",
 ]
 
 def tone(L, black, white, gamma=1.0):
