@@ -60,6 +60,12 @@ def frame_rect(shot):
     """
     w, h = shot["w"], shot["h"]
     bx0, by0, bx1, by1 = shot.get("box", (0, 0, w, h))
+    if shot.get("letterbox"):
+        # Horizontal or square clip: the whole width on the canvas, centred, black bars above and below.
+        k = W / (bx1 - bx0)
+        x0 = -bx0 * k
+        y0 = H / 2 - (by0 + by1) / 2 * k
+        return {"x": round(x0, 1), "y": round(y0, 1), "width": round(w * k, 1), "height": round(h * k, 1)}, k, x0
     k = max(W / (bx1 - bx0), H / (by1 - by0))
     sx = shot.get("sx", (bx0 + bx1) / 2)
     tx = shot.get("tx", 540)
@@ -87,6 +93,7 @@ def place(b: Batch, shot, parent, broadcast_fx=True):
            "transform": xf((ax, ay), (ax, shot.get("ty", ay)), shot.get("scale0", 100)),
            "source": {"assetId": shot["asset"], "fit": "cover", "sourceRect": rect}})
     shot["layer"] = lid
+    shot["pos"] = (ax, shot.get("ty", ay))
     if shot.get("rate", 1.0) < 1:
         b.add({"type": "setFxVideoFrameBlending", "layerId": lid, "enabled": True, "mode": "opticalFlow"})
     if shot.get("broadcast") and broadcast_fx:

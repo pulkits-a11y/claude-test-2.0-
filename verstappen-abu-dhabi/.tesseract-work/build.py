@@ -8,13 +8,14 @@ import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import Batch, rng, ms, xf
 import footage as fo
-import scenes, textaudio, topdown, ham
+import scenes, textaudio, topdown, ham, transitions
 
 ROOT = fo.ROOT
 PROJECT = os.path.join(ROOT, "Verstappen-AbuDhabi.tsrct")
 WORK = os.path.join(ROOT, ".tesseract-work")
 T = fo.TSRCT
-TOTAL = 1154
+TOTAL = 1164          # 1154 + 10 frames of pause after "or-"
+PAUSE = 10
 
 
 def run(*args):
@@ -73,8 +74,10 @@ def main():
                    "S4 nearly didn't finish", "S5 passing people (top-down)", "S6 one car ahead (top-down)",
                    "S7 the pass + sixth win", "S8 his uncle", "S9 loop"]
     groups = {}
+    # Scenes 2-9 start PAUSE frames late, so everything in them keeps its frame numbers from before the
+    # pause (timeline frame = their frame + 10).
     for i, n in enumerate(scene_names, 1):
-        groups[i] = b.group(n, 0, TOTAL)
+        groups[i] = b.group(n, 0 if i == 1 else PAUSE, TOTAL)
 
     # TOPDOWN first, so the T6 cutaway placed afterwards sits above it.
     topdown.build_topdown(b, groups[5], cut["cars"], plates, plates)
@@ -85,10 +88,16 @@ def main():
         fo.place(b, s, groups[sc], broadcast_fx=True)
     scenes.dip_and_card(b, groups[1])
     scenes.glitch(b, groups[1])
+    scenes.freeze(b, groups[1], 167, 177)
+    transitions.build(b, groups, scenes.SHOTS, scenes.TRANSITIONS)
     hero = scenes.shot("3.4")
     ham.build_ham(b, groups[3], hero, cut["heads"], cut["trophy"], cut["shards"], cut["face_track"], cut["hero_mask"])
     textaudio.build_text(b, text_g)
     textaudio.build_audio(b, "max_b01", "vo_115", 32912)
+    # Black under everything: letterboxed reels show black bars above and below.
+    bg = b.nid()
+    b.add({"type": "createFxRectLayer", "layerId": bg, "name": "BLACK background (letterbox bars)",
+           "activeRange": rng(0, TOTAL), "transform": xf(), "rect": {"size": [1080, 1920], "fillColor": [0, 0, 0, 1]}})
 
     path = os.path.join(WORK, "edits.json")
     json.dump(b.actions, open(path, "w"), indent=0)
