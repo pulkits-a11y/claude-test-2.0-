@@ -3,15 +3,16 @@ import { AbsoluteFill, Audio, Img, continueRender, delayRender, staticFile, useC
 import cam from "./camera.json";
 
 // "His name is Palmer Luckey. At 17, he decides every VR headset on the market sucks, so he builds his own in his
-// parents' garage, Oculus Rift."  (VO 22.75-32.25 s of palmer_luckey_vo.mp3)
-// Rebuilt on the opening of reel Dg0Usm4uyAT (mosycreate, "Do you know this man?"), measured frame by frame at 1440 px:
-//   f0-f11    white paper, then a soft cut-out at 1.2x drifting up in 15 fps steps; a grey band opens behind his chest
-//             (f6), the cut-out shrinks 3.4% and is cropped to the card (f9), then the card photo, sharp (f11); black
-//             bars of 14 px (f0), 30 px (f5) and 60 px (f11)
-//   card 1    the picture zooms in slowly (+3%/s) while the type keeps its pixel size and rides the card's edge; here
-//             the portrait clicks through ten photos of Palmer (2014-2026), a shutter click on each (audio/mix.wav)
-//   f53-f68   the bars grow to 108 px in 12 fps steps; the new line comes in, the old ones jump up as grey ghosts, the
-//             card steps back (15 fps), the collage comes in three steps (0.41 and soft, 0.81, 1)
+// parents' garage, Oculus Rift."  (VO 22.92-32.25 s of palmer_luckey_vo.mp3)
+// v6: "His name is Palmer Luckey" is the user's own edit v12 (its frames 550-592: the silhouette flash, Palmer cut out
+// in yellow over the showroom, "His name is", the huge "Palmer Luckey", its inverted and grey flashes), 1.8 s; then a
+// white flash (scripts/palmer_vr/render.py adds the glitch on the frames either side) cuts to the board at "At 17".
+// Every photo on the board is a faded colour print (scripts/palmer_vr/prep_assets.py, prep_portraits.py).
+// The board is rebuilt on the opening of reel Dg0Usm4uyAT (mosycreate, "Do you know this man?"), measured frame by frame
+// at 1440 px; its own timeline (camera.json) starts at the reel's f53, the piece's at v12's first frame:
+//   f53-f68   the bars grow to 108 px in 12 fps steps; "At 17" comes in, the card steps back (15 fps) while its
+//             portrait clicks through ten photos of Palmer (2014-2026) on the steps, a shutter click on each
+//             (audio/mix.wav), then the official headshot again; the collage comes in three steps (0.41 and soft, 0.81, 1)
 //   collage   lines come in 12 fps steps (fading up from a blur, the block rising with them); the picture keeps
 //             zooming while each photo drifts up at its own speed in 12 fps steps (a faint shake)
 //   f134-f157 a push into card 2 under a heavy defocus, the bars growing to 160 px; Tesla dissolves into Einstein
@@ -23,7 +24,8 @@ import cam from "./camera.json";
 // Throughout: a faint brightness flicker in 12 fps steps, the reel's grain and softness.
 // Type: Inter Display Regular + Inter Bold (newest line bold), paper #d4cdca, ink #38322f.
 export const PV_FPS = 30;
-export const PV_DUR = cam.times.DUR; // the voiceover with its long pause after "Luckey" cut (scripts/palmer_vr/mix_audio.py)
+const V12 = cam.v12; // the opening from the user's edit v12 (scripts/palmer_vr/prep_v12.py)
+export const PV_DUR = V12.dur; // v12's 1.8 s, then the board from "At 17" (the voice's long pause after "Luckey" cut)
 export const PV_FRAMES = Math.round(PV_DUR * PV_FPS);
 const W = 1920;
 const H = 1080;
@@ -31,8 +33,6 @@ const PAPER = "#d5cecb";
 const INK = "#3a3431";
 const INK_BOLD = "#2c2826";
 // type sizes are the reel's, mapped by each beat's visible picture height (its letterbox moves)
-const TYPE1 = 61.5; // card 1: cap 45 px, baseline to baseline 80
-const LINE1 = 80;
 const TYPE2 = 69.5; // collage: cap 50.5 px, 91
 const LINE2 = 91;
 const LINE3 = 100; // card 2 (reel 67 px at 960)
@@ -44,16 +44,15 @@ const CARD_H = 688;
 
 // ------------------------------------------------------------------------------------------------ timing (seconds)
 // (camera.json holds the same moments for the camera; scripts/palmer_vr/render.py the 15 fps windows)
-const T_CUT = 2 / 30; // reel f2: the cut-out appears
-const T_BAND = 6 / 30; // f6: the grey band behind his chest
-const T_CLIP = 9 / 30; // f9: the cut-out shrinks 3.4% and is cropped to the card; the backdrop fills down
-const T_CARD = 11 / 30; // f11: the card photo
-// the moments live in camera.json ("times", "clicks", "words"), shared with scripts/palmer_vr/render.py and mix_audio.py
+// the moments live in camera.json ("times", "clicks", "words", "v12"), shared with scripts/palmer_vr/render.py and
+// mix_audio.py; below, t is the board's own time (camera.json), the piece's is V12.len + (t - CUT)
 const TM = cam.times;
 const WT = cam.words; // when each line or word comes in, on the (cut) voiceover
-// ten portraits, 1/12 s each (5 frames at 60 fps), through "is Palmer Luckey"; then back to the official headshot
-const CLICKS = Array.from({ length: cam.clicks.n }, (_, i) => (cam.clicks.frame60 + i * cam.clicks.every60) / 60);
-const CLICK_END = (cam.clicks.frame60 + cam.clicks.n * cam.clicks.every60) / 60;
+const CUT = TM.CUT; // the board's time at the cut from v12 (a white flash until PULL)
+const SHIFT = CUT - V12.len;
+// ten portraits on the pull-back's 15 fps steps from "At 17", then back to the official headshot
+const CLICKS = Array.from({ length: cam.clicks.n }, (_, i) => cam.clicks.t0 + i * cam.clicks.every);
+const CLICK_END = cam.clicks.t0 + cam.clicks.n * cam.clicks.every;
 const PULL = TM.PULL; // "At 17" comes in (reel f56) and the pull-back starts (eased over 0.45 s, rendered at 15 fps)
 const STEP1 = PULL + 1 / 30; // the brackets turn into crop marks
 const PULL_END = TM.PULL_END; // the collage framing
@@ -208,15 +207,12 @@ const cardRect = (c: Cam) => {
 
 // ------------------------------------------------------------------------------------------------ the reel's finish
 // whole-frame blur (screen px; scripts/palmer_vr/render.py mirrors these keys):
-//   the opening's soft frames (reel f2-f10, softest f8-f10), sharp with the card photo (f11)
-const OPEN_BLUR = [[T_CUT, 2], [4 / 30, 2.5], [6 / 30, 3.5], [8 / 30, 4.5]];
 //   the push's defocus (reel f136-f157 on the card's edge: sigma ~7 px at 1440 at f140, 3-4 px through the dissolve)
 const DEFOCUS = [[0, 0], [0.067, 3], [0.133, 6.5], [0.2, 9.3], [0.267, 8.5], [0.333, 6.8], [0.4, 5.5], [0.5, 4.8], [0.567, 3.8], [0.633, 2.2], [0.7, 0]];
 //   the garage wall blurring out (reel f360-f366) and the Oculus frame sharpening (f367-f378)
 const OUT_BLUR = [[0, 0], [0.05, 3.5], [0.1, 8.5], [0.2, 11]];
 const IN_BLUR = [[0, 11], [0.2, 10.5], [0.267, 6], [0.3, 3], [0.333, 1.2], [0.367, 0]];
 function sceneBlur(t: number) {
-  if (t >= T_CUT && t < T_CARD) return keys(OPEN_BLUR, t);
   if (t >= PUSH && t < PUSH + 0.7) return keys(DEFOCUS, t - PUSH);
   if (t >= OUT0 && t < OC) return keys(OUT_BLUR, t - OUT0);
   if (t >= OC && t < OC + 0.367) return keys(IN_BLUR, t - OC);
@@ -240,8 +236,6 @@ const WALL_BARS = [[-0.3, 0], [-0.267, 20], [-0.2, 62], [-0.117, 103], [-0.05, 1
 const OUT_BARS = [[0, 147], [0.083, 139], [0.167, 128]]; // f323-f328
 const OC_BARS = [[0, 87], [0.167, 94], [0.35, 98]]; // f368-f398
 function bars(t: number) {
-  if (t < 5 / 30) return 14;
-  if (t < T_CARD) return 30;
   if (t < PULL - 0.1) return 60;
   if (t < PUSH - 0.133) return keys(PULL_BARS, q12(t, PULL - 0.1) - PULL);
   if (t < PAN0) return keys(PUSH_BARS, q12(t, PUSH - 0.133) - PUSH);
@@ -317,25 +311,11 @@ function cardPhoto(t: number) {
   while (i < CLICKS.length - 1 && t >= CLICKS[i + 1]) i++;
   return `portrait_${i + 1}.jpg`;
 }
-const FACE = "53.45% 29.1%"; // card 1's eyes (scripts/palmer_vr/prep_portraits.py): the cut-out scales about them
-
 const Card1: React.FC<{ t: number }> = ({ t }) => {
-  if (t < T_CUT || t > PUSH + 0.65) return null;
-  // the grey backdrop: a band behind the chest (f6-f8), down to the bottom (f9-f10), the whole card (f11)
-  const inset = t < T_BAND ? null : t < T_CLIP ? "inset(32.6% 0 27.2% 0)" : t < T_CARD ? "inset(12.9% 0 0.7% 0)" : "none";
-  const src = t < T_CARD ? "card1.jpg" : cardPhoto(t);
+  if (t > PUSH + 0.65) return null;
   return (
     <div style={{ position: "absolute", left: -CARD_W / 2, top: -CARD_H / 2, width: CARD_W, height: CARD_H }}>
-      {inset ? <Img src={staticFile(`palmer_vr/img/${src}`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", clipPath: inset === "none" ? undefined : inset }} /> : null}
-      {t < T_CARD ? (
-        // the cut-out: 1.2x the card's portrait (f2-f8), 1.16x and cropped to the card below its top edge (f9-f10)
-        <div style={{ position: "absolute", inset: 0, clipPath: t >= T_CLIP ? "inset(-60% 0 0 0)" : undefined }}>
-          <Img
-            src={staticFile("palmer_vr/img/card1_cut.png")}
-            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transformOrigin: FACE, transform: `scale(${t < T_CLIP ? 1.2 : 1.159})` }}
-          />
-        </div>
-      ) : null}
+      <Img src={staticFile(`palmer_vr/img/${cardPhoto(t)}`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
       <Tag text="Palmer" t={t} t0={0.47} t1={PUSH - 0.27} top={CARD_H - 49 - 2 * 56} left={19} size={40} />
       <Tag text="Luckey" t={t} t0={0.8} t1={PUSH - 0.25} top={CARD_H - 49 - 56} left={19} size={40} />
     </div>
@@ -396,7 +376,7 @@ const Collage: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // ------------------------------------------------------------------------------------------------ clippings (pan)
-const NEWS_TONE: React.CSSProperties = { filter: "grayscale(1) sepia(0.18) contrast(0.92) brightness(0.97)" };
+const NEWS_TONE: React.CSSProperties = { filter: "sepia(0.15) contrast(0.93) brightness(0.98)" }; // newsprint, its photo in colour
 const Rule: React.FC<{ h?: number; mt?: number; mb?: number }> = ({ h = 1.4, mt = 0, mb = 0 }) => (
   <div style={{ height: h, background: "#2b2726", opacity: 0.85, marginTop: mt, marginBottom: mb }} />
 );
@@ -433,7 +413,7 @@ const Notebook: React.FC = () => (
       position: "relative", width: 520, height: 680, overflow: "hidden",
       background: "repeating-linear-gradient(#ece8e2 0px, #ece8e2 33px, #b9c3c9 34px, #ece8e2 35px)",
       fontFamily: "PVHand", color: "#2c3340", fontSize: 27, lineHeight: "35px", padding: "70px 36px 0 70px", boxSizing: "border-box",
-      filter: "grayscale(0.85) contrast(0.95)",
+      filter: "contrast(0.95)",
     }}
   >
     <div style={{ position: "absolute", left: 54, top: 0, bottom: 0, width: 2, background: "#c98f8f", opacity: 0.7 }} />
@@ -606,8 +586,8 @@ const OC_GAP = 190; // baseline to baseline
 const OculusFrame: React.FC<{ t: number }> = ({ t }) => {
   const u = t - OC;
   const rise = 95 * (1 - EASE.outQuad(u / 0.85)) - 22 * u; // the column rises into place, then keeps drifting up
-  const PHOTO_TONE = "grayscale(1) contrast(1.06)";
-  const FADED = "grayscale(1) contrast(0.82) brightness(1.12)";
+  const PHOTO_TONE = "contrast(1.06)";
+  const FADED = "contrast(0.82) brightness(1.12)";
   return (
     <AbsoluteFill style={{ backgroundColor: PAPER }}>
       {/* big pale shapes in the corners on the right, clear of the words */}
@@ -654,9 +634,6 @@ const OculusFrame: React.FC<{ t: number }> = ({ t }) => {
 // ------------------------------------------------------------------------------------------------ screen-space type
 type Line = { sec: number; words: [string, number][] };
 const LINES: Line[] = [
-  { sec: 1, words: [["His", WT.His]] },
-  { sec: 1, words: [["name", WT.name], ["is", WT.is]] },
-  { sec: 1, words: [["Palmer", WT.Palmer], ["Luckey", WT.Luckey]] },
   { sec: 2, words: [["At 17", WT.At17]] },
   { sec: 2, words: [["he decides", WT.heDecides]] },
   { sec: 2, words: [["every VR headset", WT.everyVR]] },
@@ -667,7 +644,6 @@ const LINES: Line[] = [
   { sec: 3, words: [["his own", WT.hisOwn]] },
 ];
 const t0Of = (l: Line) => l.words[0][1];
-const SEC1 = LINES.filter((l) => l.sec === 1);
 const SEC2 = LINES.filter((l) => l.sec === 2);
 const SEC3 = LINES.filter((l) => l.sec === 3);
 // the collage block sits lower while it is short: its centre level with the card's for one line, ~64 px above it by four
@@ -677,14 +653,9 @@ const shown2 = (t: number) => SEC2.filter((l) => t0Of(l) <= t).length;
 const sec2Off = (k: number, j: number) => (j - (k - 1) / 2) * LINE2 + LIFT2[Math.min(k, LIFT2.length) - 1];
 
 type Style = { opacity: number; blur: number; dx: number; dy: number };
-// how a word comes in, at the reel's low frame rate: card 1's fade up from a blur sliding left (two 12 fps steps); the
-// collage's fade up from a blur while the block rises (three 12 fps steps); card 2's fade up from a blur, rising
-// (three 15 fps steps)
+// how a word comes in, at the reel's low frame rate: the collage's fade up from a blur while the block rises (three
+// 12 fps steps); card 2's fade up from a blur, rising (three 15 fps steps)
 function arrive(sec: number, t: number, t0: number): Style {
-  if (sec === 1) {
-    const p = stepped(t, t0, 2, 12);
-    return { opacity: p, blur: (1 - p) * 5, dx: (1 - p) * 14, dy: 0 };
-  }
   if (sec === 2) {
     const p = stepped(t, t0, 3, 12);
     return { opacity: p, blur: (1 - p) * 6, dx: 0, dy: 0 };
@@ -728,25 +699,6 @@ const TypeLayer: React.FC<{ t: number; c: Cam; secs: number[] }> = ({ t, c, secs
     return k2 >= 2 ? lerp(sec2Off(k2 - 1, j), target, p2) : target;
   };
   const anchor2 = (j: number) => r2.cy - 41.5 + off2(j);
-  if (secs.includes(1)) {
-    if (t < PULL) {
-      // card 1: anchored to the card's right edge, in screen px (the type keeps its size while the picture zooms)
-      const anchor1 = r.t + 0.153 * r.h + 45;
-      SEC1.forEach((ln, j) => {
-        if (t < t0Of(ln)) return;
-        out.push(<TextLine key={`1-${j}`} words={ln.words} t={t} sec={1} x={r.r + 35} y={anchor1 + j * LINE1} size={TYPE1} bold={j === SEC1.length - 1} align="left" />);
-      });
-    } else if (t < t0Of(SEC2[2])) {
-      // reel f56: the last two lines jump up as grey ghosts over the new one ("You know" ~0.4, "This man?" ~0.45);
-      // the upper goes with the second new line, the lower fades to ~0.2 then goes with the third (f59, f71)
-      const ghosts: [number, number][] = [[1, t < t0Of(SEC2[1]) ? 0.4 : 0], [2, t < t0Of(SEC2[1]) ? 0.45 : 0.2]];
-      ghosts.forEach(([j, o]) => {
-        if (o <= 0) return;
-        const y = anchor2(0) - (SEC1.length - j) * LINE2 - 36;
-        out.push(<TextLine key={`g-${j}`} words={SEC1[j].words} t={99} sec={2} x={r2.r + 28} y={y} size={TYPE2} bold={false} align="left" opacity={o} />);
-      });
-    }
-  }
   if (secs.includes(2) && t >= PULL && t < PUSH + 0.42) {
     const fade = 1 - ramp(t, PUSH + 0.07, PUSH + 0.4);
     SEC2.forEach((ln, j) => {
@@ -776,7 +728,7 @@ const Brackets: React.FC<{ t: number; c: Cam }> = ({ t, c }) => {
   let arm: number;
   let inward: boolean;
   if (t < STEP1) {
-    o = ramp(t, T_CLIP, T_CARD);
+    o = 1;
     gap = 10;
     arm = 42;
     inward = true;
@@ -822,22 +774,6 @@ const Grain: React.FC<{ f: number }> = ({ f }) => (
   />
 );
 
-function paperColour(t: number) {
-  // the reel's first frames: white, a warm flash, then the grey paper (f0-f14)
-  const k: [number, number[]][] = [
-    [0.0, [255, 255, 250]], [0.1, [255, 252, 246]], [0.17, [253, 243, 228]], [0.23, [248, 230, 214]], [0.27, [228, 214, 198]],
-    [0.33, [219, 208, 196]], [0.45, [214, 206, 199]], [0.7, [213, 206, 203]],
-  ];
-  if (t >= k[k.length - 1][0]) return PAPER;
-  let i = 0;
-  while (i < k.length - 2 && t >= k[i + 1][0]) i++;
-  const [ta, ca] = k[i];
-  const [tb, cb] = k[i + 1];
-  const p = clamp((t - ta) / (tb - ta));
-  const c = ca.map((v, j) => Math.round(lerp(v, cb[j], p)));
-  return `rgb(${c[0]},${c[1]},${c[2]})`;
-}
-
 const Board: React.FC<{ c: Cam; children: React.ReactNode }> = ({ c, children }) => (
   <AbsoluteFill style={{ transformOrigin: "0 0", transform: `translate(${W / 2}px, ${H / 2}px) scale(${c.z}) translate(${-c.x}px, ${-c.y}px)` }}>{children}</AbsoluteFill>
 );
@@ -860,12 +796,11 @@ const Scene: React.FC<{ t: number }> = ({ t }) => {
     );
   }
   const c = camera(t);
-  const texO = ramp(t, 0.12, 0.45);
   return (
-    <AbsoluteFill style={{ backgroundColor: paperColour(t), filter, transform }}>
+    <AbsoluteFill style={{ backgroundColor: PAPER, filter, transform }}>
       {/* the wall: paper, collage, clippings, the garage wall */}
       <Board c={c}>
-        <div style={{ position: "absolute", left: -2400, top: -1700, width: 10600, height: 3400, backgroundColor: paperColour(t) }} />
+        <div style={{ position: "absolute", left: -2400, top: -1700, width: 10600, height: 3400, backgroundColor: PAPER }} />
         <Collage t={t} />
         <PanBoard t={t} />
         <Finale t={t} />
@@ -877,21 +812,39 @@ const Scene: React.FC<{ t: number }> = ({ t }) => {
         <Card2 t={t} />
       </Board>
       {/* the paper's own texture over the whole wall, photos and cards included (moves with the wall) */}
-      <AbsoluteFill style={{ mixBlendMode: "multiply", opacity: 0.9 * texO }}>
+      <AbsoluteFill style={{ mixBlendMode: "multiply", opacity: 0.9 }}>
         <Board c={c}>
           <Img src={staticFile("palmer_vr/img/paper_mul.jpg")} style={{ position: "absolute", left: -2000, top: -1350, width: 9600, height: 2700 }} />
         </Board>
       </AbsoluteFill>
-      <TypeLayer t={t} c={c} secs={[1, 3]} />
+      <TypeLayer t={t} c={c} secs={[3]} />
       <Brackets t={t} c={c} />
     </AbsoluteFill>
   );
 };
 
+// v12's frame for the piece's time p: its frames at 24 fps from the first, the last held
+const V12Frame: React.FC<{ p: number }> = ({ p }) => {
+  const n = Math.min(V12.last, V12.first + Math.floor(p * V12.fps + 1e-6));
+  return <Img src={staticFile(`palmer_vr/v12/f${n}.jpg`)} style={{ position: "absolute", inset: 0, width: W, height: H }} />;
+};
+
 // subOffset (frames): draw one exact sub-frame (scripts/palmer_vr/render.py averages them for motion blur)
 export const PalmerVR: React.FC<{ subOffset?: number; withAudio?: boolean }> = ({ subOffset = 0, withAudio = true }) => {
   const frame = useCurrentFrame();
-  const t = (frame + subOffset) / PV_FPS;
+  const p = (frame + subOffset) / PV_FPS; // the piece's time
+  const t = p + SHIFT; // the board's time
+  const audio = withAudio ? <Audio src={staticFile("palmer_vr/audio/mix.wav")} /> : null;
+  if (p < V12.len || t < PULL) {
+    // v12's "His name is Palmer Luckey", then the cut: one white frame (render.py glitches v12's last frame before it
+    // and the board's first two after it)
+    return (
+      <AbsoluteFill style={{ backgroundColor: p < V12.len ? "#000" : "#fff" }}>
+        {p < V12.len ? <V12Frame p={p} /> : null}
+        {audio}
+      </AbsoluteFill>
+    );
+  }
   const vig = t < OC ? 0.2 * ramp(t, LIGHT0, LIGHT1, "inOutSine") : 0;
   const bar = bars(t);
   return (
@@ -908,7 +861,7 @@ export const PalmerVR: React.FC<{ subOffset?: number; withAudio?: boolean }> = (
           <div style={{ position: "absolute", left: 0, top: H - bar, width: W, height: bar, backgroundColor: "#000" }} />
         </>
       ) : null}
-      {withAudio ? <Audio src={staticFile("palmer_vr/audio/mix.wav")} /> : null}
+      {audio}
     </AbsoluteFill>
   );
 };

@@ -1,5 +1,5 @@
-"""Portraits for PalmerVR's "click, click, click" card: Palmer Luckey across the years, each matted onto card 1's
-grey studio backdrop and framed like it (OpenCV's YuNet face detector finds the eyes and the face box; each photo is
+"""Portraits for PalmerVR's "click, click, click" card: Palmer Luckey across the years, in colour (since v6), each matted
+onto card 1's grey studio backdrop and framed like it (OpenCV's YuNet face detector finds the eyes and the face box; each photo is
 scaled so the face is card 1's size and its eyes land where card 1's are, then nudged so the photo still covers the
 card), so only he changes from photo to photo.
 
@@ -31,15 +31,18 @@ PICKS = [
     "closeups/10_Palmer_Luckey_CES_2026_seated_closeup.jpg",
 ]
 
-def luma(img):
-    f = img.astype(np.float32) / 255.0
-    return f[..., 0] * 0.114 + f[..., 1] * 0.587 + f[..., 2] * 0.299
-
 def tone(L, black, white, gamma=1.0):
     L = np.clip(L, 0, 1) ** gamma
     s = L * L * (3 - 2 * L)
     L = 0.55 * L + 0.45 * s
     return black + (white - black) * L
+
+def colour_print(img, black, white, gamma=1.0, sat=1.0):
+    """card 1's grade in colour (as prep_assets.py): the faded-print curve on the lightness, the colours kept"""
+    lab = cv2.cvtColor(img.astype(np.float32) / 255.0, cv2.COLOR_BGR2Lab)
+    lab[..., 0] = tone(lab[..., 0] / 100.0, black, white, gamma) * 100.0
+    lab[..., 1:] *= sat
+    return np.clip(cv2.cvtColor(lab, cv2.COLOR_Lab2BGR), 0, 1)
 
 def grain(shape, amount, seed):
     r = np.random.default_rng(seed)
@@ -101,8 +104,8 @@ for i, rel in enumerate(PICKS, 1):
     m = matte(img)
     m = cv2.GaussianBlur(m, (0, 0), 1.2)
     m = np.clip((m - 0.08) / 0.84, 0, 1)
-    L = tone(luma(img), 0.05, 0.93, 0.95)
-    out = L * m + BACK * (1 - m)
-    out = np.dstack([out] * 3) + grain(out.shape, 0.014, 20 + i)
+    C = colour_print(img, 0.05, 0.93, 0.95)
+    out = C * m[..., None] + np.dstack([BACK] * 3) * (1 - m[..., None])
+    out = out + grain(out.shape, 0.014, 20 + i)
     cv2.imwrite(os.path.join(OUT, f"portrait_{i}.jpg"), (np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
     print(f"wrote portrait_{i}.jpg  <- {rel}  (scale {k:.3f}, eyes at ({k * (ex - x0):.0f}, {k * (ey - y0):.0f}))")

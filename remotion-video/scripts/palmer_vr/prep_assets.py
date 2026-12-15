@@ -1,13 +1,14 @@
 """Assets for PalmerVR (the "His name is Palmer Luckey ... Oculus Rift." motion graphic).
 Builds every picture in public/palmer_vr/img from the user's Drive files and a few public-domain / CC BY photos
-from Wikimedia Commons, graded like the reference reel: black and white, soft faded prints, a warm-grey tone on the
-board photos, the hero cards neutral.
+from Wikimedia Commons, graded like the reference reel's soft faded prints but in colour (since v6): lifted blacks and
+pulled whites on the lightness, the colours kept, a hair of warmth on the board photos; the hero cards' subject in
+colour on a neutral grey studio backdrop.
 
 usage (from remotion-video/):
   python3 -I scripts/palmer_vr/prep_assets.py <palmer-edit dir> <commons dir> <isnet-general-use.onnx>
     <palmer-edit dir>  the repo's palmer-edit folder after `bash scripts/fetch_raw.sh` (raw/ videos, photos/)
     <commons dir>      the Wikimedia Commons photos listed below (bash scripts/palmer_vr/fetch_commons.sh <dir> gets them)
-    isnet              ISNet general-use matting model (Apache-2.0), for the opening cut-out of card 1
+    isnet              ISNet general-use matting model (Apache-2.0), to set card 1's subject on its studio backdrop
 Also needed in public/palmer_vr (not built here): fonts/ = Inter Display Regular, Inter Regular and Inter Bold
 (OFL, from the system's fonts-inter package, with Inter-OFL.txt) and vo.wav = the voiceover's 22.75-32.25 s
 (ffmpeg -ss 22.75 -t 9.5 -ar 48000 -ac 2 from the Drive's Palmer voiceover). Sources and licences: CREDITS.md there.
@@ -36,20 +37,12 @@ def load(path):
         im = (im[..., :3].astype(np.float32) * a + 255 * (1 - a)).astype(np.uint8)
     return im
 
-def luma(img):
-    f = img.astype(np.float32) / 255.0
-    return f[..., 0] * 0.114 + f[..., 1] * 0.587 + f[..., 2] * 0.299
-
 def tone(L, black, white, gamma=1.0):
     """Faded-print curve: lift the blacks, pull the whites, soft shoulder."""
     L = np.clip(L, 0, 1) ** gamma
     s = L * L * (3 - 2 * L)            # gentle S
     L = 0.55 * L + 0.45 * s
     return black + (white - black) * L
-
-def warm(L, k):
-    """Grey with a slight warm cast (k = R-B difference in 0..1 units), as BGR float."""
-    return np.dstack([L - k * 0.55, L - k * 0.1, L + k * 0.45])
 
 def grain(shape, amount, seed):
     r = np.random.default_rng(seed)
@@ -78,13 +71,23 @@ def save(name, img, width, q=92):
     cv2.imwrite(os.path.join(OUT, name), img, [cv2.IMWRITE_JPEG_QUALITY, q] if name.endswith(".jpg") else [])
     print("wrote", name, img.shape[1], "x", img.shape[0])
 
+def colour_print(img, black, white, gamma=1.0, sat=1.0, k=0.0):
+    """A faded colour print (BGR float 0..1): the faded-print curve on the lightness (CIE Lab), the colours kept (scaled
+    by sat), and a slight warm cast (k, the old grey prints' R-B difference)."""
+    lab = cv2.cvtColor(img.astype(np.float32) / 255.0, cv2.COLOR_BGR2Lab)
+    lab[..., 0] = tone(lab[..., 0] / 100.0, black, white, gamma) * 100.0
+    lab[..., 1] = lab[..., 1] * sat + k * 12.0
+    lab[..., 2] = lab[..., 2] * sat + k * 75.0
+    return np.clip(cv2.cvtColor(lab, cv2.COLOR_Lab2BGR), 0, 1)
+
+SAT = 1.0  # how much of each photo's own colour the prints keep
+
 def board_photo(img, seed, black=0.16, white=0.80, k=0.035, vig=0.28, soft=0.6, gamma=1.0):
-    """A collage / clipping photo: faded warm-grey print with a little grain and a soft edge darkening."""
-    L = luma(img)
+    """A collage / clipping photo: faded colour print with a little grain and a soft edge darkening."""
     if soft > 0:
-        L = cv2.GaussianBlur(L, (0, 0), soft * img.shape[1] / 1000)
-    L = tone(L, black, white, gamma)
-    out = warm(L, k) * vignette(*L.shape, vig) + grain(L.shape, 0.012, seed)
+        img = cv2.GaussianBlur(img, (0, 0), soft * img.shape[1] / 1000)
+    c = colour_print(img, black, white, gamma, SAT, k)
+    out = c * vignette(*c.shape[:2], vig) + grain(c.shape, 0.012, seed)
     return (np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 # ---------------------------------------------------------------------------------------------------------- card 1
@@ -103,27 +106,23 @@ src = cv2.resize(src, (1200, 1500), interpolation=cv2.INTER_AREA)
 m = matte(src)
 m = cv2.GaussianBlur(m, (0, 0), 1.2)
 m = np.clip((m - 0.08) / 0.84, 0, 1)
-L = tone(luma(src), 0.05, 0.93, 0.95)
-H, Wd = L.shape
+C = colour_print(src, 0.05, 0.93, 0.95, SAT)
+H, Wd = C.shape[:2]
 yy, xx = np.mgrid[0:H, 0:Wd].astype(np.float32)
 # a studio backdrop like the reference's portrait: mid grey, lighter behind the head, darker towards the edges
 r = np.sqrt(((xx - Wd * 0.55) / (Wd * 0.75)) ** 2 + ((yy - H * 0.30) / (H * 0.80)) ** 2)
 back = 0.50 - 0.13 * np.clip(r, 0, 1.4) ** 1.6 + cv2.GaussianBlur(np.random.default_rng(3).normal(0, 1, (H, Wd)).astype(np.float32), (0, 0), 40) * 0.012
-card1 = L * m + back * (1 - m)
-card1 = np.dstack([card1] * 3) + grain(card1.shape, 0.014, 11)
+card1 = C * m[..., None] + np.dstack([back] * 3) * (1 - m[..., None])
+card1 = card1 + grain(card1.shape, 0.014, 11)
 card1 = (np.clip(card1, 0, 1) * 255 + 0.5).astype(np.uint8)
 save("card1.jpg", card1, 1100)
-cut = np.dstack([card1, (m * 255 + 0.5).astype(np.uint8)])
-cv2.imwrite(os.path.join(OUT, "card1_cut.png"), cv2.resize(cut, (1100, 1375), interpolation=cv2.INTER_AREA))
-print("wrote card1_cut.png")
 
 # ---------------------------------------------------------------------------------------------------------- card 2
 # teen Palmer at his workbench holding his Oculus prototype (60 Minutes, 7:43-7:51); crop clear of the 60 MINUTES bug
 bench = frame("60min_autonomous_weapons.mp4", 470.0)
 c2 = bench[20:1060, 300:1132]  # 832 x 1040 = 4:5
-L = tone(luma(c2), 0.05, 0.92, 1.05)
-L = cv2.GaussianBlur(L, (0, 0), 0.5)
-c2 = (np.clip(np.dstack([L] * 3) + grain(L.shape, 0.016, 12), 0, 1) * 255 + 0.5).astype(np.uint8)
+C2 = colour_print(cv2.GaussianBlur(c2, (0, 0), 0.5), 0.05, 0.92, 1.05, SAT)
+c2 = (np.clip(C2 + grain(C2.shape, 0.016, 12), 0, 1) * 255 + 0.5).astype(np.uint8)
 save("card2.jpg", c2, 1100)
 
 # --------------------------------------------------------------------------------------------- the headset collage

@@ -1,17 +1,23 @@
 # PalmerVR assets: sources and licences
 
-Built by `scripts/palmer_vr/prep_assets.py` (see its header for how to rebuild them).
+Built by `scripts/palmer_vr/prep_assets.py` (see its header for how to rebuild them). Since v6 every photo is a faded
+colour print (it was black and white).
+
+## The opening: the user's own edit
+
+- `v12/f550.jpg` … `v12/f592.jpg` (`scripts/palmer_vr/prep_v12.py`): frames 550-592 of the user's edit
+  `palmer-luckey-v12.mp4` (22.917-24.708 s), its "His name is Palmer Luckey" section, shown as it is.
 
 ## From the user's Drive (palmer-edit, see `palmer-edit/CATALOGUE.md`)
 
-- `card1.jpg`, `card1_cut.png`: the official headshot (`photos/closeups/01`), matted with ISNet (Apache-2.0).
+- `card1.jpg`: the official headshot (`photos/closeups/01`), matted with ISNet (Apache-2.0) onto a grey studio backdrop.
 - `card2.jpg`, `bench_wide.jpg`, `wear_dk1.jpg`: frames of `60min_autonomous_weapons.mp4`.
 - `dk1_smile.jpg`, `dk1_on.jpg`, `desk.jpg`, `dk1_macro.jpg`: frames of `circuit_war_king.mp4`.
 - `sketch.jpg`, `solder.jpg`: frames of `wsj_reinvent_defense.mp4`.
 - `forehead.jpg`, `wear_dk1_b.jpg`: Drive photos (`closeups/07`, `final_palmer/46`).
 - `portrait_1.jpg` … `portrait_10.jpg` (card 1's "click" portraits, `scripts/palmer_vr/prep_portraits.py`): Drive photos `closeups/05` (SVVR 2014), `closeups/07` (Oculus era, Rift on his forehead), `closeups/02` (Oculus era, holding Touch), `closeups/06` (Web Summit 2015), `closeups/08` and `closeups/09` (Web Summit 2018), `final_palmer/10` (Web Summit 2018, profile), `final_palmer/16` (Collision 2019), `closeups/03` and `closeups/10` (CES 2026), matted with ISNet onto card 1's backdrop and aligned by their eyes with OpenCV's YuNet face detector (MIT, used as a tool, not shipped).
 - `vo.wav`: 22.75 to 32.25 s of the Palmer voiceover.
-- `audio/mix.wav` (`scripts/palmer_vr/mix_audio.py`): `vo.wav` with a shutter click on each portrait. The click is Epidemic Sound's "Camera, Digital SLR, Sony Alpha, Take Photo, Shutter Click Only" (licensed through the user's Epidemic account; the effect file itself is not committed).
+- `audio/mix.wav` (`scripts/palmer_vr/mix_audio.py`): `vo.wav` (from 22.92 s, in sync with v12's picture, then with its pause after "Luckey" cut) with a shutter click on each portrait and a glitch on the cut from v12. The effects are Epidemic Sound's "Camera, Digital SLR, Sony Alpha, Take Photo, Shutter Click Only" and "User Interface, Glitch, Digital Jumpy, Error" (licensed through the user's Epidemic account; the effect files are not committed).
 
 ## Wikimedia Commons
 

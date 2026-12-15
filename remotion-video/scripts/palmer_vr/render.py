@@ -1,5 +1,9 @@
 """Render PalmerVR with real motion blur and its sound (public/palmer_vr/audio/mix.wav: the voiceover and the clicks).
 
+Since v6 the piece opens on "His name is Palmer Luckey" from the user's edit v12 (1.8 s of its frames, drawn once each,
+no blur), then a white frame cuts to the board at "At 17": v12's last frame before it and the board's first two after
+it get an RGB-split, sliced glitch (glitch() below). The board's own clock (camera.json) runs SHIFT ahead of the piece's.
+
 Every output frame is the average of exact sub-frames across the reel's exposure, ~1/68 s (16-bit average in ffmpeg,
 so the flat paper does not band). The number of sub-frames follows the camera's on-screen speed (src/PalmerVR/camera.json):
 one on the slow drifts, more on fast moves. Where the reel drops to 15 fps (the opening, the pull-back, the push and the
@@ -29,8 +33,10 @@ ap.add_argument("--plan", action="store_true", help="print the sub-frame plan an
 a = ap.parse_args()
 
 CAM = json.load(open(os.path.join(ROOT, "src/PalmerVR/camera.json")))
-TM = CAM["times"]  # the same moments the composition reads
-DUR, CFPS, W, H = TM["DUR"], 30, 1920, 1080
+TM = CAM["times"]  # the same moments the composition reads (the board's time)
+V12 = CAM["v12"]  # the opening from the user's edit v12
+SHIFT = TM["CUT"] - V12["len"]  # board time = the piece's time + SHIFT
+DUR, CFPS, W, H = V12["dur"], 30, 1920, 1080
 K = a.fps // CFPS
 NOUT = int(round(DUR * a.fps))
 SHUTTER = 1 / 68  # seconds: the reel's exposure (its pan frames show a double image ~22% of a 15 fps step long)
@@ -126,7 +132,7 @@ def blur_len(t):
 # exposure: two crisp positions. In these windows every 1/15 s step (counted from the window's start, so a transition
 # lands on a step) is drawn once, two sub-frames EXPO apart when the camera moves, and held; elsewhere frames are
 # continuous with a 1/68 s shutter. EXPO is set so the doubling at our pan's peak matches the reel's (~60 px).
-STEPPED = [(2 / 30, 11 / 30), (TM["PULL"], TM["PULL_END"] + 0.07), (TM["PUSH"], TM["PAN1"]), (TM["OC"], DUR)]
+STEPPED = [(TM["PULL"], TM["PULL_END"] + 0.07), (TM["PUSH"], TM["PAN1"]), (TM["OC"], TM["DUR"])]  # board time
 STEP, EXPO = 1 / 15, 1 / 140
 
 def step_of(t):
@@ -140,8 +146,7 @@ def step_start(st):
 
 # the composition's whole-frame blur (sceneBlur() in src/PalmerVR/index.tsx, px): banding hides under it, so fewer
 # samples are needed
-T_CUT, T_CARD, PUSH, OUT0, OC = 2 / 30, 11 / 30, TM["PUSH"], TM["OUT0"], TM["OC"]
-OPEN_BLUR = [(T_CUT, 2), (4 / 30, 2.5), (6 / 30, 3.5), (8 / 30, 4.5)]
+PUSH, OUT0, OC = TM["PUSH"], TM["OUT0"], TM["OC"]
 DEFOCUS = [(0, 0), (0.067, 3), (0.133, 6.5), (0.2, 9.3), (0.267, 8.5), (0.333, 6.8), (0.4, 5.5), (0.5, 4.8), (0.567, 3.8), (0.633, 2.2), (0.7, 0)]
 OUT_BLUR = [(0, 0), (0.05, 3.5), (0.1, 8.5), (0.2, 11)]
 IN_BLUR = [(0, 11), (0.2, 10.5), (0.267, 6), (0.3, 3), (0.333, 1.2), (0.367, 0)]
@@ -155,8 +160,6 @@ def keys(k, t):
     return k[-1][1]
 
 def defocus(t):
-    if T_CUT <= t < T_CARD:
-        return keys(OPEN_BLUR, t)
     if PUSH <= t < PUSH + 0.7:
         return keys(DEFOCUS, t - PUSH)
     if OUT0 <= t < OC:
@@ -165,10 +168,14 @@ def defocus(t):
         return keys(IN_BLUR, t - OC)
     return 0.0
 
+def opening(k):
+    """v12's frames and the white frame: drawn once, as they are"""
+    return k / a.fps < V12["len"] or k / a.fps + SHIFT < TM["PULL"]
+
 def samples(k):
-    if a.draft:
+    if a.draft or opening(k):
         return 1
-    t = k / a.fps
+    t = k / a.fps + SHIFT
     return max(1, min(20, math.ceil(blur_len(t) / (2.0 + 0.8 * defocus(t)))))
 
 frames = range(NOUT)
@@ -182,17 +189,20 @@ if a.frames:
 jobs = []  # (output frame, composition frame, samples, shutter in comp frames, offset)
 copies = {}  # output frame -> the output frame whose image it holds (15 fps steps)
 rep = {}  # step -> its first output frame over the whole film
+def board_step(k):
+    return None if opening(k) else step_of(k / a.fps + SHIFT)
+
 for k in range(NOUT):
-    st = step_of(k / a.fps)
+    st = board_step(k)
     if st is not None and st not in rep:
         rep[st] = k
 need = set(frames)
 for k in frames:  # a held frame whose step image is not in this batch and not on disk renders it too
-    st = step_of(k / a.fps)
+    st = board_step(k)
     if st is not None and rep[st] != k:
         need.add(rep[st])
 for k in sorted(need):
-    st = step_of(k / a.fps)
+    st = board_step(k)
     if st is None:
         n = samples(k)
         f, off = divmod(k, K)
@@ -203,7 +213,7 @@ for k in sorted(need):
         continue
     t0 = step_start(st)
     n = 1 if a.draft or smear(t0, t0 + EXPO) < 2.0 else 2
-    fc = (t0 + EXPO / 2) * CFPS
+    fc = (t0 - SHIFT + EXPO / 2) * CFPS  # the composition's frames count the piece's time
     f = int(math.floor(fc))
     jobs.append((k, f, n, 2 * EXPO * CFPS, fc - f))  # two samples at t0 and t0 + EXPO
 print(f"{len(jobs)} frames, {sum(j[2] for j in jobs)} sub-frames, max {max(j[2] for j in jobs)} per frame", flush=True)
@@ -256,6 +266,34 @@ for k, kr in copies.items():
     dst = os.path.join(work, "seq", f"k{k:04d}.png")
     if not os.path.exists(dst):
         shutil.copyfile(os.path.join(work, "seq", f"k{kr:04d}.png"), dst)
+
+# the cut from v12 to the board: v12's last frame before the white one and the board's first after it, glitched
+KC = math.ceil(V12["len"] * a.fps - 1e-6)  # the white frame
+GLITCH = {KC - 1: 0.6, KC + 1: 1.0, KC + 2: 0.45} if a.fps == 60 else {KC - 1: 0.6, KC + 1: 0.8}
+
+def glitch(src, dst, amt, seed):
+    """RGB split (red right, blue left), a few horizontal slices pushed sideways, and the flash's afterglow"""
+    import numpy as np, cv2
+    im = cv2.imread(src).astype(np.float32)  # BGR
+    out = im.copy()
+    dx = int(round(18 * amt))
+    out[..., 2] = np.roll(im[..., 2], dx, axis=1)
+    out[..., 0] = np.roll(im[..., 0], -dx, axis=1)
+    rng = np.random.default_rng(seed)
+    for _ in range(int(3 + 4 * amt)):
+        bh = int(rng.uniform(14, 24 + 90 * amt))
+        y0 = int(rng.uniform(0, H - bh))
+        out[y0:y0 + bh] = np.roll(out[y0:y0 + bh], int(rng.uniform(-1, 1) * 110 * amt), axis=1)
+    out = out * (1 + 0.12 * amt) + 8 * amt
+    cv2.imwrite(dst, np.clip(out, 0, 255).astype(np.uint8))
+
+for k, amt in GLITCH.items():
+    dst = os.path.join(work, "seq", f"k{k:04d}.png")
+    raw = os.path.join(work, "seq", f"raw_k{k:04d}.png")  # the clean frame, kept so a re-run glitches it only once
+    if os.path.exists(dst) and not os.path.exists(raw):
+        shutil.copyfile(dst, raw)
+    if os.path.exists(raw):
+        glitch(raw, dst, amt, 7 + k)
 
 if not a.frames:
     crf = a.crf if a.crf is not None else (12 if a.fps == 60 else 14)
