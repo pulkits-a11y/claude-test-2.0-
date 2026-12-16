@@ -5,7 +5,7 @@
 - captions in the type reference's font and tracking: Helvetica Regular (URW Nimbus Sans), -57 (captions5);
 - the sound pass (audio5): the Mitski bed edited to the story with cuts, dips, filter sweeps and risers,
   SFX on transitions, impacts, flickers and captions, a cleaned-up voice, a true-peak limiter;
-- the video ends on the song's last hit, with a cut to black.
+- the video ends on a hard cut to black just after the last "apart." (v7; was the song's last hit).
 Everything else (grade, grain, vignette, logo, flashes, Hamilton's silhouette strobe) is as in v4.
 
 usage: python3 build5.py   (recreates the project, imports, applies one action batch)
@@ -24,13 +24,14 @@ T = fo.TSRCT
 F = scenes5.F
 VO = os.path.join(ROOT, "voiceover/v5/VO5_115.wav")
 LOGO = os.path.join(ROOT, "brand/rawcanvas_R_white.png")      # 394 x 400, white on transparent
-DIMS_PATH = os.path.join(WORK, "dims_v5.json")
+DIMS_PATH = os.path.join(WORK, "dims_v7.json")     # v7: the 40/30 rule (cache keyed by select)
 
 
 def caption_band_dim(s):
     """Dim for a shot from its caption band (canvas x 72-1008, y 860-1060) in the shot's middle frame,
-    measured on the select: 35 % if the band's median luma >= 0.55, 25 % if >= 0.42 or its 75th
-    percentile >= 0.65 (the v3 rule, measured there on renders), else none."""
+    measured on the select: 40 % if the band's median luma >= 0.55, 30 % if >= 0.42 or its 75th
+    percentile >= 0.65, else none. (v3's rule was 35/25; v7 lifts each 5 points, because the spec's
+    light caption colour #E6E3E5 has only a soft glow, no dark shadow.)"""
     import numpy as np
     from PIL import Image
     rect, _, _ = fo.frame_rect(s)
@@ -43,12 +44,16 @@ def caption_band_dim(s):
     y0, y1 = int(max(0, (860 - rect["y"]) * ky)), int(min(s["h"], (1060 - rect["y"]) * ky))
     band = im[y0:y1, x0:x1]
     med, p75 = float(np.median(band)), float(np.percentile(band, 75))
-    return 35 if med >= 0.55 else 25 if (med >= 0.42 or p75 >= 0.65) else 0
+    return 40 if med >= 0.55 else 30 if (med >= 0.42 or p75 >= 0.65) else 0
 
 # Hamilton's close-up (VO 2.70, "than Lewis Hamilton") and its person matte: white on black, same frames as
 # its select (made with MODNet portrait matting, kept to the largest figure; see README).
 HAM_T = scenes5.HAM_T
 HAM_MATTE = os.path.join(ROOT, "selects/v3_04_B44_212.30_matte.mp4")
+# v7: the cars at 0:32 ("Oscar Piastri", right behind the McLaren) and their matte, made by car_matte.py
+# (BiRefNet-lite) from the shot's own select, so the two line up frame for frame.
+CAR_SHOT = "v5_52"
+CAR_MATTE = os.path.join(ROOT, "selects/v5_52_B14_566.00_carmatte.mp4")
 
 # Logo: the vertical keep-out from the house spec (x 72, 80 px tall), lowered from y 236 to 256 so it
 # sits clear of Instagram's top-left controls.
@@ -89,14 +94,39 @@ def silhouette_strobe(b, foot, ham):
     return lid
 
 
-# The song's last hit sets the end: the picture cuts to black on it and holds 6 frames of silence.
-def song_end_time():
+def car_strobe(b, shot):
+    """v7 (asked 16 Dec): a quick white flash flicker on the cars' silhouettes at 0:32. The cars' matte
+    (white on black, the shot's own frames, same framing and push) is screened over the picture as a root
+    layer above the LOOK, so the grade's bloom can't melt the two cars into one white blob. Three hard
+    flickers just after the cut's own flash (hold keys), the last one fading out."""
+    m = dict(shot)
+    m["id"] = shot["id"] + "m"
+    m["asset"] = "v_car_matte"
+    m["what"] = "CARS white silhouette flicker (matte, above the grade)"
+    n = shot["f1"] - shot["f0"]
+    if n >= 9:
+        m["push"] = [(shot["f0"], 100, "linear"), (shot["f1"], 100 + min(6, 0.25 * n), "easeOutQuad")]
+    lid = fo.place(b, m, None, broadcast_fx=False)
+    act = next(x for x in reversed(b.actions) if x.get("layerId") == lid and x["type"] == "createFxVideoLayer")
+    act.pop("parentLayerId", None)
+    act.pop("insertIndex", None)            # root, in creation order: under TEXT, above the LOOK
+    b.add({"type": "updateLayerField", "layerId": lid, "propertyName": "blendMode", "value": "screen"})
+    b.effect(lid, {"type": "glow", "glowThreshold": 60, "glowRadius": 10, "glowIntensity": 0.35})
+    f = shot["f0"]
+    keys = [(f, 0, "hold"), (f + 3, 95, "hold"), (f + 5, 0, "hold"), (f + 7, 95, "hold"), (f + 8, 0, "hold"),
+            (f + 10, 95, "hold"), (f + 16, 0, "easeOutQuad")]
+    b.keys(lid, "opacity", keys, f)
+    return lid
+
+
+# v7: the end is a hard cut to black (picture and music together) 0.25 s after the last "apart.",
+# then 6 frames of black. (v5/v6 ran on to the song's last hit through a muffled chant and a surge.)
+def end_time():
     words = json.load(open(os.path.join(ROOT, "timings_v5.json")))["words"]
-    six = next(w["start"] for w in words if w["word"].lower().startswith("six")) + audio5.VO_DELAY
-    return six - 0.01 + (127.04 - (115.76 - 0.01))
+    return words[-1]["end"] + audio5.VO_DELAY + audio5.END_TAIL
 
 
-END_F = int(round(song_end_time() * 30))
+END_F = int(round(end_time() * 30))
 TOTAL = END_F + 6
 scenes5.TOTAL = TOTAL
 # Hamilton's shot keeps the exact select its matte was made from.
@@ -107,7 +137,6 @@ def main():
     if os.path.exists(PROJECT):
         os.remove(PROJECT)
     run("project", "create", "--project", PROJECT, "--width", "1080", "--height", "1920")
-    run("project", "import-font", "--project", PROJECT, "--file", os.path.join(ROOT, "fonts", "NimbusSans-Regular.otf"))
     run("project", "import-font", "--project", PROJECT, "--file", captions5.Q_FONT)
     run("project", "import-asset", "--project", PROJECT, "--file", VO, "--asset-id", "vo5", "--kind", "audio")
     run("project", "import-asset", "--project", PROJECT, "--file", audio5.SONG, "--asset-id", "bgm", "--kind", "audio")
@@ -116,6 +145,7 @@ def main():
         run("project", "import-asset", "--project", PROJECT, "--file", path, "--asset-id", f"sfx_{key}", "--kind", "audio")
     run("project", "import-asset", "--project", PROJECT, "--file", LOGO, "--asset-id", "logo_r", "--kind", "image")
     run("project", "import-video", "--project", PROJECT, "--file", HAM_MATTE, "--asset-id", "v_ham_matte")
+    run("project", "import-video", "--project", PROJECT, "--file", CAR_MATTE, "--asset-id", "v_car_matte")
 
     shots = scenes5.shots()
     for s in shots:
@@ -140,7 +170,8 @@ def main():
 
     b = Batch()
     b.add({"type": "updateFxComposition", "startTimeMs": 0, "durationMs": ms(TOTAL)})
-    # Root order, top first: LOGO, FINISH (grain, vignette), TEXT, LOOK (bloom + grade), FOOTAGE, audio, black.
+    # Root order, top first: LOGO, FINISH (grain, vignette), TEXT, QUOTE B&W, CARS flicker, LOOK (bloom + grade),
+    # FOOTAGE, audio, black.
     logo = b.nid()
     k = LOGO_H / 400
     cx, cy = LOGO_X + 394 * k / 2, LOGO_TOP + LOGO_H / 2
@@ -160,6 +191,7 @@ def main():
            "activeRange": rng(q_in, q_out), "transform": xf()})
     b.effect(bw, {"type": "hueSaturation", "hue": 0, "saturation": -100, "lightness": 0})
     b.effect(bw, {"type": "brightnessContrast", "brightness": 0, "contrast": 18})
+    car_strobe(b, next(s for s in shots if s["id"] == CAR_SHOT))
     look = b.nid()
     b.add({"type": "createFxAdjustmentLayer", "layerId": look, "name": "LOOK: bloom + one grade for every shot",
            "activeRange": rng(0, TOTAL), "transform": xf()})
@@ -224,9 +256,9 @@ def main():
         elif kind == "double":
             transitions.flicker(b, foot, f)
 
-    # The end: black on the song's last hit (above the footage, under the text, which has cleared by then).
+    # The end: black just after the last "apart." (above the footage, under the text, which has cleared by then).
     end_card = b.nid()
-    b.add({"type": "createFxRectLayer", "layerId": end_card, "name": "END black on the song's last hit",
+    b.add({"type": "createFxRectLayer", "layerId": end_card, "name": "END black after the last 'apart.'",
            "parentLayerId": foot, "insertIndex": 0, "activeRange": rng(END_F, TOTAL), "transform": xf(),
            "rect": {"size": [1080, 1920], "fillColor": [0, 0, 0, 1]}})
 

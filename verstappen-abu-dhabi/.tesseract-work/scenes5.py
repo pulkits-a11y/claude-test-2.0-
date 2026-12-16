@@ -49,6 +49,16 @@ CUTS = [(_m[t], src, in_, opt) for t, src, in_, opt in s4.CUTS]
 # v5 holds the opening shot longer (17 frames), so from 404.28 it ran into the broadcast's wipe graphic
 # at 404.45 (the crop went black for 6 frames). 403.80 is the same podium moment, clear of the wipe.
 CUTS[0] = (CUTS[0][0], "B46", 403.80, CUTS[0][3])
+# v7 (16 Dec): on "Max Verstappen" (0:04) the user wants Max's face, on black: IG3's front-facing portrait,
+# clean from 13.60 to 14.02 (the next shot starts at 14.03), held 3x slow over the 33 frames.
+assert CUTS[6][1] == "IG3" and CUTS[6][2] == 12.56
+CUTS[6] = (CUTS[6][0], "IG3", 13.63, {"rate": 0.34, "what": "Max facing camera, on black (slowed)"})
+# ...which was also the "Nobody's ever had that" shot at 37.68. That beat now runs one shot: Max from
+# behind on black, 7.13-7.90 (text enters the source at 7.95), slowed over both old shots' 32 frames.
+assert CUTS[64][2] == 13.63 and CUTS[65][2] == 7.13
+CUTS[64] = (CUTS[64][0], "IG3", 7.13, {"rate": 0.72, "what": "Max from behind, in a dark room (slowed)"})
+del CUTS[65]
+IDS = [f"v5_{i:02d}" for i in range(len(CUTS) + 1) if i != 65]     # shot ids stay as in v5/v6 (select names)
 TRANSITIONS = [(k, _m.get(t, round(remap(t), 3))) for k, t in s4.TRANSITIONS]
 SOFT_ZONE = (remap(s4.SOFT_ZONE[0]), remap(s4.SOFT_ZONE[1]))
 DOUBLE = {_m[t] for t in s4.DOUBLE}
@@ -61,7 +71,7 @@ def shots():
     out = []
     for i, (t, src, in_, opt) in enumerate(CUTS):
         f1 = F(CUTS[i + 1][0]) if i + 1 < len(CUTS) else TOTAL
-        out.append(dict(id=f"v5_{i:02d}", f0=F(t), f1=f1, src=src, in_=in_, t=t, **opt))
+        out.append(dict(id=IDS[i], f0=F(t), f1=f1, src=src, in_=in_, t=t, **opt))
     return out
 
 
@@ -79,7 +89,7 @@ def flash_plan():
         elif SOFT_ZONE[0] <= t < SOFT_ZONE[1]:
             out.append((t, "soft"))
         else:
-            out.append((t, "hard" if i % 2 == 0 else "quick"))
+            out.append((t, "hard" if int(IDS[i][3:]) % 2 == 0 else "quick"))
     return out
 
 

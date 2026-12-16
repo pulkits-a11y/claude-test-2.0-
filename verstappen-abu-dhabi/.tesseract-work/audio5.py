@@ -17,7 +17,7 @@ Story arc:
   "So the car ... starts hunting" ... the filter opens and a riser builds; the chant slams in on "hunting"
   "the gap…" ... dead air and a short riser through "and gets past him"
   "Six" ........ impact, the chant's last section from a downbeat, riding to the song's real ending
-  "Not bad ..." . the bed dips for the last line, surges after "apart." and stops with the song (cut to black)
+  "Not bad ..." . the bed sinks 4 dB for the last line and cuts dead with the picture after "apart." (v7)
 """
 import json
 import os
@@ -38,6 +38,9 @@ VO_TRIM_DB = 6.0        # voice-only measured -21.4 LUFS before this trim
 SFX_TRIM_DB = 0.0
 MASTER_IN_DB = 1.8      # gain into the master limiter, set from the measured mix to land at -14 LUFS
 RISER_OPEN_DB = -4.0    # v6 opening riser: well up in the mix, as asked
+SHUTTER_GAP = 2.0       # v7: "too many clicking SFX" - at most one shutter per 2 s
+SHUTTER_DB = -15.0
+END_TAIL = 0.25         # v7: s from the end of the last "apart." to the cut to black (music and picture)
 
 # file: (source file in sfx/raw, transient offset s = where its hit/peak is, keep s)
 SFX = {
@@ -63,7 +66,7 @@ SFX = {
     "glitch_32":   ("glitch_text_32.wav", 0.10, 0.45),
     "glitch_14":   ("glitch_text_14.wav", 0.06, 0.36),
     "glitch_01":   ("glitch_text_01.wav", 0.03, 0.81),
-    "click":       ("mouse_click.mp3", 0.07, 0.25),
+    "shutter":     ("v7/shutter_5dm4.mp3", 0.05, 0.40),    # v7: camera shutter (PRISFX "Shutter 5Dm4") for captions
 }
 
 
@@ -71,29 +74,23 @@ def db(x):
     return 10 ** (x / 20)
 
 
-RISER_OPEN_PEAK = 3.72   # s into riser_open.wav where it peaks (and stops dead)
+RISER_OPEN_PEAK = 3.36   # s into riser_open.wav where it peaks (and stops dead)
 
 
 def make_riser_open():
-    """The opening riser (v6, asked for 16 Dec: 'a very hearable riser at 0:00'). No riser in the Drive
-    libraries is longer than 1.3 s, so: the granular riser stretched 2.85x (rubberband, pitch kept) to
-    3.7 s, with the fast riser stacked on its last second. Both peak together and stop dead, so the riser
-    sucks into the silence when the music cuts on 'Then,'."""
+    """The opening riser. v7 (16 Dec): "Riser 2" from the PRISFX pack (Risers folder of the shared Drive),
+    a smooth 3.4 s exponential build, replaces v6's stretched granular riser. Its first second is 50-90 dB
+    down, so the start is lifted (+24 dB at 0 s, easing to 0 dB at the peak) to be heard from the first
+    frames; it is cut at its peak with a 15 ms fade, so it sucks into the silence when the music cuts on 'Then,'."""
     dst = os.path.join(SFX_DIR, "riser_open.wav")
-    if os.path.exists(dst):
+    src = os.path.join(SFX_RAW, "v7", "riser_2.mp3")
+    if os.path.exists(dst) and os.path.getmtime(dst) > os.path.getmtime(src):
         return dst
-    gran, fast = os.path.join(SFX_RAW, "riser_granular_01.wav"), os.path.join(SFX_RAW, "riser_faster.wav")
-    fast_at = RISER_OPEN_PEAK - 1.04
-    fc = (f"[0:a]aresample=48000,atrim=0:1.30,rubberband=tempo=0.3514:transients=smooth:window=long,"
-          f"aformat=channel_layouts=stereo,adelay=20|20,volume=1.0[g];"
-          f"[1:a]aresample=48000,atrim=0:1.04,aformat=channel_layouts=stereo,volume=0.63,"
-          f"adelay={int(fast_at * 1000)}|{int(fast_at * 1000)}[f];"
-          f"[g][f]amix=inputs=2:normalize=0,atrim=0:{RISER_OPEN_PEAK + 0.01:.3f},"
-          # lift the start (+30 dB at 0 s, easing to 0 dB at the peak) so it is heard from the first frame
-          f"volume='pow(10,1.5*pow(1-t/{RISER_OPEN_PEAK},1.2))':eval=frame,"
-          f"afade=t=out:st={RISER_OPEN_PEAK - 0.006:.3f}:d=0.016,loudnorm=I=-14:TP=-1:LRA=11:linear=true")
-    subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", gran, "-i", fast, "-filter_complex", fc,
-                           "-ar", "48000", "-c:a", "pcm_s16le", dst])
+    p = RISER_OPEN_PEAK
+    af = (f"aresample=48000,aformat=channel_layouts=stereo,atrim=0:{p + 0.01:.3f},"
+          f"volume='pow(10,1.2*pow(1-min(t,{p})/{p},1.3))':eval=frame,"
+          f"afade=t=out:st={p - 0.005:.3f}:d=0.015,loudnorm=I=-14:TP=-1:LRA=11:linear=true")
+    subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", af, "-ar", "48000", "-c:a", "pcm_s16le", dst])
     return dst
 
 
@@ -268,17 +265,17 @@ class Sound:
                            [(T_hunting - 0.01, 2, "lin"), (T_hunting + 0.5, 2, "lin"), (T_hunting + 1.2, 0, "inout"),
                             (T_gap_end - 0.03, 0, "lin"), (T_gap_end + 0.02, -99, "lin")],
                            note="slams in on 'hunting'; dead air on 'the gap…'")
-        # 5. the payoff: the chant's last section, a downbeat on "Six", to the song's real end
+        # 5. the payoff: the chant's last section, a downbeat on "Six", cut dead with the picture just after
+        # the last "apart." (v7, 16 Dec: the muffled, low-passed chant and the surge after "apart." read as a
+        # creepy sound at the end, so both are gone; the bed only sinks a little under the last line).
         s5 = 115.76 - 0.01
-        song_end_t = T_six - 0.01 + (127.04 + 0.35 - s5)
-        self.music_section(parent, "5 payoff -> the end", T_six - 0.01, song_end_t, s5,
+        end_t = round((T_last + END_TAIL) * 30) / 30
+        self.music_section(parent, "5 payoff -> the end", T_six - 0.01, end_t, s5,
                            [(T_six - 0.01, 4, "lin"), (T_six + 1.5, 3, "lin"), (T_six + 2.2, 0, "inout"),
-                            (T_not - 0.1, 0, "lin"), (T_not + 0.15, -6, "out"), (T_last - 0.05, -6, "lin"),
-                            (T_last + 0.15, 4, "out")],
-                           [(T_six, 20000, "lin"), (T_not - 0.1, 20000, "lin"), (T_not + 0.15, 2500, "out"),
-                            (T_last - 0.05, 2500, "lin"), (T_last + 0.2, 20000, "out")],
-                           note="big return on 'Six'; dips for 'Not bad...'; surges after 'apart.' to the song's final hit")
-        self.song_end = T_six - 0.01 + (127.04 - s5)
+                            (T_not - 0.1, 0, "lin"), (T_not + 0.15, -4, "out"), (end_t - 0.03, -4, "lin"),
+                            (end_t, -99, "lin")],
+                           note="big return on 'Six'; sinks 4 dB for 'Not bad...'; cuts dead with the picture after 'apart.'")
+        self.song_end = end_t
         return self.song_end
 
     # ---- sfx -------------------------------------------------------------------------------------
@@ -290,7 +287,7 @@ class Sound:
             src0, start = -start, 0.0
         dur_s = (dur or d_ms / 1000) - src0
         lid = self.layer(f"SFX {key} @ {t:.2f}s", f"sfx_{key}", start, dur_s, src0, d_ms, db(gain_db + SFX_TRIM_DB), parent)
-        src = SFX[key][0] if key in SFX else "riser_granular_01.wav stretched + riser_faster.wav"
+        src = SFX[key][0] if key in SFX else "PRISFX Riser 2, start lifted, cut at its peak"
         self.cues.append((t, "SFX", f"{key}.wav ({src})", why, f"{gain_db:+.0f} dB"))
         if structural:
             self.events.append(t)
@@ -349,14 +346,15 @@ class Sound:
                 c(parent, key, v, {"wh_mini02": -21, "wh_mini09": -8, "wh_mini01": -8}[key], f"{kind} transition"); si += 1
 
     def caption_clicks(self, parent):
-        """A soft click as each caption phrase appears, kept clear of the structural cues."""
-        n = 0
+        """v7: a camera shutter (not a click) on caption phrases, thinned out: at least SHUTTER_GAP s after the
+        last shutter and 0.25 s clear of every structural cue."""
+        n, last = 0, -9.0
         for t0, _t1, items in self.phrases:
             v = t0 + VO_DELAY
-            if any(abs(v - e) < 0.15 for e in self.events):
+            if v - last < SHUTTER_GAP or any(abs(v - e) < 0.25 for e in self.events):
                 continue
-            self.cue(parent, "click", v, -10, f"caption: {' '.join(w for w, _, _ in items)}", structural=False)
-            n += 1
+            self.cue(parent, "shutter", v, SHUTTER_DB, f"caption: {' '.join(w for w, _, _ in items)}", structural=False)
+            n, last = n + 1, v
         return n
 
     def master(self):

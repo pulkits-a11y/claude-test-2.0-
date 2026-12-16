@@ -10,7 +10,7 @@ Each file is the exact stretch of source that plays on screen, at the source's o
 | 4 | 04_B08_125.56.mp4 | 0:01.70–0:02.73 | B08 | 2:05.56 → 2:06.59 |  | Yas Marina from the air at dusk | https://www.youtube.com/watch?v=2keXwjlO-3g |
 | 5 | 05_B44_212.30.mp4 | 0:02.73–0:03.77 | B44 | 3:32.30 → 3:32.94 | 62 % | 2016: Hamilton podium close-up (slowed) | https://www.youtube.com/watch?v=WUfUm6kKsJw |
 | 6 | 06_IG3_17.56.mp4 | 0:03.77–0:04.03 | IG3 | 0:17.56 → 0:17.83 |  | onboard, at night | https://www.instagram.com/p/DgnPgKytZAl/ |
-| 7 | 07_IG3_12.56.mp4 | 0:04.03–0:05.13 | IG3 | 0:12.56 → 0:13.07 | 46 % | Max in the cockpit, helmet on (slowed) | https://www.instagram.com/p/DgnPgKytZAl/ |
+| 7 | 07_IG3_13.63.mp4 | 0:04.03–0:05.13 | IG3 | 0:13.63 → 0:14.00 | 34 % | v7: Max facing camera, on black (slowed) | https://www.instagram.com/p/DgnPgKytZAl/ |
 | 8 | 08_IG3_0.61.mp4 | 0:05.13–0:05.47 | IG3 | 0:00.61 → 0:00.88 | 80 % | Max at night, pointing up (slowed) | https://www.instagram.com/p/DgnPgKytZAl/ |
 | 9 | 09_B14_617.76.mp4 | 0:05.47–0:06.10 | B14 | 10:17.76 → 10:18.39 |  | 2026: chequered flag as Max arrives | https://www.youtube.com/watch?v=MyFpZJxmzM4 |
 | 10 | 10_B14_651.12.mp4 | 0:06.10–0:07.23 | B14 | 10:51.12 → 10:52.25 |  | 2026: points to the sky, fireworks | https://www.youtube.com/watch?v=MyFpZJxmzM4 |
@@ -55,7 +55,7 @@ Each file is the exact stretch of source that plays on screen, at the source's o
 | 49 | 49_B14_514.90.mp4 | 0:30.10–0:30.73 | B14 | 8:34.90 → 8:35.53 |  | lap 53: past Norris | https://www.youtube.com/watch?v=MyFpZJxmzM4 |
 | 50 | 50_B14_565.90.mp4 | 0:30.73–0:31.30 | B14 | 9:25.90 → 9:26.47 |  | lap 57: Piastri leading at the hairpin | https://www.youtube.com/watch?v=MyFpZJxmzM4 |
 | 51 | 51_B21_2.50.mp4 | 0:31.30–0:32.03 | B21 | 0:02.50 → 0:03.23 |  | grandstand: closing on the McLaren | https://www.youtube.com/shorts/m3PRDt-2GBw |
-| 52 | 52_B14_566.00.mp4 | 0:32.03–0:33.07 | B14 | 9:26.00 → 9:27.03 |  | right behind the McLaren | https://www.youtube.com/watch?v=MyFpZJxmzM4 |
+| 52 | 52_B14_566.00.mp4 | 0:32.03–0:33.07 | B14 | 9:26.00 → 9:27.03 |  | right behind the McLaren (v7: white flicker on the cars' silhouettes) | https://www.youtube.com/watch?v=MyFpZJxmzM4 |
 | 53 | 53_B17_4.87.mp4 | 0:33.07–0:33.30 | B17 | 0:04.87 → 0:05.10 |  | onboard, McLaren ahead | https://www.youtube.com/shorts/fG9bDJ9I2rw |
 | 54 | 54_B14_567.00.mp4 | 0:33.30–0:34.10 | B14 | 9:27.00 → 9:27.80 |  | Red Bull close | https://www.youtube.com/watch?v=MyFpZJxmzM4 |
 | 55 | 55_B21_4.00.mp4 | 0:34.10–0:34.83 | B21 | 0:04.00 → 0:04.73 |  | side by side under the Lenovo boards | https://www.youtube.com/shorts/m3PRDt-2GBw |
@@ -67,8 +67,7 @@ Each file is the exact stretch of source that plays on screen, at the source's o
 | 61 | 61_IG3_28.17.mp4 | 0:37.03–0:37.27 | IG3 | 0:28.17 → 0:28.36 | 80 % | 2021 Abu Dhabi: Red Bull at dusk | https://www.instagram.com/p/DgnPgKytZAl/ |
 | 62 | 62_B14_619.20.mp4 | 0:37.27–0:37.53 | B14 | 10:19.20 → 10:19.47 |  | 2026: the flag | https://www.youtube.com/watch?v=MyFpZJxmzM4 |
 | 63 | 63_B14_651.60.mp4 | 0:37.53–0:37.77 | B14 | 10:51.60 → 10:51.83 |  | 2026: fireworks | https://www.youtube.com/watch?v=MyFpZJxmzM4 |
-| 64 | 64_IG3_13.63.mp4 | 0:37.77–0:38.27 | IG3 | 0:13.63 → 0:14.13 |  | Max standing in a dark room | https://www.instagram.com/p/DgnPgKytZAl/ |
-| 65 | 65_IG3_7.13.mp4 | 0:38.27–0:38.83 | IG3 | 0:07.13 → 0:07.67 | 95 % | Max from behind, in a dark room | https://www.instagram.com/p/DgnPgKytZAl/ |
+| 65 | 65_IG3_7.13.mp4 | 0:37.77–0:38.83 | IG3 | 0:07.13 → 0:07.90 | 72 % | v7: Max from behind, in a dark room (slowed; one shot, was two) | https://www.instagram.com/p/DgnPgKytZAl/ |
 | 66 | 66_IG3_3.86.mp4 | 0:38.83–0:39.53 | IG3 | 0:03.86 → 0:04.25 | 55 % | arms up, fireworks (slowed) | https://www.instagram.com/p/DgnPgKytZAl/ |
 | 67 | 67_IG3_24.57.mp4 | 0:39.53–0:39.93 | IG3 | 0:24.57 → 0:24.79 | 55 % | arms out in the dark (slowed) | https://www.instagram.com/p/DgnPgKytZAl/ |
 | 68 | 68_IG3_25.77.mp4 | 0:39.93–0:40.43 | IG3 | 0:25.77 → 0:26.00 | 45 % | trophy, flags (slowed) | https://www.instagram.com/p/DgnPgKytZAl/ |
@@ -80,4 +79,4 @@ Each file is the exact stretch of source that plays on screen, at the source's o
 | 74 | 74_B14_643.00.mp4 | 0:44.83–0:45.47 | B14 | 10:43.00 → 10:43.63 |  | parc ferme: the car | https://www.youtube.com/watch?v=MyFpZJxmzM4 |
 | 75 | 75_IG3_32.61.mp4 | 0:45.47–0:45.87 | IG3 | 0:32.61 → 0:32.84 | 57 % | cockpit, halo (slowed) | https://www.instagram.com/p/DgnPgKytZAl/ |
 | 76 | 76_IG3_33.28.mp4 | 0:45.87–0:46.23 | IG3 | 0:33.28 → 0:33.57 | 78 % | Max at night, flares (slowed) | https://www.instagram.com/p/DgnPgKytZAl/ |
-| 77 | 77_B27_271.00.mp4 | 0:46.23–0:47.17 | B27 | 4:31.00 → 4:31.93 |  | 2026: trophy lift | https://www.youtube.com/watch?v=lXQKV1bkdPU |
+| 77 | 77_B27_271.00.mp4 | 0:46.23–0:46.83 | B27 | 4:31.00 → 4:31.60 |  | 2026: trophy lift (v7: cut to black just after "apart.") | https://www.youtube.com/watch?v=lXQKV1bkdPU |

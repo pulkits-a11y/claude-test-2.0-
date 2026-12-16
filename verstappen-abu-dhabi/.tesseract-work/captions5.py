@@ -1,13 +1,14 @@
-"""v5 captions: the font and tracking of the user's type reference (IG DgzyTRah8CF, 16 Dec).
+"""v5 captions, restyled in v7 (16 Dec) to the user's caption spec (first used on the v6 radio quote).
 
-The reference sets its captions in Helvetica Regular, sentence case with the punctuation kept, tracked
-tight. Measured on its 1080p frames ("companies." at t 14 s: x-height 83 px, 659 px wide), the fit is
-Helvetica Regular at 147.5 px with tracking -57/1000 em; stroke weight matches Regular, not Medium/Bold.
-We use URW Nimbus Sans Regular, Helvetica's metric clone (GPL with font exception, so it can be
-embedded), at tracking -57 exactly as in the reference.
-
-Everything else is the v4 concept the user kept: words appear one by one on their own voice onsets
-(a hard cut), at most 3 words to a phrase, centred, key words in amber, quote marks on the radio line.
+v7: every caption now uses the spec, at the size and position the v6 captions had (100 px, one line,
+centred on x 540, x-height band on y 960):
+  TeX Gyre Heros Bold (Helvetica Bold's metric clone, GUST licence), letter-spacing -0.07 em, the line
+  scaled 1.067 wide about its centre; colour from the footage under it: #E6E3E5 with a white 0.14 glow on
+  dark footage, #262123 with a black 0.10 glow on light footage (every caption band in this edit measured
+  dark, see caption_color); no accent colour. Each word enters on its own voice onset from
+  {opacity 0, y +0.272 em, blur 0.112 em} over 0.75 s on the PAL ease; the phrase fades out over 0.18 s
+  (sine.inOut) ending on the next phrase's first word, or dims to 0.3 over 0.15 s when a pause follows.
+Words appear one by one, at most 3 to a phrase, numerals for numbers, quote marks on the radio line.
 
 Times are processed-VO seconds (VO5_115.wav, word onsets in timings_v5.json); scenes5.F() maps them
 to frames.
@@ -23,18 +24,20 @@ from scenes5 import F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-FONT_FILE = os.path.join(ROOT, "fonts", "NimbusSans-Regular.otf")
-FAMILY, STYLE = "Nimbus Sans", "Regular"
-TRACKING = -57          # 1/1000 em, as measured on the reference
-SIZE = 100              # v6 (16 Dec): "too big" - down from 120
-# Calibration render (16 Dec): with verticalAlign centre the x-height band is centred 3 px above the box
-# centre, and Tesseract lays out the trailing tracking too, so the ink sits T/2 left of the box centre.
-CENTRE_Y = 962          # x-height band centred on y 960
-GAP = round(SIZE * 0.221)  # a Helvetica word space (0.278 em) less one tracking step
+FONT_FILE = os.path.join(ROOT, "fonts", "TeXGyreHeros-Bold.otf")
+FAMILY, STYLE = "TeX Gyre Heros", "Bold"
+TRACKING = -70          # 1/1000 em: letter-spacing -0.07 em
+SIZE = 100              # v6 size, kept in v7
+SX = 1.067              # the spec's scaleX on the whole line, about its centre
+CENTRE_Y = 962          # x-height band centred on y 960 (v6 calibration, verticalAlign centre)
+RISE, BLUR, GLOW = 0.272 * SIZE, 0.112 * SIZE, 0.144 * SIZE   # the spec's 34 / 14 / 18 px at 125 px
 MAX_W = 936             # x 72-1008, inside the vertical safe zone
-WHITE = [1, 1, 1, 1]
-ACCENT = [0.24, 0.88, 0.47, 1]  # #3DE078 green (v6: was amber #FFC21A)
-HALO_WORDS = {"Lewis", "Hamilton."}
+LIGHT_TEXT = [0xE6 / 255, 0xE3 / 255, 0xE5 / 255, 1]          # on dark footage
+DARK_TEXT = [0x26 / 255, 0x21 / 255, 0x23 / 255, 1]           # on light footage
+# Over the white silhouette strobes (Hamilton at 0:03, the cars at 0:32) the words keep a dense dark halo
+# so they still read on white.
+HALO_WORDS = {"Lewis", "Hamilton.", "Oscar", "Piastri."}
+PAUSE = 0.5             # s of silence after a phrase that counts as a pause (dim to 0.3 instead of a fade)
 
 # Phrases split by "|", key words marked "*". Must match the voiceover's 181 words in order.
 PHRASES = """
@@ -73,9 +76,23 @@ def font():
 
 
 def width(word, size=SIZE):
-    """Ink-advance width of a word as Tesseract sets it: kerned advances plus tracking between letters."""
+    """Unscaled ink advance of a word: kerned advances plus letter-spacing between its letters."""
     f = font() if size == SIZE else ImageFont.truetype(FONT_FILE, size)
     return f.getlength(word) + TRACKING / 1000 * size * (len(word) - 1)
+
+
+def space(size=SIZE):
+    """Ink gap between two words: the word's trailing letter-spacing, a space, and the space's own."""
+    f = font() if size == SIZE else ImageFont.truetype(FONT_FILE, size)
+    return f.getlength(" ") + 2 * TRACKING / 1000 * size
+
+
+def caption_color(t0, t1):
+    """(fill, glow colour) for a phrase. The spec switches to dark text on light footage; measured on the
+    v6 render (median luma of the band above and below the caption, 5 samples per phrase, flashes aside),
+    no caption band in this edit is light (the brightest hold around 0.55 under their dims), so every
+    phrase takes the dark-footage colours."""
+    return LIGHT_TEXT, [1, 1, 1, 0.14]
 
 
 # v6: numbers are written as numerals in the captions; the voice says the words.
@@ -118,43 +135,69 @@ def is_quote(items):
 
 def build(b: Batch, parent, total):
     q_in, q_end = quote_span()
+    words = json.load(open(os.path.join(ROOT, "timings_v5.json")))["words"]
+    ends = {w["start"]: w["end"] for w in words}
+    fade, n = round(0.18 * 30), round(0.75 * 30)
     for t0, t1, items in phrases():
         if is_quote(items):
             build_quote(b, parent, items)
             continue
         f_end = F(t1) if t1 is not None else total
         widths = [width(w) for w, _, _ in items]
-        line = sum(widths) + GAP * (len(items) - 1)
-        k = min(1.0, MAX_W / line)          # shrink a phrase that would not fit
-        size = round(SIZE * k)
-        x = 540 - line * k / 2
-        for (word, onset, accent), w in zip(items, widths):
-            w *= k
-            cx = x + w / 2
+        gap = space()
+        line = sum(widths) + gap * (len(items) - 1)
+        k = min(1.0, MAX_W / (line * SX))   # shrink a phrase that would not fit
+        size = SIZE * k
+        fill, glow = caption_color(t0, t1)
+        # one group per phrase carries its exit (a fade into the next phrase, or a dim on a pause); groups
+        # run their children on the group's clock, so it spans the film like the TEXT group
+        grp = b.group(f"caption '{' '.join(w for w, _, _ in items)}'", 0, TOTAL_F(), parent=parent)
+        f_first = max(q_end, F(items[0][1])) if q_in <= F(items[0][1]) < q_end else F(items[0][1])
+        last_end = ends[items[-1][1]]
+        if t1 is not None and t1 - last_end > PAUSE:
+            f_dim = F(last_end)
+            keys = [(f_first, 100, "linear"), (f_dim, 100, "linear"), (f_dim + round(0.15 * 30), 30, "linear"),
+                    (f_end - fade, 30, "linear"), (f_end, 0, "easeInOutSine")]
+        elif t1 is not None:
+            keys = [(f_first, 100, "linear"), (f_end - fade, 100, "linear"), (f_end, 0, "easeInOutSine")]
+        else:
+            keys = [(f_first, 100, "linear")]
+        clean = []
+        for kf in keys:                         # a phrase pushed late by the quote can be shorter than its fade
+            if not clean or kf[0] > clean[-1][0]:
+                clean.append(kf)
+        b.keys(grp, "opacity", clean, 0)
+        x = 540 - line * k / 2                  # unscaled left edge; the 1.067 scale is about x 540
+        for (word, onset, _), w in zip(items, widths):
             f0 = F(onset)
-            if q_in <= f0 < q_end:          # spoken while the quote block still holds: appears as it clears
+            if q_in <= f0 < q_end:              # spoken while the quote block still holds: appears as it clears
                 f0 = q_end
             lid = b.nid()
-            box_w = w + 80
-            lx = cx + abs(TRACKING) / 1000 * size / 2      # trailing tracking: shift the box so the ink centres
-            b.add({"type": "createFxTextLayer", "layerId": lid, "name": f"cap {word}", "parentLayerId": parent,
-                   "activeRange": rng(f0, f_end), "transform": xf((lx, CENTRE_Y), (lx, CENTRE_Y)),
+            box_w = w * k + 200
+            b.add({"type": "createFxTextLayer", "layerId": lid, "name": f"cap {word}", "parentLayerId": grp,
+                   "activeRange": rng(f0, f_end),
+                   "transform": xf((540, CENTRE_Y), (540, CENTRE_Y), (SX * 100, 100), opacity=0),
                    "sourceText": {"text": word, "fontFamily": FAMILY, "fontStyle": STYLE, "fontSize": size,
-                                  "tracking": TRACKING, "leading": size,
-                                  "fillColor": ACCENT if accent else WHITE, "strokeWidth": 0,
-                                  "justification": "center", "boxText": True, "verticalAlign": "center",
-                                  "boxPosition": [lx - box_w / 2, CENTRE_Y - 150], "boxSize": [box_w, 300]}})
-            # v6: a subtle shadow and a subtle glow (asked 16 Dec, "EMPHASIS ON SUBTLE"). Over Hamilton's
-            # white silhouette flicker the shadow stays a denser halo, so the name still reads on white.
-            halo = word in HALO_WORDS
-            if halo:
+                                  "tracking": TRACKING, "leading": size, "fillColor": fill, "strokeWidth": 0,
+                                  "justification": "left", "boxText": True, "verticalAlign": "center",
+                                  "boxPosition": [x, CENTRE_Y - 150], "boxSize": [box_w, 300]}})
+            if word in HALO_WORDS:
                 b.effect(lid, {"type": "dropShadow", "enabled": True, "color": [0, 0, 0, 0.9], "offset": [0, 4],
                                "blurRadius": 26, "spreadRadius": 10, "blendMode": "normal"})
-            else:
-                b.effect(lid, {"type": "dropShadow", "enabled": True, "color": [0, 0, 0, 0.38], "offset": [0, 3],
-                               "blurRadius": 9, "spreadRadius": 0, "blendMode": "multiply"})
-            b.effect(lid, {"type": "glow", "glowThreshold": 45, "glowRadius": 14, "glowIntensity": 0.35})
-            x += w + GAP * k
+            # text-shadow 0 0 0.144em, then the entrance blur over text + shadow (CSS filter order)
+            b.effect(lid, {"type": "dropShadow", "enabled": True, "color": glow, "offset": [0, 0],
+                           "blurRadius": GLOW * k, "spreadRadius": 0, "blendMode": "normal"})
+            blur = b.effect(lid, {"type": "gaussianBlur", "blurriness": BLUR * k * BLUR_PER_SIGMA})
+            op, py, bl = [], [], []
+            for j in range(n + 1):
+                e = PAL(min(1.0, j / (0.75 * 30)))
+                op.append((f0 + j, 100 * e, "linear"))
+                py.append((f0 + j, CENTRE_Y + RISE * k * (1 - e), "linear"))
+                bl.append((f0 + j, BLUR * k * BLUR_PER_SIGMA * (1 - e), "linear"))
+            b.keys(lid, "opacity", op, f0)
+            b.keys(lid, "positionY", py, f0)
+            b.effect_keys(lid, blur, "blurriness", bl, f0)
+            x += (w + gap) * k
 
 
 # ---- the radio quote (v6) -------------------------------------------------------------------------
@@ -169,7 +212,9 @@ Q_FONT = os.path.join(ROOT, "fonts", "TeXGyreHeros-Bold.otf")
 Q_FAMILY, Q_STYLE = "TeX Gyre Heros", "Bold"
 Q_K = 1.5                                   # 720 x 1280 spec -> 1080 x 1920 canvas
 Q_SIZE, Q_LS, Q_LEAD = 125 * Q_K, -0.07, 101 * Q_K
-Q_LEFT, Q_CY, Q_SX = 200 * Q_K, 640 * Q_K, 1.067
+# v7: the block is centred (each line on x 540, scaled about it) and, with the waveform under it, centred
+# on the frame's middle: the user found the left-aligned block and its waveform off centre.
+Q_CY, Q_SX = 880, 1.067
 Q_RISE, Q_BLUR = 34 * Q_K, 14 * Q_K
 Q_COLOR = [0xE6 / 255, 0xE3 / 255, 0xE5 / 255, 1]
 Q_LINES = [["‘My", "car"], ["is"], ["falling"], ["apart.’"]]
@@ -199,7 +244,7 @@ def quote_span():
 
 
 def quote_layout():
-    """[(word, x_left, line_top)] in canvas px, as the browser would lay the block out."""
+    """[(word, x_left, line_top)] in canvas px before the 1.067 scale about x 540: each line centred."""
     f = ImageFont.truetype(Q_FONT, round(Q_SIZE))
     k = Q_SIZE / round(Q_SIZE)
     ls = Q_LS * Q_SIZE
@@ -207,10 +252,12 @@ def quote_layout():
     top = Q_CY - Q_LEAD * len(Q_LINES) / 2
     out = []
     for i, line in enumerate(Q_LINES):
-        x = 0.0
-        for w in line:
-            out.append((w, Q_LEFT + Q_SX * x, top + i * Q_LEAD))
-            x += f.getlength(w) * k + ls * len(w) + space        # inline-block: letter-spacing after every glyph
+        adv = [f.getlength(w) * k + ls * len(w) for w in line]     # inline-block: letter-spacing after every glyph
+        ink = sum(adv) + space * (len(line) - 1) - ls               # less the last glyph's trailing spacing
+        x = 540 - ink / 2
+        for w, a in zip(line, adv):
+            out.append((w, x, top + i * Q_LEAD))
+            x += a + space
     return out
 
 
@@ -229,7 +276,7 @@ def build_quote(b: Batch, parent, items):
         box_w = 1080
         cy = top + Q_LEAD / 2
         b.add({"type": "createFxTextLayer", "layerId": lid, "name": f"quote {word}", "parentLayerId": grp,
-               "activeRange": rng(f0, f_out), "transform": xf((x, cy), (x, cy), (Q_SX * 100, 100), opacity=0),
+               "activeRange": rng(f0, f_out), "transform": xf((540, cy), (540, cy), (Q_SX * 100, 100), opacity=0),
                "sourceText": {"text": word, "fontFamily": Q_FAMILY, "fontStyle": Q_STYLE, "fontSize": Q_SIZE,
                               "tracking": round(Q_LS * 1000), "leading": Q_LEAD, "fillColor": Q_COLOR,
                               "strokeWidth": 0, "justification": "left", "boxText": True, "verticalAlign": "center",
@@ -278,7 +325,7 @@ def quote_waveform(b: Batch, parent, vo_wav, vo_delay):
     order = sorted(range(nb), key=lambda i: i)
     centre = [order[i] for i in (list(range(nb - 2, -1, -2)) + list(range(1, nb, 2)))] if nb > 1 else order
     width = nb * bw + (nb - 1) * gap
-    x0 = Q_LEFT + 4
+    x0 = 540 - width / 2                                    # v7: centred under the centred block
     _, _, top = quote_layout()[-1]
     y = top + Q_LEAD + 95                                   # under the block's last line
     grp = b.group("QUOTE radio waveform (voice-driven)", 0, TOTAL_F(), parent=parent)
@@ -303,6 +350,6 @@ if __name__ == "__main__":
     ps = phrases()
     print(len(ps), "phrases")
     for t0, t1, items in ps:
-        line = sum(width(w) for w, _, _ in items) + GAP * (len(items) - 1)
+        line = (sum(width(w) for w, _, _ in items) + space() * (len(items) - 1)) * SX
         print(f"{t0:6.2f} {' '.join(('*' if a else '') + w for w, _, a in items):32s} {line:5.0f}"
               + ("  SHRINK" if line > MAX_W else ""))
