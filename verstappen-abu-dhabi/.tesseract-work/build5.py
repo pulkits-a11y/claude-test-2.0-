@@ -108,6 +108,7 @@ def main():
         os.remove(PROJECT)
     run("project", "create", "--project", PROJECT, "--width", "1080", "--height", "1920")
     run("project", "import-font", "--project", PROJECT, "--file", os.path.join(ROOT, "fonts", "NimbusSans-Regular.otf"))
+    run("project", "import-font", "--project", PROJECT, "--file", captions5.Q_FONT)
     run("project", "import-asset", "--project", PROJECT, "--file", VO, "--asset-id", "vo5", "--kind", "audio")
     run("project", "import-asset", "--project", PROJECT, "--file", audio5.SONG, "--asset-id", "bgm", "--kind", "audio")
     sfx_files = audio5.prepare_sfx()
@@ -152,6 +153,13 @@ def main():
     b.effect(finish, {"type": "grain", "amount": 0.32, "size": 1.4, "softness": 0.4})
     b.effect(finish, {"type": "vignette", "amount": 0.4, "radius": 0.75, "feather": 0.6})
     text_g = b.group("TEXT (captions)", 0, TOTAL, lid=10)
+    # v6: the radio quote plays in black and white (above the grade, so the warm halation can't tint it)
+    q_in, q_out = captions5.quote_span()
+    bw = b.nid()
+    b.add({"type": "createFxAdjustmentLayer", "layerId": bw, "name": "QUOTE black and white ('My car is falling apart')",
+           "activeRange": rng(q_in, q_out), "transform": xf()})
+    b.effect(bw, {"type": "hueSaturation", "hue": 0, "saturation": -100, "lightness": 0})
+    b.effect(bw, {"type": "brightnessContrast", "brightness": 0, "contrast": 18})
     look = b.nid()
     b.add({"type": "createFxAdjustmentLayer", "layerId": look, "name": "LOOK: bloom + one grade for every shot",
            "activeRange": rng(0, TOTAL), "transform": xf()})
@@ -223,6 +231,7 @@ def main():
            "rect": {"size": [1080, 1920], "fillColor": [0, 0, 0, 1]}})
 
     captions5.build(b, text_g, END_F)
+    captions5.quote_waveform(b, text_g, VO, audio5.VO_DELAY)
     words = json.load(open(os.path.join(ROOT, "timings_v5.json")))["words"]
     snd = audio5.Sound(b, words, captions5.phrases(), scenes5.TRANSITIONS, scenes5.flash_plan(), scenes5.CUTS)
     song_end, clicks = snd.build(None, sfx_files, "vo5", vo_ms())

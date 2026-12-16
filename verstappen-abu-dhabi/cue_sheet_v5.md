@@ -13,6 +13,7 @@ Times are seconds on the video's timeline. Gains are each cue's layer gain (the 
 |   2.74 | SFX | click.wav (mouse_click.mp3) | caption: than | -10 dB |
 |   2.90 | SFX | glitch_32.wav (glitch_text_32.wav) | Hamilton's silhouette strobe starts | -8 dB |
 |   3.14 | SFX | glitch_19.wav (glitch_text_19.wav) | strobe on 'Hamilton' | -6 dB |
+|   3.76 | SFX | riser_open.wav (riser_granular_01.wav stretched + riser_faster.wav) | opening riser from 0:00, peaks and stops dead as the music cuts on 'Then,' | -4 dB |
 |   3.78 | SFX | wh_mini14.wav (whoosh_deep_mini_14.wav) | burn transition into Max (music out) | -7 dB |
 |   4.02 | SFX | click.wav (mouse_click.mp3) | caption: Max Verstappen | -10 dB |
 |   5.12 | BGM | Mitski, song 38.75-55.03 s | slam on 'happened.'; radio-thin dip under the quote; sinks and closes, then cuts dead on 'race for,' | bed -19 dB |
@@ -38,7 +39,7 @@ Times are seconds on the video's timeline. Gains are each cue's layer gain (the 
 |  14.26 | SFX | wh_mini09.wav (whoosh_deep_mini_09.wav) | burn transition | -8 dB |
 |  15.22 | SFX | click.wav (mouse_click.mp3) | caption: left, and | -10 dB |
 |  15.62 | SFX | click.wav (mouse_click.mp3) | caption: he’s only in | -10 dB |
-|  16.18 | SFX | click.wav (mouse_click.mp3) | caption: fifth position. | -10 dB |
+|  16.18 | SFX | click.wav (mouse_click.mp3) | caption: 5th position. | -10 dB |
 |  16.90 | SFX | wh_mini01.wav (whoosh_deep_mini_01.wav) | burn transition | -8 dB |
 |  17.38 | SFX | click.wav (mouse_click.mp3) | caption: like Antonelli | -10 dB |
 |  18.34 | SFX | click.wav (mouse_click.mp3) | caption: had already won | -10 dB |
@@ -57,7 +58,7 @@ Times are seconds on the video's timeline. Gains are each cue's layer gain (the 
 |  24.02 | SFX | click.wav (mouse_click.mp3) | caption: his uncle, | -10 dB |
 |  24.42 | SFX | click.wav (mouse_click.mp3) | caption: and he promised | -10 dB |
 |  25.06 | SFX | click.wav (mouse_click.mp3) | caption: his family | -10 dB |
-|  25.54 | SFX | click.wav (mouse_click.mp3) | caption: one thing, | -10 dB |
+|  25.54 | SFX | click.wav (mouse_click.mp3) | caption: 1 thing, | -10 dB |
 |  25.94 | SFX | click.wav (mouse_click.mp3) | caption: which is that | -10 dB |
 |  26.34 | SFX | click.wav (mouse_click.mp3) | caption: he’d win | -10 dB |
 |  26.82 | SFX | click.wav (mouse_click.mp3) | caption: this one | -10 dB |
@@ -71,10 +72,10 @@ Times are seconds on the video's timeline. Gains are each cue's layer gain (the 
 |  29.62 | SFX | wh_mini13.wav (whoosh_deep_mini_13.wav) | whip pan | -11 dB |
 |  30.10 | SFX | wh_27.wav (whoosh_27.wav) | whip pan | -11 dB |
 |  30.74 | SFX | wh_mini01.wav (whoosh_deep_mini_01.wav) | flash transition | -8 dB |
-|  31.30 | SFX | click.wav (mouse_click.mp3) | caption: one car left. | -10 dB |
+|  31.30 | SFX | click.wav (mouse_click.mp3) | caption: 1 car left. | -10 dB |
 |  32.02 | SFX | click.wav (mouse_click.mp3) | caption: Oscar Piastri. | -10 dB |
 |  33.06 | SFX | click.wav (mouse_click.mp3) | caption: With just | -10 dB |
-|  33.38 | SFX | click.wav (mouse_click.mp3) | caption: one lap left, | -10 dB |
+|  33.38 | SFX | click.wav (mouse_click.mp3) | caption: 1 lap left, | -10 dB |
 |  34.10 | SFX | click.wav (mouse_click.mp3) | caption: Max goes | -10 dB |
 |  34.66 | SFX | click.wav (mouse_click.mp3) | caption: for the gap… | -10 dB |
 |  34.82 | SFX | wh_mini13.wav (whoosh_deep_mini_13.wav) | whip pan | -11 dB |

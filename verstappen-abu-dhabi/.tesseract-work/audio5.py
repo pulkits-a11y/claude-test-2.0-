@@ -37,6 +37,7 @@ BED = 0.113             # music under speech, about -19 dB: ~12 dB under the voi
 VO_TRIM_DB = 6.0        # voice-only measured -21.4 LUFS before this trim
 SFX_TRIM_DB = 0.0
 MASTER_IN_DB = 1.8      # gain into the master limiter, set from the measured mix to land at -14 LUFS
+RISER_OPEN_DB = -4.0    # v6 opening riser: well up in the mix, as asked
 
 # file: (source file in sfx/raw, transient offset s = where its hit/peak is, keep s)
 SFX = {
@@ -70,9 +71,39 @@ def db(x):
     return 10 ** (x / 20)
 
 
+RISER_OPEN_PEAK = 3.72   # s into riser_open.wav where it peaks (and stops dead)
+
+
+def make_riser_open():
+    """The opening riser (v6, asked for 16 Dec: 'a very hearable riser at 0:00'). No riser in the Drive
+    libraries is longer than 1.3 s, so: the granular riser stretched 2.85x (rubberband, pitch kept) to
+    3.7 s, with the fast riser stacked on its last second. Both peak together and stop dead, so the riser
+    sucks into the silence when the music cuts on 'Then,'."""
+    dst = os.path.join(SFX_DIR, "riser_open.wav")
+    if os.path.exists(dst):
+        return dst
+    gran, fast = os.path.join(SFX_RAW, "riser_granular_01.wav"), os.path.join(SFX_RAW, "riser_faster.wav")
+    fast_at = RISER_OPEN_PEAK - 1.04
+    fc = (f"[0:a]aresample=48000,atrim=0:1.30,rubberband=tempo=0.3514:transients=smooth:window=long,"
+          f"aformat=channel_layouts=stereo,adelay=20|20,volume=1.0[g];"
+          f"[1:a]aresample=48000,atrim=0:1.04,aformat=channel_layouts=stereo,volume=0.63,"
+          f"adelay={int(fast_at * 1000)}|{int(fast_at * 1000)}[f];"
+          f"[g][f]amix=inputs=2:normalize=0,atrim=0:{RISER_OPEN_PEAK + 0.01:.3f},"
+          # lift the start (+30 dB at 0 s, easing to 0 dB at the peak) so it is heard from the first frame
+          f"volume='pow(10,1.5*pow(1-t/{RISER_OPEN_PEAK},1.2))':eval=frame,"
+          f"afade=t=out:st={RISER_OPEN_PEAK - 0.006:.3f}:d=0.016,loudnorm=I=-14:TP=-1:LRA=11:linear=true")
+    subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", gran, "-i", fast, "-filter_complex", fc,
+                           "-ar", "48000", "-c:a", "pcm_s16le", dst])
+    return dst
+
+
 def prepare_sfx():
     """Trim each cue to what is heard (5 ms fade in, 30 ms fade out) as 48 kHz WAV in sfx/."""
     out = {}
+    dst = make_riser_open()
+    d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                       "-of", "csv=p=0", dst], text=True))
+    out["riser_open"] = (dst, RISER_OPEN_PEAK, int(d * 1000))
     for key, (fn, off, keep) in SFX.items():
         dst = os.path.join(SFX_DIR, f"{key}.wav")
         if not os.path.exists(dst):
@@ -259,7 +290,8 @@ class Sound:
             src0, start = -start, 0.0
         dur_s = (dur or d_ms / 1000) - src0
         lid = self.layer(f"SFX {key} @ {t:.2f}s", f"sfx_{key}", start, dur_s, src0, d_ms, db(gain_db + SFX_TRIM_DB), parent)
-        self.cues.append((t, "SFX", f"{key}.wav ({SFX[key][0]})", why, f"{gain_db:+.0f} dB"))
+        src = SFX[key][0] if key in SFX else "riser_granular_01.wav stretched + riser_faster.wav"
+        self.cues.append((t, "SFX", f"{key}.wav ({src})", why, f"{gain_db:+.0f} dB"))
         if structural:
             self.events.append(t)
         return lid
@@ -269,6 +301,7 @@ class Sound:
         c = self.cue
         # the hook
         c(parent, "hit_snap", 0.02, -10, "first frame: a hard open")
+        c(parent, "riser_open", T["then"] - 0.02, RISER_OPEN_DB, "opening riser from 0:00, peaks and stops dead as the music cuts on 'Then,'")
         c(parent, "glitch_32", on("lewis") , -8, "Hamilton's silhouette strobe starts")
         c(parent, "glitch_19", on("hamilton"), -6, "strobe on 'Hamilton'")
         # Then, Max Verstappen happened.

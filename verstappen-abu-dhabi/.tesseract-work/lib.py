@@ -15,6 +15,7 @@ EASE = {
     "linear": None,
     "easeInOutQuad": (0.45, 0, 0.55, 1),
     "easeOutQuad": (0.5, 1, 0.89, 1),
+    "easeInOutSine": (0.37, 0, 0.63, 1),
     "easeInQuad": (0.11, 0, 0.5, 0),
     "easeInOutCubic": (0.65, 0, 0.35, 1),
     "easeInCubic": (0.32, 0, 0.67, 0),
@@ -90,6 +91,16 @@ class Batch:
     def scale_keys(self, layer, keys, layer_start_frame=0):
         self.keys(layer, "scaleX", keys, layer_start_frame)
         self.keys(layer, "scaleY", keys, layer_start_frame)
+
+    def effect_keys(self, layer, effect_id, param, keys, layer_start_frame=0):
+        """Keyframes on one effect parameter: keys as in keys()."""
+        kfs = []
+        for i, (f, v, e) in enumerate(sorted(keys, key=lambda k: k[0])):
+            self.kf_seq += 1
+            kfs.append({"id": f"k{self.kf_seq}", "layerTime": ms(f) - ms(layer_start_frame),
+                        "value": {"type": "float", "value": float(v)}, "easing": easing(e if i else "linear")})
+        self.add({"type": "setFxLayerEffectParamAnimator", "layerId": layer, "effectId": effect_id, "paramName": param,
+                  "dependencies": [], "animator": {"type": "keyframes", "enabled": True, "keyframes": kfs}})
 
     def effect(self, layer, eff, eid=None):
         eid = eid or self.nid()
