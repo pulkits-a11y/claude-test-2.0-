@@ -1,0 +1,214 @@
+"""Build v4 of Verstappen-AbuDhabi.tsrct (16 Dec changes on top of v3):
+
+- flashes on nearly every cut (scenes4.flash_plan), on top of v3's flash, burn, leak and whip;
+- new captions (captions4): Archivo condensed black capitals, amber key words, word by word;
+- the dark-room shots of Max moved after the win, sad shots under "nothing left to race for";
+- Hamilton's silhouette strobes white on black as his name is said (a person matte made with MODNet);
+- the RawCanvas R mark top-left, lowered clear of Instagram's top-left button;
+- one grade for the whole video (LOOK), then grain and a vignette over everything but the logo (FINISH).
+
+usage: python3 build4.py   (recreates the project, imports, applies one action batch)
+"""
+import json, os, subprocess, sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from lib import Batch, rng, ms, xf
+import footage as fo
+import scenes4, captions4, transitions
+
+ROOT = fo.ROOT
+PROJECT = os.path.join(ROOT, "Verstappen-AbuDhabi.tsrct")
+WORK = os.path.join(ROOT, ".tesseract-work")
+T = fo.TSRCT
+TOTAL = scenes4.TOTAL
+F = scenes4.F
+VO = os.path.join(ROOT, "voiceover/v3/VO3_115.wav")
+LOGO = os.path.join(ROOT, "brand/rawcanvas_R_white.png")      # 394 x 400, white on transparent
+DIMS_PATH = os.path.join(WORK, "dims_v4.json")
+
+
+def caption_band_dim(s):
+    """Dim for a shot from its caption band (canvas x 72-1008, y 860-1060) in the shot's middle frame,
+    measured on the select: 35 % if the band's median luma >= 0.55, 25 % if >= 0.42 or its 75th
+    percentile >= 0.65 (the v3 rule, measured there on renders), else none."""
+    import numpy as np
+    from PIL import Image
+    rect, _, _ = fo.frame_rect(s)
+    t = s["handle"] + (s["f1"] - s["f0"]) / 60 * s.get("rate", 1.0)
+    png = os.path.join("/tmp", f"band_{os.getpid()}.png")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", s["select"], "-frames:v", "1", png], check=True)
+    im = np.asarray(Image.open(png).convert("L"), dtype=np.float32) / 255
+    kx, ky = s["w"] / rect["width"], s["h"] / rect["height"]
+    x0, x1 = int(max(0, (72 - rect["x"]) * kx)), int(min(s["w"], (1008 - rect["x"]) * kx))
+    y0, y1 = int(max(0, (860 - rect["y"]) * ky)), int(min(s["h"], (1060 - rect["y"]) * ky))
+    band = im[y0:y1, x0:x1]
+    med, p75 = float(np.median(band)), float(np.percentile(band, 75))
+    return 35 if med >= 0.55 else 25 if (med >= 0.42 or p75 >= 0.65) else 0
+
+# Hamilton's close-up (VO 2.70, "than Lewis Hamilton") and its person matte: white on black, same frames as
+# its select (made with MODNet portrait matting, kept to the largest figure; see README).
+HAM_T = 2.70
+HAM_MATTE = os.path.join(ROOT, "selects/v3_04_B44_212.30_matte.mp4")
+
+# Logo: the vertical keep-out from the house spec (x 72, 80 px tall), lowered from y 236 to 256 so it
+# sits clear of Instagram's top-left controls.
+LOGO_X, LOGO_TOP, LOGO_H = 72, 256, 80
+
+fo.CRF = 20          # keeps the .tsrct under GitHub's 100 MB limit with ~80 selects
+fo.HANDLE = 0.3
+
+
+def run(*args):
+    r = subprocess.run([T, *args], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(" ".join(args) + "\n" + r.stdout + r.stderr)
+    return json.loads(r.stdout) if r.stdout.strip().startswith("{") else r.stdout
+
+
+def vo_ms():
+    out = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", VO],
+                                  text=True)
+    return int(float(out) * 1000)
+
+
+def silhouette_strobe(b, foot, ham):
+    """A copy of Hamilton's shot made of his matte (white figure on black) laid over it. On the strobe
+    frames the picture flips to his white silhouette on black; hold keys strobe it on the name, then it
+    dissolves back into the footage. (Screening it over the shot doesn't read: his backdrop is near-white.)"""
+    m = dict(ham)
+    m["id"] = ham["id"] + "m"
+    m["asset"] = "v_ham_matte"
+    m["what"] = "Hamilton silhouette (matte)"
+    lid = fo.place(b, m, foot, broadcast_fx=False)
+    b.effect(lid, {"type": "glow", "glowThreshold": 40, "glowRadius": 60, "glowIntensity": 1.0})
+    lewis, hamilton = F(2.92), F(3.22)
+    keys = [(ham["f0"], 0, "linear"),
+            (lewis, 100, "hold"), (lewis + 2, 0, "hold"), (lewis + 4, 100, "hold"), (lewis + 5, 0, "hold"),
+            (lewis + 7, 100, "hold"), (hamilton, 100, "hold"), (hamilton + 9, 0, "easeOutQuad")]
+    b.keys(lid, "opacity", keys, ham["f0"])
+    return lid
+
+
+def main():
+    if os.path.exists(PROJECT):
+        os.remove(PROJECT)
+    run("project", "create", "--project", PROJECT, "--width", "1080", "--height", "1920")
+    run("project", "import-font", "--project", PROJECT, "--file", os.path.join(ROOT, "fonts", "Archivo-VF.ttf"))
+    run("project", "import-asset", "--project", PROJECT, "--file", VO, "--asset-id", "vo3", "--kind", "audio")
+    run("project", "import-asset", "--project", PROJECT, "--file", LOGO, "--asset-id", "logo_r", "--kind", "image")
+    run("project", "import-video", "--project", PROJECT, "--file", HAM_MATTE, "--asset-id", "v_ham_matte")
+
+    shots = scenes4.shots()
+    for s in shots:
+        if s["src"] == "BLACK":
+            continue
+        s["in"] = s.pop("in_")
+        fo.make_select(s)
+        fo.import_select(PROJECT, s)
+    dims = json.load(open(DIMS_PATH)) if os.path.exists(DIMS_PATH) else {}
+    for s in shots:
+        if s["src"] != "BLACK":
+            key = os.path.basename(s["select"])
+            if key not in dims:
+                dims[key] = caption_band_dim(s)
+            s["band_dim"] = dims[key]
+    json.dump(dims, open(DIMS_PATH, "w"), indent=1, sort_keys=True)
+
+    b = Batch()
+    b.add({"type": "updateFxComposition", "startTimeMs": 0, "durationMs": ms(TOTAL)})
+    # Root order, top first: LOGO, FINISH (grain, vignette), TEXT, LOOK (bloom + grade), FOOTAGE, audio, black.
+    logo = b.nid()
+    k = LOGO_H / 400
+    cx, cy = LOGO_X + 394 * k / 2, LOGO_TOP + LOGO_H / 2
+    b.add({"type": "createFxImageLayer", "layerId": logo, "name": "LOGO RawCanvas R (top-left, never animated)",
+           "activeRange": rng(0, TOTAL), "transform": xf((394 / 2, 400 / 2), (cx, cy), k * 100),
+           "source": {"assetId": "logo_r"}})
+    finish = b.nid()
+    b.add({"type": "createFxAdjustmentLayer", "layerId": finish, "name": "FINISH: grain + vignette (over text)",
+           "activeRange": rng(0, TOTAL), "transform": xf()})
+    b.effect(finish, {"type": "grain", "amount": 0.32, "size": 1.4, "softness": 0.4})
+    b.effect(finish, {"type": "vignette", "amount": 0.4, "radius": 0.75, "feather": 0.6})
+    text_g = b.group("TEXT (captions)", 0, TOTAL, lid=10)
+    look = b.nid()
+    b.add({"type": "createFxAdjustmentLayer", "layerId": look, "name": "LOOK: bloom + one grade for every shot",
+           "activeRange": rng(0, TOTAL), "transform": xf()})
+    # Bloom like DgnPgKytZAl: highlights glow and bleed warm.
+    b.effect(look, {"type": "glow", "glowThreshold": 55, "glowRadius": 40, "glowIntensity": 0.8})
+    b.effect(look, {"type": "halation", "threshold": 0.7, "radius": 30, "intensity": 0.45,
+                    "tintRed": 1.0, "tintGreen": 0.45, "tintBlue": 0.2})
+    # One grade across every source: a little contrast, softer highlights, deeper blacks, less saturation,
+    # then a split tone (teal shadows, warm highlights) so broadcast, fan and reel footage read as one film.
+    b.effect(look, {"type": "primaryGrade", "semanticVersion": 1, "temperature": 0.05, "tint": 0.0,
+                    "exposure": 0.0, "contrast": 0.12, "highlights": -0.1, "shadows": -0.04, "whites": 0.0,
+                    "blacks": -0.05, "saturation": -0.12, "vibrance": 0.05})
+    b.effect(look, {"type": "tonalColor", "semanticVersion": 1, "globalRed": 0, "globalGreen": 0, "globalBlue": 0,
+                    "shadowsRed": -0.04, "shadowsGreen": 0.0, "shadowsBlue": 0.05,
+                    "midtonesRed": 0.01, "midtonesGreen": 0.0, "midtonesBlue": -0.01,
+                    "highlightsRed": 0.05, "highlightsGreen": 0.02, "highlightsBlue": -0.04})
+    foot = b.group("FOOTAGE (+ transitions)", 0, TOTAL)
+
+    for s in shots:
+        if s["src"] == "BLACK":
+            lid = b.nid()
+            b.add({"type": "createFxRectLayer", "layerId": lid, "name": f"{s['id']} {s['what']}", "parentLayerId": foot,
+                   "insertIndex": 0, "activeRange": rng(s["f0"], s["f1"]), "transform": xf(),
+                   "rect": {"size": [1080, 1920], "fillColor": [0, 0, 0, 1]}})
+            s["layer"] = lid
+            continue
+        n = s["f1"] - s["f0"]
+        if n >= 9:
+            # A slow push on every shot long enough to read it, still moving at the cut (easeOutQuad).
+            s["push"] = [(s["f0"], 100, "linear"), (s["f1"], 100 + min(6, 0.25 * n), "easeOutQuad")]
+        fo.place(b, s, foot, broadcast_fx=False)
+        # Caption contrast: a black solid over shots whose caption band is bright (caption_band_dim).
+        dim = max(s.get("dim", 0), s.get("band_dim", 0))
+        if dim:
+            d = b.nid()
+            b.add({"type": "createFxRectLayer", "layerId": d, "name": f"{s['id']} dim {dim} %", "parentLayerId": foot,
+                   "insertIndex": 0, "activeRange": rng(s["f0"], s["f1"]), "transform": xf(opacity=dim),
+                   "rect": {"size": [1080, 1920], "fillColor": [0, 0, 0, 1]}})
+        if s["t"] == HAM_T:
+            silhouette_strobe(b, foot, s)
+
+    order = list(shots)
+    for kind, t in scenes4.TRANSITIONS:
+        f = F(t)
+        if kind == "flash":
+            transitions.flash(b, foot, f)
+        elif kind == "burn":
+            transitions.burn(b, foot, f)
+        elif kind == "leak":
+            transitions.leak(b, foot, f)
+        elif kind == "whip":
+            i = next(k for k, s in enumerate(order) if s["f0"] == f)
+            transitions.whip(b, order[i - 1], order[i], f)
+    for t, kind in scenes4.flash_plan():
+        f = F(t)
+        if kind == "hard":
+            transitions.flash(b, foot, f, n=3, peak=85)
+        elif kind == "quick":
+            transitions.flash(b, foot, f, n=2, peak=65)
+        elif kind == "soft":
+            transitions.flash(b, foot, f, n=5, peak=40)
+        elif kind == "double":
+            transitions.flicker(b, foot, f)
+
+    captions4.build(b, text_g, TOTAL)
+    vo = b.nid()
+    d = vo_ms()
+    b.add({"type": "createFxAudioLayer", "layerId": vo, "name": "VO3 (gaps cut, 115 %)",
+           "activeRange": {"start": ms(scenes4.VO_OFF), "duration": d}, "sourceRange": {"start": 0, "duration": d},
+           "sourceIntrinsicDuration": d, "volume": 1.0, "source": {"assetId": "vo3"}})
+    bg = b.nid()
+    b.add({"type": "createFxRectLayer", "layerId": bg, "name": "BLACK background", "activeRange": rng(0, TOTAL),
+           "transform": xf(), "rect": {"size": [1080, 1920], "fillColor": [0, 0, 0, 1]}})
+
+    path = os.path.join(WORK, "edits_v4.json")
+    json.dump(b.actions, open(path, "w"), indent=0)
+    print(f"{len(b.actions)} actions, {TOTAL} frames")
+    r = subprocess.run([T, "project", "apply", "--project", PROJECT, "--actions", path], capture_output=True, text=True)
+    print(r.stdout[-600:], r.stderr[-3000:])
+
+
+if __name__ == "__main__":
+    main()

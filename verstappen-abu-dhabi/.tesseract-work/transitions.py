@@ -86,3 +86,14 @@ def build(b: Batch, groups, shots, transitions):
             leak(b, groups[scene], f)
         elif kind == "whip":
             whip(b, by_id[t[3]], by_id[t[4]], f)
+
+
+def flicker(b: Batch, parent, f, peak=90):
+    """A double strobe on the cut: on for 1 frame, off for 1, on again and fading over 3 (hold keys)."""
+    lid = b.nid()
+    b.add({"type": "createFxRectLayer", "layerId": lid, "name": f"FLICKER {f}", "parentLayerId": parent,
+           "insertIndex": 0, "activeRange": rng(f, f + 6), "transform": xf(),
+           "rect": {"size": [W, H], "fillColor": [1.0, 0.97, 0.93, 1]}})
+    b.keys(lid, "opacity", [(f, peak, "linear"), (f + 1, 0, "hold"), (f + 2, peak * 0.8, "hold"),
+                            (f + 6, 0, "easeOutQuad")], f)
+    return lid

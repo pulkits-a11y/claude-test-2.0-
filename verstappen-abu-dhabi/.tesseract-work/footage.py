@@ -26,7 +26,7 @@ def make_select(shot):
     srcdur = (shot["f1"] - shot["f0"]) / 30 * shot.get("rate", 1.0)
     start = max(0.0, shot["in"] - HANDLE)
     shot["handle"] = shot["in"] - start
-    tag = f"_{shot['in']:.2f}" if shot["id"].startswith("v3_") else ""   # v3: the in-point is in the name, so a changed in-point never reuses a stale select
+    tag = f"_{shot['in']:.2f}" if shot["id"].startswith(("v3_", "v4_")) else ""   # v3: the in-point is in the name, so a changed in-point never reuses a stale select
     out = os.path.join(ROOT, "selects", f"{shot['id'].replace('.', '_')}_{shot['src']}{tag}.mp4")
     if not os.path.exists(out):
         subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.3f}", "-i", src,
