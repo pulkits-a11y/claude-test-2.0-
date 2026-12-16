@@ -1,0 +1,22 @@
+[
+  {"type":"createFxRectLayer","compositionId":"main","layerId":10,"name":"Background",
+   "activeRange":{"start":0,"duration":3000},
+   "transform":{"anchorPoint":[0,0],"position":[0,0],"scale":[100,100],"rotation":0,"opacity":100},
+   "rect":{"size":[1920,1080],"fillColor":[0.04,0.05,0.09,1]}},
+  {"type":"createFxRectLayer","compositionId":"main","layerId":1,"name":"Card","insertIndex":0,
+   "activeRange":{"start":0,"duration":3000},
+   "transform":{"anchorPoint":[300,100],"position":[960,540],"scale":[100,100],"rotation":0,"opacity":100},
+   "rect":{"size":[600,200],"fillColor":[0.05,0.35,0.95,1]}},
+  {"type":"createFxRectLayer","compositionId":"main","layerId":2,"name":"Accent","insertIndex":0,
+   "activeRange":{"start":0,"duration":3000},
+   "transform":{"anchorPoint":[100,100],"position":[960,540],"scale":[100,100],"rotation":0,"opacity":100},
+   "rect":{"size":[200,200],"fillColor":[1,0.7,0.1,1]}},
+  {"type":"setFxPropertyKeyframes","compositionId":"main","property":{"layerId":1,"propertyType":"opacity"},
+   "keyframes":[
+     {"id":"card-op-0","layerTime":0,"value":{"type":"float","value":0},"easing":{"type":"linear"}},
+     {"id":"card-op-1","layerTime":500,"value":{"type":"float","value":100},"easing":{"type":"cubicBezier","x1":0.2,"y1":0,"x2":0.2,"y2":1}}]},
+  {"type":"setFxPropertyKeyframes","compositionId":"main","property":{"layerId":2,"propertyType":"rotation"},
+   "keyframes":[
+     {"id":"acc-rot-0","layerTime":0,"value":{"type":"float","value":0},"easing":{"type":"linear"}},
+     {"id":"acc-rot-1","layerTime":3000,"value":{"type":"float","value":180},"easing":{"type":"cubicBezier","x1":0.4,"y1":0,"x2":0.2,"y2":1}}]}
+]

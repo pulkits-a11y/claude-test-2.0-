@@ -1,0 +1,193 @@
+[
+{
+"id": "3.1",
+"file": "B08",
+"in_s": 125.56,
+"head_end": 138.84,
+"cx": 600,
+"cy": 420,
+"note": "dusk aerial, Yas hotel (purple gridshell) + marina tower, circuit lights behind. 'See more at Formula1.com' box grows in from x>1026,y880-960 from 125.56; F1 logo x120-270 y830-960. Alt 130.00 cx 900 (drone rises, more circuit; caption bottom-right)"
+},
+{
+"id": "3.2",
+"file": "B14",
+"in_s": 642.0,
+"head_end": 644.8,
+"cx": 1040,
+"cy": 440,
+"note": "parc ferme arrival, RB nose-on, Max helmet visor down in cockpit (helmet ~945-1140 x, 360-495 y); 'VERSTAPPEN RADIO' tag x1580-1830 y470-590. Medium-tight, scale up. Alt 622.10 (take to 638.11) rear onboard tight on Max helmet + #3 MAX VERSTAPPEN cover, cool-down lap"
+},
+{
+"id": "3.3",
+"file": "B14",
+"in_s": 412.1,
+"head_end": 412.81,
+"cx": 1150,
+"cy": 590,
+"note": "night, Max RB side-on at speed, camera panning (Russell-vs-Verstappen battle strip y>930 confirms Max). Car x~780-1800 at 412.3"
+},
+{
+"id": "4.1",
+"file": "B14",
+"in_s": 233.9,
+"head_end": 235.87,
+"cx": 880,
+"cy": 430,
+"note": "lap 16 dusk, wide: lone RB coming toward camera, Mercedes ~2 s ahead already gone. Probably Max (out-lap after lap-15 stop, chasing Russell) but Hadjar also pitted lap 16 - identity not proven"
+},
+{
+"id": "4.2",
+"file": "B12",
+"in_s": 57.4,
+"head_end": 58.83,
+"cx": 1020,
+"cy": 700,
+"note": "T-cam on Red Bull, QUALIFYING (follows 'No grip. Completely no grip' radio card which ends 57.3). Small HUD top + position ladder x1700-1850; subtitle bottom. No race onboard in B12 without big overlays (218.23-222.23 has a quote card over upper half)"
+},
+{
+"id": "4.3",
+"file": "B12",
+"in_s": 82.85,
+"head_end": 84.93,
+"cx": 950,
+"cy": 430,
+"note": "NOT IN B14 (no pit-wall/garage shot). Alt from B12: GP Lambiase at screens with headset (F1 archive, qualifying weekend), subtitle bottom, P4 ladder right"
+},
+{
+"id": "4.4",
+"file": "B15",
+"in_s": 62.4,
+"head_end": 285.1,
+"cx": 960,
+"cy": 195,
+"note": "Max solo mid-shot, talking (mouth moving 62.4-63.4), cap on, face x870-1050 y105-285"
+},
+{
+"id": "4.5",
+"file": "B13",
+"in_s": 0.0,
+"head_end": 3.17,
+"cx": 304,
+"cy": 560,
+"note": "onboard over Max helmet, lap 30/58 P4, burned word captions MY(0)/CAR(0.5)/FALLING(1.0)/APART(1.5) centre y~540; header text y80-260, '2026 Abu Dhabi GP' + flag y780-960 (all B13 frames have these)"
+},
+{
+"id": "4.6",
+"file": "B12",
+"in_s": 235.3,
+"head_end": 241.83,
+"cx": 1020,
+"cy": 600,
+"note": "cockpit onboard lap 29, speed 98->63 km/h (slowing), dim; 'THE PIT WALL SEES' header x90-930 y150-240, 'STEERING FAILING' tag appears 236.3; subtitle bottom"
+},
+{
+"id": "4.7",
+"file": "B14",
+"in_s": 193.6,
+"head_end": 195.1,
+"cx": 1000,
+"cy": 520,
+"note": "Max's LAP 15 stop (graphic 'VERSTAPPEN IN PIT'), crew round car, nose-on, front jack. B14 has NO lap ~34/35 Max stop. Real lap-34 softs stop is B12 263.00 (take 260.13-265.27, 'SOFTS' tag x90-600 y315-525, car cx 930)"
+},
+{
+"id": "7.5",
+"file": "B14",
+"in_s": 580.44,
+"head_end": 584.05,
+"cx": 830,
+"cy": 460,
+"note": "LIVE lap 57/58 Turn 9: Max alongside Piastri on inside at 580.8, ahead 581.2, clear 581.6. Cars x~600-1140; leaderboard x60-330 + Russell onboard inset x90-495 y330-510 on left. Backup replay angle 588.68 (take 588.65-591.16) with battle strip at bottom"
+},
+{
+"id": "7.7",
+"file": "B14",
+"in_s": 617.76,
+"head_end": 621.85,
+"cx": 890,
+"cy": 640,
+"note": "lap 58 front straight: chequered flag waved on pit wall (x~600,y~520) as Max (car x~1150,y~720) arrives; leaderboard flag icon 617.95. Lower third 'VERSTAPPEN 3' x720-1200 y920-1020; leaderboard x80-320"
+},
+{
+"id": "7.8f",
+"file": "B14",
+"in_s": 651.12,
+"head_end": 652.1,
+"cx": 900,
+"cy": 400,
+"note": "parc ferme, helmet in hand, Max points finger to sky, fireworks; face (810,390), hand (1110,230); 'RACE WINNER' tag x1590-1830. Alt 660.40 (take 660.03-664.76) arm raised to crowd, cx 1000 cy 400. No in-car fist on B14 onboard. Other alt: B33 249.18 (fan vlog, take 249.08-261.63) Max on podium, arm up with trophy, face (1480,300), cx 1420 cy 400, no text"
+},
+{
+"id": "T-ANT",
+"file": "B14",
+"in_s": 542.41,
+"head_end": 548.31,
+"cx": 850,
+"cy": 450,
+"note": "Antonelli Mercedes #12 close on track after passing Norris, 'ANTONELLI UP TO 3RD' strip at bottom. No Antonelli face close-up in B14. Face option outside B14: B15 500.0 (Antonelli solo presser, take 443.27-580.10, face ~1110,230)"
+},
+{
+"id": "C01",
+"file": "B14",
+"in_s": 447.61,
+"bbox": [
+1000,
+270,
+1220,
+465
+],
+"heading": "nose toward camera (down), ~5 deg right",
+"note": "Max RB (battle graphic ANT vs VER, lap 49), high crane ~50-60 deg down at Turn 5, plain tarmac, sharp; Antonelli Mercedes alongside left (no overlap). Alt 448.21 bbox 990,200,1420,495, nose down-right ~25 deg below horizontal, larger"
+},
+{
+"id": "C02",
+"file": "B14",
+"in_s": 594.2,
+"bbox": [
+1050,
+304,
+1390,
+550
+],
+"heading": "nose toward camera (down)",
+"note": "Russell #63 (graphic '5 RUSSELL 63'), REPLAY, same Turn-5 high camera, plain tarmac, separated from Norris on its left. Alt 595.70 bbox 976,210,1284,500"
+},
+{
+"id": "C03",
+"file": "B14",
+"in_s": 447.61,
+"bbox": [
+735,
+215,
+925,
+400
+],
+"heading": "nose toward camera (down)",
+"note": "Antonelli #12 (ANT vs VER battle), plain tarmac beside kerb, sharp. Alt 539.91 bbox 950,450,1120,602 (lap 54 ANT vs NOR), McLaren front wing near its rear wing"
+},
+{
+"id": "C04",
+"file": "B14",
+"in_s": 594.2,
+"bbox": [
+690,
+280,
+1040,
+516
+],
+"heading": "nose toward camera (down)",
+"note": "Norris #1 (graphic '4 NORRIS 1'), REPLAY, plain tarmac, Russell to its right (no overlap). Alt 595.70 bbox 610,170,930,450 (left wheels near kerb)"
+},
+{
+"id": "C05",
+"file": "B14",
+"in_s": 565.9,
+"bbox": [
+1150,
+396,
+1560,
+610
+],
+"heading": "nose toward camera, turning, pointing down-right ~60 deg below horizontal",
+"note": "NO top-down Piastri in B14. Best: lap 57 leader (PIA) at Turn 6/7 hairpin, LOW elevated angle (~20 deg), large, sharp; RB beside at 690-1130 (no overlap); white run-off behind. Alt 566.20 bbox 1080,420,1490,700 (RB overlaps its rear wing). Any-McLaren top-down substitute: Norris 594.20"
+}
+]

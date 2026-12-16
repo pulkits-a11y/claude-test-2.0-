@@ -1,0 +1,428 @@
+[
+{
+"i": 0,
+"words": "my dad",
+"median": 0.376,
+"p75": 0.413
+},
+{
+"i": 1,
+"words": "never said",
+"median": 0.432,
+"p75": 0.462
+},
+{
+"i": 2,
+"words": "I was going",
+"median": 0.473,
+"p75": 0.64
+},
+{
+"i": 3,
+"words": "to be a",
+"median": 0.572,
+"p75": 0.64
+},
+{
+"i": 4,
+"words": "champion.",
+"median": 0.315,
+"p75": 0.782
+},
+{
+"i": 5,
+"words": "he was",
+"median": 0.392,
+"p75": 0.449
+},
+{
+"i": 6,
+"words": "always the",
+"median": 0.374,
+"p75": 0.427
+},
+{
+"i": 7,
+"words": "opposite.",
+"median": 0.609,
+"p75": 0.794
+},
+{
+"i": 8,
+"words": "he would",
+"median": 0.315,
+"p75": 0.558
+},
+{
+"i": 9,
+"words": "tell me",
+"median": 0.349,
+"p75": 0.574
+},
+{
+"i": 10,
+"words": "I was going",
+"median": 0.455,
+"p75": 0.545
+},
+{
+"i": 11,
+"words": "to be a",
+"median": 0.336,
+"p75": 0.523
+},
+{
+"i": 12,
+"words": "truck driver",
+"median": 0.138,
+"p75": 0.321
+},
+{
+"i": 13,
+"words": "or\u2014",
+"median": 0.125,
+"p75": 0.161
+},
+{
+"i": 14,
+"words": "his own dad",
+"median": 0.53,
+"p75": 0.588
+},
+{
+"i": 15,
+"words": "said he'd",
+"median": 0.381,
+"p75": 0.424
+},
+{
+"i": 16,
+"words": "end up as a",
+"median": 0.628,
+"p75": 0.752
+},
+{
+"i": 17,
+"words": "truck driver.",
+"median": 0.403,
+"p75": 0.766
+},
+{
+"i": 18,
+"words": "then,",
+"median": 0.28,
+"p75": 0.37
+},
+{
+"i": 19,
+"words": "in Abu Dhabi,",
+"median": 0.45,
+"p75": 0.637
+},
+{
+"i": 20,
+"words": "that truck driver",
+"median": 0.459,
+"p75": 0.629
+},
+{
+"i": 21,
+"words": "broke a record",
+"median": 0.67,
+"p75": 0.833
+},
+{
+"i": 22,
+"words": "he'd once shared",
+"median": 0.305,
+"p75": 0.46
+},
+{
+"i": 23,
+"words": "with Lewis Hamilton.",
+"median": 0.6,
+"p75": 0.813
+},
+{
+"i": 24,
+"words": "and he nearly",
+"median": 0.902,
+"p75": 0.913
+},
+{
+"i": 25,
+"words": "didn't finish",
+"median": 0.542,
+"p75": 0.551
+},
+{
+"i": 26,
+"words": "the race.",
+"median": 0.12,
+"p75": 0.19
+},
+{
+"i": 27,
+"words": "halfway through",
+"median": 0.355,
+"p75": 0.463
+},
+{
+"i": 28,
+"words": "the race,",
+"median": 0.2,
+"p75": 0.332
+},
+{
+"i": 29,
+"words": "he said that",
+"median": 0.586,
+"p75": 0.633
+},
+{
+"i": 30,
+"words": "his car was",
+"median": 0.228,
+"p75": 0.444
+},
+{
+"i": 31,
+"words": "falling/apart,",
+"median": 0.284,
+"p75": 0.36
+},
+{
+"i": 32,
+"words": "and he almost",
+"median": 0.191,
+"p75": 0.255
+},
+{
+"i": 33,
+"words": "retired it.",
+"median": 0.242,
+"p75": 0.375
+},
+{
+"i": 34,
+"words": "then, he started",
+"median": 0.339,
+"p75": 0.499
+},
+{
+"i": 35,
+"words": "passing people,",
+"median": 0.311,
+"p75": 0.398
+},
+{
+"i": 36,
+"words": "four cars",
+"median": 0.388,
+"p75": 0.538
+},
+{
+"i": 37,
+"words": "in the",
+"median": 0.288,
+"p75": 0.371
+},
+{
+"i": 38,
+"words": "last stint,",
+"median": 0.268,
+"p75": 0.488
+},
+{
+"i": 39,
+"words": "including Antonelli,",
+"median": 0.296,
+"p75": 0.378
+},
+{
+"i": 40,
+"words": "the new",
+"median": 0.224,
+"p75": 0.444
+},
+{
+"i": 41,
+"words": "world champion.",
+"median": 0.256,
+"p75": 0.473
+},
+{
+"i": 42,
+"words": "with two",
+"median": 0.317,
+"p75": 0.395
+},
+{
+"i": 43,
+"words": "laps left,",
+"median": 0.334,
+"p75": 0.386
+},
+{
+"i": 44,
+"words": "there's just",
+"median": 0.295,
+"p75": 0.41
+},
+{
+"i": 45,
+"words": "one car",
+"median": 0.268,
+"p75": 0.33
+},
+{
+"i": 46,
+"words": "ahead of him,",
+"median": 0.292,
+"p75": 0.366
+},
+{
+"i": 47,
+"words": "and it's",
+"median": 0.296,
+"p75": 0.335
+},
+{
+"i": 48,
+"words": "Oscar/Piastri.",
+"median": 0.27,
+"p75": 0.354
+},
+{
+"i": 49,
+"words": "he gets past",
+"median": 0.526,
+"p75": 0.612
+},
+{
+"i": 50,
+"words": "Piastri",
+"median": 0.438,
+"p75": 0.489
+},
+{
+"i": 51,
+"words": "with one lap",
+"median": 0.415,
+"p75": 0.452
+},
+{
+"i": 52,
+"words": "to go,",
+"median": 0.404,
+"p75": 0.422
+},
+{
+"i": 53,
+"words": "and wins",
+"median": 0.426,
+"p75": 0.507
+},
+{
+"i": 54,
+"words": "Abu Dhabi",
+"median": 0.408,
+"p75": 0.49
+},
+{
+"i": 55,
+"words": "for the",
+"median": 0.487,
+"p75": 0.511
+},
+{
+"i": 56,
+"words": "sixth time,",
+"median": 0.399,
+"p75": 0.603
+},
+{
+"i": 57,
+"words": "an all-time/record.",
+"median": 0.812,
+"p75": 0.929
+},
+{
+"i": 58,
+"words": "it's the",
+"median": 0.229,
+"p75": 0.425
+},
+{
+"i": 59,
+"words": "76th",
+"median": 0.976,
+"p75": 0.976
+},
+{
+"i": 60,
+"words": "win of",
+"median": 0.334,
+"p75": 0.502
+},
+{
+"i": 61,
+"words": "his career.",
+"median": 0.318,
+"p75": 0.369
+},
+{
+"i": 62,
+"words": "he dedicated",
+"median": 0.453,
+"p75": 0.526
+},
+{
+"i": 63,
+"words": "the win",
+"median": 0.4,
+"p75": 0.523
+},
+{
+"i": 64,
+"words": "to his uncle,",
+"median": 0.496,
+"p75": 0.545
+},
+{
+"i": 65,
+"words": "who passed away",
+"median": 0.385,
+"p75": 0.511
+},
+{
+"i": 66,
+"words": "that week.",
+"median": 0.393,
+"p75": 0.478
+},
+{
+"i": 67,
+"words": "not bad",
+"median": 0.543,
+"p75": 0.599
+},
+{
+"i": 68,
+"words": "for a kid",
+"median": 0.61,
+"p75": 0.653
+},
+{
+"i": 69,
+"words": "whose dad",
+"median": 0.447,
+"p75": 0.488
+},
+{
+"i": 70,
+"words": "never said",
+"median": 0.378,
+"p75": 0.422
+}
+]

@@ -1,0 +1,19 @@
+[
+{"id":"2.2","file":"B07","in_s":3.70,"head_end":6.10,"cx":1650,"cy":710,"note":"night semi with livestock trailer crossing R->L, handheld pan; truck centre x 1750 -> 1400"},
+{"id":"2.3","file":"B06","in_s":3.80,"head_end":10.81,"cx":1500,"cy":540,"note":"red Peterbilt towards camera, 23.976 fps; cab x 1450 -> 1600"},
+{"id":"T6","file":"B19","in_s":1.00,"note":"STILL PHOTO in a graphics explainer. Alternative B20 in 119.40 (take 117.67-123.33) Antonelli lifted by crew, face (1035,352), no text; podium B20 235.0 (take 229.43-238.43)"},
+{"id":"7.1","file":"B21","in_s":2.50,"head_end":12.81,"cx":160,"cy":535,"note":"fan grandstand, RB behind Piastri; burned caption x114-494 y255-330; cars ~60-70 px"},
+{"id":"7.2","file":"B17","in_s":4.87,"head_end":13.50,"cx":340,"cy":445,"note":"onboard, McLaren ahead. clean strip y369-709; text above and below"},
+{"id":"7.3","file":"B21","in_s":4.00,"head_end":12.81,"cx":350,"cy":700,"note":"side by side under Lenovo boards; caption y255-330"},
+{"id":"7.4","file":"B17","in_s":5.20,"head_end":13.50,"cx":304,"cy":540,"note":"onboard, Max pulls left, McLaren slides right"},
+{"id":"7.6","file":"B17","in_s":7.50,"head_end":13.50,"cx":304,"cy":540,"note":"onboard after the pass, empty track. avoid 6.6-7.4"},
+{"id":"7.8a","file":"B38","in_s":null,"note":"NOT FOUND: B38 is 2020 interview pen only. fallback B38 12.00, Max face (1040,400), take to ~72"},
+{"id":"7.8b","file":"B39","in_s":540.18,"note":"NOT 2021: B39 is 2023 Sky; same crossing as 7.8d"},
+{"id":"7.8c","file":"B40","in_s":353.10,"head_end":368.52,"cx":1006,"cy":800,"note":"2022 head-on gantry, flag at left, fireworks 353.2; tower x20-300; name tag gone by 356; Rolex x1076-1206 y860-936; car ~70 px"},
+{"id":"7.8d","file":"B41","in_s":398.80,"head_end":404.30,"cx":1110,"cy":765,"note":"2023 same gantry angle; tower x84-330; name tag x720-1200 y936-1020; Rolex x1074-1194 y861-930"},
+{"id":"7.9","file":"B27","in_s":270.00,"head_end":272.50,"cx":1100,"cy":548,"note":"Max on podium, 2026 trophy high in right hand; SUBSCRIBED button x840-1080 y982-1050 from 269.4; trophy (650,210)"},
+{"id":"7.10","file":"B26","in_s":0.80,"head_end":5.00,"cx":310,"cy":450,"note":"ALT still photo, slow zoom, Max + GP 4 fingers; photo y336-742; text below y812+. Max face (270,427), GP (358,474). Other: B27 0.00-10.40 Max hugging RB staff"},
+{"id":"7.11","file":"B28","in_s":13.21,"head_end":16.54,"cx":304,"cy":700,"note":"ALT onboard past gantry after flag; strip y293-790; word captions x200-410 y510-575 from 13.33; watermark y692-711"},
+{"id":"8.1","file":"B30","in_s":54.40,"head_end":66.0,"cx":900,"cy":520,"note":"tight close-up, cap, speaking; video box x412-1508 y232-848; tag x1155-1500 y290-335; 60 fps"},
+{"id":"8.2","file":"B31","in_s":87.70,"head_end":100.0,"cx":1420,"cy":400,"note":"PiP Max box x1072-1820 y300-730; bows head, holding back tears; 89.4-92.5 wipes eyes; low-res"}
+]
