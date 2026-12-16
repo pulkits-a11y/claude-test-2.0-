@@ -33,3 +33,6 @@ verstappen-abu-dhabi/.work/
 
 # Raw SFX downloads from the Drive libraries (the trimmed cues in sfx/ are kept)
 verstappen-abu-dhabi/sfx/raw/
+
+# Zipped clip packs sent to the user (the clips are cut from broll/ by script)
+verstappen-abu-dhabi/*.zip
