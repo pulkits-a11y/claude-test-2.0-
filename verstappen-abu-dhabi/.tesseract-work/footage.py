@@ -68,6 +68,14 @@ def frame_rect(shot):
         x0 = -bx0 * k
         y0 = H / 2 - (by0 + by1) / 2 * k
         return {"x": round(x0, 1), "y": round(y0, 1), "width": round(w * k, 1), "height": round(h * k, 1)}, k, x0
+    if shot.get("fill"):
+        # v8 blur fill: the whole source height at shot["fill"] x, centred on the frame, x on the subject,
+        # never short of the frame's sides (the blurred copy behind fills above and below).
+        k = shot["fill"]
+        sx = shot.get("sx", w / 2)
+        x0 = min(0.0, max(W - w * k, shot.get("tx", 540) - sx * k))
+        y0 = H / 2 - h * k / 2
+        return {"x": round(x0, 1), "y": round(y0, 1), "width": round(w * k, 1), "height": round(h * k, 1)}, k, x0
     k = max(W / (bx1 - bx0), H / (by1 - by0))
     sx = shot.get("sx", (bx0 + bx1) / 2)
     tx = shot.get("tx", 540)

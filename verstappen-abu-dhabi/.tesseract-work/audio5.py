@@ -38,8 +38,7 @@ VO_TRIM_DB = 6.0        # voice-only measured -21.4 LUFS before this trim
 SFX_TRIM_DB = 0.0
 MASTER_IN_DB = 1.8      # gain into the master limiter, set from the measured mix to land at -14 LUFS
 RISER_OPEN_DB = -4.0    # v6 opening riser: well up in the mix, as asked
-SHUTTER_GAP = 2.0       # v7: "too many clicking SFX" - at most one shutter per 2 s
-SHUTTER_DB = -15.0
+SHUTTER_DB = -11.0      # v8: a shutter on every caption phrase, where the v6 click was (-10 dB click)
 END_TAIL = 0.25         # v7: s from the end of the last "apart." to the cut to black (music and picture)
 
 # file: (source file in sfx/raw, transient offset s = where its hit/peak is, keep s)
@@ -346,15 +345,15 @@ class Sound:
                 c(parent, key, v, {"wh_mini02": -21, "wh_mini09": -8, "wh_mini01": -8}[key], f"{kind} transition"); si += 1
 
     def caption_clicks(self, parent):
-        """v7: a camera shutter (not a click) on caption phrases, thinned out: at least SHUTTER_GAP s after the
-        last shutter and 0.25 s clear of every structural cue."""
-        n, last = 0, -9.0
+        """v8: a camera shutter in place of the v6 click, on every caption phrase as it appears (v7 thinned them to
+        one per 2 s, which read as removed); only skipped within 0.15 s of a structural cue, as the click was."""
+        n = 0
         for t0, _t1, items in self.phrases:
             v = t0 + VO_DELAY
-            if v - last < SHUTTER_GAP or any(abs(v - e) < 0.25 for e in self.events):
+            if any(abs(v - e) < 0.15 for e in self.events):
                 continue
             self.cue(parent, "shutter", v, SHUTTER_DB, f"caption: {' '.join(w for w, _, _ in items)}", structural=False)
-            n, last = n + 1, v
+            n += 1
         return n
 
     def master(self):

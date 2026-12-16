@@ -6,8 +6,8 @@ Each file is the exact stretch of source that plays on screen, at the source's o
 |---|---|---|---|---|---|---|---|
 | 1 | 01_B46_403.80.mp4 | 0:00.10–0:00.67 | B46 | 6:43.80 → 6:44.37 |  | 2019: Hamilton's trophy | https://www.youtube.com/watch?v=VdDH0SzlVd4 |
 | 2 | 02_B43_163.36.mp4 | 0:00.67–0:00.97 | B43 | 2:43.36 → 2:43.66 |  | 2014: Hamilton on the podium | https://www.youtube.com/watch?v=p7IiS7uoYPo |
-| 3 | 03_B44_214.20.mp4 | 0:00.97–0:01.70 | B44 | 3:34.20 → 3:34.93 |  | 2016: Hamilton on the podium, white cap | https://www.youtube.com/watch?v=WUfUm6kKsJw |
-| 4 | 04_B08_125.56.mp4 | 0:01.70–0:02.73 | B08 | 2:05.56 → 2:06.59 |  | Yas Marina from the air at dusk | https://www.youtube.com/watch?v=2keXwjlO-3g |
+| 3 | (no clip: the HamCut beat, baked by hamcut.py from your paddock photo, assets/hamcut/paddock-color.webp) | 0:00.97–0:01.94 | your photo | — |  | v8: Hamilton cut out of the paddock photo: white flash, paper border, punch-in, slide, negative | — |
+| 4 | 04_B08_125.56.mp4 | 0:01.94–0:02.73 | B08 | 2:05.56 → 2:06.35 |  | Yas Marina from the air at dusk (v8: starts on "Abu") | https://www.youtube.com/watch?v=2keXwjlO-3g |
 | 5 | 05_B44_212.30.mp4 | 0:02.73–0:03.77 | B44 | 3:32.30 → 3:32.94 | 62 % | 2016: Hamilton podium close-up (slowed) | https://www.youtube.com/watch?v=WUfUm6kKsJw |
 | 6 | 06_IG3_17.56.mp4 | 0:03.77–0:04.03 | IG3 | 0:17.56 → 0:17.83 |  | onboard, at night | https://www.instagram.com/p/DgnPgKytZAl/ |
 | 7 | 07_IG3_13.63.mp4 | 0:04.03–0:05.13 | IG3 | 0:13.63 → 0:14.00 | 34 % | v7: Max facing camera, on black (slowed) | https://www.instagram.com/p/DgnPgKytZAl/ |
@@ -36,8 +36,8 @@ Each file is the exact stretch of source that plays on screen, at the source's o
 | 30 | 30_B20_235.00.mp4 | 0:18.67–0:19.23 | B20 | 3:55.00 → 3:55.57 |  | Antonelli on the championship podium | https://www.youtube.com/watch?v=TGD-7OEe70Y |
 | 31 | 31_B20_120.60.mp4 | 0:19.23–0:19.63 | B20 | 2:00.60 → 2:01.00 |  | Antonelli celebrating | https://www.youtube.com/watch?v=TGD-7OEe70Y |
 | 32 | 32_IG5_16.30.mp4 | 0:19.63–0:20.27 | IG5 | 0:16.30 → 0:16.93 |  | black and white: Max in the garage | https://www.instagram.com/p/DgC1bnwK2e5/ |
-| 33 | 33_B27_21.40.mp4 | 0:20.27–0:20.73 | B27 | 0:21.40 → 0:21.87 |  | 2026: head down, hand over his eyes | https://www.youtube.com/watch?v=lXQKV1bkdPU |
-| 34 | 34_B27_24.00.mp4 | 0:20.73–0:21.47 | B27 | 0:24.00 → 0:24.73 |  | 2026: head down, alone | https://www.youtube.com/watch?v=lXQKV1bkdPU |
+| 33 | 33_B27_21.40.mp4 | 0:20.27–0:20.73 | B27 | 0:21.40 → 0:21.87 |  | v8: less zoomed, on a blurred copy of itself: 2026: head down, hand over his eyes | https://www.youtube.com/watch?v=lXQKV1bkdPU |
+| 34 | 34_B27_24.00.mp4 | 0:20.73–0:21.47 | B27 | 0:24.00 → 0:24.73 |  | v8: less zoomed, on a blurred copy of itself: 2026: head down, alone | https://www.youtube.com/watch?v=lXQKV1bkdPU |
 | 35 | 35_IG3_14.82.mp4 | 0:22.03–0:22.83 | IG3 | 0:14.82 → 0:15.20 | 47 % | arms up (slowed) | https://www.instagram.com/p/DgnPgKytZAl/ |
 | 36 | 36_B27_52.00.mp4 | 0:22.83–0:23.37 | B27 | 0:52.00 → 0:52.53 |  | 2026: head down, wiping his eyes | https://www.youtube.com/watch?v=lXQKV1bkdPU |
 | 37 | 37_IG2_8.00.mp4 | 0:23.37–0:24.10 | IG2 | 0:08.00 → 0:08.73 |  | Abu Dhabi: hands over his face | https://www.instagram.com/p/DgnHhKVAjlg/ |
@@ -75,8 +75,7 @@ Each file is the exact stretch of source that plays on screen, at the source's o
 | 70 | 70_B33_249.80.mp4 | 0:41.30–0:41.87 | B33 | 4:09.80 → 4:10.37 |  | 2026: trophy raised with the team | https://www.youtube.com/watch?v=WjV0yU8rMSs |
 | 71 | 71_B27_46.00.mp4 | 0:41.87–0:42.73 | B27 | 0:46.00 → 0:46.87 |  | 2026: climbing out of the car | https://www.youtube.com/watch?v=lXQKV1bkdPU |
 | 72 | 72_B12_83.90.mp4 | 0:42.73–0:43.93 | B12 | 1:23.90 → 1:25.10 |  | GP Lambiase at the screens | https://www.youtube.com/watch?v=Cpwn6Eq5usA |
-| 73 | 73_B15_62.40.mp4 | 0:43.93–0:44.83 | B15 | 1:02.40 → 1:03.30 |  | 2026 winners' press conference | https://www.youtube.com/watch?v=olKl7EtBnRA |
+| 73 | 73_B39_15.90.mp4 | 0:43.93–0:44.83 | B39 | 0:15.90 → 0:16.78 |  | v8: 2023: GP Lambiase and Max on the grid | https://www.youtube.com/watch?v=3t7RkbMWtGA |
 | 74 | 74_B14_643.00.mp4 | 0:44.83–0:45.47 | B14 | 10:43.00 → 10:43.63 |  | parc ferme: the car | https://www.youtube.com/watch?v=MyFpZJxmzM4 |
 | 75 | 75_IG3_32.61.mp4 | 0:45.47–0:45.87 | IG3 | 0:32.61 → 0:32.84 | 57 % | cockpit, halo (slowed) | https://www.instagram.com/p/DgnPgKytZAl/ |
-| 76 | 76_IG3_33.28.mp4 | 0:45.87–0:46.23 | IG3 | 0:33.28 → 0:33.57 | 78 % | Max at night, flares (slowed) | https://www.instagram.com/p/DgnPgKytZAl/ |
-| 77 | 77_B27_271.00.mp4 | 0:46.23–0:46.83 | B27 | 4:31.00 → 4:31.60 |  | 2026: trophy lift (v7: cut to black just after "apart.") | https://www.youtube.com/watch?v=lXQKV1bkdPU |
+| 76 | 76_B45_30.55.mp4 | 0:45.87–0:46.83 | B45 | 0:30.55 → 0:31.27 | 75 % | v8: 2018: Hulkenberg's Renault rolls (driver unhurt); cut to black just after "apart" | https://www.youtube.com/watch?v=KMcSGDJoS7o |

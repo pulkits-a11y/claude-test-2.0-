@@ -66,6 +66,39 @@ NO_FLASH = {_m[t] for t in s4.NO_FLASH}
 HAM_T = _m[2.70]
 LEWIS_T, HAMILTON_T = remap(2.92), remap(3.22)
 
+# ---- v8 (16 Dec) ---------------------------------------------------------------------------------------
+IDS = list(IDS)
+# "nobody had won": the HamCut cut-out beat on the user's paddock photo (hamcut.py bakes it to
+# selects/hamcut_nobody.mp4, frames F(0.88)-F(1.84)), in place of the 2016 white-cap shot and the first
+# 7 frames of the aerial, which now starts on "Abu". No flash into or out of it: the beat is its own
+# hard cut in, and ends on two negative frames.
+assert CUTS[2][:2] == (0.88, "B44") and CUTS[3][:2] == (1.6, "B08")
+CUTS[2] = (0.88, "HAMCUT", 0, {"what": "HamCut: Hamilton cut out of the paddock photo"})
+CUTS[3] = (1.84, "B08", CUTS[3][2], CUTS[3][3])
+IDS[2] = "v8_hamcut"
+NO_FLASH |= {0.88, 1.84}
+# 0:21: the two head-down close-ups were cropped to 28 % of the source width; shown 1.125x on a blurred,
+# darkened copy of themselves instead (50 % of the width, no bars).
+assert CUTS[32][1] == CUTS[33][1] == "B27"
+CUTS[32] = (CUTS[32][0], "B27", 21.4, {"fill": 1.125, "sx": 960, "sy": 400, "what": "2026: head down, hand over his eyes"})
+CUTS[33] = (CUTS[33][0], "B27", 24.0, {"fill": 1.125, "sx": 1440, "sy": 380, "what": "2026: head down, alone"})
+# 0:44 "engineer of 10 years": GP Lambiase with Max on the 2023 Abu Dhabi grid (B39 15.9-16.8, clean).
+assert CUTS[72][1] == "B15"
+CUTS[72] = (CUTS[72][0], "B39", 15.9, {"sx": 1210, "sy": 300, "what": "2023: GP Lambiase and Max on the grid"})
+# 0:46 "that was falling apart": a car falling apart, not the trophy lift. Hulkenberg's Renault launched
+# and rolled at Abu Dhabi 2018 (driver unhurt, out of the car on his own): it lifts on "that was" and
+# turns over on "falling", slowed to 0.75.
+assert CUTS[75][1] == "IG3" and CUTS[76][1] == "B27"
+CUTS[75] = (CUTS[75][0], "B45", 30.55, {"sx": 1200, "sy": 560, "rate": 0.75,
+                                        "what": "2018: Hulkenberg's Renault rolls (driver unhurt)"})
+del CUTS[76], IDS[76]
+IDS[75] = "v5_78"
+assert len(IDS) == len(CUTS)
+# 0:35-0:37 ("past him ... 6 Abu Dhabi wins"): no white flashes. The user found the run of flashes on
+# those fast cuts like flash bangs; the cuts stay, the flash on "6" becomes a straight cut.
+NOFLASH_ZONE = (34.70, 37.75)
+TRANSITIONS = [(k, t) for k, t in TRANSITIONS if not (k == "flash" and NOFLASH_ZONE[0] <= t <= NOFLASH_ZONE[1])]
+
 
 def shots():
     out = []
@@ -80,7 +113,7 @@ def flash_plan():
     whips = {t for k, t in TRANSITIONS if k == "whip"}
     out = []
     for i, (t, src, _, _) in enumerate(CUTS):
-        if t in NO_FLASH or t in done or src == "BLACK":
+        if t in NO_FLASH or t in done or src == "BLACK" or NOFLASH_ZONE[0] <= t <= NOFLASH_ZONE[1]:
             continue
         if t in whips:
             out.append((t, "quick"))
@@ -89,7 +122,7 @@ def flash_plan():
         elif SOFT_ZONE[0] <= t < SOFT_ZONE[1]:
             out.append((t, "soft"))
         else:
-            out.append((t, "hard" if int(IDS[i][3:]) % 2 == 0 else "quick"))
+            out.append((t, "hard" if int(IDS[i][3:]) % 2 == 0 else "quick"))     # (no HamCut: in NO_FLASH)
     return out
 
 

@@ -8,6 +8,10 @@
 - the video ends on a hard cut to black just after the last "apart." (v7; was the song's last hit).
 Everything else (grade, grain, vignette, logo, flashes, Hamilton's silhouette strobe) is as in v4.
 
+v8 (16 Dec): the HamCut beat on "nobody had won" (hamcut.py), the 0:21 close-ups less zoomed on a blurred
+copy of themselves, GP Lambiase at 0:44, Hulkenberg's 2018 roll at 0:46, no flashes 0:35-0:37, faster
+glowing captions without punctuation, and a shutter on every caption phrase.
+
 usage: python3 build5.py   (recreates the project, imports, applies one action batch)
 """
 import json, os, subprocess, sys
@@ -24,7 +28,7 @@ T = fo.TSRCT
 F = scenes5.F
 VO = os.path.join(ROOT, "voiceover/v5/VO5_115.wav")
 LOGO = os.path.join(ROOT, "brand/rawcanvas_R_white.png")      # 394 x 400, white on transparent
-DIMS_PATH = os.path.join(WORK, "dims_v7.json")     # v7: the 40/30 rule (cache keyed by select)
+DIMS_PATH = os.path.join(WORK, "dims_v7.json")     # v7: the 40/30 rule (cache keyed by select; v8 adds @fill)
 
 
 def caption_band_dim(s):
@@ -54,6 +58,8 @@ HAM_MATTE = os.path.join(ROOT, "selects/v3_04_B44_212.30_matte.mp4")
 # (BiRefNet-lite) from the shot's own select, so the two line up frame for frame.
 CAR_SHOT = "v5_52"
 CAR_MATTE = os.path.join(ROOT, "selects/v5_52_B14_566.00_carmatte.mp4")
+# v8: the HamCut beat on "nobody had won", baked by hamcut.py (1080 x 1920, 29 frames at 30 fps)
+HAMCUT = os.path.join(ROOT, "selects/hamcut_nobody.mp4")
 
 # Logo: the vertical keep-out from the house spec (x 72, 80 px tall), lowered from y 236 to 256 so it
 # sits clear of Instagram's top-left controls.
@@ -121,6 +127,23 @@ def car_strobe(b, shot):
 
 # v7: the end is a hard cut to black (picture and music together) 0.25 s after the last "apart.",
 # then 6 frames of black. (v5/v6 ran on to the song's last hit through a muffled chant and a surge.)
+def blur_fill_back(b, s, foot):
+    """v8: behind a 'fill' shot, the same select cover-fit, 12 % bigger (so the blur has no soft frame edge),
+    blurred and darkened to 70 %, so the less zoomed picture sits on its own colours, not on bars."""
+    bg = dict(s)
+    bg.pop("fill")
+    bg.pop("push", None)
+    bg["scale0"] = 112
+    bg["id"] = s["id"] + " back"
+    lid = fo.place(b, bg, foot, broadcast_fx=False)
+    b.effect(lid, {"type": "gaussianBlur", "blurriness": 45})
+    d = b.nid()
+    b.add({"type": "createFxRectLayer", "layerId": d, "name": f"{s['id']} back dim 30 %", "parentLayerId": foot,
+           "insertIndex": 0, "activeRange": rng(s["f0"], s["f1"]), "transform": xf(opacity=30),
+           "rect": {"size": [1080, 1920], "fillColor": [0, 0, 0, 1]}})
+    return lid
+
+
 def end_time():
     words = json.load(open(os.path.join(ROOT, "timings_v5.json")))["words"]
     return words[-1]["end"] + audio5.VO_DELAY + audio5.END_TAIL
@@ -152,7 +175,10 @@ def main():
         if s["src"] == "BLACK":
             continue
         s["in"] = s.pop("in_")
-        if s["id"] in REUSE:
+        if s["src"] == "HAMCUT":
+            s["select"], s["handle"] = HAMCUT, 0.0
+            s["w"], s["h"] = fo.probe(HAMCUT)
+        elif s["id"] in REUSE:
             s["handle"] = s["in"] - max(0.0, s["in"] - fo.HANDLE)
             s["select"] = REUSE[s["id"]]
             s["w"], s["h"] = fo.probe(s["select"])
@@ -161,8 +187,10 @@ def main():
         fo.import_select(PROJECT, s)
     dims = json.load(open(DIMS_PATH)) if os.path.exists(DIMS_PATH) else {}
     for s in shots:
-        if s["src"] != "BLACK":
-            key = os.path.basename(s["select"])
+        if s["src"] == "HAMCUT":
+            s["band_dim"] = 0               # the beat is graded and framed for its captions in hamcut.py
+        elif s["src"] != "BLACK":
+            key = os.path.basename(s["select"]) + ("@fill" if s.get("fill") else "")
             if key not in dims:
                 dims[key] = caption_band_dim(s)
             s["band_dim"] = dims[key]
@@ -196,9 +224,14 @@ def main():
     b.add({"type": "createFxAdjustmentLayer", "layerId": look, "name": "LOOK: bloom + one grade for every shot",
            "activeRange": rng(0, TOTAL), "transform": xf()})
     # Bloom like DgnPgKytZAl: highlights glow and bleed warm.
-    b.effect(look, {"type": "glow", "glowThreshold": 55, "glowRadius": 40, "glowIntensity": 0.8})
-    b.effect(look, {"type": "halation", "threshold": 0.7, "radius": 30, "intensity": 0.45,
-                    "tintRed": 1.0, "tintGreen": 0.45, "tintBlue": 0.2})
+    glow = b.effect(look, {"type": "glow", "glowThreshold": 55, "glowRadius": 40, "glowIntensity": 0.8})
+    hal = b.effect(look, {"type": "halation", "threshold": 0.7, "radius": 30, "intensity": 0.45,
+                          "tintRed": 1.0, "tintGreen": 0.45, "tintBlue": 0.2})
+    # v8: off for the HamCut beat's two negative frames, which are mostly white: the bloom washed them out
+    # and the halation warmed them, where the reference's negative is crisp and cool.
+    neg = F(1.84) - 2
+    b.effect_keys(look, glow, "glowIntensity", [(0, 0.8, "hold"), (neg, 0.0, "hold"), (neg + 2, 0.8, "hold")], 0)
+    b.effect_keys(look, hal, "intensity", [(0, 0.45, "hold"), (neg, 0.0, "hold"), (neg + 2, 0.45, "hold")], 0)
     # One grade across every source: a little contrast, softer highlights, deeper blacks, less saturation,
     # then a split tone (teal shadows, warm highlights) so broadcast, fan and reel footage read as one film.
     b.effect(look, {"type": "primaryGrade", "semanticVersion": 1, "temperature": 0.05, "tint": 0.0,
@@ -219,7 +252,9 @@ def main():
             s["layer"] = lid
             continue
         n = s["f1"] - s["f0"]
-        if n >= 9:
+        if s.get("fill"):
+            blur_fill_back(b, s, foot)
+        if n >= 9 and s["src"] != "HAMCUT":     # the HamCut beat carries its own moves
             # A slow push on every shot long enough to read it, still moving at the cut (easeOutQuad).
             s["push"] = [(s["f0"], 100, "linear"), (s["f1"], 100 + min(6, 0.25 * n), "easeOutQuad")]
         fo.place(b, s, foot, broadcast_fx=False)

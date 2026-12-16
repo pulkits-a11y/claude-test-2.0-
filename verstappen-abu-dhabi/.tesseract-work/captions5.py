@@ -8,7 +8,11 @@ centred on x 540, x-height band on y 960):
   dark, see caption_color); no accent colour. Each word enters on its own voice onset from
   {opacity 0, y +0.272 em, blur 0.112 em} over 0.75 s on the PAL ease; the phrase fades out over 0.18 s
   (sine.inOut) ending on the next phrase's first word, or dims to 0.3 over 0.15 s when a pause follows.
-Words appear one by one, at most 3 to a phrase, numerals for numbers, quote marks on the radio line.
+Words appear one by one, at most 3 to a phrase, numerals for numbers.
+
+v8: the entrance runs 0.55 s (same PAL curve, faster); every word has a stronger white shadow (0.32) and a
+native glow; no punctuation on screen (commas, full stops, ellipses, the radio line's quote marks); the
+radio quote is left-aligned inside the block the centred lines made, and its waveform spans that block.
 
 Times are processed-VO seconds (VO5_115.wav, word onsets in timings_v5.json); scenes5.F() maps them
 to frames.
@@ -36,8 +40,20 @@ LIGHT_TEXT = [0xE6 / 255, 0xE3 / 255, 0xE5 / 255, 1]          # on dark footage
 DARK_TEXT = [0x26 / 255, 0x21 / 255, 0x23 / 255, 1]           # on light footage
 # Over the white silhouette strobes (Hamilton at 0:03, the cars at 0:32) the words keep a dense dark halo
 # so they still read on white.
-HALO_WORDS = {"Lewis", "Hamilton.", "Oscar", "Piastri."}
+HALO_WORDS = {"Lewis", "Hamilton", "Oscar", "Piastri"}
+HALO_PHRASES = {"nobody had won"}       # v8: over the HamCut white flash at 0:01
 PAUSE = 0.5             # s of silence after a phrase that counts as a pause (dim to 0.3 instead of a fade)
+ENTER = 0.55            # v8: s of the per-word entrance (was the spec's 0.75 s; the user found it slow)
+# v8 glow: the spec's 0.14 white text-shadow read as plain; each word now carries a stronger white shadow
+# and a native glow over it.
+GLOW_ALPHA = 0.32
+GLOW_FX = {"type": "glow", "glowThreshold": 30, "glowRadius": 22, "glowIntensity": 0.7}
+# v8: no punctuation in the captions (in-word apostrophes and hyphens stay: There's, all-time)
+PUNCT = ",.…‘’\"“”?!:;"
+
+
+def clean(tok):
+    return tok.replace("*", "").strip(PUNCT)
 
 # Phrases split by "|", key words marked "*". Must match the voiceover's 181 words in order.
 PHRASES = """
@@ -92,7 +108,7 @@ def caption_color(t0, t1):
     v6 render (median luma of the band above and below the caption, 5 samples per phrase, flashes aside),
     no caption band in this edit is light (the brightest hold around 0.55 under their dims), so every
     phrase takes the dark-footage colours."""
-    return LIGHT_TEXT, [1, 1, 1, 0.14]
+    return LIGHT_TEXT, [1, 1, 1, GLOW_ALPHA]
 
 
 # v6: numbers are written as numerals in the captions; the voice says the words.
@@ -119,7 +135,9 @@ def phrases():
             if _norm(tok.strip("*‘’")) != _norm(vo["word"].strip(".,")):
                 raise ValueError(f"word {i}: caption {tok!r} vs voice {vo['word']!r}")
             accent = tok.startswith("*") or tok.startswith("‘*")
-            items.append((tok.replace("*", ""), vo["start"], accent))
+            if tok.startswith("‘") and not items:
+                _QUOTE.add(vo["start"])         # the radio quote, kept by its onset now its marks are gone
+            items.append((clean(tok), vo["start"], accent))
             i += 1
         out.append(items)
     res = []
@@ -129,15 +147,20 @@ def phrases():
     return res
 
 
+_QUOTE = set()
+
+
 def is_quote(items):
-    return items[0][0].startswith("‘")
+    if not _QUOTE:
+        phrases()
+    return items[0][1] in _QUOTE
 
 
 def build(b: Batch, parent, total):
     q_in, q_end = quote_span()
     words = json.load(open(os.path.join(ROOT, "timings_v5.json")))["words"]
     ends = {w["start"]: w["end"] for w in words}
-    fade, n = round(0.18 * 30), round(0.75 * 30)
+    fade, n = round(0.18 * 30), round(ENTER * 30)
     for t0, t1, items in phrases():
         if is_quote(items):
             build_quote(b, parent, items)
@@ -181,16 +204,17 @@ def build(b: Batch, parent, total):
                                   "tracking": TRACKING, "leading": size, "fillColor": fill, "strokeWidth": 0,
                                   "justification": "left", "boxText": True, "verticalAlign": "center",
                                   "boxPosition": [x, CENTRE_Y - 150], "boxSize": [box_w, 300]}})
-            if word in HALO_WORDS:
+            if word in HALO_WORDS or " ".join(w for w, _, _ in items) in HALO_PHRASES:
                 b.effect(lid, {"type": "dropShadow", "enabled": True, "color": [0, 0, 0, 0.9], "offset": [0, 4],
                                "blurRadius": 26, "spreadRadius": 10, "blendMode": "normal"})
             # text-shadow 0 0 0.144em, then the entrance blur over text + shadow (CSS filter order)
             b.effect(lid, {"type": "dropShadow", "enabled": True, "color": glow, "offset": [0, 0],
-                           "blurRadius": GLOW * k, "spreadRadius": 0, "blendMode": "normal"})
+                           "blurRadius": GLOW * k * 1.6, "spreadRadius": 0, "blendMode": "normal"})
+            b.effect(lid, dict(GLOW_FX))
             blur = b.effect(lid, {"type": "gaussianBlur", "blurriness": BLUR * k * BLUR_PER_SIGMA})
             op, py, bl = [], [], []
             for j in range(n + 1):
-                e = PAL(min(1.0, j / (0.75 * 30)))
+                e = PAL(min(1.0, j / (ENTER * 30)))
                 op.append((f0 + j, 100 * e, "linear"))
                 py.append((f0 + j, CENTRE_Y + RISE * k * (1 - e), "linear"))
                 bl.append((f0 + j, BLUR * k * BLUR_PER_SIGMA * (1 - e), "linear"))
@@ -217,7 +241,7 @@ Q_SIZE, Q_LS, Q_LEAD = 125 * Q_K, -0.07, 101 * Q_K
 Q_CY, Q_SX = 880, 1.067
 Q_RISE, Q_BLUR = 34 * Q_K, 14 * Q_K
 Q_COLOR = [0xE6 / 255, 0xE3 / 255, 0xE5 / 255, 1]
-Q_LINES = [["‘My", "car"], ["is"], ["falling"], ["apart.’"]]
+Q_LINES = [["My", "car"], ["is"], ["falling"], ["apart"]]   # v8: no quote marks or full stop
 Q_HOLD = 0.36                               # s the full quote holds after its last word is spoken
 BLUR_PER_SIGMA = 1.0                        # Tesseract blurriness per CSS blur() px (calibrated below)
 
@@ -244,21 +268,32 @@ def quote_span():
 
 
 def quote_layout():
-    """[(word, x_left, line_top)] in canvas px before the 1.067 scale about x 540: each line centred."""
+    """[(word, x_left, line_top)] in canvas px before the 1.067 scale about x 540. v8: every line starts on
+    the left edge the v7 centred block had (its widest line's), so the block keeps its place and bounds."""
     f = ImageFont.truetype(Q_FONT, round(Q_SIZE))
     k = Q_SIZE / round(Q_SIZE)
     ls = Q_LS * Q_SIZE
     space = f.getlength(" ") * k + ls
     top = Q_CY - Q_LEAD * len(Q_LINES) / 2
     out = []
+    left = 540 - quote_ink() / 2
     for i, line in enumerate(Q_LINES):
         adv = [f.getlength(w) * k + ls * len(w) for w in line]     # inline-block: letter-spacing after every glyph
-        ink = sum(adv) + space * (len(line) - 1) - ls               # less the last glyph's trailing spacing
-        x = 540 - ink / 2
+        x = left
         for w, a in zip(line, adv):
             out.append((w, x, top + i * Q_LEAD))
             x += a + space
     return out
+
+
+def quote_ink():
+    """Ink width of the quote's widest line, before the 1.067 scale."""
+    f = ImageFont.truetype(Q_FONT, round(Q_SIZE))
+    k = Q_SIZE / round(Q_SIZE)
+    ls = Q_LS * Q_SIZE
+    space = f.getlength(" ") * k + ls
+    return max(sum(f.getlength(w) * k + ls * len(w) for w in line) + space * (len(line) - 1) - ls
+               for line in Q_LINES)
 
 
 def build_quote(b: Batch, parent, items):
@@ -282,13 +317,14 @@ def build_quote(b: Batch, parent, items):
                               "strokeWidth": 0, "justification": "left", "boxText": True, "verticalAlign": "center",
                               "boxPosition": [x, top], "boxSize": [box_w, Q_LEAD]}})
         # text-shadow 0 0 18px rgba(255,255,255,.14), then the entrance blur over text + shadow (CSS filter order)
-        b.effect(lid, {"type": "dropShadow", "enabled": True, "color": [1, 1, 1, 0.14], "offset": [0, 0],
-                       "blurRadius": 18 * Q_K, "spreadRadius": 0, "blendMode": "normal"})
+        b.effect(lid, {"type": "dropShadow", "enabled": True, "color": [1, 1, 1, GLOW_ALPHA], "offset": [0, 0],
+                       "blurRadius": 18 * Q_K * 1.6, "spreadRadius": 0, "blendMode": "normal"})
+        b.effect(lid, dict(GLOW_FX))
         blur = b.effect(lid, {"type": "gaussianBlur", "blurriness": Q_BLUR * BLUR_PER_SIGMA})
-        n = round(0.75 * 30)
+        n = round(ENTER * 30)
         op, py, bl = [], [], []
         for j in range(n + 1):
-            e = PAL(min(1.0, j / (0.75 * 30)))
+            e = PAL(min(1.0, j / (ENTER * 30)))
             op.append((f0 + j, 100 * e, "linear"))
             py.append((f0 + j, cy + Q_RISE * (1 - e), "linear"))
             bl.append((f0 + j, Q_BLUR * BLUR_PER_SIGMA * (1 - e), "linear"))
@@ -307,7 +343,9 @@ def quote_waveform(b: Batch, parent, vo_wav, vo_delay):
     sr = 48000
     x = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", vo_wav, "-ac", "1", "-ar", str(sr),
                                                "-f", "f32le", "-"]), dtype=np.float32)
-    nb, bw, gap, hmax = 24, 12, 12, 130
+    nb, bw, hmax = 24, 12, 130
+    width = Q_SX * quote_ink()                              # v8: spans the left-aligned block, edge to edge
+    gap = (width - nb * bw) / (nb - 1)
     edges = np.geomspace(120, 6000, nb + 1)
     win = 2048
     frames = range(f_in, f_out + 1)
@@ -324,8 +362,7 @@ def quote_waveform(b: Batch, parent, vo_wav, vo_delay):
     # centre the loudest bands: speech energy sits low, so fold the bands outward from the middle
     order = sorted(range(nb), key=lambda i: i)
     centre = [order[i] for i in (list(range(nb - 2, -1, -2)) + list(range(1, nb, 2)))] if nb > 1 else order
-    width = nb * bw + (nb - 1) * gap
-    x0 = 540 - width / 2                                    # v7: centred under the centred block
+    x0 = 540 - width / 2                                    # the block's left edge on screen
     _, _, top = quote_layout()[-1]
     y = top + Q_LEAD + 95                                   # under the block's last line
     grp = b.group("QUOTE radio waveform (voice-driven)", 0, TOTAL_F(), parent=parent)
@@ -341,8 +378,9 @@ def quote_waveform(b: Batch, parent, vo_wav, vo_delay):
         band = centre[i]
         keys = [(f, max(8.0, 100 * m[j][band]), "linear") for j, f in enumerate(frames)]
         b.keys(lid, "scaleY", keys, f_in)
-        b.effect(lid, {"type": "dropShadow", "enabled": True, "color": [1, 1, 1, 0.14], "offset": [0, 0],
-                       "blurRadius": 18 * Q_K, "spreadRadius": 0, "blendMode": "normal"})
+        b.effect(lid, {"type": "dropShadow", "enabled": True, "color": [1, 1, 1, GLOW_ALPHA], "offset": [0, 0],
+                       "blurRadius": 18 * Q_K * 1.6, "spreadRadius": 0, "blendMode": "normal"})
+        b.effect(lid, dict(GLOW_FX))
     return grp, width
 
 
