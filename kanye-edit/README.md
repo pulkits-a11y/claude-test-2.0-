@@ -5,9 +5,13 @@ wired shut ... I guess now we know.") and every clip in their Drive folder "Kany
 (`1L0lfhkTTEEL1cgfTlEa38Qg_jrNpq9MC`), watched in full and listed shot by shot.
 
 - `CATALOGUE.md`: every video, what is in it and where (timestamps in the file), quality notes (resolution,
-  burned-in captions, logos, watermarks), and at the end the voiceover line by line with the best clips for it.
-- `transcripts/`: whisper (base.en) SRTs of every file with sound, the voiceover's included
-  (`vo_elevenlabs.srt`). Song lyrics in the music videos and fan edits come out roughly.
+  burned-in captions, logos, watermarks), then the quotes worth using as sound, what the folder does not have,
+  the script facts to watch (dates and amounts), and the voiceover line by line with the best clips for it.
+- `storyboard/`: the same map as pictures, seven pages, four frames for each line, first choice outlined in yellow
+  (`picks.txt` lists them: voiceover time and line, then file and time).
+- `transcripts/`: whisper (base.en) SRTs of every file with speech or lyrics, the voiceover's included
+  (`vo_elevenlabs.srt`). Song lyrics in the music videos and fan edits come out roughly. `reel08` and
+  `yeezy_boost_commercial` have none.
 - `sources.tsv`: Drive file id, local path, Drive title. `bash scripts/fetch_raw.sh` downloads them all into
   `raw/` (gitignored, about 7.1 GB, 36 files; the folder's two copies of the WSJ apology clip are one file).
 
