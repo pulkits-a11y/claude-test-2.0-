@@ -113,6 +113,23 @@ family in white in the stands. Too small for full frame; fine in a tile or a TV 
 The Dropout Bear in cap and gown (0:00-0:08, ★ for "this college dropout"), fired out of a glass tube into a pink sky, falling,
 a red bear in the dark, space with falling dollar bills (0:34), the "Graduation" cover (0:42). Square, clean.
 
+### new_rawvision.mp4 (0:28, 1920x1080, 24 fps) ★★ the globe show in Jakarta, colour, the best-looking colour file here
+Added to the Drive on 22 December. One card, "YE LIVE IN JAKARTA GBK STADIUM", at 0:06.3; otherwise clean.
+- 0:00-0:01.5 him striding in white, strobing; **0:01.5 the globe with the crowd as a ring of light round it** ★★; 0:02.6 lasers over the globe; 0:03.3 a fan of light from the dome ★
+- 0:04 **curtain of sparks, a hand in front** ★★; 0:05.2 the planet's edge, black-and-white; 0:06.9 hands against blue screens; 0:08 the dome from behind the crowd
+- 0:10.5-0:15.5 fans screaming, black-and-white (best at 0:12.5) ★; 0:16.8 the globe under a veil of light; **0:18 a rocket climbs over the globe, pink sky** ★★
+- 0:20.1 him in the orange jacket, alone on black (1.6 s) ★; 0:23.8 crowd in red light; 0:24.5 the crowd and the dome in pink; 0:27.9 the stadium glowing from the air (3 frames)
+
+### new_bolqiaaa.mp4 (0:28, 1440x1080, 23.98 fps) ★★ the same show, black-and-white, very fast (133 cuts), negatives throughout
+Added on 22 December. Red type "YE LIVE IN JAKARTA" 0:00-0:01.9 and "GELORA BUNG KARNO" 0:05.5; red stars 0:21.4; otherwise clean.
+- 0:02.6 standing silhouette on white; 0:03.2-0:04 him, then his skeleton; 0:04.3 lasers; 0:06.3 sparks; 0:07.8 from behind; **0:09.5 screaming close-up** (negative, then positive) ★; 0:10.9 profile
+- 0:11.2 the globe mirrored top and bottom; **0:14.1 the dome lights up from dark to planet** ★; 0:15.6-0:16.4 the crowd, strobing; 0:16.8 fireworks; 0:18.8 the stands; 0:21.7 a burst of lasers; 0:22.9 silhouette on white
+
+### new_issa_rho.mp4 (0:28, 1440x1080, 25 fps) ★★ Mexico City, warm black-and-white, very fast (146 cuts), clean
+Added on 22 December.
+- 0:00.9 him in smoke, hands to his face; 0:02.4 the column of light; 0:03.4 flames round the stage; 0:04.9 a bull's head, then the bull running; 0:06.9 walking up the slope, white on black
+- **0:09 close-up, hands folded, dark glasses** (positive, then negative) ★; 0:16 two hands up; 0:20.6 alone in a pool of light; 0:22.4 silhouette in smoke; 0:23.1 a white dove; **0:24.2 walking, one take of 1.4 s** ★★
+
 ## Interviews and archive
 
 ### jeenyuhs_rocafella_offices.mp4 (1:31, 1920x1080, 23.98 fps) ★★ the Roc-A-Fella offices, 2002, from Netflix's "jeen-yuhs"
@@ -366,6 +383,13 @@ His own voice unless it says otherwise. Transcripts are whisper's (`transcripts/
 - `ye_returns_chicago` (ABC 7) 0:00 "performing tonight and tomorrow at Soldier Field"
 - `vma_2009_taylor` 0:09.3 "I'm really happy for you, I'mma let you finish, but Beyoncé had one of the best videos of all time!" ★★★ for "breaks Beyoncé's record"
 - `funniest_moments` 4:38.4 "How many records can my records break?" "More records." ★★★ the same line of the script; 8:33.6 "People are actually mad at me about certain things... But I enjoy it"
+
+## Found while cutting `kanye-comeback/`
+
+- **His name in the sky.** `reel01` 0:02.3-0:03.9: he sits on the globe and the letters projected behind him spell KANYE, then WEST (they change at 0:03.2). Faint: lift the greys.
+- **The planet switched off.** `reel09` 0:02.8 (bare dome) and 0:05.2 (lit Earth, lasers) are the same camera place: they lie on each other within 12 px.
+- **One gesture, 21 years apart.** `edit_i_guess` 0:44.3-0:45.1, the Grammy going up in his right hand, and `reel03` 0:43.7-0:44, the same arm in a white hoodie.
+- **The page itself.** `doc_incredible_story` 11:39.3-11:44.3 holds the printed ad still enough to fuse into a sharp scan (`kanye-comeback/scripts/page.py`).
 
 ## What the folder does not have
 
