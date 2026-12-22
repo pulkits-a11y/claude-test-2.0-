@@ -1,0 +1,15 @@
+@font-face { font-family: ID; font-weight: 400; src: url("InterDisplay-Regular.woff2") format("woff2"); }
+@font-face { font-family: ID; font-weight: 500; src: url("InterDisplay-Medium.woff2") format("woff2"); }
+@font-face { font-family: ID; font-weight: 600; src: url("InterDisplay-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: ID; font-weight: 700; src: url("InterDisplay-Bold.woff2") format("woff2"); }
+@font-face { font-family: FrThin; src: url("Fraunces-Thin.woff2") format("woff2"); }
+@font-face { font-family: FrText; src: url("Fraunces-Text.woff2") format("woff2"); }
+@font-face { font-family: IS; font-style: italic; src: url("InstrumentSerif-Italic.woff2") format("woff2"); }
+@font-face { font-family: LSans; font-weight: 400; src: url("LiberationSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: LSans; font-weight: 700; font-style: italic; src: url("LiberationSans-BoldItalic.woff2") format("woff2"); }
+@font-face { font-family: LSerif; font-weight: 400; src: url("LiberationSerif-Regular.woff2") format("woff2"); }
+@font-face { font-family: LSerif; font-weight: 700; src: url("LiberationSerif-Bold.woff2") format("woff2"); }
+@font-face { font-family: LSerif; font-weight: 400; font-style: italic; src: url("LiberationSerif-Italic.woff2") format("woff2"); }
+@font-face { font-family: LSerif; font-weight: 700; font-style: italic; src: url("LiberationSerif-BoldItalic.woff2") format("woff2"); }
+@font-face { font-family: Mono; src: url("space-mono.woff2") format("woff2"); }
+@font-face { font-family: Type; src: url("courier-prime.woff2") format("woff2"); }
