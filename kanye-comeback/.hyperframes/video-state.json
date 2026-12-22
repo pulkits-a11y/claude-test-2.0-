@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "6a8eb341-0b38-4a1c-94f4-d1b3724a3976",
-  "currentRevision": "b2edccc1-1696-4491-b02e-6124b1c81ced",
+  "currentRevision": "1e48adf0-74f9-400d-81b8-8722fbab8386",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -873,12 +873,12 @@
       "content": "/root/.cache/hyperframes/history/6a8eb341-0b38-4a1c-94f4-d1b3724a3976/blobs/01/0178794fcf3b68c1f502939b7e782f16ca3154973bb1d87846da1eb24d238e3a"
     },
     "README.md": {
-      "hash": "5c4c9980d8e4952181bf330880f6281a0fa3b90bbf07da6add76efdc8014f0ef",
-      "content": "/root/.cache/hyperframes/history/6a8eb341-0b38-4a1c-94f4-d1b3724a3976/blobs/5c/5c4c9980d8e4952181bf330880f6281a0fa3b90bbf07da6add76efdc8014f0ef"
+      "hash": "3c1931510c390e10649c8dc565d210dcb64ed6762f2c075e145a5379c09d0262",
+      "content": "/root/.cache/hyperframes/history/6a8eb341-0b38-4a1c-94f4-d1b3724a3976/blobs/3c/3c1931510c390e10649c8dc565d210dcb64ed6762f2c075e145a5379c09d0262"
     },
     "REFERENCE.md": {
-      "hash": "cc61b160bed3c52ef89e23283efdbec8973f86fa9c7ceffb2c9a075acd35bb10",
-      "content": "/root/.cache/hyperframes/history/6a8eb341-0b38-4a1c-94f4-d1b3724a3976/blobs/cc/cc61b160bed3c52ef89e23283efdbec8973f86fa9c7ceffb2c9a075acd35bb10"
+      "hash": "a00ac272a199de979635b981e51d4ba2c5bd17f7f72e43edab812b4dbca6bd51",
+      "content": "/root/.cache/hyperframes/history/6a8eb341-0b38-4a1c-94f4-d1b3724a3976/blobs/a0/a00ac272a199de979635b981e51d4ba2c5bd17f7f72e43edab812b4dbca6bd51"
     },
     "scripts/fonts.py": {
       "hash": "7d5354456993633dfcba3ce6c848e92dbf589337149395b1159240839deab44c",
@@ -3853,12 +3853,31 @@
           "after": "/root/.cache/hyperframes/history/6a8eb341-0b38-4a1c-94f4-d1b3724a3976/blobs/85/85787b7190caaab820d7dfd209384546e11d8cfd58c49da8ebc678404c39f039"
         }
       }
+    },
+    "1e48adf0-74f9-400d-81b8-8722fbab8386": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797980899355,
+      "endedAt": 1797980899360,
+      "files": {
+        "README.md": {
+          "before": "/root/.cache/hyperframes/history/6a8eb341-0b38-4a1c-94f4-d1b3724a3976/blobs/5c/5c4c9980d8e4952181bf330880f6281a0fa3b90bbf07da6add76efdc8014f0ef",
+          "after": "/root/.cache/hyperframes/history/6a8eb341-0b38-4a1c-94f4-d1b3724a3976/blobs/3c/3c1931510c390e10649c8dc565d210dcb64ed6762f2c075e145a5379c09d0262"
+        },
+        "REFERENCE.md": {
+          "before": "/root/.cache/hyperframes/history/6a8eb341-0b38-4a1c-94f4-d1b3724a3976/blobs/cc/cc61b160bed3c52ef89e23283efdbec8973f86fa9c7ceffb2c9a075acd35bb10",
+          "after": "/root/.cache/hyperframes/history/6a8eb341-0b38-4a1c-94f4-d1b3724a3976/blobs/a0/a00ac272a199de979635b981e51d4ba2c5bd17f7f72e43edab812b4dbca6bd51"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": "caafb582-9e3f-438f-94cd-7e6c4817af34",
-      "id": "3fde2f10-1d35-4a90-af97-d8e4680d6e87"
+      "revision": "1e48adf0-74f9-400d-81b8-8722fbab8386",
+      "id": "75bcaba6-b275-49b7-8506-0aaebbc64c8c"
     },
     "revisions": {
       "caafb582-9e3f-438f-94cd-7e6c4817af34": [
@@ -3894,6 +3913,43 @@
           "contentHash": "14cb6adba9966ff8ff8bafb5f34c5431a08f354256d643673fca842083376b1e",
           "revision": "caafb582-9e3f-438f-94cd-7e6c4817af34",
           "inputFingerprint": "4f015b2ba4fcdb9729ac26f34b9922260f5812a738e4c1432a7964602855c81d",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "1e48adf0-74f9-400d-81b8-8722fbab8386": [
+        {
+          "id": "75bcaba6-b275-49b7-8506-0aaebbc64c8c",
+          "scope": "project",
+          "report": "/home/user/claude-test-2.0-/kanye-comeback/.hyperframes/artifacts/checks/75bcaba6-b275-49b7-8506-0aaebbc64c8c.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797981000294,
+          "contentHash": "219754e9de9c314c0d2339263ef08af526ea7bfcf4271bd9c351fbc7e3a4dd8f",
+          "revision": "1e48adf0-74f9-400d-81b8-8722fbab8386",
+          "inputFingerprint": "7c61d2de0967a8e1345e839b2f4b433366017d30fccac87dc22dcfedbfeb7f73",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
