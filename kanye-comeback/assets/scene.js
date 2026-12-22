@@ -15,18 +15,18 @@
   const CUT = [["but", 0], ["globe", 5], ["beams", 9], ["crowdc", 12], ["earth", 15], ["dome", 22], ["hands", 30], ["dark", 36], ["sky", 40],
     ["face", 65], ["scream", 70], ["walk0", 74], ["walk1", 77], ["walk2", 80], ["walk3", 83], ["walk4", 86], ["walk5", 88], ["walk6", 91], ["walk7", 94], ["himself", 96],
     ["paper", 113],
-    ["fill", 209], ["home", 241], ["bean", 251], ["fans", 265], ["field", 279], ["disc", 294], ["vma0", 310], ["vma1", 315], ["bey", 322], ["rain", 332], ["rocket", 337], ["pyro", 342], ["spark", 346], ["off", 349],
-    ["grammy", 352], ["fist", 368], ["alone", 380]];
+    ["fill", 209], ["bean", 241], ["chicago", 251], ["walkout", 265], ["field", 279], ["night1", 294], ["night2", 302], ["vma", 310], ["bey", 322], ["rain", 332], ["rocket", 338], ["pyro", 344], ["off", 349],
+    ["grammy", 352], ["arm", 368], ["alone", 380]];
   const COUNT = { globe: 4, beams: 3, crowdc: 3, earth: 7, dome: 8, hands: 6, dark: 4, sky: 26, face: 5, scream: 4, walk0: 3, walk1: 3, walk2: 3, walk3: 3, walk4: 2, walk5: 3, walk6: 3, walk7: 2, himself: 17,
-    fill: 32, home: 10, bean: 14, fans: 14, field: 15, disc: 12, vma0: 5, vma1: 7, bey: 10, rain: 5, rocket: 5, pyro: 4, spark: 3,
-    grammy: 16, fist: 12, alone: 20 };
+    fill: 32, bean: 10, chicago: 14, walkout: 14, field: 15, night1: 8, night2: 8, vma: 12, bey: 10, rain: 6, rocket: 6, pyro: 5,
+    grammy: 16, arm: 12, alone: 20 };
 
   let P, O, T, out, gl, glc, tex = {}, prog = {}, fbo = {}, F = {}, comp = "", last = -1;
   const img = {}, seq = {};
   const mk = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
   const pic = (n, j) => seq[n][clamp(j, 0, seq[n].length - 1)];
   const fill = (c, s, x = 0, y = 0, w = W, h = H) => { c.fillStyle = s; c.fillRect(x, y, w, h); };
-  // a shot's picture, pushed in by z about (cx, cy)
+  // a shot's picture at size z about (cx, cy). z never changes inside a shot: the clip plays, nothing pushes, slides or zooms it
   const put = (c, im, z = 1, cx = CX, cy = CY, dx = 0, dy = 0) => c.drawImage(im, cx - cx * z + dx, cy - cy * z + dy, W * z, H * z);
 
   // ---------------------------------------------------------------- type: the opening's faces, sizes, spacing and places
@@ -70,16 +70,16 @@
       S.push({ p: [c, q1, q2], ring: 0 }); if (rnd(i, 31) > .45) S.push({ p: [q1, w1, w2, q2], ring: 1 }); else S.push({ p: [q1, w1, q2], ring: 1 }, { p: [w1, w2, q2], ring: 1 }); S.push({ p: [w1, p(a, 2600), p(b, 2600), w2], ring: 2 }); }
     S.forEach((s) => { s.c = [0, 1].map((d) => s.p.reduce((t, v) => t + Math.max(-300, Math.min(2200, v[d])), 0) / s.p.length); s.m = Math.atan2(s.c[1] - c[1], s.c[0] - c[0]); }); return S; })();
   function shatter(im, n) {
-    const d = at([0, 6, 15, 31, 58, 100, 165], n); fill(P, "#000");
-    SHARDS.forEach((s, i) => { const go = d * [1.25, .95, .7][s.ring] * (.45 + 1.1 * rnd(i, 2)), rot = d * .0034 * (rnd(i, 5) - .5) * [2.4, 1.3, .3][s.ring], x = Math.cos(s.m) * go, y = Math.sin(s.m) * go + d * d * .0030 * (.4 + 1.2 * rnd(i, 9)); P.save(); P.translate(s.c[0] + x, s.c[1] + y); P.rotate(rot); P.scale(1 + d * .0011 * (rnd(i, 13) - .3), 1 + d * .0011 * (rnd(i, 14) - .3)); P.translate(-s.c[0], -s.c[1]); P.beginPath(); s.p.forEach(([a, b], j) => (j ? P.lineTo(a, b) : P.moveTo(a, b))); P.closePath();
-      P.save(); P.clip(); put(P, im, 1.02); const li = (rnd(i, 17) - .45) * Math.min(1, d / 40) * .55; fill(P, li > 0 ? `rgba(255,255,255,${li})` : `rgba(0,0,20,${-li * 1.6})`); P.restore(); P.strokeStyle = `rgba(255,255,255,${n < 4 ? .85 : .55})`; P.lineWidth = n ? 1.5 : 2.2; P.stroke(); P.restore(); });
+    const d = at([0, 5, 9, 12, 14, 15, 16], n); fill(P, "#000");
+    SHARDS.forEach((s, i) => { const go = d * [1.25, .95, .7][s.ring] * (.45 + 1.1 * rnd(i, 2)), rot = d * .0034 * (rnd(i, 5) - .5) * [2.4, 1.3, .3][s.ring]; P.save(); P.translate(s.c[0] + Math.cos(s.m) * go, s.c[1] + Math.sin(s.m) * go); P.rotate(rot); P.translate(-s.c[0], -s.c[1]); P.beginPath(); s.p.forEach(([a, b], j) => (j ? P.lineTo(a, b) : P.moveTo(a, b))); P.closePath();
+      P.save(); P.clip(); put(P, im, 1.03); const li = (rnd(i, 17) - .45) * Math.min(1, d / 14) * .34; fill(P, li > 0 ? `rgba(255,255,255,${li})` : `rgba(0,0,20,${-li * 1.6})`); P.restore(); P.strokeStyle = `rgba(255,255,255,${n < 4 ? .85 : .55})`; P.lineWidth = n ? 1.5 : 2.2; P.stroke(); P.restore(); });
   }
 
   // ---------------------------------------------------------------- the montage, one picture
   const NEG = { face: 1, scream: 1 };
   function montage(k, sh, j) {
     const im = seq[sh] ? pic(sh, j) : null, n = j; Object.assign(F, { sat: 1, con: 1.04, gain: 1, gam: 1, neg: 0, mesh: 1, vig: 1, ca: 1, blur: 1, two: 0, raw: 0, zoom: 0, tint: [.955, .95, .925] });
-    fill(P, "#000"); if (im && sh !== "himself" && sh !== "disc" && sh !== "vma1" && sh !== "dome" && sh !== "alone") put(P, im, 1.03 + at([.05, .018, .004, 0], n) + .003 * n);
+    fill(P, "#000"); if (im && !["himself", "vma", "dome", "alone"].includes(sh)) put(P, im, 1.03);
     switch (sh) {
       case "but": if (k >= 1) word("But", "from", CX, 558.5); F.mesh = 0; break;
       case "globe": F.gain = at([2.7, 1.3, 1.08], n); F.sat = 1.12; if (n === 0) word("But", "from", CX, 558.5, { a: .25 }); else line([["while", "small"]], 558); break;
@@ -92,7 +92,7 @@
       case "hands": F.gain = at([1.25, 1], n); line([["believing", "small"]], 558); break;
       case "dark": F.gain = at([.9, .75, .6, .45], n); line(k >= 37 ? [["believing", "small"], ["in", "small"]] : [["believing", "small"]], 558); break;
       case "sky": {    // his name stands in the sky of his own show: KANYE, then WEST
-        F.gam = .62; F.gain = at([1.9, 1.5], n) * at([1, 1, .55, .85, .35, .6, .12, 0], n - 17); F.con = 1.12; P.save(); const z = 1.03 + .003 * n, [gx, gy, gr] = GLOBE; P.translate(CX - CX * z, CY - CY * z); P.scale(z, z); P.beginPath(); P.arc(gx, gy, gr, 0, 7); P.clip(); P.globalCompositeOperation = "multiply"; const g = P.createRadialGradient(gx, gy, gr - 420, gx, gy, gr); g.addColorStop(0, "#0c0c0c"); g.addColorStop(.75, "#2e2e2e"); g.addColorStop(1, "#6a6a6a"); fill(P, g, -400, 0, W + 800, H + 400); P.restore();
+        F.gam = .62; F.gain = at([1.9, 1.5], n) * at([1, 1, .55, .85, .35, .6, .12, 0], n - 17); F.con = 1.12; P.save(); const z = 1.03, [gx, gy, gr] = GLOBE; P.translate(CX - CX * z, CY - CY * z); P.scale(z, z); P.beginPath(); P.arc(gx, gy, gr, 0, 7); P.clip(); P.globalCompositeOperation = "multiply"; const g = P.createRadialGradient(gx, gy, gr - 420, gx, gy, gr); g.addColorStop(0, "#0c0c0c"); g.addColorStop(.75, "#2e2e2e"); g.addColorStop(1, "#6a6a6a"); fill(P, g, -400, 0, W + 800, H + 400); P.restore();
         line(k < 47 ? [["Kanye", "small"]] : [["Kanye", "small"], ["West", "small"]], 558, { a: at([1, 1, 1, .9, .7, .8, .3, 0], n - 17) }); break; }
       // he never stopped: the words stay, the shows change under them, and he is bigger every time
       case "face": F.gain = at([1, 1.1], n); line([["Kanye", "small"]], 558, n === 0 ? { col: INK, flat: 1 } : {}); break;
@@ -100,32 +100,32 @@
       case "walk0": case "walk1": case "walk2": case "walk3": case "walk4": case "walk5": case "walk6": case "walk7":
         F.two = 1; if (k < 81) line([["never", "loud"]], 575, { size: 128, flat: 1, ...(k < 77 ? { soft: at([7, 3, 0], k - 74) } : {}) }); else if (k < 89) line([["never", "loud"], ["stopped", "loud"]], 575, { size: 128, flat: 1 }); else line(k < 95 ? [["believing", "small"]] : [["believing", "small"], ["in", "small"]], 558, { flat: 1 }); break;
       case "himself": {
-        const a = (c) => put(c, pic("himself", n), 1 + .0035 * n, 1335, 420); F.gain = 1.08; F.sat = 1.06;
+        const a = (c) => put(c, pic("himself", n), 1.02, 1335, 420); F.gain = 1.08; F.sat = 1.06;
         if (n < 7) tiles(n, (c) => { put(c, pic("walk7", 1), 1.04); }, a); else a(P);
         grid(.52 * clamp(n / 3)); const y = 513;
         if (n >= 1 && n < 3) { negTile(192, 361, 512, 178); word("him", "name", 287, y, { al: "left", col: INK }); } else if (n >= 3) word("him", "name", 287, y, { al: "left", a: at([.6, 1], n - 3) });
         if (n >= 4 && n < 6) { negTile(192, 539, 512, 179); word("self", "name", 287, y + 159, { al: "left", col: INK }); } else if (n >= 6) word("self", "name", 287, y + 159, { al: "left", a: at([.6, 1], n - 6) });
         if (n >= 12) { const m = n - 12; for (let r = 0; r < 6; r++) if (r <= m + 1) { const b = ROW[r], h = ROW[r + 1] - b; for (const c of [P, O]) { c.save(); if (r === m + 1) { c.globalAlpha = .55; fill(c, "#fff", 0, b, SPLIT[r], h); c.globalAlpha = 1; fill(c, "#fff", SPLIT[r], b, W, h); } else fill(c, "#fff", 0, b, W, h); c.restore(); } } F.vig = lerp(1, 0, clamp(m / 4)); }
         break; }
-      // and now the cities, red: six long shots, each pushed in slowly
+      // and now the cities, red: long shots, steady, at their own speed
       case "fill": F.sat = 0; F.con = 1.15; F.gain = n < 11 ? 1.35 : at([1.35, 1.35, 1.3, 1.12, 1], n - 11); if (k < 215) { if (k >= 211) line(k < 213 ? [["Then", "small"]] : [["Then", "small"], ["he", "small"]], 567, { size: 89 }); } else if (k < 222) line([["fills", "loud"]], 567, burn(k - 215)); else flash([["SOFI", 0]], k - 222, 623, [2, 4], 15); break;
-      case "home": F.gain = at([1.08, 1], n); if (k >= 242) line(k < 247 ? [["goes", "small"]] : k < 250 ? [["goes", "small"], ["home", "hard"]] : [["home", "hard"], ["to", "small"]], 567, { size: 89 }); break;
-      case "bean": F.gain = .94; flash([["CHICAGO", 0]], n, 489, [2, 4], 14); break;
-      case "fans": F.sat = 0; F.gain = at([1.1, 1], n); if (k >= 269) line(k < 276 ? [["sells", "small"]] : [["sells", "small"], ["out", "hard"]], 800, { size: 89, x: k < 276 ? 1196 : 1264 }); break;
-      case "field": F.sat = 0; F.con = 1.3; F.gain = at([.95, .86, .82], n); flash([["SOLDIER", 0], ["FIELD", 8]], n, 350, [2], 15); break;
-      case "disc":     // the same night, twice
-        [[0, 0], [1, 4]].forEach(([side, lag]) => { const m = n - lag; if (m < 0) return; const z = 1.04 + .006 * m; P.save(); P.beginPath(); P.rect(side * 960, 0, 960, H); P.clip(); P.drawImage(pic("disc", m), side * 960 + 480 - CX * z, CY - CY * z, W * z, H * z); P.restore(); }); fill(P, "#000", 957, 0, 6, H); F.gain = 1.08; flash([["TWICE", 0]], k - 294, 623, [2, 5], 13); break;
-      case "vma0": F.gain = at([1.5, 1.05], n); line([["and", "small"]], 558); break;
-      case "vma1": shatter(pic("vma1", n), n); F.gain = at([1.9, 1.15, 1.05], n); line([["breaks", "loud"]], 575, { size: 128, ...burn(n) }); break;
-      case "bey": put(P, im, 1.02 + .004 * n, 1500, 500); F.gain = at([1.8, 1.2, 1.05], n); line([["Beyonc\u00e9's", "black"]], 398, { a: fade(n), x: 640, size: 150 }); break;
-      case "rain": case "rocket": case "pyro": case "spark": F.gain = at(sh === "rain" ? [2.4, 1.35, 1.12] : [1.6, 1.1], n); F.sat = 1.1; if (sh === "rain" && n === 0) F.zoom = .05; F.two = sh === "spark"; spell("record", "big", 622, k - 332, .34, F.two ? { flat: 1 } : {}); break;
+      case "bean": F.gain = .96; if (k >= 242) line(k < 247 ? [["goes", "small"]] : k < 250 ? [["goes", "small"], ["home", "hard"]] : [["home", "hard"], ["to", "small"]], 567, { size: 89 }); break;
+      case "chicago": F.gain = .94; flash([["CHICAGO", 0]], n, 489, [2, 4], 14); break;
+      case "walkout": F.sat = 0; F.gain = 1.2; F.con = 1.08; if (k >= 269) line(k < 276 ? [["sells", "small"]] : [["sells", "small"], ["out", "hard"]], 567, { size: 89 }); break;
+      case "field": F.sat = 0; F.con = 1.3; F.gain = .84; flash([["SOLDIER", 0], ["FIELD", 8]], n, 350, [2], 15); break;
+      case "night1": case "night2":   // twice: one night, then the other, under the same still word
+        F.sat = 0; F.gain = 1.08; flash([["TWICE", 0]], k - 294, 623, [2], 13); break;
+      // Beyonce's record: the take from 2009 plays on through both words, and the glass over it cracks on "breaks"
+      case "vma": F.gain = 1.05; if (n < 5) { put(P, im, 1.03); line([["and", "small"]], 558); } else { shatter(im, n - 5); F.gain = at([1.35, 1.1, 1.05], n - 5); line([["breaks", "loud"]], 575, { size: 128, ...burn(n - 5) }); } break;
+      case "bey": F.gain = 1.05; line([["Beyonc\u00e9's", "black"]], 398, { a: fade(n), x: 640, size: 150 }); break;
+      case "rain": case "rocket": case "pyro": F.gain = sh === "rain" ? at([1.3, 1.14], n) : 1.1; F.sat = 1.1; spell("record", "big", 622, k - 332, .34); break;
       case "off": F.mesh = 0; break;
       // the same arm in the air: 2005, and now
-      case "grammy": put(P, im, 1.03); F.gain = at([1.5, 1.08, .9, .84], n); F.tint = [.97, .985, .83]; F.sat = .96; line(k < 356 ? [["That's", "small"]] : k < 360 ? [["That's", "small"], ["what", "small"]] : [["Kanye", "small"]], 440, { x: 748 }); break;
-      case "fist": put(P, im, 1.02); F.gain = at([2, 1.2, 1.05], n); F.sat = 0; if (k < 373) line([["does", "loud"]], 446, { x: 748, ...burn(n) }); else line(k < 376 ? [["when", "small"]] : [["when", "small"], ["he", "small"]], 440, { x: k < 376 ? 795 : 829 }); break;
+      case "grammy": F.gain = .86; F.tint = [.97, .985, .83]; F.sat = .96; line(k < 356 ? [["That's", "small"]] : k < 360 ? [["That's", "small"], ["what", "small"]] : [["Kanye", "small"]], 440, { x: 748 }); break;
+      case "arm": F.gain = 1.02; F.sat = 0; if (k < 373) line([["does", "loud"]], 806, { x: 430, ...burn(n) }); else line(k < 376 ? [["when", "small"]] : [["when", "small"], ["he", "small"]], 800, { x: 430 }); break;
       case "alone": {
-        const a = (c) => c.drawImage(pic("alone", n), 0, 0, W, H); if (n < 6) tiles(n, (c) => put(c, pic("fist", 11), 1.02), a); else a(P); F.sat = 0; F.gain = 1.12; grid(.4 * clamp(n / 3) * (n < 17 ? 1 : 0));
-        const y = 513; if (n < 2) { negTile(192, 361, 768, 178); word("doesn't", "name", 287, y, { al: "left", col: INK }); } else word("doesn't", "name", 287, y, { al: "left", a: at([.6, 1], n - 2) });
+        const a = (c) => c.drawImage(pic("alone", n), 0, 0, W, H); if (n < 6) tiles(n, (c) => put(c, pic("arm", 11), 1.03), a); else a(P); F.sat = 0; F.gain = 1.12; grid(.4 * clamp(n / 3) * (n < 17 ? 1 : 0));
+        const y = 513; if (n < 2) { fill(P, "#f3f4ef", 192, 361, 768, 178); word("doesn't", "name", 287, y, { al: "left", col: INK }); } else word("doesn't", "name", 287, y, { al: "left", a: at([.6, 1], n - 2) });
         if (k >= 386 && k < 388) { negTile(192, 539, 512, 179); word("win", "name", 287, y + 159, { al: "left", col: INK }); } else if (k >= 388) word("win", "name", 287, y + 159, { al: "left", a: at([.6, 1], k - 388) });
         if (n >= 17) { F.gain = at([.5, .16, 0], n - 17); O.globalCompositeOperation = "destination-in"; fill(O, `rgba(0,0,0,${at([.8, .3, 0], n - 17)})`); O.globalCompositeOperation = "source-over"; } break; }
     }

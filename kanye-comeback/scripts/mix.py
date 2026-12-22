@@ -78,11 +78,11 @@ put("firework", 222, -14, at=.025, dur=1.6, fade=1.); put("sub_drop", 222, -16, 
 for a, back in ((222, (3, 5)), (251, (3, 5)), (279, (3,)), (287, (3,)), (294, (3, 6))):
     hit(a, -14); [put("buzz", a + n, -24, ss=.40 + .05 * i, dur=.045, fade=.012, pan=(-.25, .25)[i % 2]) for i, n in enumerate((0, *back))]
 for k in (241, 265): put("swish_bright", k, -26, at=.511, rate=.8, fade=.2)
-put("boom_deep", 294, -16, at=.105, dur=1.1, fade=.8, pan=-.5); put("boom_deep", 298, -15, at=.105, dur=1.2, fade=.9, pan=.5)
+put("boom_deep", 294, -16, at=.105, dur=1.1, fade=.8, pan=-.5); put("boom_deep", 302, -15, at=.105, dur=1.2, fade=.9, pan=.5)
 # breaks Beyonce's record
 rng = np.random.default_rng(7); rng.uniform(size=23)   # the cuts from here on keep the pitch they had in the first version
 cut(310, -21); put("glass", 315, -12, at=.02, ss=1.26, dur=.95, fade=.3); put("glass", 316, -17, ss=0., dur=.9, fade=.3, rate=1.1, pan=.3); hit(315, -15); cut(322, -20)
-put("firework", 332, -12, at=.025, dur=2.0, fade=1.); put("hit_clicky", 332, -15, at=.063, dur=1.2, fade=.8); put("sub_drop", 332, -15, at=.40, dur=1.4, fade=.6); put("firework", 337, -17, at=.025, dur=1., rate=1.25, fade=.5, pan=.3); hit(342, -17); hit(346, -16, rate=1.15)
+put("firework", 332, -12, at=.025, dur=2.0, fade=1.); put("hit_clicky", 332, -15, at=.063, dur=1.2, fade=.8); put("sub_drop", 332, -15, at=.40, dur=1.4, fade=.6); put("firework", 338, -17, at=.025, dur=1., rate=1.25, fade=.5, pan=.3); hit(344, -17)
 # lights out; then 2005, now, and the last word
 i = round(T(349) * SR); fx[i:] = 0; put("switch", 349, -13, at=.075)
 cut(352, -25); put("whoosh_dark", 361, -25, at=.365, rate=.8, fade=.4); put("hit_dark", 368, -15, at=.071, dur=1.1, fade=.6); put("boom_deep", 368, -18, at=.105, dur=1.1, fade=.8); crowd([(0, -90), (366, -90), (369, -33), (379, -40), (383, -90), (400, -90)], 6.)

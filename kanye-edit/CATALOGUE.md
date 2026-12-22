@@ -389,6 +389,8 @@ His own voice unless it says otherwise. Transcripts are whisper's (`transcripts/
 - **His name in the sky.** `reel01` 0:02.3-0:03.9: he sits on the globe and the letters projected behind him spell KANYE, then WEST (they change at 0:03.2). Faint: lift the greys.
 - **The planet switched off.** `reel09` 0:02.8 (bare dome) and 0:05.2 (lit Earth, lasers) are the same camera place: they lie on each other within 12 px.
 - **One gesture, 21 years apart.** `edit_i_guess` 0:44.3-0:45.1, the Grammy going up in his right hand, and `reel03` 0:43.7-0:44, the same arm in a white hoodie.
+- **The walk-out, lit.** `reel08` 0:08.5-0:09.1: pyro lights the whole floor while he walks towards us, clean between two camera flashes (0:08.3, 0:08.4).
+- **Films stored at 30 a second.** `scene_pack`, `edit_i_guess` and `reel08` repeat about every fifth frame: skip the repeats or they stutter.
 - **The page itself.** `doc_incredible_story` 11:39.3-11:44.3 holds the printed ad still enough to fuse into a sharp scan (`kanye-comeback/scripts/page.py`).
 
 ## What the folder does not have

@@ -38,7 +38,7 @@ A year in 51 shots, "2026." tiny in the middle of every one of them.
 - **Why it works:** nothing is held long enough to be judged, only felt; the still word in the middle gives the eye one place to rest;
   the flashes sit at the start, so the steady cutting after them feels calm; warm and cold pictures alternate, so every cut shows.
 - **Taken from it:** the cutting rate, up to "himself" (2 to 8 pictures a shot, 2 or 3 where he walks) and again from "breaks" on; the cities between them run
-  slower on purpose, 10 to 32 pictures a shot, the negatives and near blacks, words that hold still in the
+  slower on purpose, 8 to 32 pictures a shot, the negatives and near blacks, words that hold still in the
   middle while the shows change under them.
 
 ## 4. The apology: `kanye-yeezy/` (reel DhQRUnbK9u_, see its `REFERENCE.md`)

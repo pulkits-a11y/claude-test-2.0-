@@ -17,13 +17,15 @@ apology in the style of `kanye-yeezy/`. The type is the edit's own opening (`REF
 | 6.33-7.79 | he takes out a full-page | out to the headline, "To Those I've Hurt", then to the whole sheet; the black label is pulled out from behind it |
 | 7.79-8.71 | apology | the word, his portrait from the page as its first o, the page falling in copies until one covers the lens |
 | 8.71-10.04 | Then he fills SOFI | slower from here: one take, the dark stadium lights up and is full |
-| 10.04-11.04 | goes home to CHICAGO | two shots of the "Homecoming" video, the second at the Bean |
-| 11.04-12.92 | sells out SOLDIER FIELD TWICE | one screaming fan; the real Soldier Field with the globe on its pitch, held under both words; the globe from above, twice side by side |
-| 12.92-14.54 | and breaks Beyoncé's record | the 2009 VMAs smashed like glass, her face, then fireworks and lights out |
+| 10.04-11.04 | goes home to CHICAGO | the "Homecoming" video: at the Bean, then throwing out his arms |
+| 11.04-12.92 | sells out SOLDIER FIELD TWICE | he walks out through the crowd; the real Soldier Field with the globe on its pitch; two nights of the show under one still word |
+| 12.92-14.54 | and breaks Beyoncé's record | the 2009 VMAs in one take, the glass over it cracks on "breaks"; her face; three shots of fireworks; lights out |
 | 14.67-16.67 | That's what Kanye does when he doesn't win | the Grammy going up in 2005, cut on the same raised arm to now; alone in the spotlight, "doesn't / win"; lights off |
 
 One canvas draws every picture from the time alone (`assets/scene.js`): 400 pictures at 24 a second, the apology's motion stepped at 16.
-The table `CUT` is the edit, `montage()` what each shot does, `compose()` the apology's camera.
+From "Then he fills" on, and on "himself", every clip plays at its own speed with its camera held still (`hold`, `patch` and `even` in
+`scripts/shots.py`), and nowhere does the scene add a zoom or a slide: the user asked for that after two versions that had both. (SoFi's
+shot is 0.8 s long, so it runs a little slowed.) The table `CUT` is the edit, `montage()` what each shot does, `compose()` the apology's camera.
 
 ## Render
 
@@ -31,7 +33,7 @@ The table `CUT` is the edit, `montage()` what each shot does, `compose()` the ap
 bash scripts/render.sh
 ```
 
-About 10 minutes on 4 cores. The pictures stay in `renders/frames`, so a change redraws only its own (here Chicago) and leaves the rest:
+About 8 minutes on 4 cores, two ranges at a time. The pictures stay in `renders/frames`, so a change redraws only its own (here Chicago) and leaves the rest:
 
 ```bash
 bash scripts/render.sh 241-265
@@ -47,7 +49,7 @@ The Epidemic Sound files are not committed; the script lists their names.
 
 ## Assets
 
-- `python3 -I scripts/shots.py ../kanye-edit/raw [shot ...]`: the 35 clips (`assets/seq`), all from the user's Drive (`../kanye-edit/sources.tsv`).
+- `python3 -I scripts/shots.py ../kanye-edit/raw [shot ...]`: the 34 clips (`assets/seq`), all from the user's Drive (`../kanye-edit/sources.tsv`).
 - `python3 -I scripts/page.py ../kanye-edit/raw`: the page, its falling copies, the halftone portrait and the newsprint (`assets/img`). The
   page is the real one, fused from 75 frames of `doc_incredible_story.mp4`. Its top line is set again so that it stays sharp in close-up.
   A private person's name and address at the foot of the ad are left out.
@@ -59,7 +61,8 @@ The Epidemic Sound files are not committed; the script lists their names.
 - Soldier Field, 3 and 4 September 2026: $29.8 million over two nights, $15.76 million on the second, the venue's highest single night
   ([Pollstar](https://news.pollstar.com/2026/09/10/homecoming-blockbuster-yes-soldier-field-concerts-set-pollstar-boxoffice-records-with-29-8m-grossed-over-two-nights/)); the mark it passed was Beyoncé's ([The Source](https://thesource.com/2026/09/10/ye-breaks-soldier-field-single-night-revenue-record-after-massive-chi-town-homecoming/)).
   Her three nights in 2025 took more in total, so the record is for one night.
-- The Drive has no clip of SoFi: the same globe stage in another stadium stands in. The Soldier Field pictures are real (ABC 7, from the air).
+- The Drive has no clip of SoFi: the same globe stage in another stadium stands in. The Soldier Field pictures are real (ABC 7, from the air);
+  there is none of it at night with a crowd, so the walk-out is Tampa and the two nights under TWICE are Spain and Jakarta.
 - In the first version the red words strobed twelve times a second, as in the clip they copy. The user found it too much, so they hold still now.
   "Kanye never stopped" still cuts between black and white pictures eight times in a second.
 - Every clip belongs to someone else (concert films, MTV, the Recording Academy, ABC 7, the documentary): clear them before paid use.
