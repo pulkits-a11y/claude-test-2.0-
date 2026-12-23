@@ -39,12 +39,19 @@ About 8 minutes on 4 cores, two ranges at a time. The pictures stay in `renders/
 bash scripts/render.sh 241-265
 ```
 
+After a change to the sound only, this puts the new mix under the same picture in seconds:
+
+```bash
+bash scripts/render.sh sound
+```
+
 `npx --yes hyperframes@0.10.15 check` passes with no errors or warnings.
 
 ## Sound
 
-`python3 -I scripts/mix.py <voiceover> <sfx dir>` builds `assets/mix.wav`: the voice at -16 LUFS, an effect on every cut, and a crowd that
-roars, dies on "stopped", returns on "fills" and is switched off before the last line. The effects drop up to 6 dB under the voice.
+`python3 -I scripts/mix.py <voiceover> <sfx dir>` builds `assets/mix.wav`: the voice at -16 LUFS, an effect on every cut except under
+"Kanye never stopped believing in himself", where the voice is alone (the user found the bass hits there too loud), and a crowd that roars,
+dies on "stopped" and comes back only twice, on "fills SoFi" and on "record" (four cheers were too many). The effects drop up to 6 dB under the voice.
 The Epidemic Sound files are not committed; the script lists their names.
 
 ## Assets

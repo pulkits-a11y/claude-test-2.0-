@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The sound (assets/mix.wav, 48 kHz stereo, 400 pictures at 24 a second = 16.667 s): the voiceover from 63.75 s at -16 LUFS, and an
-effect on every cut and move. No music, so it drops into the edit. The crowd tells the story too: it roars, dies when the world
-"stopped", comes back when he "fills" the stadium, and is switched off before the last line.
+effect on every cut and move, except under "Kanye never stopped believing in himself": there the voice is alone. No music, so it drops
+into the edit. The crowd roars, dies when the world "stopped", and comes back twice: when he "fills" SoFi and on "record".
 
 usage: python3 -I scripts/mix.py <voiceover> <sfx dir> [out.wav]
 <sfx dir> (.wav, Epidemic Sound files, not committed): crowd glass switch buzz newspaper firework hit_dark hit_clicky boom_deep sub_drop
@@ -49,19 +49,16 @@ def crowd(K, ss):
 
 rng = np.random.default_rng(7); cut = lambda k, level=-23, pan=0.: put("shutter_click", k, level, at=.235, rate=float(rng.uniform(.95, 1.25)), pan=pan)
 hit = lambda k, level=-15, **o: put("hit_dark", k, level, at=.071, dur=1.0, fade=.5, **o)
-crowd([(0, -70), (4, -70), (6, -31), (15, -28), (21.6, -27), (22.2, -75), (208, -75), (211, -38), (220, -33), (223, -26), (238, -28), (243, -40), (264, -38), (270, -30), (294, -27), (310, -31), (321, -40), (331, -36), (334, -24), (348.6, -25), (349, -90), (366, -90), (369, -38), (379, -43), (384, -90), (400, -90)], 4.2)
+crowd([(0, -70), (4, -70), (6, -31), (15, -28), (21.6, -27), (22.2, -75), (208, -75), (211, -38), (220, -33), (223, -26), (238, -28), (243, -40), (250, -75), (328, -75), (332, -34), (334, -24), (348.6, -25), (349, -90), (400, -90)], 4.2)   # two cheers after the opening: SoFi and "record"
 # the whole world ... switched off
 hit(5, -16); cut(5, -20); cut(9, -21, -.3); cut(12, -21, .3); hit(15, -17); cut(15, -22); put("sub_drop", 15, -22, at=.40, dur=1.2, fade=.6)
 put("switch", 22, -12, at=.075); put("boom_deep", 22, -17, at=.105, dur=1.3, fade=.9, rate=.8)
 for k, g in ((23, -21), (25, -26)): put("buzz", k, g, ss=.40, dur=.07, fade=.02); put("switch", k + 1, g + 2, at=.075, rate=1.15)
 cut(30, -25); put("swish_bright", 32, -29, at=.511, rate=.7, fade=.2); cut(36, -27)
-put("boom_deep", 40, -20, at=.105, dur=1.4, fade=1., rate=.85); put("boom_deep", 48, -19, at=.105, dur=1.2, fade=.9, rate=.78); put("riser", 65, -19, at=.82, fade=.02)
-# he never stopped: a step on every cut, each one closer
-put("hit_clicky", 65, -15, at=.063, dur=.9, fade=.6); cut(65, -19); hit(70, -17, rate=1.1); cut(70, -22)
-for i, k in enumerate((74, 77, 80, 83, 86, 88, 91, 94)): hit(k, -25 + 1.35 * i, rate=1.3 - .05 * i, pan=(-.3, .3)[i % 2]); put("paper_drop", k, -30 + i, at=.012, rate=.9)
-put("whoosh_dark", 96, -20, at=.365, fade=.4); hit(97, -16); put("boom_deep", 100, -16, at=.105, dur=1.2, fade=.9)
-for i in range(6): put("mouse", 96 + i, -29, at=.1, rate=1.2 + .04 * i); put("mouse", 107 + i, -28, at=.1, rate=1.4 - .04 * i)
-put("whoosh_rev", 112, -21, at=.50)
+put("boom_deep", 40, -20, at=.105, dur=1.4, fade=1., rate=.85); put("boom_deep", 48, -19, at=.105, dur=1.2, fade=.9, rate=.78);
+# "Kanye never stopped believing in himself": the voice alone, nothing under it (the user's wish), then light ticks as the tiles close
+i, j = round(T(65) * SR), round(T(106) * SR); fx[i - SR // 4:i] *= np.linspace(1, 0, SR // 4)[:, None]; fx[i:j] = 0
+for i in range(6): put("mouse", 107 + i, -28, at=.1, rate=1.4 - .04 * i)
 # the apology: paper under a lens, two whips, the pencil, out to the page
 put("paper_drop", 113, -24, at=.012, rate=.8); put("tick", 119, -25, at=.004); put("tick", 123, -25, at=.004, rate=1.1)
 put("whoosh_dark", 123, -17, at=.365, fade=.3); put("swish_bright", 123, -26, at=.511); put("whoosh_dark", 137, -16, at=.365, rate=.94, fade=.3); put("swish_bright", 137, -25, at=.511)
@@ -85,7 +82,7 @@ cut(310, -21); put("glass", 315, -12, at=.02, ss=1.26, dur=.95, fade=.3); put("g
 put("firework", 332, -12, at=.025, dur=2.0, fade=1.); put("hit_clicky", 332, -15, at=.063, dur=1.2, fade=.8); put("sub_drop", 332, -15, at=.40, dur=1.4, fade=.6); put("firework", 338, -17, at=.025, dur=1., rate=1.25, fade=.5, pan=.3); hit(344, -17)
 # lights out; then 2005, now, and the last word
 i = round(T(349) * SR); fx[i:] = 0; put("switch", 349, -13, at=.075)
-cut(352, -25); put("whoosh_dark", 361, -25, at=.365, rate=.8, fade=.4); put("hit_dark", 368, -15, at=.071, dur=1.1, fade=.6); put("boom_deep", 368, -18, at=.105, dur=1.1, fade=.8); crowd([(0, -90), (366, -90), (369, -33), (379, -40), (383, -90), (400, -90)], 6.)
+cut(352, -25); put("whoosh_dark", 361, -25, at=.365, rate=.8, fade=.4); put("hit_dark", 368, -15, at=.071, dur=1.1, fade=.6); put("boom_deep", 368, -18, at=.105, dur=1.1, fade=.8)
 for i in range(6): put("mouse", 380 + i, -30, at=.1, rate=1.2 + .04 * i)
 put("boom_deep", 386, -16, at=.105, dur=.75, fade=.4, rate=.9); put("switch", 397, -14, at=.075)
 

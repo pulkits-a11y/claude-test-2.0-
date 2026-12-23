@@ -4,9 +4,13 @@
 # The blurs are drawn inside the canvas. About 2 minutes for each hundred pictures on 4 cores.
 # usage: bash scripts/render.sh                draws everything, then encodes
 #        bash scripts/render.sh 241-279        draws pictures 241 to 278 again, then encodes; every other picture stays as it is
+#        bash scripts/render.sh sound          only puts assets/mix.wav under the finished picture (seconds)
 #        bash scripts/render.sh none           only encodes        (ENCODE=0 in front: only draws)
 set -euo pipefail
 cd "$(dirname "$0")/.."; export NODE_USE_ENV_PROXY=1; OUT=renders/kanye_comeback_1080p60.mp4; F=renders/frames; mkdir -p "$F"
+if [ "${1:-}" = sound ]; then   # new sound under the finished picture, which is copied as it is
+  ffmpeg -v error -y -i "$OUT" -i assets/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -t 16.666667 -movflags +faststart renders/tmp.mp4; mv renders/tmp.mp4 "$OUT"; exit 0
+fi
 [ $# = 0 ] && set -- 0-100 100-200 200-300 300-400
 draw() {
   r=$1; a=${r%-*}; b=${r#*-}; T=$(mktemp -d renders/part.XXXX)
