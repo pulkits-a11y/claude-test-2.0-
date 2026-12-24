@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/scene.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #main { position: relative; width: 1920px; height: 1080px; background: #000; }
+    </style>
+  </head>
+  <body>
+    <!-- The two new parts of the Kanye West film, back to back (scripts/assemble.py puts them into the film):
+         0.000-12.083  "This is the most hated man in the music industry. Kanye West. A college dropout who built a $2 billion empire.
+                        Music, fashion, stadiums packed worldwide."                                    290 pictures at 24 a second
+         12.083-20.483 "Back in 2002, this college dropout walks into Roc-A-Fella in a pink polo, in front of street guys who want his
+                        beats, not him. So he calls the album"                                         252 pictures at 30 a second -->
+    <div id="main" data-composition-id="main" data-fps="60" data-start="0" data-duration="20.483" data-width="1920" data-height="1080">
+      <div id="parts" data-composition-id="parts" data-composition-src="compositions/parts.html" data-start="0" data-duration="20.483" data-track-index="0" data-track-kind="graphics"></div>
+      <audio id="mix" class="clip" data-start="0" data-duration="20.483" data-track-index="4" data-volume="1" src="assets/mix.wav"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

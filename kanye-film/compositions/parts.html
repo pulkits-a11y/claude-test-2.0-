@@ -1,0 +1,31 @@
+<template>
+  <style>
+    @font-face { font-family: HerosBold; src: url("assets/fonts/HerosBold.woff2") format("woff2"); }
+    @font-face { font-family: HerosRegular; src: url("assets/fonts/HerosRegular.woff2") format("woff2"); }
+    #root { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+    #root #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  </style>
+  <!-- One canvas draws every picture from the time alone (assets/scene.js). Scenes, in seconds:
+          0.00 This is the most hated man        1.75 in the music industry        3.04 Kanye West        4.83 A college dropout (his page)
+          5.92 who built a      6.38 $2 billion empire      8.25 the wall wakes      8.63 Music, fashion      10.00 stadiums packed worldwide
+         12.08 Back in 2002, this college dropout (turning tiles)      14.58 walks into Roc-A-Fella / in a pink polo (the field)
+         16.78 in front of street guys (the lawn)      17.62 who want his beats, not him (the ring of records)      19.38 So he calls the album -->
+  <div id="root" data-composition-id="parts" data-width="1920" data-height="1080" data-start="0" data-duration="20.483">
+    <canvas id="stage" class="clip" data-start="0" data-duration="20.483" data-track-index="0" width="1920" height="1080"></canvas>
+  </div>
+  <script>
+    (() => {
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["parts"] = (async () => {
+        const draw = window.KanyeFilm.renderAt;
+        await window.KanyeFilm.load(document.getElementById("stage"));
+        const tl = gsap.timeline({ paused: true, onUpdate: () => draw(tl.time()) });
+        tl.to({ p: 0 }, { p: 1, duration: 20.483, ease: "none" }, 0);
+        window.addEventListener("hf-seek", (e) => draw(e.detail.time));
+        draw(0);
+        window.__timelines["parts"] = tl;
+      })();
+    })();
+  </script>
+</template>
