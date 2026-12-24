@@ -250,7 +250,7 @@ Sources for the raise and the sale: [The AI Insider](https://theaiinsider.tech/2
 
 ## Voiceover line by line
 
-Best clip first; "Alfie" is `pod_marketing_genius`. `storyboard/` shows four frames for each line. Every word's time is in `transcripts/vo_words.srt`.
+Best clip first; "Alfie" is `pod_marketing_genius`. `storyboard/` shows four frames for each line. `transcripts/vo_words.srt` has a time for every word, up to 0.7 s off: for a cut, measure the word on the sound itself (the outreach line's exact times are in `../calai-outreach/`).
 
 | VO | Line | Clips |
 | --- | --- | --- |
