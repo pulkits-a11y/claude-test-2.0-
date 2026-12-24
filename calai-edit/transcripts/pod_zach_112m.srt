@@ -1,0 +1,4228 @@
+1
+00:00:00,000 --> 00:00:01,720
+ - How much money do you make?
+
+2
+00:00:01,720 --> 00:00:03,880
+ - Make $1 million every month.
+
+3
+00:00:03,880 --> 00:00:04,780
+ - And how old are you?
+
+4
+00:00:04,780 --> 00:00:05,620
+ - I'm 17.
+
+5
+00:00:07,040 --> 00:00:08,840
+ - This is gonna be one of the craziest episodes
+
+6
+00:00:08,840 --> 00:00:09,680
+ I've ever done.
+
+7
+00:00:09,680 --> 00:00:12,480
+ And just because I know how crazy the sounds
+
+8
+00:00:12,480 --> 00:00:13,960
+ and a lot of people aren't gonna believe you,
+
+9
+00:00:13,960 --> 00:00:16,160
+ can you actually just show us and refresh?
+
+10
+00:00:16,160 --> 00:00:17,680
+ - Yeah, here, you could refresh.
+
+11
+00:00:17,680 --> 00:00:19,040
+ This is App Store Connect.
+
+12
+00:00:19,040 --> 00:00:23,200
+ It's showing that in October, we made $1.14 million,
+
+13
+00:00:23,200 --> 00:00:26,160
+ refresh the page and you'll see it is not fake.
+
+14
+00:00:26,160 --> 00:00:28,760
+ - Dude, that is fucking nuts.
+
+15
+00:00:28,760 --> 00:00:29,920
+ - And you're 17.
+
+16
+00:00:29,920 --> 00:00:30,880
+ - 17.
+
+17
+00:00:30,880 --> 00:00:31,760
+ - Okay, what do you do?
+
+18
+00:00:31,760 --> 00:00:33,080
+ What is it?
+
+19
+00:00:33,080 --> 00:00:34,880
+ - I build mobile consumer apps.
+
+20
+00:00:34,880 --> 00:00:37,600
+ Specifically, this one is Cal AI.
+
+21
+00:00:37,600 --> 00:00:38,440
+ - Okay.
+
+22
+00:00:38,440 --> 00:00:39,840
+ - It's an app where you take a picture of your food
+
+23
+00:00:39,840 --> 00:00:42,120
+ and it will tell you how many calories it is.
+
+24
+00:00:42,120 --> 00:00:43,440
+ - So you literally just take a picture of your meal
+
+25
+00:00:43,440 --> 00:00:45,560
+ and it just counts the calories for you?
+
+26
+00:00:45,560 --> 00:00:47,760
+ - Yeah, it's much simpler than any other app
+
+27
+00:00:47,760 --> 00:00:49,000
+ like my fitness bell.
+
+28
+00:00:49,000 --> 00:00:51,560
+ - So there's a lot of other apps like this on the App Store?
+
+29
+00:00:51,560 --> 00:00:54,720
+ - So there are a lot of copycat apps of Cal AI,
+
+30
+00:00:54,720 --> 00:00:57,800
+ but there's really been nothing like this in the past.
+
+31
+00:00:57,800 --> 00:00:58,640
+ How do you find this up?
+
+32
+00:00:58,640 --> 00:01:00,680
+ Like, how do you choose to make this?
+
+33
+00:01:00,680 --> 00:01:03,680
+ - Yeah, so the whole story with Cal AI
+
+34
+00:01:03,680 --> 00:01:07,840
+ is that about a year ago, my friend Henry and I,
+
+35
+00:01:07,840 --> 00:01:10,920
+ who's also in high school, got started building mobile apps.
+
+36
+00:01:10,920 --> 00:01:14,160
+ The first one we built was an app called Drine Clock.
+
+37
+00:01:14,160 --> 00:01:17,720
+ Essentially, a motivational speaker like David Goggins
+
+38
+00:01:17,720 --> 00:01:19,440
+ would wake you up in the morning
+
+39
+00:01:19,440 --> 00:01:21,840
+ by just screaming at you get out of bed, get to work,
+
+40
+00:01:21,840 --> 00:01:23,400
+ let's go, start grinding.
+
+41
+00:01:23,400 --> 00:01:24,960
+ And so that app did pretty well.
+
+42
+00:01:24,960 --> 00:01:28,320
+ We got 20,000 downloads in the first couple of weeks,
+
+43
+00:01:28,320 --> 00:01:30,320
+ but we weren't able to sustain the growth.
+
+44
+00:01:30,320 --> 00:01:33,160
+ So we started building a few different apps
+
+45
+00:01:33,160 --> 00:01:36,600
+ and down the line as we were building different products,
+
+46
+00:01:36,600 --> 00:01:39,240
+ I had been reaching out to different people on X,
+
+47
+00:01:39,240 --> 00:01:42,560
+ different founders in mobile apps.
+
+48
+00:01:42,560 --> 00:01:44,200
+ And one of these guys that I reached out to
+
+49
+00:01:44,200 --> 00:01:47,520
+ was Blake Anderson, I believe you had him on your show.
+
+50
+00:01:47,520 --> 00:01:52,240
+ So he had founded two apps previously, UMAX and Riz GBT,
+
+51
+00:01:52,240 --> 00:01:54,680
+ both had totaled a few million downloads.
+
+52
+00:01:54,680 --> 00:01:58,120
+ And so I started speaking to him about his growth strategies.
+
+53
+00:01:58,120 --> 00:02:00,840
+ And we worked out a partnership where
+
+54
+00:02:00,840 --> 00:02:04,120
+ he would essentially help with the high level strategies,
+
+55
+00:02:04,120 --> 00:02:06,360
+ come on as a co-founder with Kalei.
+
+56
+00:02:06,360 --> 00:02:08,760
+ Henry and I would lead the day-to-day operations,
+
+57
+00:02:08,760 --> 00:02:10,200
+ making the app and growing it.
+
+58
+00:02:10,200 --> 00:02:14,560
+ And then together, we all came to the idea Kalei to work on
+
+59
+00:02:14,560 --> 00:02:16,040
+ and started going.
+
+60
+00:02:16,040 --> 00:02:18,720
+ I think that's specifically with the idea.
+
+61
+00:02:18,720 --> 00:02:22,800
+ There's always been the apps,
+
+62
+00:02:22,800 --> 00:02:25,400
+ the calorie tracking apps in the App Store
+
+63
+00:02:25,400 --> 00:02:27,120
+ have been around for years.
+
+64
+00:02:27,120 --> 00:02:30,480
+ And they've all been super outdated and antiquated.
+
+65
+00:02:30,480 --> 00:02:33,360
+ My fitness pal, everyone knows it as a convoluted app
+
+66
+00:02:33,360 --> 00:02:34,480
+ that's hard to use.
+
+67
+00:02:34,480 --> 00:02:37,720
+ I personally wanted to gain weight in the gym, bulk up.
+
+68
+00:02:37,720 --> 00:02:39,800
+ And I had to quit after three days.
+
+69
+00:02:39,800 --> 00:02:41,880
+ It was super annoying to track my calories.
+
+70
+00:02:41,880 --> 00:02:45,200
+ So with this in mind, and then AI technologies
+
+71
+00:02:45,200 --> 00:02:47,760
+ from chat GBT that came out the same year,
+
+72
+00:02:47,760 --> 00:02:50,200
+ we just pieced two and two together and knew Kalei,
+
+73
+00:02:50,200 --> 00:02:51,880
+ it was a great idea to build.
+
+74
+00:02:51,880 --> 00:02:55,680
+ So is it one of the first AI calorie tracking apps?
+
+75
+00:02:55,680 --> 00:02:58,080
+ - Yeah, definitely one of the first that launched.
+
+76
+00:02:58,080 --> 00:03:01,200
+ - And so is it tracking macros, protein, carbs,
+
+77
+00:03:01,200 --> 00:03:02,040
+ or everything like that?
+
+78
+00:03:02,040 --> 00:03:03,360
+ - Yeah, yeah, everything.
+
+79
+00:03:03,360 --> 00:03:05,840
+ We really simplified the app concept
+
+80
+00:03:05,840 --> 00:03:07,600
+ where other apps like my fitness pal
+
+81
+00:03:07,600 --> 00:03:09,520
+ have so many features like tracking your sleep,
+
+82
+00:03:09,520 --> 00:03:10,480
+ your hydration.
+
+83
+00:03:10,480 --> 00:03:11,800
+ We really stick to the main things,
+
+84
+00:03:11,800 --> 00:03:13,740
+ calories, carbs, proteins, and fat,
+
+85
+00:03:13,740 --> 00:03:15,240
+ but we have everything you need.
+
+86
+00:03:15,240 --> 00:03:17,240
+ - Do you have to choose a specific outcome
+
+87
+00:03:17,240 --> 00:03:18,080
+ you're working towards?
+
+88
+00:03:18,080 --> 00:03:18,920
+ I'm trying to lose weight.
+
+89
+00:03:18,920 --> 00:03:19,760
+ I'm trying to gain weight.
+
+90
+00:03:19,760 --> 00:03:22,640
+ Is that like a segment or is it just solely telling you
+
+91
+00:03:22,640 --> 00:03:23,960
+ the data?
+
+92
+00:03:23,960 --> 00:03:28,200
+ - Yeah, so we ask them on the onboarding,
+
+93
+00:03:28,200 --> 00:03:31,280
+ all the questions that like their desired outcome,
+
+94
+00:03:31,280 --> 00:03:33,920
+ and then we give them a calorie plan, protein plan,
+
+95
+00:03:33,920 --> 00:03:35,120
+ everything they need.
+
+96
+00:03:35,120 --> 00:03:36,960
+ And based on that, as long as they follow it,
+
+97
+00:03:36,960 --> 00:03:38,960
+ they should get the desired results.
+
+98
+00:03:38,960 --> 00:03:40,720
+ - So you just started like a year ago?
+
+99
+00:03:40,720 --> 00:03:41,560
+ - Pretty much.
+
+100
+00:03:41,560 --> 00:03:42,720
+ - So I started building apps a year ago,
+
+101
+00:03:42,720 --> 00:03:45,600
+ but my journey really starts when I was seven years old
+
+102
+00:03:45,600 --> 00:03:47,760
+ taking my first programming class.
+
+103
+00:03:47,760 --> 00:03:49,800
+ - Okay, so you've been coding since you were seven.
+
+104
+00:03:49,800 --> 00:03:52,200
+ - Yeah, I was obsessed with video games
+
+105
+00:03:52,200 --> 00:03:54,040
+ and I wanted to make them myself.
+
+106
+00:03:54,040 --> 00:03:56,160
+ So I enrolled in a coding camp
+
+107
+00:03:56,160 --> 00:03:59,440
+ and that really just inspired me to continue,
+
+108
+00:03:59,440 --> 00:04:02,560
+ taught me how like that there is a possibility.
+
+109
+00:04:02,560 --> 00:04:04,920
+ I can actually build games myself.
+
+110
+00:04:04,920 --> 00:04:06,800
+ So then after taking that camp,
+
+111
+00:04:06,800 --> 00:04:10,520
+ I got really deep into YouTube tutorials, making games.
+
+112
+00:04:10,520 --> 00:04:13,200
+ I would spend all day just binge watching content
+
+113
+00:04:13,200 --> 00:04:15,040
+ and I got pretty good.
+
+114
+00:04:15,040 --> 00:04:18,360
+ I put my first game on the App Store when I was 12 years old.
+
+115
+00:04:18,360 --> 00:04:23,360
+ And then at 13, that's when I started my first gaming website
+
+116
+00:04:25,960 --> 00:04:29,200
+ and my first just thing that I programmed
+
+117
+00:04:29,200 --> 00:04:31,120
+ that I monetized, I'll say.
+
+118
+00:04:31,120 --> 00:04:34,280
+ So what it was was an unblocked gaming website
+
+119
+00:04:34,280 --> 00:04:37,520
+ that lets students play games in school
+
+120
+00:04:37,520 --> 00:04:40,680
+ and the website would bypass the blocking protocols
+
+121
+00:04:40,680 --> 00:04:42,960
+ of just in high schools.
+
+122
+00:04:42,960 --> 00:04:44,880
+ So generally if you would look up anything
+
+123
+00:04:44,880 --> 00:04:48,400
+ like games.com or any online gaming website,
+
+124
+00:04:48,400 --> 00:04:50,000
+ it automatically gets blocked.
+
+125
+00:04:50,000 --> 00:04:52,680
+ My website would bypass everything.
+
+126
+00:04:52,680 --> 00:04:53,520
+ - Damn.
+
+127
+00:04:53,520 --> 00:04:54,360
+ - Is that legal?
+
+128
+00:04:54,360 --> 00:04:55,200
+ - It was legal.
+
+129
+00:04:55,200 --> 00:04:56,680
+ We had a few loopholes we used.
+
+130
+00:04:56,680 --> 00:05:01,120
+ So one of them, the website was called totallyscience.co.
+
+131
+00:05:01,120 --> 00:05:04,160
+ So that got it categorized as an educational site.
+
+132
+00:05:05,160 --> 00:05:07,320
+ It thought it was a science website.
+
+133
+00:05:07,320 --> 00:05:09,960
+ - And then did you actually make the games on the?
+
+134
+00:05:09,960 --> 00:05:11,400
+ - I didn't make the games myself.
+
+135
+00:05:11,400 --> 00:05:13,160
+ That's the only thing that it's questionable,
+
+136
+00:05:13,160 --> 00:05:16,480
+ the legality, 'cause we took the games elsewhere online.
+
+137
+00:05:16,480 --> 00:05:18,160
+ - Was like a mini clip or something?
+
+138
+00:05:18,160 --> 00:05:20,960
+ - We took some games that were made by mini clip actually.
+
+139
+00:05:20,960 --> 00:05:21,800
+ - Interesting.
+
+140
+00:05:21,800 --> 00:05:23,240
+ - Yeah, it was a bunch of these mini games
+
+141
+00:05:23,240 --> 00:05:25,800
+ and rip offs of Minecraft, a ton of different games.
+
+142
+00:05:25,800 --> 00:05:27,120
+ - So you just wanted to play games in high school
+
+143
+00:05:27,120 --> 00:05:27,960
+ and you're just like, all right,
+
+144
+00:05:27,960 --> 00:05:29,120
+ I'm gonna find a way to get around this
+
+145
+00:05:29,120 --> 00:05:30,040
+ and then monetized it?
+
+146
+00:05:30,040 --> 00:05:31,560
+ - Yeah, basically.
+
+147
+00:05:31,560 --> 00:05:32,880
+ - How much money did you make from that?
+
+148
+00:05:32,880 --> 00:05:35,720
+ - That website was making $60,000 a year
+
+149
+00:05:35,720 --> 00:05:37,640
+ and then I sold it two years after building it
+
+150
+00:05:37,640 --> 00:05:38,720
+ for $100,000.
+
+151
+00:05:38,720 --> 00:05:40,160
+ - You sold it for $100,000?
+
+152
+00:05:40,160 --> 00:05:41,360
+ - Yeah. - How old were you?
+
+153
+00:05:41,360 --> 00:05:42,960
+ - I was 16 when I did the sale.
+
+154
+00:05:42,960 --> 00:05:44,880
+ - Holy shit, who'd you sell it to?
+
+155
+00:05:44,880 --> 00:05:46,880
+ - I sold it to a bigger gaming website.
+
+156
+00:05:46,880 --> 00:05:48,240
+ - How'd they find you?
+
+157
+00:05:48,240 --> 00:05:51,160
+ - I actually listed it on a public website
+
+158
+00:05:51,160 --> 00:05:52,280
+ selling directory.
+
+159
+00:05:52,280 --> 00:05:53,200
+ - What website?
+
+160
+00:05:53,200 --> 00:05:54,040
+ - Flippa.
+
+161
+00:05:54,040 --> 00:05:54,880
+ - Flippa?
+
+162
+00:05:54,880 --> 00:05:55,720
+ - Flippa.com.
+
+163
+00:05:55,720 --> 00:05:57,480
+ - Flippa, Flippa. - F-L-I-T-P-A.
+
+164
+00:05:57,480 --> 00:05:58,960
+ - Interesting.
+
+165
+00:05:58,960 --> 00:06:01,000
+ How long did it take to sell it?
+
+166
+00:06:01,000 --> 00:06:04,080
+ - So it was actually quick and that was intentional.
+
+167
+00:06:05,000 --> 00:06:07,080
+ Two years into the website,
+
+168
+00:06:07,080 --> 00:06:09,360
+ I started getting deeper into entrepreneurship
+
+169
+00:06:09,360 --> 00:06:10,480
+ so instead of just building it
+
+170
+00:06:10,480 --> 00:06:12,600
+ and putting it into the market,
+
+171
+00:06:12,600 --> 00:06:14,840
+ I thought, okay, maybe I could scale this up somehow.
+
+172
+00:06:14,840 --> 00:06:16,240
+ So initially I grew through TikTok,
+
+173
+00:06:16,240 --> 00:06:17,640
+ I'm in the videos myself,
+
+174
+00:06:19,080 --> 00:06:20,560
+ we grew to five million users,
+
+175
+00:06:20,560 --> 00:06:23,200
+ just all myself acquiring users.
+
+176
+00:06:23,200 --> 00:06:28,200
+ And I started networking with different founders,
+
+177
+00:06:29,040 --> 00:06:31,320
+ there was one specific guy I met.
+
+178
+00:06:31,320 --> 00:06:32,760
+ He had told me his story.
+
+179
+00:06:32,760 --> 00:06:34,960
+ In high school, it was like me,
+
+180
+00:06:34,960 --> 00:06:38,120
+ he built an app that had a few million users,
+
+181
+00:06:38,120 --> 00:06:39,320
+ it was a messaging app,
+
+182
+00:06:39,320 --> 00:06:42,040
+ and it was making a few thousand dollars a month.
+
+183
+00:06:42,040 --> 00:06:44,400
+ It's like, wow, this guy's story is just like mine,
+
+184
+00:06:44,400 --> 00:06:47,200
+ like this could be my best friend or something.
+
+185
+00:06:47,200 --> 00:06:50,160
+ And then he told me it was 25 years old,
+
+186
+00:06:50,160 --> 00:06:52,280
+ and I was shocked.
+
+187
+00:06:52,280 --> 00:06:53,960
+ It scared the hell out of me
+
+188
+00:06:53,960 --> 00:06:57,560
+ because he didn't go to college to work on this app
+
+189
+00:06:57,560 --> 00:06:59,560
+ that had completely stagnated.
+
+190
+00:06:59,560 --> 00:07:02,000
+ He launched it in high school and it peaked there,
+
+191
+00:07:02,000 --> 00:07:04,360
+ and this guy was 25 years old.
+
+192
+00:07:04,360 --> 00:07:06,760
+ He had so much potential in high school,
+
+193
+00:07:06,760 --> 00:07:08,320
+ but he never acted on it,
+
+194
+00:07:08,320 --> 00:07:11,000
+ and now he's sitting on this product that's completely dead,
+
+195
+00:07:11,000 --> 00:07:13,520
+ and he's really going nowhere.
+
+196
+00:07:14,400 --> 00:07:16,080
+ I did not want to be like that guy.
+
+197
+00:07:16,080 --> 00:07:19,160
+ So immediately I knew I had to just burn the boats,
+
+198
+00:07:19,160 --> 00:07:21,800
+ I had to sell the website and move on to something else,
+
+199
+00:07:21,800 --> 00:07:24,160
+ otherwise I could get stuck at the same place.
+
+200
+00:07:24,160 --> 00:07:26,640
+ - Wait, so you saw another guy who had made money
+
+201
+00:07:26,640 --> 00:07:29,160
+ as a teenager, but then he was just continuing
+
+202
+00:07:29,160 --> 00:07:31,440
+ to work on the same product that was similar to yours?
+
+203
+00:07:31,440 --> 00:07:32,280
+ Are you saying?
+
+204
+00:07:32,280 --> 00:07:34,080
+ - It was a messaging app, so his product was different,
+
+205
+00:07:34,080 --> 00:07:35,640
+ but it was a very similar situation.
+
+206
+00:07:35,640 --> 00:07:37,760
+ Where he built it in high school, it scaled up,
+
+207
+00:07:37,760 --> 00:07:40,400
+ he was probably the coolest kid in his high school,
+
+208
+00:07:40,400 --> 00:07:42,960
+ making thousands of dollars and millions of users,
+
+209
+00:07:42,960 --> 00:07:44,000
+ but it went nowhere.
+
+210
+00:07:45,120 --> 00:07:48,160
+ - So you just basically saw, how did you hear about him?
+
+211
+00:07:48,160 --> 00:07:52,840
+ - I met him actually on the Y Combinator Co-founder
+
+212
+00:07:52,840 --> 00:07:54,200
+ matchmaking platform.
+
+213
+00:07:54,200 --> 00:07:55,960
+ - Did you watch a lot of Y Combinator content
+
+214
+00:07:55,960 --> 00:07:56,960
+ when you were younger?
+
+215
+00:07:56,960 --> 00:07:59,160
+ - So I actually started getting,
+
+216
+00:07:59,160 --> 00:08:01,160
+ I started shifting from the programming side
+
+217
+00:08:01,160 --> 00:08:04,080
+ to the business side during the whole process
+
+218
+00:08:04,080 --> 00:08:05,560
+ building totally science.
+
+219
+00:08:05,560 --> 00:08:07,560
+ Initially I just threw it up, put on paid ads,
+
+220
+00:08:07,560 --> 00:08:09,520
+ and then as soon as I realized I can make real money
+
+221
+00:08:09,520 --> 00:08:12,800
+ at a young age, I was 13, actually 14,
+
+222
+00:08:12,800 --> 00:08:15,000
+ making a few hundred dollars a day,
+
+223
+00:08:15,000 --> 00:08:17,200
+ and I realized that I didn't have to wait
+
+224
+00:08:17,200 --> 00:08:19,360
+ until after college to make money.
+
+225
+00:08:19,360 --> 00:08:23,640
+ So I started getting deeper into best business practices,
+
+226
+00:08:23,640 --> 00:08:26,280
+ which included Y Combinator and their lessons.
+
+227
+00:08:26,280 --> 00:08:29,280
+ - Was there any piece of content that really stood out to you?
+
+228
+00:08:30,480 --> 00:08:32,320
+ From even Y Combinator or not?
+
+229
+00:08:35,680 --> 00:08:38,080
+ - I think podcasts helped a lot.
+
+230
+00:08:38,080 --> 00:08:41,400
+ Podcasts like yours and my first million,
+
+231
+00:08:41,400 --> 00:08:43,200
+ those really helped me at a young age.
+
+232
+00:08:43,200 --> 00:08:45,040
+ - That's pretty cool, that's awesome to hear.
+
+233
+00:08:45,040 --> 00:08:48,840
+ Okay, so that's so interesting, I did not know this by you.
+
+234
+00:08:48,840 --> 00:08:51,040
+ So then you literally got to five million users
+
+235
+00:08:51,040 --> 00:08:53,440
+ all just through your TikTok yourself.
+
+236
+00:08:53,440 --> 00:08:55,000
+ - Yeah, I made the videos myself.
+
+237
+00:08:55,000 --> 00:08:56,040
+ - What were the videos?
+
+238
+00:08:56,040 --> 00:08:59,840
+ - So they were primarily just me in the middle of class
+
+239
+00:08:59,840 --> 00:09:01,480
+ recording my computer screen,
+
+240
+00:09:01,480 --> 00:09:04,000
+ saying with the text to speech,
+
+241
+00:09:04,000 --> 00:09:07,200
+ I was bored in class, so I built an unblocked games website.
+
+242
+00:09:07,200 --> 00:09:09,320
+ And these videos got millions of views.
+
+243
+00:09:09,320 --> 00:09:11,600
+ - Literally just straight up, like I'm in school,
+
+244
+00:09:11,600 --> 00:09:12,600
+ if you wanna play video games,
+
+245
+00:09:12,600 --> 00:09:15,240
+ get around your ad blocker or whatever it is.
+
+246
+00:09:15,240 --> 00:09:18,160
+ - Yeah, I think it was just such an inherently viral idea
+
+247
+00:09:18,160 --> 00:09:20,960
+ and stuff that kids in school so badly wanted.
+
+248
+00:09:20,960 --> 00:09:22,960
+ And then a trick I used was I would tell them,
+
+249
+00:09:22,960 --> 00:09:24,720
+ comment what games you want me to add next,
+
+250
+00:09:24,720 --> 00:09:26,440
+ so everyone would flood the comments
+
+251
+00:09:26,440 --> 00:09:28,800
+ with game suggestion after game suggestion.
+
+252
+00:09:28,800 --> 00:09:31,640
+ - And then you would just basically add those games,
+
+253
+00:09:31,640 --> 00:09:32,840
+ would you like reply to the comment,
+
+254
+00:09:32,840 --> 00:09:34,440
+ like make a reply to comment video or what would you do?
+
+255
+00:09:34,440 --> 00:09:35,840
+ - Exactly, yeah, that's,
+
+256
+00:09:35,840 --> 00:09:38,320
+ I just did a video series replying to comments.
+
+257
+00:09:38,320 --> 00:09:40,320
+ I added your game, comment what game was that next,
+
+258
+00:09:40,320 --> 00:09:41,960
+ it was just a system that kept going.
+
+259
+00:09:41,960 --> 00:09:43,680
+ - And you were able to just like embed games
+
+260
+00:09:43,680 --> 00:09:45,000
+ to this website basically?
+
+261
+00:09:45,000 --> 00:09:47,360
+ - Pretty much, it was a little bit deeper than embedding games.
+
+262
+00:09:47,360 --> 00:09:50,560
+ I actually had to scrape the game content off of other sites
+
+263
+00:09:50,560 --> 00:09:51,680
+ and put them on.
+
+264
+00:09:51,680 --> 00:09:54,320
+ They were also just public game files online,
+
+265
+00:09:54,320 --> 00:09:56,640
+ a lot of methods to get them on the site
+
+266
+00:09:56,640 --> 00:09:58,320
+ where they would all be unblocked.
+
+267
+00:09:59,720 --> 00:10:01,200
+ - This is so interesting, okay.
+
+268
+00:10:01,200 --> 00:10:02,720
+ So then you basically felt the pressure,
+
+269
+00:10:02,720 --> 00:10:04,520
+ 'cause you saw another guy who like started an app
+
+270
+00:10:04,520 --> 00:10:05,960
+ when he was in his teenage years,
+
+271
+00:10:05,960 --> 00:10:07,240
+ but then he stuck with him for eight years
+
+272
+00:10:07,240 --> 00:10:08,480
+ and kind of went nowhere.
+
+273
+00:10:08,480 --> 00:10:09,280
+ And so you were like, all right,
+
+274
+00:10:09,280 --> 00:10:10,760
+ let me just get rid of this.
+
+275
+00:10:10,760 --> 00:10:12,560
+ And then you made a hundred grand?
+
+276
+00:10:12,560 --> 00:10:14,920
+ - So I got rid of it, I made a hundred grand,
+
+277
+00:10:14,920 --> 00:10:17,400
+ but now that I didn't have cashflow anymore,
+
+278
+00:10:17,400 --> 00:10:20,520
+ I was trying to figure out what to do next.
+
+279
+00:10:20,520 --> 00:10:24,720
+ So I started to read a lot of tech crunch articles
+
+280
+00:10:24,720 --> 00:10:28,480
+ and I saw Nikita Beers sell of gas and TBH,
+
+281
+00:10:28,480 --> 00:10:31,000
+ how it was the same app year after year.
+
+282
+00:10:31,000 --> 00:10:33,160
+ And I thought that there was a lot of potential
+
+283
+00:10:33,160 --> 00:10:34,600
+ to get into consumer apps.
+
+284
+00:10:34,600 --> 00:10:36,920
+ That's when I started to build drag clock.
+
+285
+00:10:36,920 --> 00:10:38,360
+ - Mm.
+
+286
+00:10:38,360 --> 00:10:40,840
+ What'd you do with a hundred grand?
+
+287
+00:10:40,840 --> 00:10:42,560
+ - I've really done nothing with it, to be honest.
+
+288
+00:10:42,560 --> 00:10:45,680
+ A lot of it has went to funding Cal AI at this point,
+
+289
+00:10:45,680 --> 00:10:48,680
+ but it just sat in the bank for the year after the sale.
+
+290
+00:10:48,680 --> 00:10:50,120
+ - Did your parents know that you did this?
+
+291
+00:10:50,120 --> 00:10:51,520
+ - Yeah, they were aware.
+
+292
+00:10:51,520 --> 00:10:53,000
+ They didn't really know the full extent
+
+293
+00:10:53,000 --> 00:10:54,800
+ of what was going on until the sale,
+
+294
+00:10:54,800 --> 00:10:56,760
+ but then I started to fill them in more.
+
+295
+00:10:56,760 --> 00:10:59,160
+ Same with Cal AI, I didn't really tell them about it
+
+296
+00:10:59,160 --> 00:11:00,840
+ until we hit 100K a month.
+
+297
+00:11:00,840 --> 00:11:03,040
+ So I've just been, I guess, shocking them a little bit.
+
+298
+00:11:03,040 --> 00:11:04,400
+ - And you're still in high school?
+
+299
+00:11:04,400 --> 00:11:05,240
+ - I'm still in high school.
+
+300
+00:11:05,240 --> 00:11:06,080
+ I'm a senior.
+
+301
+00:11:06,080 --> 00:11:07,440
+ I actually have a very big math test tomorrow
+
+302
+00:11:07,440 --> 00:11:08,960
+ that I have to study for.
+
+303
+00:11:08,960 --> 00:11:10,720
+ - Sorry, thanks for coming later.
+
+304
+00:11:10,720 --> 00:11:13,280
+ But I'm so curious, why do you stay in high school?
+
+305
+00:11:13,280 --> 00:11:14,760
+ - I stay in high school, one,
+
+306
+00:11:14,760 --> 00:11:17,520
+ just because I like to be around my friends, it's fun.
+
+307
+00:11:17,520 --> 00:11:20,800
+ I was in San Francisco this summer, all of July,
+
+308
+00:11:20,800 --> 00:11:22,880
+ and I was thinking about that question, too.
+
+309
+00:11:22,880 --> 00:11:24,800
+ Like, I could just stay in San Francisco,
+
+310
+00:11:24,800 --> 00:11:26,480
+ this could be my life building.
+
+311
+00:11:26,480 --> 00:11:28,720
+ But what I realized was that it was kind of lonely.
+
+312
+00:11:28,720 --> 00:11:30,800
+ Everyone around me was 23 and older,
+
+313
+00:11:30,800 --> 00:11:32,680
+ the years you get out of college.
+
+314
+00:11:32,680 --> 00:11:37,440
+ And it was isolating.
+
+315
+00:11:37,440 --> 00:11:40,120
+ Like, I like to be around people my age to have fun,
+
+316
+00:11:40,120 --> 00:11:42,760
+ to do stupid high school stuff.
+
+317
+00:11:42,760 --> 00:11:46,640
+ And there's going to be a point where I will need
+
+318
+00:11:46,640 --> 00:11:49,000
+ to really fully zone in,
+
+319
+00:11:49,000 --> 00:11:52,720
+ especially with the ideas I have in the future
+
+320
+00:11:52,720 --> 00:11:55,920
+ and how big of a scale I want to take things to.
+
+321
+00:11:55,920 --> 00:11:57,040
+ But at least for this year,
+
+322
+00:11:57,040 --> 00:12:00,200
+ I want to kind of save this last moment before I go in.
+
+323
+00:12:00,200 --> 00:12:02,320
+ I'm not sure if I'm gonna go to college yet.
+
+324
+00:12:02,320 --> 00:12:03,920
+ And so I want to hold on to this last year
+
+325
+00:12:03,920 --> 00:12:05,320
+ of high school at least.
+
+326
+00:12:05,320 --> 00:12:07,040
+ - What it makes you unsure to go to college,
+
+327
+00:12:07,040 --> 00:12:09,000
+ what appeals to you about college?
+
+328
+00:12:09,000 --> 00:12:10,840
+ - So the only thing that appeals to me about college
+
+329
+00:12:10,840 --> 00:12:12,040
+ is the social life.
+
+330
+00:12:12,040 --> 00:12:14,880
+ Essentially, the test I'm going to run is that,
+
+331
+00:12:14,880 --> 00:12:16,520
+ this following year after high school,
+
+332
+00:12:16,520 --> 00:12:18,800
+ I'm going to take a gap year.
+
+333
+00:12:18,800 --> 00:12:20,880
+ And then if I could build a social life,
+
+334
+00:12:20,880 --> 00:12:22,520
+ then I probably won't go to college.
+
+335
+00:12:22,520 --> 00:12:24,800
+ If I can, I'm really lonely and depressed,
+
+336
+00:12:24,800 --> 00:12:26,760
+ then I'll probably go back to school.
+
+337
+00:12:26,760 --> 00:12:28,280
+ - I guess, did your parents house?
+
+338
+00:12:28,280 --> 00:12:29,120
+ - No, no.
+
+339
+00:12:29,120 --> 00:12:30,560
+ I'm gonna move around city to city.
+
+340
+00:12:30,560 --> 00:12:31,920
+ I'll probably stay in New York,
+
+341
+00:12:31,920 --> 00:12:34,680
+ the first few months in New York City get an apartment.
+
+342
+00:12:34,680 --> 00:12:37,200
+ I'll probably stay with a bunch of other app founders
+
+343
+00:12:37,200 --> 00:12:40,560
+ that are a similar age and try Miami,
+
+344
+00:12:40,560 --> 00:12:43,560
+ maybe go to Thailand for a little bit, LA,
+
+345
+00:12:43,560 --> 00:12:45,640
+ just see what's the best place.
+
+346
+00:12:45,640 --> 00:12:47,200
+ - Yeah, you could always live in a college town
+
+347
+00:12:47,200 --> 00:12:48,880
+ and just not go to the school, you know?
+
+348
+00:12:48,880 --> 00:12:50,600
+ - Yeah, it's definitely been some advice given.
+
+349
+00:12:50,600 --> 00:12:53,200
+ - I actually really like your answer to just value social life.
+
+350
+00:12:53,200 --> 00:12:54,040
+ - Yeah.
+
+351
+00:12:54,040 --> 00:12:55,920
+ - There's really no point to rush building
+
+352
+00:12:55,920 --> 00:12:57,760
+ some hundred billion dollar company,
+
+353
+00:12:57,760 --> 00:12:59,920
+ unless you're like really passionate about the idea.
+
+354
+00:12:59,920 --> 00:13:01,280
+ Like, have fun, dude.
+
+355
+00:13:01,280 --> 00:13:03,400
+ I 100% would've totally advised that.
+
+356
+00:13:03,400 --> 00:13:04,400
+ Don't try to rush anything.
+
+357
+00:13:04,400 --> 00:13:05,920
+ You already do it amazing.
+
+358
+00:13:05,920 --> 00:13:08,160
+ So I really am curious, before we,
+
+359
+00:13:08,160 --> 00:13:09,680
+ I wanna go really deep into Cal AI,
+
+360
+00:13:09,680 --> 00:13:11,880
+ like get really specific, but I always,
+
+361
+00:13:11,880 --> 00:13:13,600
+ I'm very curious, how do you,
+
+362
+00:13:14,920 --> 00:13:18,120
+ 'cause you have such a head start, not head start,
+
+363
+00:13:18,120 --> 00:13:20,280
+ but like you're very young, very successful,
+
+364
+00:13:20,280 --> 00:13:22,960
+ already probably in the top 1% of success,
+
+365
+00:13:22,960 --> 00:13:24,960
+ even outside of just your age range.
+
+366
+00:13:24,960 --> 00:13:27,120
+ So how, like what do you want to do in life?
+
+367
+00:13:29,080 --> 00:13:32,920
+ - I look at Cal AI and everything I've done as stepping stones.
+
+368
+00:13:32,920 --> 00:13:37,920
+ I kind of see my path as I want to set myself financially free
+
+369
+00:13:38,000 --> 00:13:41,360
+ and then go for something that will just massively impact the world.
+
+370
+00:13:41,360 --> 00:13:44,000
+ And the reason I want to set myself financially free first
+
+371
+00:13:44,000 --> 00:13:45,800
+ is because then I won't be incentivized
+
+372
+00:13:45,800 --> 00:13:47,480
+ by short term cash anymore.
+
+373
+00:13:47,480 --> 00:13:49,800
+ It will purely be impact driven.
+
+374
+00:13:49,800 --> 00:13:51,440
+ That's similar to what Elon Musk did.
+
+375
+00:13:51,440 --> 00:13:54,040
+ He built Zip2x.com, which was PayPal,
+
+376
+00:13:54,040 --> 00:13:55,160
+ and then he sold that.
+
+377
+00:13:55,160 --> 00:13:58,240
+ He had enough money, one, to fund his next projects.
+
+378
+00:13:58,240 --> 00:14:01,480
+ And two, he didn't need to go for a quick $2 million,
+
+379
+00:14:01,480 --> 00:14:05,200
+ like crypto pump and dump cash grab.
+
+380
+00:14:05,200 --> 00:14:06,040
+ - Mm-hmm.
+
+381
+00:14:06,040 --> 00:14:07,920
+ And so you're just using Cal AI as a stepping stone
+
+382
+00:14:07,920 --> 00:14:08,760
+ to find something bigger,
+
+383
+00:14:08,760 --> 00:14:10,600
+ but you don't really have any idea what that's gonna be?
+
+384
+00:14:10,600 --> 00:14:11,720
+ - I'm not sure yet.
+
+385
+00:14:11,720 --> 00:14:14,040
+ I think that there's a few possibilities.
+
+386
+00:14:14,040 --> 00:14:16,400
+ Like one, I think that someone's going to create
+
+387
+00:14:16,400 --> 00:14:19,200
+ the iPhone for your brain.
+
+388
+00:14:19,200 --> 00:14:21,320
+ So something like a neural link,
+
+389
+00:14:21,320 --> 00:14:24,160
+ and I may go into that direction,
+
+390
+00:14:24,160 --> 00:14:28,480
+ may go somewhere else, something at the mass world global scale.
+
+391
+00:14:28,480 --> 00:14:30,480
+ - What role do you see yourself playing in business?
+
+392
+00:14:30,480 --> 00:14:31,320
+ Do you like coding?
+
+393
+00:14:31,320 --> 00:14:32,520
+ Do you like being CEO?
+
+394
+00:14:32,520 --> 00:14:35,040
+ Do you, what do you specifically think your strong suit is?
+
+395
+00:14:35,040 --> 00:14:37,320
+ - Yeah, so over the last few years, I've done a lot.
+
+396
+00:14:37,320 --> 00:14:41,120
+ For totally science, I was the lead engineer,
+
+397
+00:14:41,120 --> 00:14:42,800
+ and I was running everything,
+
+398
+00:14:42,800 --> 00:14:44,360
+ the business science marketing.
+
+399
+00:14:44,360 --> 00:14:46,720
+ For Cal AI, I started out,
+
+400
+00:14:46,720 --> 00:14:49,120
+ I programmed half of it with Henry,
+
+401
+00:14:49,120 --> 00:14:53,160
+ and then I shifted more into doing all of the marketing myself.
+
+402
+00:14:53,160 --> 00:14:55,760
+ And now I've shifted into the CEO role,
+
+403
+00:14:55,760 --> 00:14:57,280
+ focusing mostly on product,
+
+404
+00:14:57,280 --> 00:14:59,560
+ delegating tasks and managing the entire team,
+
+405
+00:14:59,560 --> 00:15:01,840
+ making sure everything's going smoothly.
+
+406
+00:15:01,840 --> 00:15:06,680
+ And I think what I really want to go after
+
+407
+00:15:06,680 --> 00:15:09,600
+ is the visionary role, where I'm leading a team,
+
+408
+00:15:09,600 --> 00:15:11,960
+ kind of like Steve Jobs in a way,
+
+409
+00:15:11,960 --> 00:15:15,520
+ and inspiring people while thinking of what to do next.
+
+410
+00:15:15,520 --> 00:15:17,760
+ But early on, I always think it's important,
+
+411
+00:15:17,760 --> 00:15:19,000
+ and throughout the whole company,
+
+412
+00:15:19,000 --> 00:15:21,360
+ to really understand deeply the technology
+
+413
+00:15:21,360 --> 00:15:23,360
+ and how everything works.
+
+414
+00:15:23,360 --> 00:15:26,640
+ So I think even if I'm not in the programming role,
+
+415
+00:15:26,640 --> 00:15:29,600
+ it's important that I know how to program myself.
+
+416
+00:15:29,600 --> 00:15:31,160
+ - If you are a software engineer,
+
+417
+00:15:31,160 --> 00:15:32,400
+ and you want to work at a startup
+
+418
+00:15:32,400 --> 00:15:34,720
+ that is potentially the next unicorn,
+
+419
+00:15:34,720 --> 00:15:36,880
+ WAP is looking for software engineers.
+
+420
+00:15:36,880 --> 00:15:38,600
+ So if you want to work on some real shit,
+
+421
+00:15:38,600 --> 00:15:40,480
+ and you're a real problem solver and leader,
+
+422
+00:15:40,480 --> 00:15:43,200
+ then apply on wap.com/careers.
+
+423
+00:15:43,200 --> 00:15:44,280
+ You will get to work on a product
+
+424
+00:15:44,280 --> 00:15:47,860
+ with millions of users and ship real features.
+
+425
+00:15:47,860 --> 00:15:49,960
+ Maybe you're not an engineer, but your friend is,
+
+426
+00:15:49,960 --> 00:15:51,800
+ you could actually get paid $10,000
+
+427
+00:15:51,800 --> 00:15:54,440
+ just by referring an engineer that gets hired at WAP.
+
+428
+00:15:54,440 --> 00:15:56,560
+ So again, if you are a software engineer,
+
+429
+00:15:56,560 --> 00:15:58,640
+ and you want to work at one of the fastest growing startups
+
+430
+00:15:58,640 --> 00:16:02,680
+ in the world right now, go to wap.com/careers to apply.
+
+431
+00:16:02,680 --> 00:16:05,080
+ - Interesting, how do you see with the evolution of AI,
+
+432
+00:16:05,080 --> 00:16:06,600
+ the role of programming,
+
+433
+00:16:06,600 --> 00:16:08,880
+ changing since you're an AI startup founder?
+
+434
+00:16:08,880 --> 00:16:12,160
+ - Yeah, I think that it's going to shift
+
+435
+00:16:12,160 --> 00:16:16,480
+ where one programmers will need to be better with product.
+
+436
+00:16:16,480 --> 00:16:20,200
+ It's less about just following the designs exactly.
+
+437
+00:16:20,200 --> 00:16:22,480
+ Because you could, in a couple of years,
+
+438
+00:16:22,480 --> 00:16:26,060
+ you'll be able to present a fully designed website
+
+439
+00:16:26,060 --> 00:16:28,800
+ or app to an AI, and it will be able to build it.
+
+440
+00:16:28,800 --> 00:16:31,480
+ So you need to be the one that knows
+
+441
+00:16:31,480 --> 00:16:35,000
+ why or how, which features we should put
+
+442
+00:16:35,000 --> 00:16:37,240
+ in an app or on a website,
+
+443
+00:16:37,240 --> 00:16:40,400
+ and not necessarily know what you need to type
+
+444
+00:16:40,400 --> 00:16:42,280
+ to put a button in a certain place,
+
+445
+00:16:42,280 --> 00:16:44,200
+ but why you should put a button on the right side
+
+446
+00:16:44,200 --> 00:16:46,600
+ of the screen instead of the left side of the screen.
+
+447
+00:16:48,080 --> 00:16:50,680
+ - Okay, so you're actually saying fundamentally understand
+
+448
+00:16:50,680 --> 00:16:52,600
+ not just like, it's not necessarily
+
+449
+00:16:52,600 --> 00:16:54,280
+ about the functionality of building the app,
+
+450
+00:16:54,280 --> 00:16:55,920
+ but like the actual design and the flow
+
+451
+00:16:55,920 --> 00:16:58,280
+ and the user experience is gonna be the most important.
+
+452
+00:16:58,280 --> 00:17:00,240
+ - User experience. - They need to consciously decide.
+
+453
+00:17:00,240 --> 00:17:02,080
+ - Definitely. - Interesting.
+
+454
+00:17:02,080 --> 00:17:04,440
+ Okay, so I really want to understand Cal AI
+
+455
+00:17:04,440 --> 00:17:06,520
+ and how it came to be, because like over a million dollars
+
+456
+00:17:06,520 --> 00:17:09,640
+ a month, 17 is no joke, and I'm just so curious,
+
+457
+00:17:09,640 --> 00:17:11,960
+ 'cause this is like something that we saw a year and a half ago
+
+458
+00:17:11,960 --> 00:17:13,840
+ in chat GPT really became popularized
+
+459
+00:17:13,840 --> 00:17:15,680
+ with the GPT APIs.
+
+460
+00:17:15,680 --> 00:17:17,640
+ Like what was the philosophy behind Cal AI?
+
+461
+00:17:17,640 --> 00:17:19,840
+ Was it really just as simple as I tried,
+
+462
+00:17:19,840 --> 00:17:22,680
+ you tried my fitness pal and it was clunky
+
+463
+00:17:22,680 --> 00:17:24,440
+ and you're just like, all right, this makes sense.
+
+464
+00:17:24,440 --> 00:17:25,760
+ Like this is a big market.
+
+465
+00:17:25,760 --> 00:17:27,480
+ Like how did you analyze the opportunity?
+
+466
+00:17:27,480 --> 00:17:30,440
+ - Yeah, so the idea definitely came a lot
+
+467
+00:17:30,440 --> 00:17:32,240
+ from the sense that existing apps
+
+468
+00:17:32,240 --> 00:17:35,600
+ were just so out of style and outdated.
+
+469
+00:17:35,600 --> 00:17:39,440
+ So Blake and I really concepted that Cal AI
+
+470
+00:17:39,440 --> 00:17:43,240
+ was the solution to these, but we had a few different ideas
+
+471
+00:17:43,240 --> 00:17:44,440
+ of what we could build.
+
+472
+00:17:44,440 --> 00:17:46,600
+ Part of the reason we chose Cal AI
+
+473
+00:17:46,600 --> 00:17:50,280
+ was because we knew we could make it go viral on social media.
+
+474
+00:17:50,280 --> 00:17:53,400
+ That's a big thing with validating ideas that I go for.
+
+475
+00:17:53,400 --> 00:17:57,920
+ It's making sure that we know how we're going to blow it up.
+
+476
+00:17:57,920 --> 00:17:59,360
+ If we have a product that we think,
+
+477
+00:17:59,360 --> 00:18:01,560
+ this is a really cool product,
+
+478
+00:18:01,560 --> 00:18:04,080
+ but there's nothing to tap into on social media,
+
+479
+00:18:04,080 --> 00:18:06,040
+ no niche, no influencer to promote it,
+
+480
+00:18:06,040 --> 00:18:09,080
+ it's gonna be 10 times harder than if you have an audience
+
+481
+00:18:09,080 --> 00:18:11,240
+ and then you could just show the product to the audience
+
+482
+00:18:11,240 --> 00:18:13,040
+ instead of trying to find the audience.
+
+483
+00:18:13,040 --> 00:18:16,040
+ - So it's basically establishing a marketing strategy
+
+484
+00:18:16,040 --> 00:18:17,360
+ before even building the product.
+
+485
+00:18:17,360 --> 00:18:19,160
+ Like knowing that if you did have the product
+
+486
+00:18:19,160 --> 00:18:20,280
+ and if it worked well,
+
+487
+00:18:20,280 --> 00:18:23,120
+ that you also had a very good strategy to get eyeballs.
+
+488
+00:18:23,120 --> 00:18:23,960
+ - Yeah, exactly.
+
+489
+00:18:23,960 --> 00:18:25,880
+ We knew that there are hundreds of health and fitness
+
+490
+00:18:25,880 --> 00:18:28,640
+ influencers and that their audiences would love the app.
+
+491
+00:18:28,640 --> 00:18:30,680
+ So we just needed to build it and show it to them.
+
+492
+00:18:30,680 --> 00:18:31,840
+ - So is the main marketing strategy
+
+493
+00:18:31,840 --> 00:18:33,920
+ that you've used in just influencer marketing?
+
+494
+00:18:33,920 --> 00:18:34,760
+ - Yeah.
+
+495
+00:18:34,760 --> 00:18:38,600
+ So we have hundreds of health and fitness influencers right now
+
+496
+00:18:38,600 --> 00:18:41,400
+ that we have showing Cal AI within their videos.
+
+497
+00:18:41,400 --> 00:18:42,720
+ - How do you like structure this?
+
+498
+00:18:42,720 --> 00:18:45,600
+ Like do you just like make a list of like 500 influencers
+
+499
+00:18:45,600 --> 00:18:47,560
+ and then start pounding out emails and DMs,
+
+500
+00:18:47,560 --> 00:18:50,320
+ like asking them to like add an integration?
+
+501
+00:18:50,320 --> 00:18:51,840
+ Do they make a dedicated video?
+
+502
+00:18:51,840 --> 00:18:53,560
+ Like what is this?
+
+503
+00:18:53,560 --> 00:18:55,400
+ What is the system that you guys have put together?
+
+504
+00:18:55,400 --> 00:18:56,240
+ - Yeah.
+
+505
+00:18:56,240 --> 00:18:58,680
+ So the system is complex, but we could go deep
+
+506
+00:18:58,680 --> 00:19:02,240
+ and this is the first time that I've publicly shared
+
+507
+00:19:02,240 --> 00:19:04,760
+ all of these secrets or I'm going to share all of these
+
+508
+00:19:04,760 --> 00:19:07,000
+ secrets and go really deep in how we do things
+
+509
+00:19:07,000 --> 00:19:09,000
+ specifically for Cal AI.
+
+510
+00:19:09,000 --> 00:19:11,960
+ So basically to start out the app,
+
+511
+00:19:11,960 --> 00:19:14,640
+ it was just me DMing a ton of influencers
+
+512
+00:19:14,640 --> 00:19:16,280
+ and then when they would reply,
+
+513
+00:19:16,280 --> 00:19:19,080
+ like one in 100 influencers reply on DMs.
+
+514
+00:19:19,080 --> 00:19:20,800
+ So then when they finally reply,
+
+515
+00:19:20,800 --> 00:19:23,040
+ then that influencer probably isn't good.
+
+516
+00:19:23,040 --> 00:19:25,000
+ One out of 100, you have to DM a lot more.
+
+517
+00:19:25,000 --> 00:19:28,080
+ After 500 DMs, maybe you get two decent influencers
+
+518
+00:19:28,080 --> 00:19:30,800
+ that have actually replied to you and their good quality.
+
+519
+00:19:30,800 --> 00:19:33,600
+ So then I would hop on a call with them, negotiate a deal
+
+520
+00:19:33,600 --> 00:19:37,160
+ and this all comes down to two fundamental concepts,
+
+521
+00:19:37,160 --> 00:19:40,040
+ RPM and CPM.
+
+522
+00:19:40,040 --> 00:19:42,600
+ Essentially, what you need to do is figure out a way
+
+523
+00:19:42,600 --> 00:19:46,360
+ to pay an influencer to generate enough views
+
+524
+00:19:46,360 --> 00:19:50,760
+ where every dollar you pay per thousand views
+
+525
+00:19:50,760 --> 00:19:53,800
+ needs to be less than the amount of money
+
+526
+00:19:53,800 --> 00:19:56,000
+ you will make per thousand views.
+
+527
+00:19:56,000 --> 00:19:58,540
+ So RPM is how much you'll make per thousand views,
+
+528
+00:19:58,540 --> 00:20:00,280
+ CPM is how much you spend.
+
+529
+00:20:00,280 --> 00:20:02,680
+ And you can't just tell an influencer,
+
+530
+00:20:02,680 --> 00:20:05,120
+ I'll pay you five dollars per every thousand views
+
+531
+00:20:05,120 --> 00:20:07,640
+ you get on this video you make about us, just post it.
+
+532
+00:20:07,640 --> 00:20:09,520
+ That won't work, they won't agree to that.
+
+533
+00:20:09,520 --> 00:20:11,320
+ You need to predict ahead of time
+
+534
+00:20:11,320 --> 00:20:12,880
+ how many views their videos will get
+
+535
+00:20:12,880 --> 00:20:14,240
+ based on past performance,
+
+536
+00:20:14,240 --> 00:20:16,240
+ looking at past videos they've done with brands.
+
+537
+00:20:16,240 --> 00:20:19,320
+ And then based off that, tell them, okay,
+
+538
+00:20:19,320 --> 00:20:21,120
+ we'll pay you this upfront.
+
+539
+00:20:21,120 --> 00:20:24,000
+ And you just have to make the video for us.
+
+540
+00:20:24,000 --> 00:20:25,560
+ Here's the money, go make it.
+
+541
+00:20:25,560 --> 00:20:26,960
+ - So basically you'll look at their account,
+
+542
+00:20:26,960 --> 00:20:28,600
+ you'll look at their last 10 videos,
+
+543
+00:20:28,600 --> 00:20:30,960
+ let's say they average like 50,000 views.
+
+544
+00:20:30,960 --> 00:20:31,800
+ And so you're just gonna say,
+
+545
+00:20:31,800 --> 00:20:35,800
+ hey, based off of a $2 CPM, let's say,
+
+546
+00:20:35,800 --> 00:20:38,880
+ 50,000 views, you're gonna pay them 100 bucks for video.
+
+547
+00:20:38,880 --> 00:20:39,720
+ Is that correct?
+
+548
+00:20:39,720 --> 00:20:40,540
+ - Yeah.
+
+549
+00:20:40,540 --> 00:20:41,560
+ - Okay, and so I'm assuming you're doing this
+
+550
+00:20:41,560 --> 00:20:42,680
+ all too short for them.
+
+551
+00:20:42,680 --> 00:20:43,840
+ - We do all of it through short.
+
+552
+00:20:43,840 --> 00:20:46,720
+ - Okay, so you basically will choose a $2 CPM,
+
+553
+00:20:46,720 --> 00:20:49,360
+ you say you'll average 50,000 views,
+
+554
+00:20:49,360 --> 00:20:52,080
+ so you just reach out to them saying, hey, I'll pay you.
+
+555
+00:20:52,080 --> 00:20:52,920
+ - $100.
+
+556
+00:20:52,920 --> 00:20:55,160
+ - $100 flat, and that's like your,
+
+557
+00:20:55,160 --> 00:20:56,160
+ do you like start with that?
+
+558
+00:20:56,160 --> 00:20:57,320
+ Like it's your first message?
+
+559
+00:20:57,320 --> 00:21:00,400
+ - And then usually they say, absolutely fucking not.
+
+560
+00:21:00,400 --> 00:21:03,120
+ I want $1,000 for the single video
+
+561
+00:21:03,120 --> 00:21:05,720
+ when they average 50,000 views, which is crazy.
+
+562
+00:21:05,720 --> 00:21:08,360
+ But these small influencers want a ton of cash.
+
+563
+00:21:08,360 --> 00:21:11,640
+ So then we usually go and say, okay,
+
+564
+00:21:11,640 --> 00:21:13,480
+ we'll do four videos with you,
+
+565
+00:21:13,480 --> 00:21:16,400
+ we'll pay upfront all the money for them.
+
+566
+00:21:16,400 --> 00:21:18,200
+ And that's usually one of the main tactics we do
+
+567
+00:21:18,200 --> 00:21:21,000
+ to actually get the price down a lot.
+
+568
+00:21:21,000 --> 00:21:22,520
+ - Wait, you do what, sorry?
+
+569
+00:21:22,520 --> 00:21:25,440
+ - That will pay them upfront for four videos at a time.
+
+570
+00:21:25,440 --> 00:21:26,520
+ - So you bundle it.
+
+571
+00:21:26,520 --> 00:21:27,360
+ - Yeah.
+
+572
+00:21:27,360 --> 00:21:28,840
+ - Okay, and does that make it cheaper?
+
+573
+00:21:28,840 --> 00:21:29,760
+ Like does that make it a cheaper?
+
+574
+00:21:29,760 --> 00:21:32,120
+ - It makes it a lot cheaper, and also we get them recurring.
+
+575
+00:21:32,120 --> 00:21:34,440
+ So every month they post four videos for us.
+
+576
+00:21:34,440 --> 00:21:35,640
+ - It's a good amount of retainer.
+
+577
+00:21:35,640 --> 00:21:36,480
+ - Yeah.
+
+578
+00:21:36,480 --> 00:21:38,080
+ - How much does that typically?
+
+579
+00:21:38,080 --> 00:21:39,640
+ - So that's typically going to,
+
+580
+00:21:39,640 --> 00:21:41,600
+ well, it actually varies a lot.
+
+581
+00:21:41,600 --> 00:21:43,680
+ It varies a lot because first of all,
+
+582
+00:21:43,680 --> 00:21:44,720
+ it's based on a few things.
+
+583
+00:21:44,720 --> 00:21:47,080
+ One, it's based on how many views an influencer gets,
+
+584
+00:21:47,080 --> 00:21:49,040
+ but not all views are worth the same.
+
+585
+00:21:49,040 --> 00:21:51,240
+ So it's also based on their engagement.
+
+586
+00:21:51,240 --> 00:21:54,600
+ We are paying influencers from $100 a month
+
+587
+00:21:54,600 --> 00:21:56,920
+ to $100,000.
+
+588
+00:21:56,920 --> 00:21:58,400
+ - A month?
+
+589
+00:21:58,400 --> 00:22:00,720
+ - This specific case is every two months.
+
+590
+00:22:00,720 --> 00:22:01,740
+ - So you have an influencer that you pay
+
+591
+00:22:01,740 --> 00:22:03,320
+ $100,000 every two months for?
+
+592
+00:22:03,320 --> 00:22:04,160
+ - Yeah.
+
+593
+00:22:04,160 --> 00:22:05,080
+ - What do they have to do for that?
+
+594
+00:22:05,080 --> 00:22:07,520
+ Just make dedicated videos on the product,
+
+595
+00:22:07,520 --> 00:22:10,680
+ or is it very subtly ingrained, or how does it work?
+
+596
+00:22:10,680 --> 00:22:14,480
+ - So we try to make it very seamless, the integrations.
+
+597
+00:22:14,480 --> 00:22:16,960
+ We don't want them to do any hard sales.
+
+598
+00:22:18,040 --> 00:22:19,480
+ A lot of brands get this wrong.
+
+599
+00:22:19,480 --> 00:22:21,800
+ They will have an influencer talk to the camera
+
+600
+00:22:21,800 --> 00:22:26,240
+ and directly say, "Hey guys, this video is sponsored by X."
+
+601
+00:22:26,240 --> 00:22:29,520
+ We want, you should get this because XYZ reasons.
+
+602
+00:22:29,520 --> 00:22:30,960
+ They're clearly reading off a script
+
+603
+00:22:30,960 --> 00:22:32,760
+ everyone can see right through them.
+
+604
+00:22:32,760 --> 00:22:35,560
+ We make the integration super, super seamless
+
+605
+00:22:35,560 --> 00:22:38,160
+ where people don't even know it's an ad.
+
+606
+00:22:38,160 --> 00:22:40,480
+ The influencers will typically do a what I eat
+
+607
+00:22:40,480 --> 00:22:41,880
+ in a day in the life video,
+
+608
+00:22:41,880 --> 00:22:43,800
+ and they'll show that they use Kalei,
+
+609
+00:22:43,800 --> 00:22:47,080
+ but they don't even say the name Kalei once in the video.
+
+610
+00:22:48,240 --> 00:22:50,640
+ - How do people figure out that it's Kalei then?
+
+611
+00:22:50,640 --> 00:22:52,280
+ - It's such a novel concept,
+
+612
+00:22:52,280 --> 00:22:54,880
+ taking a picture of food and getting the results
+
+613
+00:22:54,880 --> 00:22:56,840
+ that people see the name in the app,
+
+614
+00:22:56,840 --> 00:22:58,240
+ which it was purposefully designed.
+
+615
+00:22:58,240 --> 00:23:00,560
+ We place the name on the top of the screen
+
+616
+00:23:00,560 --> 00:23:03,080
+ where it's most clearly visible on the promos,
+
+617
+00:23:03,080 --> 00:23:05,160
+ and they'll jump in the comments and look at,
+
+618
+00:23:05,160 --> 00:23:07,440
+ oh, what app is this, they'll comment it.
+
+619
+00:23:07,440 --> 00:23:09,640
+ - Will you ever plant comments in there?
+
+620
+00:23:09,640 --> 00:23:12,200
+ - We do, we do plant our own comments, yeah, 100%,
+
+621
+00:23:12,200 --> 00:23:13,640
+ and that's a big part of the strategy,
+
+622
+00:23:13,640 --> 00:23:15,440
+ controlling the comment section.
+
+623
+00:23:15,440 --> 00:23:18,080
+ We reply to everyone, we have a comment already
+
+624
+00:23:18,080 --> 00:23:20,680
+ in every video pinned, we make sure
+
+625
+00:23:20,680 --> 00:23:21,920
+ that everyone knows it's our app.
+
+626
+00:23:21,920 --> 00:23:23,920
+ - Do the creators have to pin the comment,
+
+627
+00:23:23,920 --> 00:23:24,760
+ is that what you're saying?
+
+628
+00:23:24,760 --> 00:23:25,600
+ - Yeah.
+
+629
+00:23:25,600 --> 00:23:26,440
+ - Okay, so they have to pin the comment
+
+630
+00:23:26,440 --> 00:23:27,640
+ and then you guys will go in and reply to people,
+
+631
+00:23:27,640 --> 00:23:29,160
+ like referencing what app they're using
+
+632
+00:23:29,160 --> 00:23:30,440
+ if someone comments about it, yeah?
+
+633
+00:23:30,440 --> 00:23:31,280
+ - Yeah.
+
+634
+00:23:31,280 --> 00:23:32,120
+ - Very interesting.
+
+635
+00:23:32,120 --> 00:23:34,080
+ So how did you calculate that RPM,
+
+636
+00:23:34,080 --> 00:23:35,280
+ especially when you're starting out?
+
+637
+00:23:35,280 --> 00:23:36,760
+ Like if you like have a brand new app,
+
+638
+00:23:36,760 --> 00:23:38,120
+ when you first launch, like,
+
+639
+00:23:38,120 --> 00:23:39,400
+ how did you know how much to pay?
+
+640
+00:23:39,400 --> 00:23:40,800
+ - It's a very good question.
+
+641
+00:23:40,800 --> 00:23:44,760
+ So you have to estimate it, it really depends on your niche,
+
+642
+00:23:44,760 --> 00:23:47,600
+ so a very competitive niche.
+
+643
+00:23:48,560 --> 00:23:52,480
+ Well, okay, a niche that hasn't really been tapped into,
+
+644
+00:23:52,480 --> 00:23:54,920
+ you could probably get lower CPMs.
+
+645
+00:23:54,920 --> 00:23:56,680
+ If there aren't brands that are reaching out
+
+646
+00:23:56,680 --> 00:23:57,680
+ to creators in your niche,
+
+647
+00:23:57,680 --> 00:23:59,920
+ because it's something very, very specific,
+
+648
+00:23:59,920 --> 00:24:02,200
+ like looks maxing, for example,
+
+649
+00:24:02,200 --> 00:24:04,000
+ then you could get a very low CPM,
+
+650
+00:24:04,000 --> 00:24:08,080
+ and you could experiment and your RPM at that point
+
+651
+00:24:08,080 --> 00:24:09,280
+ is probably going to be so much higher
+
+652
+00:24:09,280 --> 00:24:10,280
+ that it doesn't matter.
+
+653
+00:24:10,280 --> 00:24:12,480
+ You'll eventually refine it,
+
+654
+00:24:12,480 --> 00:24:14,440
+ but it's, even at the higher scale,
+
+655
+00:24:14,440 --> 00:24:17,360
+ it's mostly about watching early on in the first few videos.
+
+656
+00:24:17,360 --> 00:24:20,160
+ I safely like to start at a $5 CPM
+
+657
+00:24:20,160 --> 00:24:23,760
+ when testing out influencer marketing, or a $5 RPM,
+
+658
+00:24:23,760 --> 00:24:26,160
+ and then I'll just look at the trends.
+
+659
+00:24:26,160 --> 00:24:28,600
+ - So you're just gonna guess a $5 RPM,
+
+660
+00:24:28,600 --> 00:24:31,280
+ so how much you guys will make for a thousand views,
+
+661
+00:24:31,280 --> 00:24:34,560
+ and then are you just gonna pay,
+
+662
+00:24:34,560 --> 00:24:36,880
+ will you pay over $5 ever?
+
+663
+00:24:38,040 --> 00:24:40,720
+ - If our RPM, it depends on the influencer,
+
+664
+00:24:40,720 --> 00:24:43,200
+ and it really depends on their engagement level.
+
+665
+00:24:43,200 --> 00:24:48,040
+ If we see, so basically, if an influencer
+
+666
+00:24:48,040 --> 00:24:49,120
+ is really bad engagement,
+
+667
+00:24:49,120 --> 00:24:50,680
+ we'll pay them a much lower RPM
+
+668
+00:24:50,680 --> 00:24:52,480
+ than if someone has really good engagement.
+
+669
+00:24:52,480 --> 00:24:55,400
+ So the RPM is not just based on the product,
+
+670
+00:24:55,400 --> 00:24:57,120
+ it's also based on the influencer.
+
+671
+00:24:58,520 --> 00:25:02,920
+ And so, looking at that and assessing individual influencers
+
+672
+00:25:02,920 --> 00:25:04,640
+ is how we calculate what to pay them.
+
+673
+00:25:04,640 --> 00:25:07,480
+ - So how are you actually seeing through the lines
+
+674
+00:25:07,480 --> 00:25:10,000
+ of engagement, so it's kind of a subjective thing?
+
+675
+00:25:10,000 --> 00:25:12,040
+ Are you actually, is it just like, okay,
+
+676
+00:25:12,040 --> 00:25:14,480
+ that you have, it's like a comment to view ratio,
+
+677
+00:25:14,480 --> 00:25:16,560
+ is it a like, shares, like--
+
+678
+00:25:16,560 --> 00:25:18,520
+ - There are a few telltale signs.
+
+679
+00:25:18,520 --> 00:25:20,560
+ The biggest thing is the comment section.
+
+680
+00:25:20,560 --> 00:25:22,680
+ One, are people replying to each other,
+
+681
+00:25:22,680 --> 00:25:23,720
+ engaging with each other,
+
+682
+00:25:23,720 --> 00:25:25,520
+ showing that there's a community.
+
+683
+00:25:25,520 --> 00:25:28,680
+ Are people texting like, hey, creator,
+
+684
+00:25:28,680 --> 00:25:30,800
+ you inspired me so much because of you,
+
+685
+00:25:30,800 --> 00:25:32,800
+ I'm now doing this, this, and this.
+
+686
+00:25:32,800 --> 00:25:34,840
+ And then people are liking their comment.
+
+687
+00:25:34,840 --> 00:25:37,280
+ Like when a top comment usually has over 100 likes,
+
+688
+00:25:37,280 --> 00:25:38,760
+ that's a very strong community.
+
+689
+00:25:38,760 --> 00:25:40,520
+ Unless that specific comment was bodied,
+
+690
+00:25:40,520 --> 00:25:41,920
+ which a lot of creators do.
+
+691
+00:25:41,920 --> 00:25:43,200
+ - How do you see through that?
+
+692
+00:25:43,200 --> 00:25:44,560
+ - Yeah, so that's something where
+
+693
+00:25:44,560 --> 00:25:46,080
+ you have to look at all of their videos,
+
+694
+00:25:46,080 --> 00:25:47,360
+ and if you see the same account
+
+695
+00:25:47,360 --> 00:25:49,360
+ that's commenting on every video,
+
+696
+00:25:49,360 --> 00:25:51,960
+ if you see something we see often actually,
+
+697
+00:25:51,960 --> 00:25:53,600
+ is that in the comment section,
+
+698
+00:25:53,600 --> 00:25:57,160
+ every single creator that comments is an influencer too.
+
+699
+00:25:57,160 --> 00:25:58,720
+ And so they're probably in some community
+
+700
+00:25:58,720 --> 00:26:00,000
+ where it's like comment for comment,
+
+701
+00:26:00,000 --> 00:26:02,000
+ you support my videos, I support yours.
+
+702
+00:26:02,000 --> 00:26:03,640
+ And you could tell that just looking at
+
+703
+00:26:03,640 --> 00:26:04,720
+ if they have the story ring,
+
+704
+00:26:04,720 --> 00:26:05,960
+ and if every influencer,
+
+705
+00:26:05,960 --> 00:26:08,160
+ or if every person in the comment section
+
+706
+00:26:08,160 --> 00:26:11,000
+ has the highlighted story ring around their profile
+
+707
+00:26:11,000 --> 00:26:13,360
+ on Instagram, then you know it's all influencers,
+
+708
+00:26:13,360 --> 00:26:15,000
+ it's creator not to work with.
+
+709
+00:26:15,000 --> 00:26:17,240
+ - Yeah, I know, there are many groups on Twitter like that
+
+710
+00:26:17,240 --> 00:26:18,680
+ that I've seen people in,
+
+711
+00:26:18,680 --> 00:26:20,120
+ they can retweet for retweet and stuff,
+
+712
+00:26:20,120 --> 00:26:21,680
+ and they can have farm engagement.
+
+713
+00:26:21,680 --> 00:26:25,320
+ So I'm curious how, if you were to like need,
+
+714
+00:26:25,320 --> 00:26:27,480
+ if you were deciding to make an app in the fitness niche,
+
+715
+00:26:27,480 --> 00:26:29,400
+ how did you go about finding the list
+
+716
+00:26:29,400 --> 00:26:31,160
+ of all these influencers?
+
+717
+00:26:31,160 --> 00:26:33,360
+ - Yeah, so usually what I start with
+
+718
+00:26:33,360 --> 00:26:35,560
+ is I create a new TikTok account,
+
+719
+00:26:35,560 --> 00:26:37,200
+ and then I'll scroll through the 4U page
+
+720
+00:26:37,200 --> 00:26:39,080
+ and only interact with videos
+
+721
+00:26:39,080 --> 00:26:41,280
+ that were in the health and fitness niche.
+
+722
+00:26:41,280 --> 00:26:43,240
+ That curates my 4U page,
+
+723
+00:26:43,240 --> 00:26:45,080
+ so that every video I see going forward
+
+724
+00:26:45,080 --> 00:26:46,920
+ is just in the health and fitness,
+
+725
+00:26:46,920 --> 00:26:49,280
+ and then TikTok will just feed me creators to DM,
+
+726
+00:26:49,280 --> 00:26:50,960
+ just copy, paste, copy, paste.
+
+727
+00:26:50,960 --> 00:26:54,240
+ - So you literally make a new TikTok account
+
+728
+00:26:54,240 --> 00:26:57,400
+ and only scroll with, engage with the type of content
+
+729
+00:26:57,400 --> 00:26:59,160
+ in the demographic that you're trying to make a business,
+
+730
+00:26:59,160 --> 00:27:02,920
+ so fitness, to the point where your algorithm's super trained
+
+731
+00:27:02,920 --> 00:27:06,000
+ to be what a fitness interested person would see.
+
+732
+00:27:06,000 --> 00:27:06,840
+ - Exactly.
+
+733
+00:27:06,840 --> 00:27:07,920
+ - And then you start taking notes.
+
+734
+00:27:07,920 --> 00:27:08,760
+ - Yep.
+
+735
+00:27:08,760 --> 00:27:10,280
+ - And you're just scrolling, that's just the word.
+
+736
+00:27:10,280 --> 00:27:11,120
+ - Just scrolling.
+
+737
+00:27:11,120 --> 00:27:13,440
+ - Early on, you don't want to keep scrolling forever,
+
+738
+00:27:13,440 --> 00:27:16,640
+ but this does scale up, early on I did it myself,
+
+739
+00:27:16,640 --> 00:27:18,480
+ now we have virtual assistants that do it.
+
+740
+00:27:18,480 --> 00:27:20,840
+ - And then just put the account in like a Google sheet
+
+741
+00:27:20,840 --> 00:27:23,160
+ and then write down average views,
+
+742
+00:27:23,160 --> 00:27:25,520
+ following everything like that.
+
+743
+00:27:25,520 --> 00:27:28,320
+ - So the specific way we track and manage our influencers
+
+744
+00:27:28,320 --> 00:27:31,680
+ has evolved over time, early on it was just a Google sheet,
+
+745
+00:27:31,680 --> 00:27:34,120
+ but now we've built out a ton of internal tools,
+
+746
+00:27:34,120 --> 00:27:37,000
+ which we're actually going to bring publicly very soon
+
+747
+00:27:37,000 --> 00:27:40,120
+ on a platform called Viral.Tech.
+
+748
+00:27:40,120 --> 00:27:43,480
+ So we'll be launching this probably early December,
+
+749
+00:27:43,480 --> 00:27:46,000
+ and it will help people use the internal tools
+
+750
+00:27:46,000 --> 00:27:48,360
+ that we've had for influencer marketing
+
+751
+00:27:48,360 --> 00:27:50,720
+ to help them calculate profitable deals,
+
+752
+00:27:50,720 --> 00:27:53,960
+ track attribution and really scale up their entire system.
+
+753
+00:27:53,960 --> 00:27:55,840
+ - So you're making like an influencer marketing software
+
+754
+00:27:55,840 --> 00:27:57,840
+ to help people find influencers and manage it?
+
+755
+00:27:57,840 --> 00:28:01,480
+ - Yeah, find, manage, track attribution and scale it.
+
+756
+00:28:01,480 --> 00:28:03,040
+ - How are you going to track attribution?
+
+757
+00:28:03,040 --> 00:28:05,840
+ - That's the hardest thing with influencer marketing,
+
+758
+00:28:05,840 --> 00:28:08,520
+ because you can't have the influencer,
+
+759
+00:28:08,520 --> 00:28:10,360
+ have the people watching click a link
+
+760
+00:28:10,360 --> 00:28:12,840
+ and then track how many link clicks it got,
+
+761
+00:28:12,840 --> 00:28:15,360
+ because even if you put something in the bio,
+
+762
+00:28:15,360 --> 00:28:17,840
+ users that watch the video will just go directly to Google
+
+763
+00:28:17,840 --> 00:28:20,520
+ or to the App Store after hearing about it in the video.
+
+764
+00:28:20,520 --> 00:28:24,440
+ So what you do is very early on in the product,
+
+765
+00:28:24,440 --> 00:28:26,040
+ you have to look at the trends,
+
+766
+00:28:26,040 --> 00:28:29,280
+ how many downloads did you get and when was a video posted?
+
+767
+00:28:29,280 --> 00:28:31,960
+ And then you have to assess that,
+
+768
+00:28:31,960 --> 00:28:33,920
+ that's how you figure out the RPM.
+
+769
+00:28:33,920 --> 00:28:36,000
+ You have to basically correlate the graphs
+
+770
+00:28:36,000 --> 00:28:38,240
+ of when an influencer posted, how many views it got
+
+771
+00:28:38,240 --> 00:28:41,480
+ and how much revenue you generated in the same time period
+
+772
+00:28:41,480 --> 00:28:43,440
+ that that video was getting views.
+
+773
+00:28:43,440 --> 00:28:45,880
+ And that's something that our platform helps you do.
+
+774
+00:28:45,880 --> 00:28:47,720
+ It will overlaps everything shows you
+
+775
+00:28:47,720 --> 00:28:50,480
+ when influencers posted to help you really.
+
+776
+00:28:50,480 --> 00:28:52,960
+ - Is it connected Stripe to get your back-end like sales
+
+777
+00:28:52,960 --> 00:28:53,800
+ or revenue or how do you--
+
+778
+00:28:53,800 --> 00:28:55,520
+ - This specifically is App Store Connect.
+
+779
+00:28:55,520 --> 00:28:57,120
+ - Mm, because mobile apps I see.
+
+780
+00:28:57,120 --> 00:28:58,200
+ - Yeah.
+
+781
+00:28:58,200 --> 00:28:59,400
+ - Interesting dude.
+
+782
+00:28:59,400 --> 00:29:00,560
+ Well, I won't talk about that at the end,
+
+783
+00:29:00,560 --> 00:29:01,680
+ but back to Cal AI.
+
+784
+00:29:01,680 --> 00:29:03,920
+ So you basically just had a,
+
+785
+00:29:03,920 --> 00:29:06,040
+ like how to, sorry.
+
+786
+00:29:06,040 --> 00:29:09,160
+ You basically just had VAs and just make Google Sheets
+
+787
+00:29:09,160 --> 00:29:10,160
+ training their algorithms,
+
+788
+00:29:10,160 --> 00:29:12,320
+ writing down all of the different influencers,
+
+789
+00:29:12,320 --> 00:29:14,720
+ reaching out to them, starting with a baseline
+
+790
+00:29:14,720 --> 00:29:17,160
+ of a $5 RPM, meaning if any of these people
+
+791
+00:29:17,160 --> 00:29:20,840
+ make a thousand views, we should make $5 back, correct?
+
+792
+00:29:20,840 --> 00:29:21,680
+ - Yeah.
+
+793
+00:29:21,680 --> 00:29:24,280
+ - And then so you're trying to pay them a $2, $3 CPM,
+
+794
+00:29:24,280 --> 00:29:25,440
+ so you could be profitable on that.
+
+795
+00:29:25,440 --> 00:29:26,280
+ - Exactly.
+
+796
+00:29:26,280 --> 00:29:29,520
+ - Okay, so then what is the pricing model of Cal AI?
+
+797
+00:29:29,520 --> 00:29:30,960
+ - It's $30 a year.
+
+798
+00:29:30,960 --> 00:29:31,800
+ - A year.
+
+799
+00:29:31,800 --> 00:29:32,640
+ - A year.
+
+800
+00:29:32,640 --> 00:29:33,480
+ - That's the only plan.
+
+801
+00:29:33,480 --> 00:29:34,320
+ - Also $10 a month.
+
+802
+00:29:34,320 --> 00:29:36,080
+ - So $10 a month or $30 a year?
+
+803
+00:29:36,080 --> 00:29:37,920
+ - Yeah, most people go for the yearly.
+
+804
+00:29:37,920 --> 00:29:39,440
+ - Okay, and so if you're paying a five,
+
+805
+00:29:39,440 --> 00:29:43,640
+ so if you're saying a $5 RPM, is that assuming an LTV
+
+806
+00:29:43,640 --> 00:29:46,040
+ or is that just immediate first month?
+
+807
+00:29:46,040 --> 00:29:48,640
+ - It's like immediately after the video is posted,
+
+808
+00:29:48,640 --> 00:29:51,760
+ we correlate that we'll get $5 back.
+
+809
+00:29:51,760 --> 00:29:52,600
+ - Okay, but then--
+
+810
+00:29:52,600 --> 00:29:53,440
+ - For a thousand views.
+
+811
+00:29:53,440 --> 00:29:55,640
+ - But will that compound over time since it's recurring?
+
+812
+00:29:55,640 --> 00:29:57,560
+ - Yeah, so we haven't seen our attention
+
+813
+00:29:57,560 --> 00:29:58,960
+ because we're less than a year old.
+
+814
+00:29:58,960 --> 00:30:00,600
+ We launched six months ago.
+
+815
+00:30:01,480 --> 00:30:03,040
+ So we're gonna find out soon.
+
+816
+00:30:03,040 --> 00:30:04,080
+ - You launched six months ago
+
+817
+00:30:04,080 --> 00:30:05,200
+ and you're already at a million a month?
+
+818
+00:30:05,200 --> 00:30:06,040
+ - Yeah.
+
+819
+00:30:06,040 --> 00:30:08,320
+ - Are you cashflow positive?
+
+820
+00:30:08,320 --> 00:30:10,160
+ - Yeah, yeah, we're very profitable.
+
+821
+00:30:10,160 --> 00:30:11,680
+ - What is the profit margin?
+
+822
+00:30:11,680 --> 00:30:13,760
+ - It's 50% profit margins,
+
+823
+00:30:13,760 --> 00:30:16,480
+ and we are completely bootstrapped.
+
+824
+00:30:16,480 --> 00:30:18,680
+ - Oh my God, how many people are on the team?
+
+825
+00:30:18,680 --> 00:30:20,880
+ - For Cal AI, there are 12 people right now.
+
+826
+00:30:20,880 --> 00:30:22,520
+ - And three founders?
+
+827
+00:30:22,520 --> 00:30:23,720
+ - We have four co-founders.
+
+828
+00:30:23,720 --> 00:30:24,880
+ - Four, so you're one of four?
+
+829
+00:30:24,880 --> 00:30:25,720
+ - Yep.
+
+830
+00:30:25,720 --> 00:30:28,200
+ - Cool, so four co-founders and eight, like team members.
+
+831
+00:30:28,200 --> 00:30:29,040
+ - Yep.
+
+832
+00:30:29,040 --> 00:30:32,040
+ - Nice, are all the founders like young?
+
+833
+00:30:32,040 --> 00:30:34,720
+ - So, Henry and I are both 17 years old
+
+834
+00:30:34,720 --> 00:30:39,720
+ and high school Blake is 23 and Jake is 28.
+
+835
+00:30:40,280 --> 00:30:42,240
+ - Dang, that is wild.
+
+836
+00:30:42,240 --> 00:30:45,360
+ Okay, so now that you guys are at this point,
+
+837
+00:30:45,360 --> 00:30:47,360
+ this is, it's also straightforward.
+
+838
+00:30:47,360 --> 00:30:48,840
+ Like, do you think that,
+
+839
+00:30:48,840 --> 00:30:50,840
+ I guess though, like, do you think that other people
+
+840
+00:30:50,840 --> 00:30:52,520
+ just don't reach out to influencers
+
+841
+00:30:52,520 --> 00:30:53,640
+ or do you think that you guys have an edge
+
+842
+00:30:53,640 --> 00:30:55,520
+ and like the type of content you have them produce?
+
+843
+00:30:55,520 --> 00:30:57,320
+ Like, when you think about businesses
+
+844
+00:30:57,320 --> 00:30:59,880
+ growing their sales beyond forecasts like Mattel,
+
+845
+00:30:59,880 --> 00:31:01,760
+ sure, you think about a product with demand,
+
+846
+00:31:01,760 --> 00:31:04,560
+ a focus brand and influence driven marketing,
+
+847
+00:31:04,560 --> 00:31:06,320
+ but an often overlooked secret
+
+848
+00:31:06,320 --> 00:31:08,920
+ is actually the businesses behind the business
+
+849
+00:31:08,920 --> 00:31:12,040
+ making selling and for shoppers buying simple.
+
+850
+00:31:12,040 --> 00:31:15,000
+ For millions of businesses, that business is Shopify.
+
+851
+00:31:15,000 --> 00:31:17,000
+ Nobody does selling better than Shopify.
+
+852
+00:31:17,000 --> 00:31:19,680
+ Home of the number one checkout on the planet
+
+853
+00:31:19,680 --> 00:31:21,720
+ and with the not so secret, secret,
+
+854
+00:31:21,720 --> 00:31:24,880
+ shop pay boosting conversions up to 50%,
+
+855
+00:31:24,880 --> 00:31:27,000
+ meaning way less cars going abandoned
+
+856
+00:31:27,000 --> 00:31:28,680
+ and way more sales going.
+
+857
+00:31:28,680 --> 00:31:30,640
+ So, if you're into growing your business,
+
+858
+00:31:30,640 --> 00:31:32,960
+ your commerce platform better be ready to sell
+
+859
+00:31:32,960 --> 00:31:35,800
+ wherever your customers are scrolling or strolling
+
+860
+00:31:35,800 --> 00:31:38,400
+ on the web and your store and their feed
+
+861
+00:31:38,400 --> 00:31:39,800
+ and everywhere in between.
+
+862
+00:31:39,800 --> 00:31:43,000
+ Upgrade your business and get the same checkout Mattel uses.
+
+863
+00:31:43,000 --> 00:31:45,240
+ Sign up for your $1 per month trial period
+
+864
+00:31:45,240 --> 00:31:49,100
+ at Shopify.com/WGMI all lowercase.
+
+865
+00:31:49,100 --> 00:31:53,480
+ Go to Shopify.com/WGMI to upgrade your selling today.
+
+866
+00:31:53,480 --> 00:31:56,200
+ Shopify.com/WGMI.
+
+867
+00:31:56,200 --> 00:31:58,360
+ Thank you for sponsoring today's episode.
+
+868
+00:31:58,360 --> 00:31:59,440
+ - Yeah, it's a few things.
+
+869
+00:31:59,440 --> 00:32:02,000
+ One, we're just extremely scrappy.
+
+870
+00:32:02,000 --> 00:32:04,920
+ People give up after DMing 100 influencers.
+
+871
+00:32:04,920 --> 00:32:07,080
+ You have to DM thousands.
+
+872
+00:32:07,080 --> 00:32:09,800
+ That's one thing, two, people are not able
+
+873
+00:32:09,800 --> 00:32:11,660
+ to negotiate profitable deals.
+
+874
+00:32:12,720 --> 00:32:15,240
+ People think that they'll never be able,
+
+875
+00:32:15,240 --> 00:32:16,920
+ I have so many people that ask me for advice.
+
+876
+00:32:16,920 --> 00:32:19,960
+ I tell them exactly what they do, what we do.
+
+877
+00:32:19,960 --> 00:32:21,840
+ And then they just give up at the point where
+
+878
+00:32:21,840 --> 00:32:23,960
+ they're not able to negotiate anything
+
+879
+00:32:23,960 --> 00:32:26,680
+ in the RPM CPM that they want.
+
+880
+00:32:26,680 --> 00:32:29,720
+ And it's really a problem that they're not being creative
+
+881
+00:32:29,720 --> 00:32:31,960
+ enough with the negotiation strategy.
+
+882
+00:32:31,960 --> 00:32:34,880
+ These creators, first of all, they're dime a dozen.
+
+883
+00:32:34,880 --> 00:32:37,600
+ For every creator you find, you could find 12 more
+
+884
+00:32:38,560 --> 00:32:39,960
+ that do the exact same thing,
+
+885
+00:32:39,960 --> 00:32:42,800
+ exact same views, exact same engagement.
+
+886
+00:32:42,800 --> 00:32:47,280
+ And secondly, a lot of them just want money upfront.
+
+887
+00:32:47,280 --> 00:32:49,960
+ They don't care about how many videos they have to post.
+
+888
+00:32:49,960 --> 00:32:53,280
+ If they say I want $4,000 for one video,
+
+889
+00:32:53,280 --> 00:32:55,480
+ what they really mean is I want $4,000.
+
+890
+00:32:55,480 --> 00:32:57,640
+ I don't care how many videos I have to post.
+
+891
+00:32:57,640 --> 00:32:59,840
+ And so working with that framework,
+
+892
+00:32:59,840 --> 00:33:01,680
+ you could make them happy by giving them
+
+893
+00:33:01,680 --> 00:33:03,540
+ the amount of money they're asking for,
+
+894
+00:33:03,540 --> 00:33:06,880
+ but then just extend either how many videos they have to create
+
+895
+00:33:06,880 --> 00:33:10,320
+ or we do something sometimes called the minimum view clause
+
+896
+00:33:10,320 --> 00:33:12,240
+ where we say, okay, we'll pay you what you want,
+
+897
+00:33:12,240 --> 00:33:14,800
+ but you have to guarantee us this amount of views
+
+898
+00:33:14,800 --> 00:33:16,440
+ or you have to keep posting.
+
+899
+00:33:16,440 --> 00:33:19,880
+ So all of these tactics and it's honestly just creativity
+
+900
+00:33:19,880 --> 00:33:21,760
+ to figure out some way to work together.
+
+901
+00:33:21,760 --> 00:33:23,960
+ - Yeah, I know a lot of people do like,
+
+902
+00:33:23,960 --> 00:33:27,900
+ if you have like a specific rate for a sponsor,
+
+903
+00:33:27,900 --> 00:33:30,000
+ if you don't hit that view minimum,
+
+904
+00:33:30,000 --> 00:33:31,960
+ you have to just like do one more,
+
+905
+00:33:31,960 --> 00:33:34,100
+ like a make good episode or something.
+
+906
+00:33:34,100 --> 00:33:37,440
+ - Yeah, I'd be very interested just to like hear
+
+907
+00:33:37,440 --> 00:33:42,440
+ those in a listed form, like what is like a view guarantee
+
+908
+00:33:43,080 --> 00:33:45,880
+ minimum, a monthly retainer?
+
+909
+00:33:45,880 --> 00:33:46,720
+ What do you have?
+
+910
+00:33:46,720 --> 00:33:49,880
+ - A lot, there's some that you could get on pay per view.
+
+911
+00:33:49,880 --> 00:33:51,120
+ These are the smaller creators.
+
+912
+00:33:51,120 --> 00:33:53,480
+ The big ones will never agree to this.
+
+913
+00:33:53,480 --> 00:33:57,480
+ Something that a lot of people also mess up with
+
+914
+00:33:57,480 --> 00:34:00,680
+ is that they email creators instead of DM them.
+
+915
+00:34:00,680 --> 00:34:03,040
+ And both can be effective.
+
+916
+00:34:03,040 --> 00:34:05,240
+ However, when emailing creators,
+
+917
+00:34:05,240 --> 00:34:08,160
+ you're usually going to get in contact with their manager.
+
+918
+00:34:08,160 --> 00:34:09,440
+ And speaking to their manager,
+
+919
+00:34:09,440 --> 00:34:10,640
+ their rates are going to be a lot higher.
+
+920
+00:34:10,640 --> 00:34:12,640
+ It's going to be tougher to negotiate with them.
+
+921
+00:34:12,640 --> 00:34:16,320
+ So DMs are always better in my opinion, earlier on.
+
+922
+00:34:16,320 --> 00:34:17,880
+ - Is the content being varied?
+
+923
+00:34:17,880 --> 00:34:20,400
+ Are you specifically showing them examples of content
+
+924
+00:34:20,400 --> 00:34:21,360
+ that you want them to make?
+
+925
+00:34:21,360 --> 00:34:23,360
+ How are you like communicating the actual
+
+926
+00:34:23,360 --> 00:34:24,720
+ creative videos they're shooting?
+
+927
+00:34:24,720 --> 00:34:26,000
+ So I'm sure that matters a lot.
+
+928
+00:34:26,000 --> 00:34:27,480
+ - And so they're the professionals.
+
+929
+00:34:27,480 --> 00:34:30,680
+ We let them take the video in whatever direction they want.
+
+930
+00:34:30,680 --> 00:34:32,880
+ We just have to make sure the product looks good.
+
+931
+00:34:32,880 --> 00:34:35,120
+ - Do you have like a content guideline like sheet
+
+932
+00:34:35,120 --> 00:34:36,560
+ that you send them, like a content requirement?
+
+933
+00:34:36,560 --> 00:34:37,400
+ - Yeah, totally.
+
+934
+00:34:37,400 --> 00:34:38,360
+ - What's included in that?
+
+935
+00:34:38,360 --> 00:34:40,240
+ - Yeah, so that's like examples of past videos
+
+936
+00:34:40,240 --> 00:34:42,360
+ that have done well, some ideas they could do.
+
+937
+00:34:42,360 --> 00:34:43,640
+ - So you just like have like a one-pager that's
+
+938
+00:34:43,640 --> 00:34:45,400
+ like other videos that people have used,
+
+939
+00:34:45,400 --> 00:34:47,880
+ what you want them to say, any like examples
+
+940
+00:34:47,880 --> 00:34:49,880
+ you want them to show, like anything like that?
+
+941
+00:34:49,880 --> 00:34:51,240
+ - Yeah, pretty much.
+
+942
+00:34:51,240 --> 00:34:52,560
+ - And it's not that complicated.
+
+943
+00:34:52,560 --> 00:34:53,640
+ It's just pretty straightforward.
+
+944
+00:34:53,640 --> 00:34:54,480
+ - It's very straightforward.
+
+945
+00:34:54,480 --> 00:34:55,320
+ - This is what our app does.
+
+946
+00:34:55,320 --> 00:34:56,240
+ Here's things you can say.
+
+947
+00:34:56,240 --> 00:34:57,160
+ Here's some other ideas.
+
+948
+00:34:57,160 --> 00:34:59,000
+ - Yeah, they usually know what to do
+
+949
+00:34:59,000 --> 00:35:00,840
+ as long as it's not their first brand deal.
+
+950
+00:35:00,840 --> 00:35:02,880
+ And we're much more flexible than other brands
+
+951
+00:35:02,880 --> 00:35:04,520
+ because we don't want it to look like an ad.
+
+952
+00:35:04,520 --> 00:35:06,640
+ We just tell them like integrate it.
+
+953
+00:35:06,640 --> 00:35:08,920
+ We always tell them in the first 15 seconds
+
+954
+00:35:08,920 --> 00:35:10,960
+ just show the product and that's it.
+
+955
+00:35:10,960 --> 00:35:13,440
+ - Just the first 15 seconds they have to show the product.
+
+956
+00:35:13,440 --> 00:35:14,280
+ - Yeah.
+
+957
+00:35:14,280 --> 00:35:15,120
+ - And it's typically just someone literally taking
+
+958
+00:35:15,120 --> 00:35:15,960
+ a picture of their food.
+
+959
+00:35:15,960 --> 00:35:16,800
+ - Exactly.
+
+960
+00:35:16,800 --> 00:35:17,640
+ - And then getting the output.
+
+961
+00:35:17,640 --> 00:35:18,720
+ So it's super simple.
+
+962
+00:35:18,720 --> 00:35:21,320
+ - Yeah, and this is something where it only really works
+
+963
+00:35:21,320 --> 00:35:23,960
+ with apps that are inherently viral.
+
+964
+00:35:23,960 --> 00:35:26,600
+ So this is also why totally science,
+
+965
+00:35:26,600 --> 00:35:29,040
+ I simply just recorded my computer screen
+
+966
+00:35:29,040 --> 00:35:30,440
+ and the videos all went viral
+
+967
+00:35:30,440 --> 00:35:32,720
+ because the idea it was so inherently viral
+
+968
+00:35:32,720 --> 00:35:34,400
+ that people saw it, they loved it, they wanted it,
+
+969
+00:35:34,400 --> 00:35:35,240
+ they shared it to their friends like,
+
+970
+00:35:35,240 --> 00:35:37,120
+ "Hey, let's use this in class."
+
+971
+00:35:37,120 --> 00:35:40,360
+ Cal AI is another app where no one has ever seen something
+
+972
+00:35:40,360 --> 00:35:42,400
+ as novel as you take a picture of your food
+
+973
+00:35:42,400 --> 00:35:43,720
+ and you get your calories.
+
+974
+00:35:43,720 --> 00:35:46,040
+ So the influencer doesn't even need to mention it.
+
+975
+00:35:46,040 --> 00:35:47,920
+ Just showing it in the video.
+
+976
+00:35:47,920 --> 00:35:50,400
+ Everyone's like, "Whoa, I want that."
+
+977
+00:35:50,400 --> 00:35:52,600
+ - It's pretty simple at the end of the day.
+
+978
+00:35:52,600 --> 00:35:54,240
+ Have you had competitors pop up?
+
+979
+00:35:54,240 --> 00:35:56,200
+ - We have so many competitors pop up.
+
+980
+00:35:56,200 --> 00:35:59,120
+ Every tweet I make talking about the success,
+
+981
+00:35:59,120 --> 00:36:01,760
+ it causes 10 more competitors to come out.
+
+982
+00:36:01,760 --> 00:36:03,400
+ - Are you still like the leader in the industry?
+
+983
+00:36:03,400 --> 00:36:05,720
+ Like are you ranking the highest for it?
+
+984
+00:36:05,720 --> 00:36:09,240
+ - Yeah, so we're usually ranking around number 10
+
+985
+00:36:09,240 --> 00:36:11,520
+ in the app store and the only apps ahead of us
+
+986
+00:36:11,520 --> 00:36:12,840
+ are like My Fitness Pal
+
+987
+00:36:12,840 --> 00:36:14,280
+ and the ones that have been around for years.
+
+988
+00:36:14,280 --> 00:36:16,200
+ - Number 10 in the fitness category, wow.
+
+989
+00:36:16,200 --> 00:36:18,360
+ Would you, if you stopped doing influencer marketing,
+
+990
+00:36:18,360 --> 00:36:20,480
+ how important is it to maintain a constant flow
+
+991
+00:36:20,480 --> 00:36:21,800
+ of influencers posting?
+
+992
+00:36:21,800 --> 00:36:23,800
+ Like if you stopped with sales plummet,
+
+993
+00:36:23,800 --> 00:36:26,360
+ like not plummet but like decline pretty rapidly
+
+994
+00:36:26,360 --> 00:36:30,240
+ or what, like stagnate or how would you predict?
+
+995
+00:36:30,240 --> 00:36:32,040
+ - Yeah, so that's an interesting question
+
+996
+00:36:32,040 --> 00:36:34,920
+ and with grind clock, we actually did that.
+
+997
+00:36:34,920 --> 00:36:39,600
+ So we had 20,000 downloads in the first couple of weeks
+
+998
+00:36:39,600 --> 00:36:42,160
+ and then we just completely stopped working on that,
+
+999
+00:36:42,160 --> 00:36:44,680
+ stopped marketing it to work on other apps.
+
+1000
+00:36:44,680 --> 00:36:47,120
+ And we saw that surprisingly the revenue
+
+1001
+00:36:47,120 --> 00:36:50,000
+ and new customers coming in, they kept coming.
+
+1002
+00:36:50,000 --> 00:36:53,200
+ It stayed at the same monthly revenue
+
+1003
+00:36:53,200 --> 00:36:56,360
+ but even without marketing it for a year,
+
+1004
+00:36:56,360 --> 00:36:58,440
+ it was basically the same revenue, flatline.
+
+1005
+00:36:58,440 --> 00:37:01,720
+ - See like your churn and acquisition was like even basically.
+
+1006
+00:37:01,720 --> 00:37:02,560
+ - Yeah, essentially.
+
+1007
+00:37:02,560 --> 00:37:04,440
+ - Right when you lost, you got a new one, huh.
+
+1008
+00:37:04,440 --> 00:37:07,640
+ So I'm curious how many influencers you guys have right now?
+
+1009
+00:37:07,640 --> 00:37:12,400
+ - Right now we have close to 150 influencers.
+
+1010
+00:37:12,400 --> 00:37:13,720
+ - Posting on a regular basis?
+
+1011
+00:37:13,720 --> 00:37:14,560
+ - Yep.
+
+1012
+00:37:14,560 --> 00:37:16,080
+ - And are most of them on a monthly retainer?
+
+1013
+00:37:16,080 --> 00:37:17,080
+ - Yeah.
+
+1014
+00:37:17,080 --> 00:37:18,720
+ - So the most common is a monthly retainer first
+
+1015
+00:37:18,720 --> 00:37:20,120
+ in a video. - That's how you scale.
+
+1016
+00:37:20,120 --> 00:37:20,960
+ - That's how you scale.
+
+1017
+00:37:20,960 --> 00:37:21,800
+ - Yeah.
+
+1018
+00:37:21,800 --> 00:37:22,640
+ - And that's what, you're basically just,
+
+1019
+00:37:22,640 --> 00:37:25,920
+ you're basically just calculating their average views
+
+1020
+00:37:25,920 --> 00:37:27,280
+ saying we want four videos per month,
+
+1021
+00:37:27,280 --> 00:37:28,600
+ here's a monthly rate.
+
+1022
+00:37:28,600 --> 00:37:29,440
+ - Yeah.
+
+1023
+00:37:29,440 --> 00:37:30,280
+ - Simple as that.
+
+1024
+00:37:30,280 --> 00:37:31,840
+ And then here's what you need to talk about
+
+1025
+00:37:31,840 --> 00:37:32,840
+ and then just check in with them.
+
+1026
+00:37:32,840 --> 00:37:33,680
+ How do you pay them?
+
+1027
+00:37:35,040 --> 00:37:38,000
+ - It's really usually PayPal or just a bank transfer,
+
+1028
+00:37:38,000 --> 00:37:39,200
+ whatever is easier.
+
+1029
+00:37:39,200 --> 00:37:40,880
+ - Just whatever they want basically.
+
+1030
+00:37:40,880 --> 00:37:42,040
+ - Yeah.
+
+1031
+00:37:42,040 --> 00:37:43,760
+ - So you're basically just wheeling and dealing
+
+1032
+00:37:43,760 --> 00:37:45,000
+ in the Wild West with people.
+
+1033
+00:37:45,000 --> 00:37:45,840
+ - Yeah.
+
+1034
+00:37:45,840 --> 00:37:46,760
+ - Yeah, okay.
+
+1035
+00:37:46,760 --> 00:37:49,560
+ I would love for these to be like so much more like shocking
+
+1036
+00:37:49,560 --> 00:37:51,880
+ but like it truly is pretty straightforward.
+
+1037
+00:37:51,880 --> 00:37:54,000
+ - Yeah, it's just being scrappy in numbers game.
+
+1038
+00:37:54,000 --> 00:37:55,960
+ - Is there any like viral mechanic you've built
+
+1039
+00:37:55,960 --> 00:37:58,040
+ within the app to make it spread organically?
+
+1040
+00:37:58,040 --> 00:37:58,880
+ - Definitely.
+
+1041
+00:37:58,880 --> 00:38:00,800
+ So like the fact that you take a picture of your food
+
+1042
+00:38:00,800 --> 00:38:03,240
+ and then it shows you your calories,
+
+1043
+00:38:03,240 --> 00:38:04,600
+ that's viral, the picture.
+
+1044
+00:38:04,600 --> 00:38:06,760
+ The fact that we show the name within the app,
+
+1045
+00:38:06,760 --> 00:38:08,280
+ that's how people discover it.
+
+1046
+00:38:08,280 --> 00:38:10,880
+ So for Cali, the idea already is viral.
+
+1047
+00:38:10,880 --> 00:38:13,560
+ But then for other apps that we're working on,
+
+1048
+00:38:14,520 --> 00:38:17,280
+ there's definitely a lot that we have to engineer
+
+1049
+00:38:17,280 --> 00:38:20,000
+ specifically to make sure it goes viral.
+
+1050
+00:38:20,000 --> 00:38:25,000
+ So that's something that you always should think about
+
+1051
+00:38:25,600 --> 00:38:29,200
+ when building an app is what specifically
+
+1052
+00:38:29,200 --> 00:38:31,520
+ do I want the influencer to showcase?
+
+1053
+00:38:31,520 --> 00:38:36,400
+ And how are people going to react when seeing it?
+
+1054
+00:38:36,400 --> 00:38:38,200
+ If it's something where they'll just brush it off like,
+
+1055
+00:38:38,200 --> 00:38:40,600
+ oh, it's just an app then it's not gonna go anywhere.
+
+1056
+00:38:40,600 --> 00:38:42,120
+ - So you're saying that it's just so easy.
+
+1057
+00:38:42,120 --> 00:38:42,810
+ I think the coolest thing about it.
+

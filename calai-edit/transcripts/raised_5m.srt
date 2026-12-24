@@ -1,0 +1,72 @@
+1
+00:00:00,000 --> 00:00:03,760
+ Every major AI company is racing to build the best assistant,
+
+2
+00:00:03,760 --> 00:00:08,320
+ but they're all building within the same 2x6 inch rectangle we wear in our pockets every day.
+
+3
+00:00:08,320 --> 00:00:12,160
+ We believe AI is supposed to free us from our screens, not make us use them more,
+
+4
+00:00:12,160 --> 00:00:16,960
+ so we built a new interface, introducing Persona and the Persona Band.
+
+5
+00:00:18,080 --> 00:00:22,800
+ To talk to your Persona, simply flick your wrist or hold down on the face and ask anything.
+
+6
+00:00:23,440 --> 00:00:26,080
+ Hey, can you ask Mac how many pre-orders we got today?
+
+7
+00:00:30,880 --> 00:00:34,720
+ Sir, I just emailed Mac. I'll let you know his reply.
+
+8
+00:00:34,720 --> 00:00:38,720
+ Your Persona will proactively learn your habits to make your life easier.
+
+9
+00:00:38,720 --> 00:00:43,680
+ For example, when you get off a flight, it should know to get you an Uber from the airport
+
+10
+00:00:43,680 --> 00:00:47,840
+ to your hotel. Reactively, it will be able to help with all kinds of things like
+
+11
+00:00:47,840 --> 00:00:53,680
+ canceling subscriptions, negotiating bills, or even door dashing your usual chipotle bowl,
+
+12
+00:00:53,680 --> 00:00:59,680
+ knowing exactly what you like. Persona is also the only AI assistant that can make phone calls
+
+13
+00:00:59,680 --> 00:01:03,680
+ on your behalf, so there's no more need to wait on hold. You can also put your band
+
+14
+00:01:03,680 --> 00:01:06,000
+ in note-taking mode by triple clicking the face.
+
+15
+00:01:08,080 --> 00:01:11,520
+ We believe in absolute privacy for your and those around you's data.
+
+16
+00:01:11,520 --> 00:01:16,000
+ This isn't a continuous listening band, the microphone will only activate under your control.
+
+17
+00:01:16,000 --> 00:01:19,520
+ We are launching with three different materials and four different colors.
+
+18
+00:01:19,520 --> 00:01:23,840
+ Pre-order your band and start texting your Persona today.
+

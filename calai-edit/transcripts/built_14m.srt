@@ -1,0 +1,476 @@
+1
+00:00:00,000 --> 00:00:09,140
+ To be 18 and have a Lamborghini, honestly, feels kind of awesome.
+
+2
+00:00:09,140 --> 00:00:15,280
+ I think a lot of people will use age as something that is a self-limiting belief, but I didn't
+
+3
+00:00:15,280 --> 00:00:16,960
+ buy into any of that.
+
+4
+00:00:16,960 --> 00:00:20,560
+ When I've wanted to do something, I will just go and do it.
+
+5
+00:00:20,560 --> 00:00:24,560
+ This has helped me with learning to code at such an early age, getting into entrepreneurship
+
+6
+00:00:24,560 --> 00:00:28,640
+ at such an early age, and then anything else along the way.
+
+7
+00:00:28,640 --> 00:00:34,220
+ My name is Zach Yadegari, I'm 18 years old, and the co-founder and CEO of CalIot, an app
+
+8
+00:00:34,220 --> 00:00:38,640
+ where you can just take a picture of your food, and then it will automatically calculate the
+
+9
+00:00:38,640 --> 00:00:40,840
+ calories and macros for you.
+
+10
+00:00:40,840 --> 00:00:56,460
+ My app brings in about $1.4 million a month after the App Store's cut.
+
+11
+00:00:56,460 --> 00:01:05,960
+ We reinvest most of the money back into the app from CalIot, but whenever there's enough
+
+12
+00:01:05,960 --> 00:01:09,900
+ cash left over, we will pay out dividends to ourselves.
+
+13
+00:01:09,900 --> 00:01:19,360
+ Most recently, I personally was paid $100,000 from dividends.
+
+14
+00:01:19,360 --> 00:01:23,900
+ Most of the money I've made from the app so far, I've actually spent that recently bought
+
+15
+00:01:23,900 --> 00:01:35,240
+ a Lamborghini, which some will say it's an irresponsible thing to buy at my age, but I
+
+16
+00:01:35,240 --> 00:01:39,160
+ think that it's always something I've dreamed of getting, and it's only going to have diminishing
+
+17
+00:01:39,160 --> 00:01:40,800
+ returns as I get older.
+
+18
+00:01:40,800 --> 00:01:44,660
+ I'm not that materialistic, I don't have many things that I've planned to buy past that,
+
+19
+00:01:44,660 --> 00:01:52,000
+ and therefore, I'm probably going to just start saving.
+
+20
+00:01:52,000 --> 00:01:54,420
+ A few years ago, I started working out.
+
+21
+00:01:54,420 --> 00:01:58,640
+ I was a really skinny kid growing up, and I wanted to put on muscle, honestly to impress
+
+22
+00:01:58,640 --> 00:02:00,120
+ girls at my school.
+
+23
+00:02:00,120 --> 00:02:04,680
+ So I started going to the gym, weightlifting, and didn't really see many results.
+
+24
+00:02:04,680 --> 00:02:08,960
+ And so after getting some advice from someone at the gym, I downloaded one of the most popular
+
+25
+00:02:08,960 --> 00:02:10,600
+ apps at the time.
+
+26
+00:02:10,600 --> 00:02:16,560
+ I started using it, and three days in, I quit, and that's because the app required me to
+
+27
+00:02:16,560 --> 00:02:20,920
+ weigh my food on a scale, type in everything I was eating.
+
+28
+00:02:20,920 --> 00:02:22,760
+ It was unsustainable for my lifestyle.
+
+29
+00:02:22,760 --> 00:02:27,800
+ Fast forward about a year or two, and Chachiwi T and all of these other AI technologies
+
+30
+00:02:27,800 --> 00:02:33,360
+ started releasing, and so along with my co-founders, we had pot size that we could build an app,
+
+31
+00:02:33,360 --> 00:02:38,360
+ where you could just take a picture, and AI will do all the work for you.
+
+32
+00:02:38,360 --> 00:02:42,760
+ And we launched it, the response immediately was very positive.
+
+33
+00:02:42,760 --> 00:02:46,840
+ That's when we knew we had something good on our hands, and we decided to go all in.
+
+34
+00:02:51,920 --> 00:02:59,200
+ And so along with Henry, my CTO, we decided let's spend the summer doing everything we can
+
+35
+00:02:59,200 --> 00:03:02,120
+ to make this app actually succeed.
+
+36
+00:03:02,120 --> 00:03:05,880
+ And so we moved to San Francisco for the month of July.
+
+37
+00:03:05,880 --> 00:03:11,520
+ We stayed there for a month, lived in a hacker house, basically slept in the office, and I
+
+38
+00:03:11,520 --> 00:03:14,360
+ think that month was the real turning point.
+
+39
+00:03:14,360 --> 00:03:19,280
+ That's when we started making our first real hires, started building up a team, and got
+
+40
+00:03:19,280 --> 00:03:22,880
+ into a really good rhythm that would carry us throughout the next year.
+
+41
+00:03:26,320 --> 00:03:28,480
+ I have three co-founders with Cal AI.
+
+42
+00:03:43,920 --> 00:03:47,680
+ It was a lot juggling high school and running Cal AI at the same time.
+
+43
+00:03:47,680 --> 00:03:51,880
+ In the past, all of the projects I had been working on were always side projects to me.
+
+44
+00:03:51,880 --> 00:03:53,080
+ I would put school first.
+
+45
+00:03:53,080 --> 00:03:57,200
+ If I had a test to study for, I would study for the test, and then I would work on the app.
+
+46
+00:03:57,200 --> 00:04:00,600
+ But Cal AI for the first time, I would prioritize.
+
+47
+00:04:00,600 --> 00:04:06,400
+ I would put in, on average, 40 hours a week into Cal AI on top of school, often working
+
+48
+00:04:06,400 --> 00:04:07,400
+ while in school.
+
+49
+00:04:07,400 --> 00:04:13,320
+ Took my APs this week, AP tests, sat for 12 hours total, doing nothing.
+
+50
+00:04:13,320 --> 00:04:14,680
+ I don't care.
+
+51
+00:04:14,680 --> 00:04:16,680
+ There are more important things to discuss.
+
+52
+00:04:16,680 --> 00:04:19,480
+ Basically, I didn't even take my AP tests.
+
+53
+00:04:19,480 --> 00:04:22,080
+ I didn't think I was going to go to college at this point.
+
+54
+00:04:22,080 --> 00:04:24,920
+ So I just sat there and didn't take a single one.
+
+55
+00:04:24,920 --> 00:04:29,960
+ Our special sauce at Cal AI, what we really do right, is influencer marketing.
+
+56
+00:04:29,960 --> 00:04:32,880
+ And that's where a far majority of our spending goes to.
+
+57
+00:04:32,880 --> 00:04:35,120
+ We have many competitors.
+
+58
+00:04:35,120 --> 00:04:37,400
+ These apps are the reason that we started Cal AI.
+
+59
+00:04:37,400 --> 00:04:39,080
+ It's because they suck.
+
+60
+00:04:39,080 --> 00:04:43,560
+ There are many misconceptions about Cal AI and what AI can do.
+
+61
+00:04:43,560 --> 00:04:48,520
+ Some of our users expect it to have X-ray vision, where if you take a picture of a bowl of food
+
+62
+00:04:48,520 --> 00:04:52,200
+ and you hit things at the bottom of the bowl, it's going to pick it up.
+
+63
+00:04:52,200 --> 00:04:53,200
+ It won't.
+
+64
+00:04:53,200 --> 00:04:56,360
+ You have to make sure every ingredient is clearly in frame.
+
+65
+00:04:56,360 --> 00:05:01,960
+ And we try to teach the users early on in the app's tutorial how to use the scanner the
+
+66
+00:05:01,960 --> 00:05:08,000
+ most effectively.
+
+67
+00:05:08,000 --> 00:05:10,840
+ All refunds are handled by Apple directly.
+
+68
+00:05:10,840 --> 00:05:15,160
+ We don't process payments ourselves within the app, and that's a common misconception
+
+69
+00:05:15,160 --> 00:05:20,140
+ of many users as they think the app actually handles payments and takes in credit card
+
+70
+00:05:20,140 --> 00:05:21,140
+ info.
+
+71
+00:05:21,140 --> 00:05:27,040
+ But they don't Apple though, so you have to directly request a refund with them.
+
+72
+00:05:27,040 --> 00:05:29,760
+ I started learning to code when I was seven years old.
+
+73
+00:05:29,760 --> 00:05:33,280
+ I was obsessed with video games like Minecraft and Roblox.
+
+74
+00:05:33,280 --> 00:05:37,240
+ And so I begged my mom to put me in a summer camp to teach me how to make my own.
+
+75
+00:05:37,240 --> 00:05:43,000
+ There were many different factors that drove me to be an entrepreneur at such a young age.
+
+76
+00:05:43,000 --> 00:05:49,040
+ The biggest was that I always felt like I was pushed down a very narrow path in the
+
+77
+00:05:49,040 --> 00:05:53,160
+ school system because I want to get a good grade on this test so that I could get into
+
+78
+00:05:53,160 --> 00:05:57,200
+ a good college, so that I could get a good job, so that I could make money.
+
+79
+00:05:57,200 --> 00:06:01,560
+ And then I decided if I could skip all of those steps and just make money, then I wouldn't
+
+80
+00:06:01,560 --> 00:06:02,800
+ be stressed anymore.
+
+81
+00:06:02,800 --> 00:06:07,360
+ My freshman year of high school, I built an unblocked gaming website that lets students
+
+82
+00:06:07,360 --> 00:06:21,640
+ play games in school by passing the internet blocking protocols.
+
+83
+00:06:21,640 --> 00:06:26,120
+ Building Cal AI was very inexpensive because I programmed it along with Henry.
+
+84
+00:06:26,120 --> 00:06:35,120
+ It was only when we launched to the public that we really spent money.
+
+85
+00:06:35,120 --> 00:06:40,320
+ Scaling the business took everything I made from totally science and then Blake doubled
+
+86
+00:06:40,320 --> 00:06:47,480
+ that on top of it.
+
+87
+00:06:47,480 --> 00:06:53,720
+ Because of Apple's payout calendar, they pay you about 45 days after you make a sale.
+
+88
+00:06:53,720 --> 00:06:58,360
+ And so because of that, we were scaling faster than Apple was paying us, which meant that
+
+89
+00:06:58,360 --> 00:06:59,360
+ for months.
+
+90
+00:06:59,360 --> 00:07:03,840
+ We were putting money in and we're in seeing a proportional amount of money out.
+
+91
+00:07:03,840 --> 00:07:08,720
+ It took about six months before we were finally ahead of Apple's payout schedule and we were
+
+92
+00:07:08,720 --> 00:07:10,920
+ making more than we were paying.
+
+93
+00:07:10,920 --> 00:07:14,520
+ And this sounds a little confusing, it sounds like maybe we weren't profitable.
+
+94
+00:07:14,520 --> 00:07:24,520
+ We were very profitable during that time.
+
+95
+00:07:24,520 --> 00:07:29,860
+ I decided to go to college because I could just go into the business world, start working
+
+96
+00:07:29,860 --> 00:07:32,680
+ full-time, get an in-person office with the team.
+
+97
+00:07:32,680 --> 00:07:33,680
+ And that could be cool.
+
+98
+00:07:33,680 --> 00:07:35,400
+ And that is something I do want to do.
+
+99
+00:07:35,400 --> 00:07:41,320
+ However, before that, I want to hold on to a little bit of this childhood experience
+
+100
+00:07:41,320 --> 00:07:46,520
+ of going to college, making new friends, having a good social life of peers that are also
+
+101
+00:07:46,520 --> 00:07:47,840
+ 18 years old.
+
+102
+00:07:47,840 --> 00:07:52,760
+ I'm getting a house with a bunch of other app vendors that's right next to campus.
+
+103
+00:07:52,760 --> 00:07:54,480
+ And we're going to call this house the App Mafia.
+
+104
+00:07:54,480 --> 00:07:58,920
+ We're going to be recording a ton of content, throwing parties, educating people, teaching
+
+105
+00:07:58,920 --> 00:08:00,560
+ them how they could build their own apps.
+
+106
+00:08:00,560 --> 00:08:06,400
+ I'm going to be living this dual life between entrepreneurship and just student life.
+
+107
+00:08:06,400 --> 00:08:11,680
+ And balancing that, it's going to be probably fun but also pretty difficult.
+
+108
+00:08:11,680 --> 00:08:17,280
+ My only concern is that I'm not going to want to do any college work whatsoever.
+
+109
+00:08:17,280 --> 00:08:21,840
+ And if that becomes something where I just never do anything, I don't know how long
+
+110
+00:08:21,840 --> 00:08:28,960
+ I'll last there before they kick me out.
+
+111
+00:08:28,960 --> 00:08:34,480
+ It's something I've thought a lot about is the end goal for Kalei.
+
+112
+00:08:34,480 --> 00:08:40,200
+ For the longest time, it's always been become the biggest calorie tracking app when we are
+
+113
+00:08:40,200 --> 00:08:47,160
+ helping people on autopilot is when I would consider the job really complete.
+
+114
+00:08:47,160 --> 00:08:52,760
+ After Kalei, I plan to build a generational company, not sure entirely what yet.
+
+115
+00:08:52,760 --> 00:08:57,840
+ But while this company is helping many people, I want to build something that can push that
+
+116
+00:08:57,840 --> 00:08:58,840
+ even further.
+
+117
+00:08:58,840 --> 00:09:04,640
+ I think entrepreneurship is really cool because at the end of the day, age doesn't really
+
+118
+00:09:04,640 --> 00:09:05,640
+ matter much.
+
+119
+00:09:05,640 --> 00:09:10,320
+ You're either good or not good at what you do and then the market will decide the rest.
+

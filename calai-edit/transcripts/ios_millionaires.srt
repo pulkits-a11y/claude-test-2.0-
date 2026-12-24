@@ -1,0 +1,536 @@
+1
+00:00:00,000 --> 00:00:04,760
+ This is Blake and this is Zach, and together with two more of their friends, they built
+
+2
+00:00:04,760 --> 00:00:07,920
+ one of the most successful mobile apps of all time.
+
+3
+00:00:07,920 --> 00:00:08,920
+ Calliye.
+
+4
+00:00:08,920 --> 00:00:09,920
+ Calliye.
+
+5
+00:00:09,920 --> 00:00:10,920
+ Calliye.
+
+6
+00:00:10,920 --> 00:00:11,920
+ Calliye.
+
+7
+00:00:11,920 --> 00:00:12,920
+ Calliye.
+
+8
+00:00:12,920 --> 00:00:13,920
+ Calliye.
+
+9
+00:00:13,920 --> 00:00:14,920
+ Calliye.
+
+10
+00:00:14,920 --> 00:00:15,920
+ Calliye.
+
+11
+00:00:15,920 --> 00:00:16,920
+ Calliye.
+
+12
+00:00:16,920 --> 00:00:17,920
+ Calliye.
+
+13
+00:00:17,920 --> 00:00:18,920
+ Calliye.
+
+14
+00:00:18,920 --> 00:00:19,920
+ Calliye.
+
+15
+00:00:19,920 --> 00:00:20,920
+ Calliye.
+
+16
+00:00:20,920 --> 00:00:25,400
+ After millions of downloads, they sold it for multiple millions of dollars, but here's the thing.
+
+17
+00:00:25,400 --> 00:00:28,120
+ build something amazing, how did they work together,
+
+18
+00:00:28,120 --> 00:00:30,400
+ and how did they pull this whole thing off?
+
+19
+00:00:30,400 --> 00:00:32,400
+ But the most important question,
+
+20
+00:00:32,400 --> 00:00:36,080
+ is there still an opportunity to build successful apps
+
+21
+00:00:36,080 --> 00:00:39,320
+ in 2026, or is this trend over?
+
+22
+00:00:39,320 --> 00:00:41,960
+ So I flew out to New York City to meet up with these guys
+
+23
+00:00:41,960 --> 00:00:43,640
+ and had them share everything.
+
+24
+00:00:43,640 --> 00:00:46,160
+ And what they told me changed how I think
+
+25
+00:00:46,160 --> 00:00:48,560
+ about the future of apps forever.
+
+26
+00:00:48,560 --> 00:00:52,120
+ Come join me as I spend 24 hours with iOS millionaires.
+
+27
+00:00:52,120 --> 00:00:54,600
+ I'm Pat Walls, and this is "Starter Story."
+
+28
+00:00:55,400 --> 00:01:04,400
+ We are here in beautiful New York City, where apparently these 18-year-old kids built an app that sold for millions and millions of dollars.
+
+29
+00:01:04,400 --> 00:01:07,400
+ We're about to go and meet them right now. I think this is it. Let's go check it out.
+
+30
+00:01:12,400 --> 00:01:13,400
+ Hey!
+
+31
+00:01:13,400 --> 00:01:15,400
+ What's up? How are you now?
+
+32
+00:01:15,400 --> 00:01:16,400
+ Good to see you.
+
+33
+00:01:16,400 --> 00:01:16,400
+ How are you doing?
+
+34
+00:01:16,400 --> 00:01:17,400
+ Good to see you.
+
+35
+00:01:17,400 --> 00:01:18,400
+ What's up, Zach?
+
+36
+00:01:18,400 --> 00:01:19,400
+ Good to see you.
+
+37
+00:01:19,400 --> 00:01:24,400
+ Okay. Tell me who you are and what roles you had in this amazing Cal AI story.
+
+38
+00:01:24,400 --> 00:01:27,120
+ AI story and all the other stuff that you've done.
+
+39
+00:01:27,120 --> 00:01:32,000
+ My name is Blake Anderson, 25 years old from Philadelphia.
+
+40
+00:01:32,000 --> 00:01:37,340
+ I was co-founder/investor/advisor at Cal AI.
+
+41
+00:01:37,340 --> 00:01:40,960
+ I went to school at Tulane, where I began building apps.
+
+42
+00:01:40,960 --> 00:01:43,240
+ The first apps I built mostly failed,
+
+43
+00:01:43,240 --> 00:01:45,480
+ and then I started building AI apps.
+
+44
+00:01:45,480 --> 00:01:48,400
+ It was a little bit after I built my first two apps
+
+45
+00:01:48,400 --> 00:01:51,240
+ that Zach and I got in contact and began building
+
+46
+00:01:51,240 --> 00:01:52,840
+ Cal AI together.
+
+47
+00:01:52,840 --> 00:01:57,660
+ 19 I'm from New York initially my role at Cali I was I was the CEO I
+
+48
+00:01:58,120 --> 00:02:02,000
+ Started coding pretty young at seven for my first app on the apps are at 12
+
+49
+00:02:02,040 --> 00:02:08,680
+ My freshman year of high school started my first company and I scaled that to five million users over two years and started making
+
+50
+00:02:08,880 --> 00:02:13,560
+ 60k a year, but sold that when I was 16 ends after meeting Blake and
+
+51
+00:02:14,080 --> 00:02:18,360
+ Coming to the idea of Cali I together we ultimately decided like let's burn all the boats
+
+52
+00:02:18,360 --> 00:02:23,420
+ Let's go all in on this idea because now we have the dream team to like come together and really make it work
+
+53
+00:02:24,200 --> 00:02:27,960
+ Walk me through some of the numbers of Cal AI the first month
+
+54
+00:02:27,960 --> 00:02:33,680
+ We made 30k and the second month we made like over a hundred and then within eight months
+
+55
+00:02:33,680 --> 00:02:42,520
+ We were out of million dollars a month, which is pretty wild and then from there. We have grown to what are we a track for 60 million this year?
+
+56
+00:02:43,240 --> 00:02:48,180
+ Probably like 50 50 million this year. I want to talk about the dream team
+
+57
+00:02:48,180 --> 00:02:52,560
+ I know that there's two other founders that were deeply involved in
+
+58
+00:02:53,120 --> 00:02:54,120
+ Cal AI
+
+59
+00:02:54,120 --> 00:02:58,060
+ Who were those and would you potentially be able to like get them on the line right now?
+
+60
+00:02:58,060 --> 00:03:00,540
+ I could just chat with them real quick. Yeah, of course
+
+61
+00:03:03,040 --> 00:03:07,040
+ There we go. What's up Jake? What up Jake? What's up guys?
+
+62
+00:03:08,000 --> 00:03:12,440
+ Starter story here. We're in the middle of filming right now and just get who you are
+
+63
+00:03:12,680 --> 00:03:16,280
+ how old you are, what your role was in Cal AI.
+
+64
+00:03:16,280 --> 00:03:19,400
+ - My name is Jay Castillo, I'm 31 years old,
+
+65
+00:03:19,400 --> 00:03:23,400
+ and I was the CMO/COO at Cal AI.
+
+66
+00:03:23,400 --> 00:03:25,640
+ So I handled our marketing operations
+
+67
+00:03:25,640 --> 00:03:28,000
+ and the overall business operations.
+
+68
+00:03:28,000 --> 00:03:29,880
+ - I'm Henry, I'm 18 years old,
+
+69
+00:03:29,880 --> 00:03:32,240
+ and my role at Cal AI was CTO.
+
+70
+00:03:32,240 --> 00:03:33,920
+ So I managed the tech team,
+
+71
+00:03:33,920 --> 00:03:36,560
+ made the product as seamless as possible to use.
+
+72
+00:03:36,560 --> 00:03:40,560
+ - What about all four of you guys worked so well together?
+
+73
+00:03:40,560 --> 00:03:42,320
+ - This is something I've thought about a lot,
+
+74
+00:03:42,320 --> 00:03:45,640
+ And I think what it is is all of us had our own domain
+
+75
+00:03:45,640 --> 00:03:49,320
+ of expertise and we all had complete trust in each other
+
+76
+00:03:49,320 --> 00:03:52,040
+ to go and like handle that one task.
+
+77
+00:03:52,040 --> 00:03:54,080
+ That's why we didn't really have any fights.
+
+78
+00:03:54,080 --> 00:03:57,240
+ We were just all like so focused on the one thing
+
+79
+00:03:57,240 --> 00:03:59,040
+ that we became experts in.
+
+80
+00:03:59,040 --> 00:04:01,480
+ - At such a young age, did you have any idea
+
+81
+00:04:01,480 --> 00:04:04,440
+ that Cal AI would get this big or this would become
+
+82
+00:04:04,440 --> 00:04:07,000
+ as big as it did when you first started it?
+
+83
+00:04:07,000 --> 00:04:08,440
+ - We first started it.
+
+84
+00:04:08,440 --> 00:04:11,880
+ We were still working for a salary on the other app
+
+85
+00:04:11,880 --> 00:04:15,080
+ And it was hard to believe that this would be the app
+
+86
+00:04:15,080 --> 00:04:17,600
+ that caused us to just go on our own
+
+87
+00:04:17,600 --> 00:04:20,160
+ and become, I guess, like, self-employed.
+
+88
+00:04:20,160 --> 00:04:22,080
+ - Well, thanks, guys, for FaceTime again.
+
+89
+00:04:22,080 --> 00:04:23,120
+ I wish you could be here.
+
+90
+00:04:23,120 --> 00:04:25,480
+ We're gonna be having fun today, Phil Minh,
+
+91
+00:04:25,480 --> 00:04:28,440
+ but thank you for coming on and sharing your story.
+
+92
+00:04:28,440 --> 00:04:29,860
+ - Of course, have fun getting fun with us.
+
+93
+00:04:29,860 --> 00:04:30,700
+ - He's out, guys.
+
+94
+00:04:30,700 --> 00:04:31,520
+ - He's cool.
+
+95
+00:04:31,520 --> 00:04:33,560
+ All right, well, we're gonna talk all about all your apps.
+
+96
+00:04:33,560 --> 00:04:36,080
+ You have multiple apps, you're working on something new.
+
+97
+00:04:36,080 --> 00:04:39,160
+ So I'm excited to learn, go see your offices,
+
+98
+00:04:39,160 --> 00:04:41,760
+ go hang out in New York City and learn about apps.
+
+99
+00:04:41,760 --> 00:04:42,600
+ - Let's do it.
+
+100
+00:04:42,600 --> 00:04:43,420
+ - All right, let's go.
+
+101
+00:04:43,420 --> 00:04:44,260
+ - Ready?
+
+102
+00:04:44,260 --> 00:04:45,100
+ - Yeah, let's do it.
+
+103
+00:04:45,100 --> 00:04:48,500
+ (upbeat music)
+
+104
+00:04:48,500 --> 00:04:51,100
+ - Okay, so we're here at Elizabeth Street Garden.
+
+105
+00:04:51,100 --> 00:04:52,860
+ What I love about what you guys did is that you
+
+106
+00:04:52,860 --> 00:04:53,900
+ built with your friends.
+
+107
+00:04:53,900 --> 00:04:57,260
+ So tell me how did the first genesis
+
+108
+00:04:57,260 --> 00:04:58,560
+ of Kalei I get started?
+
+109
+00:04:58,560 --> 00:05:01,100
+ - Henry and I initially met at a conicam
+
+110
+00:05:01,100 --> 00:05:02,100
+ when we were 10 years old.
+
+111
+00:05:02,100 --> 00:05:05,260
+ And that turned into us gaming almost every day together.
+
+112
+00:05:05,260 --> 00:05:06,880
+ And then eventually that friendship
+
+113
+00:05:06,880 --> 00:05:09,340
+ led us and our shared passion of programming
+
+114
+00:05:09,340 --> 00:05:11,540
+ to building a couple of projects.
+
+115
+00:05:11,540 --> 00:05:13,860
+ Around that same time was when I initially
+
+116
+00:05:13,860 --> 00:05:16,460
+ sent a DM to Blake to meet him.
+
+117
+00:05:16,460 --> 00:05:19,540
+ And then after things started ramping up with Cali,
+
+118
+00:05:19,540 --> 00:05:23,180
+ we were looking for someone to come in as like a COO role.
+
+119
+00:05:23,180 --> 00:05:26,300
+ And I knew Jake was doing great work at StudyBuddy.
+
+120
+00:05:26,300 --> 00:05:29,020
+ So I offered that he joined us.
+
+121
+00:05:29,020 --> 00:05:31,300
+ And thankfully he did want to join
+
+122
+00:05:31,300 --> 00:05:34,220
+ and things just went great from there.
+
+123
+00:05:34,220 --> 00:05:36,340
+ The whole partnership, the whole team,
+
+124
+00:05:36,340 --> 00:05:38,180
+ we had a great dynamic.
+
+125
+00:05:38,180 --> 00:05:40,940
+ - Can you give me an example of when there was
+
+126
+00:05:40,940 --> 00:05:47,100
+ a fork in the road, like a really big product decision or there was like a major conflict
+
+127
+00:05:47,100 --> 00:05:50,020
+ and how you guys settled that.
+
+128
+00:05:50,020 --> 00:05:56,380
+ The initial acquisition offers, end of 24, we were receiving low eight figure acquisition
+
+129
+00:05:56,380 --> 00:06:01,560
+ offers and everyone on the team was conflicted because on one hand, this is life-changing
+
+130
+00:06:01,560 --> 00:06:06,560
+ money for everybody involved and on the other hand, we have this product which we deeply
+
+131
+00:06:06,560 --> 00:06:10,760
+ care about and we feel like there's so much more growth to be done.
+
+132
+00:06:10,760 --> 00:06:16,000
+ And I think the way that we resolved this was we kept super open communication, we would
+
+133
+00:06:16,000 --> 00:06:22,280
+ all call each other constantly during this period and through this trust in one another,
+
+134
+00:06:22,280 --> 00:06:27,110
+ we were able to reach a collective decision like no, we definitely should not sell.
+

@@ -1,0 +1,12 @@
+1
+00:00:00,000 --> 00:00:04,640
+ Meet CalAI. Scan your food and see nutrition info instantly.
+
+2
+00:00:04,640 --> 00:00:07,880
+ Track your progress and see your daily macros at a glance.
+
+3
+00:00:07,880 --> 00:00:10,200
+ Never guess again with CalAI.
+
