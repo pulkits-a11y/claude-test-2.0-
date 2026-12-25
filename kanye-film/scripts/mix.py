@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""The sound of the two new parts, back to back (assets/mix.wav, 48 kHz stereo): the new line's voiceover over part 1, the old voiceover's own take over part 2,
-both with the tone and level the voice has in v5 of the film (measured there), and the references' effects: a camera shutter on every flash, a click on every tile, a tick on
-every word, a little air where the camera moves. No music; nothing that rings (scripts/mix.py prints how long any effect holds one narrow line), nothing below 110 Hz in the effects.
+"""The sound of the two new parts, back to back (assets/mix.wav, 48 kHz stereo): the new line's voiceover and, from "until 2022", the old one over part 1, the old voiceover over part 2,
+all with the tone and level the voice has in v5 of the film (measured there), and the references' effects. Part 1 has what reel De4q8RtoL29 has: three dry ticks on its hard cuts (one of them has only a shutter), one for the
+negative, one for the new picture, one (quieter) for the dark one, 4 thousandths of a second each and only above 4 kHz, with a quiet shutter under the first; air that swells where the camera runs, and one that rises and is cut
+off dead before "until 2022"; and a camera shutter on every other picture change. Part 2: a camera shutter on every flash, a click on every tile, a tick on every word. No music; nothing that
+rings (scripts/mix.py prints how long any effect holds one narrow line), nothing below 110 Hz in the effects.
 
 usage: python3 -I scripts/mix.py <new voiceover> <old voiceover> <sfx dir> [out.wav]
 <sfx dir> (.wav, not committed): cam_clk (an SLR), cam_eos (Canon EOS 5D), cam_f4b (Nikon F4), cam_zena (Zenit 12XP), mouse, switch, tv_knob from Epidemic Sound; es_key1, es_tick1 made
@@ -11,7 +13,7 @@ Every cue also goes to renders/cues.json, in the form Real SFX's critique reads.
 import json, os, subprocess, sys
 import numpy as np
 NEW, OLD, SFX = sys.argv[1:4]; OUT = sys.argv[4] if len(sys.argv) > 4 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/mix.wav")
-SR, KA, FB, OLD_AT = 48000, 290, 385, 13.60; TA, TB = KA / 24, FB / 30; db = lambda g: 10 ** (g / 20)
+SR, KA, FB, OLD_AT = 48000, 891, 385, 13.60; TA, TB = KA / 60, FB / 30; db = lambda g: 10 ** (g / 20)
 PAD = 1.; O2 = PAD + TA + 2 * PAD; N = round((O2 + TB + PAD) * SR); K = lambda k: PAD + k / 24; F = lambda f: O2 + f / 30      # on the bench the parts lie two seconds apart, so nothing of one spills into the other
 
 
@@ -28,7 +30,9 @@ def voice(x, extra=()):
     y = np.fft.irfft(np.fft.rfft(np.vstack([x, np.zeros((SR, 2))]), axis=0) * db(g)[:, None], axis=0)[:len(x)]; w = int(.2 * SR); L = 20 * np.log10(np.sqrt(np.convolve((x ** 2).mean(1), np.ones(w) / w, "same")) + 1e-4); return y * db(np.clip(-.36 * (np.maximum(L, -34) + 26.4), -3, 2.6))[:, None]
 
 
-VO = np.zeros((N, 2)); a = voice(load(NEW), ((400, 0), (620, 1.2), (1500, 0), (2400, -1.6), (3200, -1.2), (4600, 0))); b = voice(load(OLD, OLD_AT, FB / 30 + .3)); a *= db(-15.1 - lufs(a)); i1, i2 = round(PAD * SR), round(O2 * SR); a = a[:round(TA * SR)]; a[-960:] *= np.linspace(1, 0, 960)[:, None]; VO[i1:i1 + len(a)] = a; b = b[:round(TB * SR)]; b[:240] *= np.linspace(0, 1, 240)[:, None]; b[-1440:] *= np.linspace(1, 0, 1440)[:, None]; VO[i2:i2 + len(b)] = b      # the last 30 ms hand over to version 5, where the same take goes on
+VO = np.zeros((N, 2)); a = voice(load(NEW), ((400, 0), (620, 1.2), (1500, 0), (2400, -1.6), (3200, -1.2), (4600, 0))); b = voice(load(OLD, OLD_AT, FB / 30 + .3)); a *= db(-15.1 - lufs(a)); i1, i2 = round(PAD * SR), round(O2 * SR); a = a[:round(12.083 * SR)]; a[-960:] *= np.linspace(1, 0, 960)[:, None]; VO[i1:i1 + len(a)] = a
+l = voice(load(OLD, 8.40, 3.2))[:round(2.846 * SR)]; l[:480] *= np.linspace(0, 1, 480)[:, None]; l[-864:] *= np.linspace(1, 0, 864)[:, None]; q = i1 + round((12.083 - .098) * SR); VO[q:q + len(l)] += l      # "until 2022, when he lost all of it", up to the breath before "to the only man"
+b = b[:round(TB * SR)]; b[:240] *= np.linspace(0, 1, 240)[:, None]; b[-1440:] *= np.linspace(1, 0, 1440)[:, None]; VO[i2:i2 + len(b)] = b      # the last 30 ms hand over to version 5, where the same take goes on
 fx = np.zeros((N, 2)); cache = {}; CUES = []; rng = np.random.default_rng(5); jit = lambda a, b: float(rng.uniform(a, b))
 
 
@@ -55,25 +59,40 @@ click = lambda t, lv=-29, pan=0.: put("mouse", t, lv, at=None, rate=jit(.95, 1.0
 tick = lambda t, lv=-29, pan=0.: put(("es_key1", "es_tick1")[int(jit(0, 2))], t, lv, at=None, rate=jit(.94, 1.06), pan=pan, fade=.01)
 wipe = lambda k, lv=-20: flash(K(k), lv)
 
-# ---- part 1
-flash(K(0) + .004, -20.5)
-for k, p in zip((3, 5, 8, 10, 13, 15, 18, 20, 23, 25, 28, 30, 33, 35), (.2, -.2, .15, -.25) * 4): shot(K(k), -21.5, p)      # the card: a photographer's burst, one shutter for each clip
-for k, p in ((12, .4), (25, -.2), (35.5, .3)): tick(K(k), -27, p)
-wipe(41); [tick(K(k)) for k in (43, 45, 47)]
-for k, lv in ((50, -20), (59, -20), (72, -19.5), (78, -21)): flash(K(k), lv)
-# "Kanye West": the grid of the Palmer film; its shutters at the start, in the middle and on the second word, and two more for the tiles between
-flash(K(83), -20); shot(K(85), -21, .3); shot(K(87), -21, -.2); shot(K(89), -21, .2); tick(K(84), -27); flash(K(94), -20); wipe(112, -19.5)
-tick(K(117), -28); tick(K(120), -27); flash(K(130), -20); wipe(140); [tick(K(k)) for k in (145, 149)]
-flash(K(153), -19.5); shot(K(155), -23); shot(K(157), -22); click(K(159), -27)      # the sum running up to $2 billion
-for k, lv in ((164, -20), (175, -20.5), (181, -20), (185, -21), (189, -21), (192, -21), (195, -21)): flash(K(k), lv)
-wipe(197, -19.5); X = dict(tl=-.5, ml=-.6, bl=-.5, tm=0., c=0., bm=0., tr=.5, mr=.6, br=.5)
-for k, p in ((200, 0.), (201.5, .5), (203, -.4), (204.5, 0.)): shot(K(k), -21, p)      # the wall sparks in
-wipe(206, -20.5); tick(K(208), -27, -.5)
-for k, c in ((210, "bl"), (213, "c"), (216, "tm"), (218, "tm"), (227, "c"), (229.4, "tl"), (231, "br"), (236, "c"), (238, "ml")): shot(K(k), -21.5, X[c])
-tick(K(226), -26, .5); wipe(239, -19.5); tick(K(241), -28)
-for k in (244, 249, 254, 258, 262, 266, 272): flash(K(k), -20.5)      # the stadiums in the middle square
-for n, (k, p) in enumerate(((278, -.5), (281, .5), (283, -.4), (285, .5), (287, 0.))): put("switch", K(k), -24 - .3 * n, at=None, rate=1.1 - .03 * n, pan=p)      # and the tiles go out one by one
-# ---- part 2
+# ---- part 1: g counts the reel's pictures, 24 a second
+G = lambda g: PAD + g / 24
+
+
+def lay(x, t, level, name, pan=0.):
+    """a sound made here, its loudest 5 ms at `level` dBFS, from film time t on"""
+    e = np.sqrt(np.convolve((x ** 2).mean(1), np.ones(240) / 240, "same")).max(); x = x * db(level) / e * np.array([np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)]) * np.sqrt(2); i = round(t * SR); CUES.append(dict(t=t, file=name, level=level, dur=len(x) / SR, at=0., pan=pan)); fx[i:i + len(x)] += x
+
+
+def band(n, lo, hi, seed):      # noise between lo and hi, its two sides a little different
+    R = np.random.default_rng(seed); w = R.standard_normal((n, 1)) * .8 + R.standard_normal((n, 2)) * .6; f = np.maximum(np.fft.rfftfreq(n, 1 / SR), 1.); S = lambda a, b: np.clip((np.log(f) - np.log(a)) / (np.log(b) - np.log(a)), 0, 1); return np.fft.irfft(np.fft.rfft(w, axis=0) * (S(lo * .7, lo * 1.3) * (1 - S(hi * .75, hi * 1.35)) * f ** -.5)[:, None], n, axis=0)
+
+
+def ticks(g, n=3, lv=-17.5):      # a hard cut of the reel: a tick on each of its pictures, and quietly under the first one a real shutter
+    flash(G(g), lv - 6)
+    for i in range(n): m = round(.012 * SR); t = np.arange(m) / SR; x = band(m, 4300, 16500, 31 * int(g) + i) * (np.minimum(t / .0004, 1) * np.exp(-t / .00115) + .10 * np.exp(-t / .0032))[:, None]; lay(x, G(g + i), lv - (0, .5, 4.5)[i], "tick", (.0, .06, -.06)[i])
+
+
+def air(g0, top, g1, lv, lo=260, hi=7000, power=2.2):      # air: it swells from g0 to its height at `top` and is gone at g1, the bright part last to come and first to go
+    a, b, c = G(g0), G(top), G(g1); n = round((c - a) * SR); t = np.arange(n) / SR; u, v = np.clip(t / (b - a), 0, 1), np.clip((t - (b - a)) / max(c - b, 1e-3), 0, 1); e = lambda k, m: u ** k * (1 - v ** .8) ** m; x = band(n, lo, 1100, int(g0) + 5) * e(power * .8, 1.6)[:, None] + band(n, 1000, 3200, int(g0) + 6) * e(power, 2.)[:, None] * .9 + band(n, 3000, hi, int(g0) + 7) * e(power * 1.5, 2.6)[:, None] * .8; lay(x, a, lv, "air")
+
+
+air(-4, 2, 9, -33)      # the film starts inside a move
+for g in (42, 83, 116, 140, 293): ticks(g)
+ticks(98); ticks(342)      # his name burns out; so does the room
+flash(G(25), -24); air(21, 26.5, 31, -34); flash(G(58), -22.5); air(41, 45, 55, -32); air(66, 72.5, 77, -31); flash(G(71), -25); air(112, 118, 127, -34)
+for g, p in ((147, -.15), (153, .15), (159, -.1), (165, .1)): shot(G(g), -22.5, p)      # the card: a shutter for every picture
+air(134, 141, 147, -31); air(164, 171.5, 178, -29.5, hi=9000); tick(G(167.6), -27)      # it flies in, and the four names slide out from behind it
+flash(G(207), -21.5); flash(G(226), -21.5)      # music, fashion
+ticks(240); air(237, 242, 252, -32); flash(G(256), -21); flash(G(264), -21); air(253, 257, 262, -34); air(262, 265, 275, -33)
+air(271, 292.6, 293, -30.5, 200, 3400, 2.6)      # it gathers, and is cut off
+flash(G(308), -20.5); flash(G(310), -22); flash(G(329), -22.5); ticks(355, 1, -20)
+# ---- part 2 (its own dice, so that nothing above changes it)
+rng = np.random.default_rng(11); turn.update(b=0, s=0)
 for f, p in ((1, -.6), (3, .6), (6, -.6), (9, .1), (14, -.4), (20, .6), (27, 0.), (34, .4), (40, -.6), (45, .6), (50, -.6), (55, .1), (60, -.4)): shot(F(f), -21.5, p)      # every tile
 for f in (17, 49, 64): tick(F(f), -28)
 flash(F(75), -22); tick(F(85), -28, .4); flash(F(91), -20.5, .2)

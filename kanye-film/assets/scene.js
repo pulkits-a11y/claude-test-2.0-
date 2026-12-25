@@ -1,14 +1,13 @@
-/* The first part of the Kanye West film, one canvas drawn from the time alone. Every picture in it is a moving clip from the Drive folder (scripts/broll.py).
-   1  "This is the most hated man in the music industry. Kanye West. A college dropout who built a $2 billion empire. Music, fashion, stadiums
-      packed worldwide."   290 pictures, 24 a second: reel DhOLgC5NHF6; "Kanye West" is the grid of the Palmer Luckey film (reel DhA7TGuux7-). k below.
+/* The new pictures of the Kanye West film, one canvas drawn from the time alone. Every shot is a moving clip from the Drive folder.
+   1  "This is the most hated man in the music industry. Kanye West. A college dropout who built a $2 billion empire. Music, fashion, stadiums packed
+      worldwide, until 2022, when he lost all of it."   891 pictures, 60 a second: the first eleven seconds of reel De4q8RtoL29 (scripts/start_clips.py).
    2  "Back in 2002, this college dropout walks into Roc-A-Fella in a pink polo, in front of street guys who want his beats, not him. So he calls the
-      album The College Dropout and becomes a star overnight. And that's how it went."   385 pictures, 30 a second: reel DhDtnooTyWW. f below. */
+      album The College Dropout and becomes a star overnight. And that's how it went."   385 pictures, 30 a second: reel DhDtnooTyWW (scripts/broll.py). f below. */
 (function () {
   "use strict";
-  const W = 1920, H = 1080, KA = 290, FB = 385, TA = KA / 24, DUR = TA + FB / 30, CX = W / 2, CY = H / 2;
+  const W = 1920, H = 1080, KA = 891, FB = 385, TA = KA / 60, DUR = TA + FB / 30, CX = W / 2, CY = H / 2;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
   const tab = (T, x) => { x = clamp(x, 0, T.length - 1); const i = Math.min(T.length - 2, Math.floor(x)); return mix(T[i], T[i + 1], x - i); };   // a measured curve, one value a frame
-  const rnd = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
   let gl, cv, BASE = "", META = {}, IMG = {}, P = {}, FBO = {}, VAO;
 
   /* ---------- pictures, sequences, type: all as textures ---------- */
@@ -24,16 +23,12 @@
   function sprite(key, w, h, draw, z = 2) { let T = TEX.get(key); if (T) return T; const c = document.createElement("canvas"); c.width = Math.ceil(w * z); c.height = Math.ceil(h * z); const x = c.getContext("2d"); x.scale(z, z); draw(x, w, h); T = { t: upload(c), w, h, z }; TEX.set(key, T); return T; }
   const font = (s, o = {}) => `${s}px ${o.r ? "HerosRegular" : "HerosBold"}`; let MC;
   function width(s, size, o = {}) { MC = MC || document.createElement("canvas").getContext("2d"); MC.font = font(size, o); const tr = (o.tr ?? -.02) * size; MC.letterSpacing = tr + "px"; return MC.measureText(s).width - tr; }
-  /* one word or line. o: r regular (heavier with o.st), tr tracking, col, glow (the reel's light behind the end of a word), grey (a soft grey start), bar (the box that comes before the word) */
+  /* one word or line. o: r regular (heavier with o.st), tr tracking, col, soft (blurred, for a shadow or an entrance), grey (a soft grey start) */
   function word(s, size, o = {}) {
     const key = "T" + JSON.stringify([s, size, o]); let T = TEX.get(key); if (T) return T; const w = width(s, size, o), pad = Math.ceil(size * .45) + 6, tr = (o.tr ?? -.02) * size, by = pad + size * .95;
     T = sprite(key, w + pad * 2, size * 1.35 + pad * 2, (x) => {
-      if (o.soft) { x.filter = `blur(${size * .16 * 2}px)`; } const ink = (c, col) => { c.font = font(size, o); c.letterSpacing = tr + "px"; c.fillStyle = c.strokeStyle = col; if (o.bar) return c.fillRect(pad - size * .02, by - size * .76, w + size * .04, size * .79); c.fillText(s, pad, by); if (o.st) { c.lineWidth = o.st * size; c.lineJoin = "round"; c.strokeText(s, pad, by); } }, col = o.col || "#fff";
-      if (o.glow) {
-        const G = document.createElement("canvas"), z = 2; G.width = Math.ceil((w + pad * 2) * z); G.height = Math.ceil((size * 1.35 + pad * 2) * z); const g = G.getContext("2d"); g.scale(z, z); g.filter = `blur(${size * .17 * z}px)`; ink(g, o.glow); g.filter = `blur(${size * .07 * z}px)`; g.globalAlpha = .6; ink(g, o.glow); g.globalAlpha = 1; g.filter = "none"; g.globalCompositeOperation = "destination-in"; let q = g.createLinearGradient(pad, 0, pad + w, 0); q.addColorStop(0, "rgba(0,0,0,.10)"); q.addColorStop(.35, "rgba(0,0,0,.16)"); q.addColorStop(1, "rgba(0,0,0,.85)"); g.fillStyle = q; g.fillRect(0, 0, w + pad * 2, size * 1.35 + pad * 2); x.drawImage(G, 0, 0, w + pad * 2, size * 1.35 + pad * 2);
-      }
-      ink(x, col); if (o.glow || o.grey) { x.globalCompositeOperation = "source-atop"; if (o.grey) { const q = x.createLinearGradient(pad, by - size * .7, pad + w, by); q.addColorStop(0, o.grey); q.addColorStop(.55, col); x.fillStyle = q; x.fillRect(0, 0, w + pad * 2, size * 1.35 + pad * 2); } x.globalCompositeOperation = "source-over"; }
-      if (o.glow && !o.bar) { x.globalCompositeOperation = "destination-out"; const q = x.createLinearGradient(pad, 0, pad + w, 0); q.addColorStop(.25, "rgba(0,0,0,0)"); q.addColorStop(1, `rgba(0,0,0,${o.fade ?? .22})`); x.fillStyle = q; x.fillRect(pad - 2, by - size, w + 4, size * 1.3); }
+      if (o.soft) { x.filter = `blur(${size * .16 * 2 * o.soft}px)`; } const ink = (c, col) => { c.font = font(size, o); c.letterSpacing = tr + "px"; c.fillStyle = c.strokeStyle = col; c.fillText(s, pad, by); if (o.st) { c.lineWidth = o.st * size; c.lineJoin = "round"; c.strokeText(s, pad, by); } }, col = o.col || "#fff";
+      ink(x, col); if (o.grey) { x.globalCompositeOperation = "source-atop"; { const q = x.createLinearGradient(pad, by - size * .7, pad + w, by); q.addColorStop(0, o.grey); q.addColorStop(.55, col); x.fillStyle = q; x.fillRect(0, 0, w + pad * 2, size * 1.35 + pad * 2); } x.globalCompositeOperation = "source-over"; }
     });
     T.ox = pad; T.oy = by; T.adv = w; return T;
   }
@@ -43,8 +38,10 @@
   in vec2 p; uniform vec4 box; out vec2 px; void main() { px = mix(box.xy, box.zw, p); gl_Position = vec4(px.x / ${W / 2}. - 1., 1. - px.y / ${H / 2}., 0., 1.); }`;
   const HASH = `float hash(vec2 p) { p = fract(p * vec2(.1031, .1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.13); }`;
   const FS = {
-    /* one picture: a rounded, tilted rectangle, sharp or soft at its edges. fx: 1 cut to colour (threshold), 2 to black and white, 3 burnt out, 4 inverted, 5 broken into blocks, 6 the dimmed concert behind the card, 7 paint on grass, 8 grass in front */
-    tile: `in vec2 px; out vec4 o; uniform sampler2D tex, tex2; uniform mat3 inv; uniform vec4 uvr, tint; uniform vec2 size; uniform float rad, soft, al, amt, seed, mesh, side; uniform vec2 crt; uniform vec4 tv; uniform int fx; ${HASH}
+    /* one picture: a rounded, tilted rectangle, sharp or soft at its edges. fx: 1 cut to colour (threshold), 2 to black and white, 3 burnt out, 4 inverted, 5 broken into blocks, 6 the dimmed concert behind the card, 7 paint on grass, 8 grass in front, 9 the light a tube throws, 10 the reel's burn; sat: how much of its colour is left */
+    tile: `const float BX[10] = float[10](0., .031, .094, .188, .314, .471, .627, .784, .922, 1.), BY[10] = float[10](.01, .047, .125, .267, .51, .839, .894, .914, .945, .97);      // how the reel burns a picture out
+    float brn(float x) { for (int i = 1; i < 10; i++) if (x <= BX[i]) return mix(BY[i - 1], BY[i], (x - BX[i - 1]) / (BX[i] - BX[i - 1])); return .97; }
+    in vec2 px; out vec4 o; uniform sampler2D tex, tex2; uniform mat3 inv; uniform vec4 uvr, tint; uniform vec2 size; uniform float rad, soft, al, amt, seed, mesh, side, sat; uniform vec2 crt; uniform vec4 tv; uniform int fx; ${HASH}
     vec4 S(vec2 u, vec2 a, vec2 b) { vec4 c = vec4(0.); for (int i = 0; i < 4; i++) { vec2 r = i == 0 ? vec2(.125, .375) : i == 1 ? vec2(-.125, -.375) : i == 2 ? vec2(.375, -.125) : vec2(-.375, .125); c += textureGrad(tex, uvr.xy + (u + a * r.x + b * r.y) * uvr.zw, a * uvr.zw * .55, b * uvr.zw * .55); } return c * .25; }
     void main() {
       vec3 q = inv * vec3(px, 1.); vec2 u = q.xy / q.z; if (crt.y > 0.) { vec2 t = u * 2. - 1.; t *= 1. + crt * t.yx * t.yx; u = t * .5 + .5; }      // the bulge of a tube
@@ -55,6 +52,8 @@
       else c = S(v, a, b);
       if (fx == 1) c.rgb = smoothstep(amt - .035, amt + .035, c.rgb); else if (fx == 2) c.rgb = vec3(smoothstep(amt - .03, amt + .03, dot(c.rgb, vec3(.3, .59, .11)))); else if (fx == 3) c.rgb = min(c.rgb * amt, 1.); else if (fx == 4) c.rgb = clamp((1. - c.rgb) * .92 + .16 - amt * .1, 0., 1.);
       else if (fx == 7) { vec2 s = vec2(px.x / ${W}., px.y / ${H}.); float g = dot(texture(tex2, s).rgb, vec3(.3, .6, .1)), h = hash(floor(px / 90.) + seed); k *= 1. - smoothstep(.26, .50, g) * amt * (.55 + .45 * smoothstep(-.2, .9, sin(px.x * .011 + 2.) + sin(px.y * .02 + px.x * .004))); c.rgb *= .93 + .07 * smoothstep(.0, .3, g); }
+      else if (fx == 10) { c.rgb = min(c.rgb * amt, 1.); c.rgb = vec3(brn(c.r), brn(c.g), brn(c.b)); }
+      if (sat < 1.) c.rgb = mix(vec3(dot(c.rgb, vec3(.3, .59, .11))), c.rgb, sat);
       if (fx == 8) { float y = (1. - v.y) * size.y, h = 0.; for (int i = 0; i < 3; i++) { float w = float(i) * 2.3 + 3.1, x = (px.x + y * (float(i) - 1.) * .22) / w, c0 = floor(x), t = hash(vec2(c0, seed + float(i))); h = max(h, smoothstep(1.5, -1.5, y - size.y * (.18 + .80 * t * t)) * smoothstep(.5, .28, abs(fract(x) - .5) * (.4 + y / size.y))); } k *= h * smoothstep(0., 13., y); }      // blades of grass standing in front
       if (side != 0.) { vec2 t = (px - tv.xy) / tv.zw; t *= 1. + vec2(.027, .086) * t.yx * t.yx; t = (abs(t) - 1.) * tv.zw; float z = clamp(.5 - max(t.x, t.y), 0., 1.); k *= side > 0. ? z : 1. - z; }      // only on the tube, or only beside it
       if (mesh > 0.) { vec2 m = abs(fract(px / 5.) - .5); c.rgb *= 1. - mesh * smoothstep(.36, .5, max(m.x, m.y)); }
@@ -71,6 +70,15 @@
       if (wipe > .5 && wipe < 1.5 && x < .661) c = min((1. - c), W1); else if (wipe > 1.5 && x > .337) c = min(c * 2.35, 1.) + W1 * (1. - clamp(A, 0., 1.));
       if (inv > 0.) c = mix(c, 1. - c, inv);
       float v = length(d); c *= mix(1., smoothstep(vig.y, vig.x, v), vig.z); c += (hash(q + seed * 17.) + hash(q * 1.31 + seed * 5.) - 1.) * grain * (.35 + .65 * sqrt(clamp(dot(c, vec3(.33)), 0., 1.))); o = vec4(c * dim, 1.);
+    }`,
+    /* the finish of part 1: softer towards the edges, a little darker there; up: the swell of light in a soft cut; then the reel's highlights and its breath of magenta; neg, dark: the two pictures round a hard cut */
+    cine: `in vec2 px; out vec4 o; uniform sampler2D tex; uniform vec4 blur; uniform float up, neg, dark, vig, grain, seed; ${HASH}
+    void main() {
+      vec2 q = gl_FragCoord.xy, n = vec2(${W}., ${H}.), d = q / n - .5; float r = blur.z * smoothstep(blur.x, blur.y, length(d * vec2(blur.w, 1.))); vec3 c;
+      if (r > .5) { vec3 s = vec3(0.); float j = hash(q + seed) * 6.283; for (int i = 0; i < 26; i++) { float t = float(i) * 2.39996 + j, m = sqrt((float(i) + .5) / 26.) * r; s += textureLod(tex, (q + vec2(cos(t), sin(t)) * m) / n, 0.).rgb; } c = s / 26.; } else c = texelFetch(tex, ivec2(q), 0).rgb;
+      c = clamp(c, 0., 1.); c *= 1. - vig * smoothstep(.32, .80, length(d)); c += up * .122 * pow(max(sin(3.14159 * c), 0.), vec3(.75)); c = min(c, 1.) - .031 * smoothstep(.85, 1., c);
+      if (neg > .5) c = 1. - c; c *= vec3(.996, .984, 1.); if (dark > .5) c = vec3(.063, .051, .067) - .06 * c;
+      c += (hash(q + seed * 17.) + hash(q * 1.31 + seed * 5.) - 1.) * grain * (.35 + .65 * sqrt(clamp(dot(c, vec3(.33)), 0., 1.))); o = vec4(c, 1.);
     }`,
   };
   function program(fs) {
@@ -98,7 +106,7 @@
     m = [b[0] - a[0] + g * b[0], d[0] - a[0] + h * d[0], a[0], b[1] - a[1] + g * b[1], d[1] - a[1] + h * d[1], a[1], g, h, 1]; const v = invert3(m), inv = [v[0], v[3], v[6], v[1], v[4], v[7], v[2], v[5], v[8]];      // column by column
     const s = (o.soft || 0) + 2, X = Q.map((q) => q[0]), Y = Q.map((q) => q[1]), box = [Math.max(0, Math.min(...X) - s), Math.max(0, Math.min(...Y) - s), Math.min(W, Math.max(...X) + s), Math.min(H, Math.max(...Y) + s)]; if (box[2] <= box[0] || box[3] <= box[1]) return;
     const w = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2 + Math.hypot(c[0] - d[0], c[1] - d[1]) / 2, l = Math.hypot(d[0] - a[0], d[1] - a[1]) / 2 + Math.hypot(c[0] - b[0], c[1] - b[1]) / 2;
-    use(P.tile, { box, tex: T.t, tex2: o.tex2 ? o.tex2.t : T.t, inv, uvr: o.uv || [0, 0, 1, 1], size: [w, l], rad: o.rad || 0, soft: o.soft || 0, al: o.al ?? 1, fx: o.fx || 0, amt: o.amt ?? .5, seed: o.seed || 0, tint: o.tint || [1, 1, 1, 1], mesh: o.mesh || 0, crt: o.crt || [0, 0], tv: o.tv || [0, 0, 1, 1], side: o.side || 0 }); tri();
+    use(P.tile, { box, tex: T.t, tex2: o.tex2 ? o.tex2.t : T.t, inv, uvr: o.uv || [0, 0, 1, 1], size: [w, l], rad: o.rad || 0, soft: o.soft || 0, al: o.al ?? 1, fx: o.fx || 0, amt: o.amt ?? .5, seed: o.seed || 0, tint: o.tint || [1, 1, 1, 1], mesh: o.mesh || 0, crt: o.crt || [0, 0], tv: o.tv || [0, 0, 1, 1], side: o.side || 0, sat: o.sat ?? 1 }); tri();
   }
   const rect = (T, x, y, w, h, o) => quad(T, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], o), white = () => sprite("white", 4, 4, (x) => { x.fillStyle = "#fff"; x.fillRect(0, 0, 4, 4); });
   /* the part of a picture that fills w x h with (fx, fy) of it at (.5, py) */
@@ -122,94 +130,83 @@
   /* stacked words set tight to one edge: [text, size, baseline, first picture]; each fades up in n pictures */
   function stack(T, f, x, right, n = 4, dark = .35) { for (const [t, s, y, a] of T) { if (f < a) continue; const O = { tr: -.065 }, w = word(t, s, O), X = right ? x - w.adv : x, al = fade4(f, a, n); if (dark) say(word(t, s, { ...O, col: "#000", soft: 1 }), X, y + 4, 1, { al: al * dark }); say(w, X, y, 1, { al: al * .97 }); } }
 
-  /* ================================================= part 1: reel DhOLgC5NHF6 ================================================= */
-  const GLOW = "#ffffff", MED = { r: 1, st: .026, tr: -.012 }, WORD = { ...MED, glow: GLOW, col: "#f6f8fa" }, YEL = { ...MED, glow: "#e8cf66", col: "#e3cd70", tr: -.02 };
-  const slide = (n, d = 28) => d * Math.exp(-Math.max(0, n) / 9);      // every word of the reel lands and keeps sliding left a little
-  const flick = (k, a, s) => { const n = k - a; return n < 0 || n >= s.length ? (n < 0 ? "" : "w") : s[n]; };      // how a word comes in, picture by picture: b its box, w the word, - nothing
-  function place(s, size, o, x, y, how, dx) { if (how === "w") say(word(s, size, o), x + dx, y); else if (how === "b") say(word(s, size, { ...o, bar: 1 }), x + dx, y); }
-  // A  the card: full frame, then closing on him; a new clip every two or three pictures, his concert in black and white behind it
-  const CW = [1420, 1375, 1330, 1281, 1191, 1086, 972, 851, 716, 626, 519, 453, 407, 402, 395, 388, 398, 402, 405, 404, 402, 400, 398, 395, 392, 387, 381, 378, 375, 373, 371, 369, 367, 366, 365, 364, 363, 362, 361, 361, 360, 360, 360], CH = [1062, 1050, 1035, 1009, 967, 903, 853, 807, 761, 711, 659, 626, 601, 591, 590, 589, 589, 589, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590];
-  const cardW = (k) => { const w = tab(CW, k); return w <= 410 ? w * 1.03 : 410 * 1.03 + (w - 410) * 1.452; };
-  const CARDS = [["c00", 0, .5, .5], ["c01", 3, .40, .35], ["c02", 5, .5, .4], ["c03", 8, .45, .3], ["c04", 10, .42, .4], ["c05", 13, .5, .3], ["c06", 15, .45, .35], ["c07", 18, .42, .3], ["c08", 20, .5, .35], ["c09", 23, .45, .2], ["c10", 25, .5, .4], ["c11", 28, .4, .4], ["c12", 30, .58, .5], ["c13", 33, .5, .4], ["c14", 35, .45, .35]];
-  function arrow() { return sprite("arrow", 140, 130, (x) => { x.fillStyle = "#fff"; x.beginPath(); x.moveTo(0, 104); x.bezierCurveTo(38, 92, 70, 62, 92, 34); x.lineTo(74, 24); x.lineTo(118, 0); x.lineTo(113, 50); x.lineTo(102, 41); x.bezierCurveTo(78, 74, 42, 106, 0, 118); x.closePath(); x.fill(); }, 3); }
-  function sceneA(k) {
-    const R = 960 + 222, X = 960 - 262, [n, a, fx, fy] = at(CARDS, k);
-    shutter(k < 14 ? 12 : 1, .55, [0, 0, 0], (dt) => { rect(seq("bg", k), 0, 0, W, H, { fx: 6, amt: 2.6, tint: [.47, .475, .49, 1] }); const T = seq(n, k - a), w = cardW(k + dt), h = tab(CH, k + dt); rect(T, 960 - w / 2, 544 - h / 2, w, h, { uv: cover(T, w, h, fx, fy, 1, .42), soft: k < 3 ? 9 : 0 }); });
-    bind(target("acc", true)); const t1 = word("This is", 64, WORD); say(word("This", 64, WORD), X - t1.adv + slide(k), 563); if (k >= 8) say(word("is", 64, WORD), X - t1.adv + width("This ", 64, WORD) + slide(k), 563);
-    place("THE", 95, WORD, R, 528, flick(k, 12, "bw"), slide(k - 12)); place("MOST", 95, WORD, R, 621, flick(k, 14, "bw"), slide(k - 14)); if (k >= 15) rect(arrow(), 960 + cardW(k) / 2 - 1, 640, 140, 130);
-    const Y = word("HATED MAN", 160, YEL), x = 966 - Y.adv / 2; place("HATED", 160, YEL, x, 981, flick(k, 25, "bw"), slide(k - 25, 14)); place("MAN", 160, YEL, x + width("HATED ", 160, YEL), 981, flick(k, 35, "bw"), slide(k - 25, 14));
-    finish({ vig: [.30, .76, .92], grain: .030, seed: k, wipe: k === 1 || k === 41 ? 1 : k === 2 ? 2 : 0, blur: [.40, .62, k < 6 ? 12 : 3, 1] });
+  /* ================================================= part 1: reel De4q8RtoL29 =================================================
+     Its first eleven seconds, measured picture by picture. It is drawn 60 times a second, so the camera glides; everything that jumps (cuts, negatives, dark
+     pictures, words) keeps the reel's own grid of 24 a second. u: time in those pictures, g: the one that runs, n: time since the shot began. */
+  const MED = { r: 1, st: .026, tr: -.012 }, CAP = { tr: -.054 }, CS = 90;      // the small caption of part 2; the reel's caption: 90 px, tight
+  /* the shots, by the reel's picture they start on, and the pictures that flash: the last one of a shot turned negative, the second one of the next almost black */
+  const CUT = { a: 0, b: 25, c: 43, d: 59, e: 71, i: 84, f: 117, g: 141, j: 241, k: 256, l: 264, h: 294, m: 329, end: 356.4 }, NEG = new Set([42, 58, 83, 116, 140, 240, 293, 355, 356]), DARK = new Set([44, 60, 85, 118, 142, 242, 295]);
+  const SL = new Map();
+  function cur(T, x) {      // a measured curve, one value a picture, smooth in between; past its last value it glides on, slower and slower
+    const n = T.length; let m = SL.get(T); if (!m) { const d = T.slice(1).map((v, i) => v - T[i]); m = T.map((_, i) => (i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i]))); SL.set(T, m); }
+    if (x <= 0) return T[0] + m[0] * x; if (x >= n - 1) return T[n - 1] + m[n - 1] * 12 * (1 - Math.exp(-(x - n + 1) / 12)); const i = Math.floor(x), t = x - i, a = t * t, b = a * t; return T[i] * (2 * b - 3 * a + 1) + m[i] * (b - 2 * a + t) + T[i + 1] * (3 * a - 2 * b) + m[i + 1] * (b - a);
   }
-  // B  in the music industry: him, clip after clip
-  const HATED = [["i0", 42, 1], ["i1", 50, 0], ["i2", 59, 0], ["q0", 72, 0], ["q1", 78, 0]];
-  function sceneB(k) { const [n, a, s] = at(HATED, k); shutter(1, 0, [0, 0, 0], () => roll(n, k - a + s, k === 42 ? 9 : k - a)); finish(CLIP(k, { wipe: k === 42 ? 2 : 0, over() { small(now([["in", 43], ["in the", 45], ["music", 47], ["industry", 59], ["", 72]], k), 72, 792); } })); }
-  // C  Kanye West: the Palmer Luckey film's grid. Black, four thin lines, the camera easing back; tile after tile veiled in white, then a negative, then the clip; each word a lump of light first
-  const GS = [1.162, 1.142, 1.114, 1.101, 1.085, 1.055, 1.039, 1.024, 1.013, 1, .992, .985, .979, .974, .970, .966, .963, .960, .958, .956, .954, .952, .951, .950, .949, .948, .947, .946, .946, .946, .946], GX = [-80, 528, 1340, 2000], GY = [-60, 324, 770, 1140];
-  const NINE = [["n_tl", 0, 0, 0, .30, .32, 1.2], ["n_tm", 1, 0, 1, .46, .30, 1], ["n_tr", 2, 0, 2, .40, .42, 1], ["n_ml", 0, 1, 2, .47, .34, 1], ["n_mc", 1, 1, 3, .5, .5, 1], ["n_mr", 2, 1, 4, .56, .42, 1], ["n_bl", 0, 2, 5, .42, .36, 1], ["n_bm", 1, 2, 6, .5, .40, 1], ["n_br", 2, 2, 7, .52, .30, 1.15]];      // clip, column, row, first picture, where his face is, how close
-  function flare(s, size, n) {
-    n = Math.min(n, 4); const O = { r: 1, tr: -.02 }, w = width(s, size, O), pad = Math.ceil(size * 1.1), z = 2, by = pad + size * .95, T = sprite(`F${s}${size}|${n}`, w + pad * 2, size * 1.3 + pad * 2, (x) => {
-      x.font = font(size, O); x.letterSpacing = -.02 * size + "px"; x.lineJoin = "round"; x.fillStyle = x.strokeStyle = "#fff"; const ink = (b, a, st) => { x.filter = b ? `blur(${b * size * z}px)` : "none"; x.globalAlpha = a; if (st) { x.lineWidth = st * size; x.strokeText(s, pad, by); } x.fillText(s, pad, by); };
-      if (n === 0) { ink(.40, .55, .55); ink(.15, .75, .30); ink(.018, 1, .17); } else { if (n < 4) { ink(.36, [0, .48, .30, .14][n], .30); ink(.09, [0, .30, .16, .08][n], .06); } ink(0, .96, .028); }
-    }, z); T.ox = pad; T.oy = by; T.adv = w; return T;
+  const YA = [-.1645, -.1167, -.0935, -.076, -.062, -.0502, -.040, -.031, -.0231, -.0163, -.010, -.0048, 0, .0042, .0079, .0113], XA = [-.0029, -.0027, -.0024, -.0020, -.0016, -.0012, -.0008, -.0004, 0, .0003, .0006, .0008, .0010, .0011, .0012, .0012];
+  const YB = [-.056, -.033, -.0236, -.0165, -.0119, -.0084, -.0058, -.0039, -.0024, -.0014, -.0008, -.0003, 0], XB = [0, -.0004, -.0012, -.0026, -.0049, -.0085];
+  const XC = [.0649, .0498, .0374, .0306, .0251, .0204, .0163, .0126, .0095, .0066, .0041, .0019, 0, -.0016, -.003, -.0042, -.0052, -.0059, -.0063, -.0065, -.0066], SD = [.9826, .9902, .9955, .9985, 1, 1], YE = [.062, .038, .0268, .0194, .0135, .0095, .0066, .0043, .0024, .001, 0, -.0009, -.0015, -.0022];
+  const XF = [.0371, .0342, .0313, .0285, .0256, .0226, .0197, .0167, .0138, .011, .0081, .0054, .0027, 0, -.0024, -.0048, -.0072, -.0095, -.0117, -.0137, -.0156, -.0174, -.0192, -.0209];
+  const CZ = [.575, .662, .7346, .780, .812, .842, .8634, .8855, .9053, .9207, .9361, .9471, .9546, .9620, .9702, .9777, .9832, .9880, .9908, .9932, .9954, .9971, .9985, .9995, 1, .9995, .9965, .9905, .9774, .9545, .9310, .9128, .8982, .8885, .8815, .8752, .8698, .8659, .8627, .8599, .8576, .8556, .8541, .8529, .8519, .8510, .8504, .850, .850];
+  const QL = [.05, .13, .266, .375, .463, .524, .567, .603, .636, .665, .692, .717, .740, .761, .780, .798, .815, .831, .846, .861, .875, .888, .901, .913, .924, .934, .944, .953, .961, .968, .974, .980, .985, .989, .992, .995, .997, .999, 1, 1];
+  const SJ = [1.2672, 1.2009, 1.1593, 1.1289, 1.1012, 1.0816, 1.0644, 1.0501, 1.0383, 1.0281, 1.0196, 1.0129, 1.0075, 1.0032, 1, .9976, .996, .9948], SK = [1.1763, 1.1285, 1.099, 1.0755, 1.0575, 1.0435, 1.0316, 1.022, 1.0135, 1.0062, 1, .9953, .9911, .9883], XH = [768, 725, 694, 673, 657.5, 645.5, 635.5, 627, 619.5, 613, 607.2, 602, 597.3, 593];
+  const live = (name, a, u) => seq(name, ((u - a) / 24) * (META["seq_" + name].fps || 24) + .02);      // a clip at its own speed, from the picture its shot began on
+  /* the caption: words of one line that come in one after another ([word, picture, strength]), standing on the picture and moving with it: M = [scale, dx, dy] */
+  const adv = (w, size) => width(w + " ", size, CAP) + CAP.tr * size, long = (L, size = CS) => L.reduce((s, [w], i) => s + (i < L.length - 1 ? adv(w, size) : width(w, size, CAP)), 0);
+  function cap(L, g, x, y, [s, dx, dy] = [1, 0, 0], size = CS) { let X = x ?? 959 - long(L, size) / 2; for (const [w, a, al] of L) { if (g >= a && al !== 0) say(word(w, size, CAP), 960 + (X - 960) * s + dx, 540 + (y - 540) * s + dy, s, { al: al ?? 1 }); X += adv(w, size); } }
+  /* a picture as large as the frame (z times), then k times as large round the middle; py: which part of its height stays when it is too tall */
+  function plane(T, z = 1, k = 1, py = .5, o) { const s = Math.max(W / T.w, H / T.h) * z, w = T.w * s, h = T.h * s, x = (W - w) / 2, y = (H - h) * py; rect(T, CX + (x - CX) * k, CY + (y - CY) * k, w * k, h * k, o); }
+  function framed(T, cx, cy, w, h, b, o = {}) { rect(white(), cx - w / 2, cy - h / 2, w, h, { soft: o.soft || 0 }); rect(T, cx - w / 2 + b, cy - h / 2 + b, w - 2 * b, h - 2 * b, { uv: cover(T, w - 2 * b, h - 2 * b, o.fx ?? .5, o.fy ?? .5, o.z || 1), ...o.pic }); }
+  /* what every picture of the reel has: softer towards the edges, a little darker there, a breath of magenta; then what the cut does to it */
+  function film(g, o = {}) {
+    let src = target("acc", true); if (o.sig > .3) { const a = target("g1", true), b = target("g2", true); pass("gauss", a, { tex: src.t, dir: [1, 0], sig: o.sig }); pass("gauss", b, { tex: a.t, dir: [0, 1], sig: o.sig }); src = b; }
+    pass("cine", null, { tex: src.t, blur: o.blur || [.30, .62, 9, 1.05], up: o.up || 0, neg: NEG.has(g) ? 1 : 0, dark: DARK.has(g) ? 1 : 0, vig: o.vig ?? .26, grain: .011, seed: g });
   }
-  function sceneNine(k) {
-    const p = k - 83, S = tab(GS, p), X = GX.map((x) => 960 + (x - 960) * S), Y = GY.map((y) => 540 + (y - 540) * S);
-    shutter(1, 0, [0, 0, 0], () => {
-      for (const [n, c, l, a, fx, fy, z] of NINE) { const m = p - a; if (m < 0) continue; const T = seq(n, m), w = X[c + 1] - X[c], h = Y[l + 1] - Y[l]; rect(T, X[c], Y[l], w, h, { uv: cover(T, w, h, fx, fy, z, [.578, .5, .419][l], [.566, .5, .439][c]), ...(m === 1 ? { fx: 4 } : {}) }); if (m === 0) rect(white(), X[c], Y[l], w, h, { al: .86, tint: [.905, .895, .91, 1] }); }
-      for (const x of [X[1], X[2]]) line(x, 0, x, H, 2.2, .74); for (const y of [Y[1], Y[2]]) line(0, y, W, y, 2.2, .74);
-      if (k >= 84) say(flare("Kanye", 148, k - 84), 380, 640); if (k >= 94) say(flare("West", 148, k - 94), 1128, 640);
-    }); finish({ seed: k, wipe: k === 112 ? 1 : 0 });
+  const out = (u, end) => { const k = clamp((u - end + 4) / 6); return { up: k, sig: k > 0 ? Math.min(12 * k, 1 + 6 * k) : 0 }; }, into = (n) => { const k = clamp(1 - n / 5); return { up: k, sig: 4 * Math.pow(k, .7) }; };      // the soft cut: the last pictures swell and blur, the first ones clear up
+  const L1 = [["This", 0], ["is", 8], ["the", 12], ["most", 14]], L2 = [["hated", 25], ["man", 36]], L3 = [["in", 43], ["the", 45], ["music", 47]], L4 = [["industry", 59]], L5 = [["Kanye", 84], ["West", 93]], L6 = [["A", 117], ["college", 119], ["dropout", 129]], L7 = [["stadiums", 241]], L8 = [["packed", 258]], L9 = [["worldwide", 266]], L10 = [["until", 294], ["2022", 301]], L11 = [["when", 329], ["he", 331], ["lost", 333]], L12 = [["all", 344], ["of", 351], ["it", 353]];
+  const FLICK = [0, .5, 1, 0, .5, 0];      // "hated" lands like a loose contact
+
+  /* one shot after another */
+  function shotA(u, g) { const y = cur(YA, u) * H, x = cur(XA, u) * W; shutter(1, 0, [0, 0, 0], () => { const T = live("s_a", 0, u), z = 1.012, w = W * z, h = (T.h / T.w) * w; rect(T, (W - w) / 2 + x, -56 + y, w, h); cap(L1, g, null, 527, [1, x, y]); }); film(g, out(u, CUT.b)); }
+  function shotB(u, g) { const n = u - CUT.b, y = cur(YB, n) * H, x = (n > 12 ? cur(XB, n - 12) : 0) * W, f = FLICK[g - CUT.b] ?? 1; shutter(1, 0, [0, 0, 0], () => { const T = live("s_b", CUT.b, u), z = 1.03, w = W * z, h = (T.h / T.w) * w; rect(T, (W - w) / 2 + x, -62 + y, w, h); cap([["hated", 25, f], L2[1]], g, 872, 555, [1, x, y]); }); film(g, into(n)); }
+  function shotC(u, g) {
+    const n = u - CUT.c, T = live("s_c", CUT.c, u), x = cur(XC, n) * W, s = .9745 + .0021 * n, a = target("b0", true), b = target("g1", true), c = target("g2", true), w = 2360 * s, h = (w * T.h) / T.w;
+    bind(a); clear([0, 0, 0]); rect(T, 966 - 190 * s + x - w / 2, 540 - h / 2, w, h, { sat: 0, tint: [1.7, 1.7, 1.7, 1] }); pass("gauss", b, { tex: a.t, dir: [1, 0], sig: 22 }); pass("gauss", c, { tex: b.t, dir: [0, 1], sig: 22 });
+    shutter(1, 0, [0, 0, 0], () => { gl.disable(gl.BLEND); use(P.copy, { box: full, tex: c.t, al: 1 }); tri(); gl.enable(gl.BLEND); framed(T, 968 + x, 540, 805 * s, 545 * s, 26 * s); cap(L3, g, 572, 248, [s, x, 0]); }); film(g, { blur: [.4, .7, 5, 1] });
   }
-  // D  a college dropout: his page thrown upwards, then the bear in his graduation cap
-  const ROLL = [0, 0, 106, 193, 269, 337, 399, 456, 509, 559, 606, 650, 692, 732, 770, 806, 841, 874, 906, 937, 967, 996, 1024, 1051, 1077, 1102, 1126, 1149];
-  const NAMES = ["Kanye West performs All Falls Down", "The College Dropout (Full Album)", "Kanye West backstage, 2004", "Through The Wire (Official Video)", "Slow Jamz live on TV", "The Dropout Bear", "Three Grammys, 2005", "Kanye West on dropping out", "The College Dropout, first pressing", "The bench: shooting the cover", "The New Workout Plan", "Through The Wire, take one", "It Producer: Kanye West", "The College Dropout goes platinum", "Jesus Walks interview", "Paid In Full press day", "Graduation Bear", "In the studio, 2003"];
-  const SWAP = { 7: 9, 9: 7 };      // the dark one goes to the middle, under "dropout"
-  function page() {
-    return sprite("page!", 1920, 3560, (x) => {
-      x.fillStyle = "#0b0b0c"; x.fillRect(0, 0, 1920, 3560); x.save(); x.beginPath(); x.arc(196, 112, 100, 0, 7); x.clip(); x.drawImage(IMG.avatar, 96, 12, 200, 200); x.restore(); x.fillStyle = "#f1f1f1"; x.font = "62px HerosBold"; x.fillText("Kanye West", 340, 104); x.font = "30px HerosRegular"; x.fillStyle = "#a0a0a0"; x.fillText("The College Dropout", 342, 156); x.fillStyle = "#f1f1f1"; x.beginPath(); x.roundRect(342, 180, 170, 52, 26); x.fill(); x.fillStyle = "#111"; x.font = "26px HerosBold"; x.fillText("Subscribe", 366, 215);
-      x.font = "32px HerosBold"; ["Home", "Videos", "Albums", "Live"].forEach((s, i) => { x.fillStyle = i === 1 ? "#f1f1f1" : "#8a8a8a"; x.fillText(s, 40 + i * 170, 300); }); x.fillStyle = "#f1f1f1"; x.fillRect(210, 318, 118, 4); x.fillStyle = "#2a2a2c"; x.fillRect(0, 322, 1920, 2);
-      for (let i = 0; i < 18; i++) { const c = i % 3, r = (i / 3) | 0, X = 12 + c * 642, Y = 356 + r * 533; x.save(); x.beginPath(); x.roundRect(X, Y, 612, 344, 14); x.clip(); const j = SWAP[i] ?? i; x.drawImage(IMG.page, (j % 3) * 624, ((j / 3) | 0) * 351, 624, 351, X, Y, 612, 344); x.restore(); x.fillStyle = "#ececec"; x.font = "30px HerosBold"; x.fillText(NAMES[SWAP[i] ?? i], X + 6, Y + 388); x.fillStyle = "#909090"; x.font = "25px HerosRegular"; x.fillText("Kanye West", X + 6, Y + 424); }
-    }, 1);
+  function shotD(u, g) { const n = u - CUT.d, s = cur(SD, Math.min(n, 5)), q = 1 - ss(0, 4, n); shutter(1, 0, [0, 0, 0], () => { plane(live("s_d", CUT.d, u), 1.03, s); cap(L4, g, null, 572, [1, -8 * q, -7 * q]); }); film(g, out(u, CUT.e)); }
+  function shotE(u, g) { const n = u - CUT.e, y = cur(YE, n) * H; shutter(1, 0, [0, 0, 0], () => { const T = live("s_e", CUT.e, u), z = 1.076; rect(T, (W - W * z) / 2, -71 + y, W * z, H * z); cap(L4, g, null, 575, [1, 4, y]); }); film(g, into(n)); }
+  /* a name, or what he lost: the clip in a white frame, burnt out, then closer over the whole frame */
+  function burn(u, g, a, b, one, two, words, o = {}) {
+    const n = u - a, s = 1 + .0024 * n; shutter(1, 0, [0, 0, 0], () => {
+      if (g < b) framed(live(one, a, u), 962, 538, 1261 * s, 859 * s, 22 * s, { soft: 5, fx: o.fx, fy: o.fy, z: o.z, pic: g === b - 1 ? { fx: 10, amt: o.gain || 1 } : {} }); else plane(live(two, b, u), 1.02, 1 + .0023 * (u - b), o.py, g < b + 2 ? { fx: 10, amt: o.gain || 1 } : {});
+      for (const [L, y] of words) if (g >= L[0][1] && (L === words[words.length - 1][0] || g < words[words.length - 1][0][0][1])) cap(L, g, o.x ? o.x - long(L) / 2 : null, y, [s, 0, 0]);
+    }); film(g, g < b ? { blur: [.5, .8, 2, 1] } : {});
   }
-  function sceneD(k) {
-    if (k >= 130) { shutter(1, 0, [0, 0, 0], () => roll("d0", k - 130, k - 130)); return finish(CLIP(k, { wipe: k === 140 ? 1 : 0, over() { small("dropout"); } })); }
-    const T = page(), y = (q) => tab(ROLL, q - 113) * 1.34 - 60; shutter(12, .62, [.04, .04, .045], (dt) => rect(T, 0, -y(k + dt), 1920, 3560)); finish({ blur: [.20, .60, 15, 1.0], vig: [.22, .72, .80], seed: k, wipe: k === 113 ? 2 : 0, sig: 9, over() { small(now([["A", 117], ["college", 120]], k)); } });
+  function shotF(u, g) {      // depth: the wall behind him slides half as far as he does and loses its colour; the line stands between them
+    const n = u - CUT.f, x = cur(XF, n) * W, z = 1.30, X0 = -40, Y0 = -44, sat = 1 - .75 * clamp(n / 23); shutter(1, 0, [0, 0, 0], () => { rect(live("s_f_b", CUT.f, u), X0 + x / 2, Y0, W * z, H * z, { sat }); cap(L6, g, 510, 563, [1, x * .06, 0]); rect(live("s_f_a", CUT.f, u), X0 + x, Y0, W * z, H * z); }); film(g);
   }
-  // E, F  who built a $2 billion empire: him at work, money, then the empire, clip after clip
-  function sceneE(k) { shutter(1, 0, [0, 0, 0], () => roll("b0", k - 141)); finish(CLIP(k, { wipe: k === 141 ? 2 : 0, over() { small(now([["who", 141], ["built", 145], ["a", 149]], k)); } })); }
-  const CASH = [["m_rain", 153], ["m_gap", 164], ["e0", 175], ["e1", 181], ["e2", 185], ["e3", 189], ["e4", 192], ["e5", 195]], COUNT = ["$1.3", "$1.7", "$1.1", "$1.9", "$1.4", "$1.8"];
-  function sceneF(k) {
-    const [n, a] = at(CASH, k); shutter(1, 0, [0, 0, 0], () => roll(n, k - a, k - a, { flash: 2.2, tint: k < 175 ? [.62, .62, .62, 1] : [.80, .80, .80, 1] }));
-    finish(CLIP(k, { wipe: k === 197 ? 1 : 0, over() {
-      const B = { tr: -.05 }, Z = 208, y = 612, X = 960 - width("$2 billion", Z, B) / 2, put = (s, x) => { say(word(s, Z, { ...B, col: "#000", soft: 1 }), x, y + 5, 1, { al: .72 }); say(word(s, Z, B), x, y); };
-      if (k < 181) { const xb = X + width("$2 ", Z, B), n = COUNT[k - 153] || "$2"; put(n, xb - width(n + " ", Z, B)); put("billion", xb); } else put("empire", 960 - width("empire", Z, B) / 2);
-    } }));
+  const TILES = [["s_t1", 141, 312, 373], ["s_t2", 147, 358, 454], ["s_t3", 153, 414, 537], ["s_t4", 159, 475, 580], ["s_t5", 165, 533, 619], ["s_mus", 208, 533, 619], ["s_fas", 227, 533, 619]], LOGOS = [["logo_roc", 428, 292, 122], ["logo_nike", 452, 776, 246], ["logo_adidas", 1512, 292, 214], ["logo_yzy", 1512, 792, 124]];
+  const LEFT = [[["who", 141]], [["built", 145], ["a", 149]], [["$2", 153], ["billion", 164]]], RIGHT = [[["empire", 181]], [["music", 208]], [["fashion", 227]]], TS = 80, SOFT = .16, INK1 = { tr: CAP.tr, col: "#2b2a2c" };
+  function paper() { return sprite("paper1", 480, 270, (x, w, h) => { const D = x.getImageData(0, 0, 480, 270), d = D.data; for (let j = 0; j < 270; j++) for (let i = 0; i < 480; i++) { const r = Math.hypot((i + .5) * 4 - 960, (j + .5) * 4 - 540), v = 248 - .00796 * Math.pow(Math.max(0, r - 180), 1.35), k = (j * 480 + i) * 4; d[k] = d[k + 1] = d[k + 2] = v; d[k + 3] = 255; } x.putImageData(D, 0, 0); }, 1); }
+  function mark(name, w) { const im = IMG[name], h = (w * im.naturalHeight) / im.naturalWidth, p = 14; return sprite("mark" + name, w + p * 2, h + p * 2, (x) => { x.filter = "blur(6px)"; x.drawImage(im, p, p, w, h); }); }
+  function shotG(u, g) {
+    const N = u - CUT.g, [name, a, size, R] = at(TILES, g), fast = N < 8 || (N > 25 && N < 38); shutter(N < 3 ? 14 : fast ? 7 : 1, fast ? .55 : 0, [0, 0, 0], (dt) => {
+      const n = N + dt, c = cur(CZ, Math.min(n, 48)), X = 961.5 - 8.5 * Math.cos((2 * Math.PI * (n - 14)) / 50), Y = 538.8 + 4 * Math.cos((2 * Math.PI * (n - 18.5)) / 52); rect(paper(), 0, 0, W, H);
+      if (n > 24) { const q = cur(QL, Math.min(n - 24, 39)); for (const [m, x, y, w] of LOGOS) { const T = mark(m, w), k = c / .85; rect(T, X + (x - 960) * q - (T.w * k) / 2, Y + (y - 540) * q - (T.h * k) / 2, T.w * k, T.h * k, { al: .62 }); } }
+      const nxt = TILES[TILES.findIndex((t) => t[0] === name) + 1], late = a >= 208, last = nxt && nxt[1] >= 208 && g === nxt[1] - 1, T = live(name, a, u), S = size * c; rect(T, X - S / 2, Y - S / 2, S, S, { uv: cover(T, 1, 1, .5, name === "s_mus" ? .3 : .42), ...(last ? { fx: 4, amt: 1.6 } : late && g === a + 1 ? { tint: [.08, .07, .08, 1] } : {}) });
+      const rw = (R * c) / 2, rh = rw * .9775, k = 19 * c; for (const sx of [-1, 1]) for (const sy of [-1, 1]) rect(white(), X + sx * rw - k / 2, Y + sy * rh - k / 2, k, k, { tint: [.02, .02, .02, 1] });
+      for (const [S_, side] of [[LEFT, -1], [RIGHT, 1]]) S_.forEach((L, i) => { let x = side < 0 ? (i < 2 ? -308 : -286) - long(L, TS) : 306; const y = [-68, -3.5, 61][i]; for (const [w, a] of L) { const m = n - a + CUT.g; if (g >= a) { const al = 1 - .55 * Math.exp(-m / 3.2), dy = 8 * Math.exp(-m / 3), b = ss(0, 4, m), px = X + x * c, py = Y + (y + dy) * c; if (b < 1) say(word(w, TS, { ...INK1, soft: SOFT }), px, py, c, { al: al * (1 - b) }); if (b > 0) say(word(w, TS, INK1), px, py, c, { al: al * b }); } x += adv(w, TS); } });
+    }); film(g, { blur: [.6, .9, 0, 1], vig: 0 });
   }
-  // G, H, I  the wall of nine: the camera eases back, the tiles spark in one by one; then into the middle square, where the stadiums play, and out again
-  const SG = [1.89, 1.877, 1.865, 1.85, 1.82, 1.775, 1.706, 1.61, 1.53, 1.46, 1.396, 1.354, 1.306, 1.252, 1.232, 1.203, 1.177, 1.157, 1.136, 1.118, 1.103, 1.088, 1.077, 1.064, 1.055, 1.046, 1.039, 1.031, 1.026, 1.018, 1.015, 1.011, 1.007, 1.006, 1.002, 1, 1, 1, 1, 1, 1, 1, 1, 1];      // from k 198
-  const SI = [1.03, 1.103, 1.173, 1.241, 1.295, 1.339, 1.376, 1.405, 1.429, 1.455, 1.477, 1.495, 1.512, 1.527, 1.540, 1.552, 1.564, 1.575, 1.586, 1.597, 1.604, 1.611, 1.619, 1.625, 1.630, 1.635, 1.639, 1.643, 1.646, 1.649, 1.651, 1.651, 1.605, 1.463, 1.32, 1.237, 1.18, 1.142, 1.113, 1.09, 1.075, 1.062, 1.053, 1.045, 1.04, 1.035];      // from k 240
-  const CELL = { tl: [-1, -1], tm: [0, -1], tr: [1, -1], ml: [-1, 0], c: [0, 0], mr: [1, 0], bl: [-1, 1], bm: [0, 1], br: [1, 1] }, TW = 724, TH = 374;
-  // [cell, sequence, from, up to, { picture: effect }]  effects: t colour threshold, b black and white threshold, x burnt out, i inverted, m blocks, - gone
-  const WALL = [
-    ["bm", "s_bm2", 200, 202, { 200: "t", 201: "x" }], ["tr", "f_tm", 201, 203, { 201: "x", 202: "i" }], ["br", "s_br", 202, 204, { 202: "t", 203: "t" }], ["bl", "f_br", 203, 205, { 203: "x", 204: "i" }], ["c", "s1", 204, 206, { 204: "t", 205: "x" }], ["bm", "f_c", 205, 207, { 205: "t", 206: "i" }],
-    ["tl", "m_tl", 198, 229, { 198: "t", 199: "t", 200: "-" }, .42], ["tm", "m_tm", 203, 228, { 203: "t", 204: "t", 207: "x", 216: "m", 218: "i" }], ["tr", "m_tr", 207, 240, {}], ["c", "m_c", 207, 227, { 207: "b", 208: "b", 211: "m", 213: "i", 214: "i", 215: "i" }], ["bl", "m_bl", 210, 240, { 210: "t", 211: "t" }], ["bm", "m_bm", 212, 240, { 212: "x", 213: "x", 214: "x" }], ["br", "m_br", 215, 230, { 215: "x", 216: "x", 229: "m" }],
-    ["c", "f_c", 227, 239, { 236: "-", 237: "b", 238: "b" }], ["tm", "f_tm", 228, 240, { 231: "m" }], ["tl", "f_tl", 229, 240, {}], ["br", "f_br", 230, 240, { 231: "i", 232: "i", 235: "-" }], ["ml", "s_ml", 238, 240, { 238: "t", 239: "t" }],
-    ["tl", "s_tl", 240, 278, { 276: "t", 277: "t" }], ["tm", "s_tm", 240, 279, { 246: "m", 247: "m", 278: "x" }], ["tr", "s_tr", 240, 281, { 279: "t", 280: "t" }], ["ml", "s_ml", 240, 282, { 281: "t" }], ["mr", "s_mr", 240, 285, { 241: "x" }], ["bl", "s_bl", 240, 283, { 281: "t", 282: "t" }], ["bm", "s_bm", 240, 271, {}], ["bm", "s_bm2", 271, 284, { 283: "t" }], ["c", "s0", 240, 244, {}], ["c", "s1", 244, 249, { 244: "y" }], ["c", "s2", 249, 254, { 249: "y" }], ["c", "s3", 254, 258, { 254: "y" }], ["c", "s7", 258, 262, { 258: "y" }], ["c", "s5", 262, 266, { 262: "y" }], ["c", "s6", 266, 272, { 266: "y" }], ["c", "s8", 272, 287, { 272: "y", 285: "t", 286: "t" }], ["br", "s_br", 240, 265, { 244: "x" }], ["br", "s_br2", 265, 285, { 265: "x", 283: "t", 284: "t" }],
-  ];
-  const FX = { t: { fx: 1, amt: .30 }, b: { fx: 2, amt: .36 }, x: { fx: 3, amt: 3.1 }, y: { fx: 3, amt: 2 }, i: { fx: 4 }, m: { fx: 5, amt: .40 } }, DARK = { m_c: .155, m_tl: .52, m_tm: .30, m_bl: .22, s_tl: .16, s_bl: .14, s_tm: .34, s_ml: .45, f_c: .42 };
-  const zoomAt = (q) => (q < 239.5 ? tab(SG, q - 198) : tab(SI, q - 240));
-  function wall(k, dt) {
-    const S = zoomAt(k + dt), w = TW * S, h = TH * S;
-    for (const [c, n, a, b, F] of WALL) { if (k < a || k >= b || F[k] === "-") continue; const [i, j] = CELL[c], x = 960 + i * (TW + 3) * S - w / 2, y = 540 + j * (TH + 3) * S - h / 2, T = seq(n, k - a), e = F[k] ? { ...FX[F[k]], seed: k * 7 + a } : {}; if (e.fx === 1 || e.fx === 2) e.amt = DARK[n] ?? e.amt; if (n === "m_tl" && k < 207 && !F[k]) e.tint = [.3, .3, .3, 1]; rect(T, x, y, w, h, { uv: cover(T, w, h), ...e }); }
-    return S;
+  /* he pulls back from the stadium, three times */
+  function pull(u, g, a, name, S, words, o = {}) { const N = u - a; shutter(N < 5 ? 14 : N < 10 ? 8 : 4, .55, [0, 0, 0], (dt) => { const s = cur(S, N + dt); plane(live(name, a, u), o.z || 1.03, s, o.py ?? .5); const L = [...words].reverse().find((L) => g >= L[0][1]); if (L) cap(L, g, null, 554, [1 + .82 * (s - 1), 0, 0]); }); film(g, { blur: [.24, .56, 15, 1.1], ...o }); }
+  function shotH(u, g) {      // the year in a small window, two white flashes, and nearly twice as large
+    const n = u - CUT.h, T = live("s_h", CUT.h, u); shutter(1, 0, [0, 0, 0], () => {
+      if (g === 308 || g === 310) return rect(white(), 0, 0, W, H); const big = g > 308, x = big ? 960 : cur(XH, n) + 384.5, s = big ? 1 + .0011 * (u - 309) : 1, k = big ? 1.89 * s : 1; rect(T, x - 384.5 * k, 540 - 286.5 * k, 769 * k, 573 * k); cap(L10, g, x - long(L10, big ? 90 : 45) / 2, big ? 558 : 547, [s, 0, big ? (u - 309) * .22 : 0], big ? 90 : 45);
+    }); film(g, { blur: [.5, .8, 3, 1], vig: g > 310 ? .2 : 0 });
   }
-  function sceneG(k) { shutter(k < 204 ? 4 : 8, .5, [0, 0, 0, 0], (dt) => wall(k, dt)); finish({ blur: [.36, .62, 7, 1], wipe: k === 198 ? 2 : k === 206 ? 1 : 0 }); }
-  function sceneH(k) {
-    shutter(k < 214 ? 12 : k < 224 ? 6 : k < 232 ? 3 : 1, .5, [0, 0, 0, 0], (dt) => { const S = wall(k, dt); mid("Music", 58, 960 - 612 * S, 540, { tr: -.02 }, S); if (k >= 226) mid("Fashion", 58, 960 + 662 * S, 540, { tr: -.02 }, S); }); finish({ blur: [.36, .66, 7, 1], wipe: k === 207 ? 2 : k === 239 ? 1 : 0 });
-  }
-  function sceneI(k) {
-    const s = now([["", 240], ["stadiums", 241], ["packed", 258], ["worldwide", 266], ["", 286]], k);
-    shutter(k < 248 ? 10 : k > 270 && k < 279 ? 14 : 4, .5, [0, 0, 0, 0], (dt) => { const S = wall(k, dt); if (s) { mid(s, 76, 960, 541, { tr: -.02, col: "#000", soft: 1 }, S, { al: .85 }); mid(s, 76, 960, 537, { tr: -.02 }, S); } }); finish({ blur: [.36, .66, 8, 1], wipe: k === 240 ? 2 : 0 });
+  function start(i) {
+    const u = (i / 60) * 24, g = Math.floor(u + 1e-3), C = CUT; if (g < C.b) return shotA(u, g); if (g < C.c) return shotB(u, g); if (g < C.d) return shotC(u, g); if (g < C.e) return shotD(u, g); if (g < C.i) return shotE(u, g); if (g < C.f) return burn(u, g, C.i, 99, "s_i", "s_i2", [[L5, 558]], { py: .3, fx: 0, gain: 2.1, x: 912 }); if (g < C.g) return shotF(u, g); if (g < C.j) return shotG(u, g);
+    if (g < C.k) return pull(u, g, C.j, "s_j", SJ, [L7], { z: 1.13, py: .93 }); if (g < C.l) return pull(u, g, C.k, "s_k", SK, [L7, L8]); if (g < C.h) return pull(u, g, C.l, "s_l", SJ, [L8, L9], { z: 1.15, py: .06 }); if (g < C.m) return shotH(u, g); return burn(u, g, C.m, 343, "s_m", "s_n", [[L11, 558], [L12, 558]], { z: 1.28, fy: .36 });
   }
 
   /* ================================================= part 2: reel DhDtnooTyWW ================================================= */
@@ -289,10 +286,10 @@
 
   /* ---------- one picture ---------- */
   function draw(i) {
-    if (i < KA) { const k = i; return k < 42 ? sceneA(k) : k < 83 ? sceneB(k) : k < 113 ? sceneNine(k) : k < 141 ? sceneD(k) : k < 153 ? sceneE(k) : k < 198 ? sceneF(k) : k < 207 ? sceneG(k) : k < 240 ? sceneH(k) : sceneI(k); }
+    if (i < KA) return start(i);
     const f = i - KA; return f < 75 ? sceneTurn(f) : f < 122 ? sceneRoc(f) : f < 142 ? sceneP(f) : f < 174 ? sceneStreet(f) : f < 197 ? sceneRing(f) : f < 226 ? sceneNot(f) : f < 251 ? sceneLast(f) : f < 292 ? sceneTube(f) : f < 351 ? sceneStar(f) : sceneWent(f);
   }
-  const indexAt = (t) => (t < TA ? Math.min(KA - 1, Math.floor(t * 24 + 1e-3)) : KA + clamp(Math.floor((t - TA) * 30 + 1e-3), 0, FB - 1)), timeOf = (i) => (i < KA ? i / 24 : TA + (i - KA) / 30);
+  const indexAt = (t) => (t < TA - 1e-6 ? Math.min(KA - 1, Math.floor(t * 60 + 1e-3)) : KA + clamp(Math.floor((t - TA) * 30 + 1e-3), 0, FB - 1)), timeOf = (i) => (i < KA ? i / 60 : TA + (i - KA) / 30);
   let last = -1; function renderAt(t) { const i = indexAt(clamp(t, 0, DUR)); if (i !== last) { gl.viewport(0, 0, W, H); draw(i); last = i; } }
   async function load(canvas, base = "") {
     cv = canvas; BASE = base; gl = cv.getContext("webgl2", { alpha: false, antialias: false, preserveDrawingBuffer: true }); if (!gl) throw new Error("WebGL2 is needed"); gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float");
